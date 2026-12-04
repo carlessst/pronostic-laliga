@@ -43,3 +43,14 @@ def test_season_of():
     assert pipeline.season_of(pd.Timestamp("2026-12-04", tz="UTC")) == "2026-27"
     assert pipeline.season_of(pd.Timestamp("2027-05-30", tz="UTC")) == "2026-27"
     assert pipeline.season_of(pd.Timestamp("2027-07-02", tz="UTC")) == "2027-28"
+
+
+def test_backtest_reruns_when_model_version_changes(tmp_path):
+    import json as _j
+    from predictor.predict import MODEL_VERSION
+    rep = tmp_path / "backtest.json"
+    now = pd.Timestamp("2026-12-04T18:00Z")
+    rep.write_text(_j.dumps({"generated_at": now.isoformat(), "model_version": "dc-0.9"}))
+    assert pipeline._needs_backtest(rep, now)
+    rep.write_text(_j.dumps({"generated_at": now.isoformat(), "model_version": MODEL_VERSION}))
+    assert not pipeline._needs_backtest(rep, now)

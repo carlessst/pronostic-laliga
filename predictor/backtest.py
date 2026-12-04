@@ -10,6 +10,7 @@ import pandas as pd
 
 from .evaluate import all_metrics, calibration, market_probs
 from .models.base import Model, outcome
+from .predict import MODEL_VERSION
 from .models.baselines import FrequencyModel
 from .models.dixon_coles import DixonColesModel
 from .models.elo import EloModel
@@ -87,6 +88,7 @@ def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01
     dct = test[test.model == "dixon-coles"]
     report = {
         "generated_at": pd.Timestamp.now(tz="UTC").isoformat(),
+        "model_version": MODEL_VERSION,
         "start": start,
         "best_half_life_days": int(best),
         "validation_log_loss_by_half_life": {str(k): float(v) for k, v in val_ll.items()},

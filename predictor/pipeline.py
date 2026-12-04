@@ -19,7 +19,7 @@ from .ingest.football_data import FIXTURES_URL, RESULTS_URL, parse_fixtures_csv,
 from .ingest.merge import merge_sources
 from .ingest.openfootball import URL as OF_URL
 from .ingest.openfootball import parse_openfootball
-from .predict import generate
+from .predict import MODEL_VERSION, generate
 from .site.build import build_site
 
 log = logging.getLogger("predictor")
@@ -92,8 +92,10 @@ def ingest(data_dir: Path, now: pd.Timestamp, first_season: str, offline: bool,
 def _needs_backtest(report: Path, now: pd.Timestamp) -> bool:
     if not report.exists():
         return True
-    gen = pd.Timestamp(json.loads(report.read_text())["generated_at"])
-    return now - gen > pd.Timedelta(days=7)
+    rep = json.loads(report.read_text())
+    if rep.get("model_version") != MODEL_VERSION:
+        return True
+    return now - pd.Timestamp(rep["generated_at"]) > pd.Timedelta(days=7)
 
 
 def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = FIRST_SEASON,

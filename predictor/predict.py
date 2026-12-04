@@ -11,7 +11,7 @@ import pandas as pd
 from .markets import derive_markets
 from .models.dixon_coles import DixonColesModel
 
-MODEL_VERSION = "dc-1.0"
+MODEL_VERSION = "dc-1.1"  # 1.1: contracció dels equips amb pocs partits
 DEFAULT_DIR = Path("data/predictions")
 
 
