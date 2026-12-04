@@ -87,13 +87,20 @@
     {% for side, team in (('home', r.home), ('away', r.away)) %}{% set c = cx[side] %}
       <div>
         <h3 class="tn">{{ crest(team) }}{{ team }}</h3>
-        {% if c.absent %}<p>Baixes detectades: <b>{{ c.absent | join(', ') }}</b> (equivalen a {{ c.absent_imp | num(1) }} titulars habituals).</p>
-        {% else %}<p>Cap baixa detectada entre els titulars habituals.</p>{% endif %}
+        {% if c.absent %}
+        <ul class="absences">
+        {% for p in c.absent %}{% if p is string %}<li><b>{{ p }}</b></li>{% else %}
+          <li><b>{{ p.player }}</b>{% if p.importance >= 0.3 %} <span class="tag">titular habitual</span>{% endif %}
+            <span class="muted">{{ p.kind }}{% if p.detail %}: {{ p.detail }}{% endif %}{% if p.status %}. {{ p.status }}{% endif %}{% if p.p_play > 0 %}. Probabilitat de jugar: {{ p.p_play | pct(0) }}{% endif %}</span></li>
+        {% endif %}{% endfor %}
+        </ul>
+        {% if c.absent_imp > 0 %}<p class="hint">Les baixes equivalen a {{ c.absent_imp | num(1) }} titulars habituals.</p>{% endif %}
+        {% else %}<p>Cap lesionat ni sancionat.</p>{% endif %}
         <p>{% if c.rest_days < 60 %}{{ c.rest_days | round | int }} dies de descans des de l'últim partit{% if c.short_rest %} (descans curt){% endif %}{% if c.load > 0 %}, i {{ (c.load + 2) | int }} partits en les dues últimes setmanes{% endif %}.{% else %}Primer partit després d'una aturada llarga.{% endif %}</p>
       </div>
     {% endfor %}
     </div>
-    <p class="hint">Una baixa és un jugador que ha estat titular en almenys 3 dels últims 10 partits i que no era a la convocatòria de l'últim partit, o que està sancionat per targetes. {% if cx.applied %}El model ajusta els gols esperats amb aquests factors.{% else %}De moment el model <b>no</b> aplica aquests factors a les probabilitats: a les proves sobre temporades passades no han millorat les prediccions (vegeu <a href="../com-funciona.html#context">Com funciona</a>).{% endif %}</p>
+    <p class="hint">Lesionats i sancionats segons <a href="https://www.futbolfantasy.com/laliga/lesionados">FútbolFantasy</a>. «Titular habitual» vol dir titular en almenys 3 dels últims 10 partits. {% if cx.applied %}El model ajusta els gols esperats amb aquests factors.{% else %}De moment el model <b>no</b> aplica aquests factors a les probabilitats: a les proves sobre temporades passades no han millorat les prediccions (vegeu <a href="../com-funciona.html#context">Com funciona</a>).{% endif %}</p>
   </section>
   {% endif %}
 

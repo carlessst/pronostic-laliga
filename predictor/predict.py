@@ -37,6 +37,7 @@ def _context(fid: str, features, names, model) -> dict | None:
     x = features.loc[fid]
     nm = (names or {}).get(fid, {})
     out = {"applied": model is not None,
+           "source": "FútbolFantasy",
            "home": {"absent": nm.get("home", []), "absent_imp": float(x.h_abs), "rest_days": float(x.get("h_rest", 99)),
                     "short_rest": bool(x.h_short), "load": float(x.h_load)},
            "away": {"absent": nm.get("away", []), "absent_imp": float(x.a_abs), "rest_days": float(x.get("a_rest", 99)),

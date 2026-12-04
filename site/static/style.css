@@ -269,3 +269,7 @@ td.down { color: #c2453a; font-weight: 600; }
 .proj td, .xpts td { white-space: nowrap; }
 .standings thead th:nth-child(2) { text-align: left; }
 .proj thead th:first-child { text-align: left; }
+
+.absences { list-style: none; padding: 0; margin: .3rem 0; }
+.absences li { margin: .35rem 0; }
+.absences .muted { display: block; font-size: .9rem; }

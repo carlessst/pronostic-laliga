@@ -54,3 +54,12 @@ def test_espn_absences_with_suspension():
     nxt = out.loc["S_A_X3"]
     assert nxt.absent_names == ["Estrella"]  # vermella al partit anterior: sancionat
     assert nxt.side == "home"
+
+
+def test_known_mode_uses_status_of_the_same_match():
+    rows = []
+    for i in range(1, 6):
+        rows += [("S", "A", i, "p1", "Estrella", "start" if i < 5 else "known_out")]
+    f = absence_features(_long(rows), mode="known").set_index("idx")
+    assert f.loc[5, "absent_names"] == ["Estrella"] and f.loc[5, "absent_imp"] == 1.0
+    assert f.loc[4, "absent_imp"] == 0

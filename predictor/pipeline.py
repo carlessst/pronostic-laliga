@@ -13,7 +13,8 @@ from typing import Callable
 import pandas as pd
 
 from .backtest import run_backtest
-from .availability import espn_absences
+from .availability import known_absences
+from .ingest import futbolfantasy
 from .crests import http_json, update_crests
 from .features import build_features
 from .ingest import espn
@@ -113,7 +114,8 @@ def _needs_backtest(report: Path, now: pd.Timestamp) -> bool:
 def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = FIRST_SEASON,
         offline: bool = False, backtest: bool | None = None,
         downloader: Callable[[str, Path], bool] = download,
-        crest_fetch: Callable[[str], dict] = http_json, espn_fetch: Callable[[str], dict] = espn.http_get) -> dict:
+        crest_fetch: Callable[[str], dict] = http_json, espn_fetch: Callable[[str], dict] = espn.http_get,
+        injuries_fetch: Callable[[str], str] = futbolfantasy.http_text) -> dict:
     data_dir, site_dir = Path(data_dir), Path(site_dir)
     processed = data_dir / "processed"
     processed.mkdir(parents=True, exist_ok=True)
@@ -139,15 +141,29 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
     other = espn.other_matches(pd.read_csv(other_path, dtype=str).fillna("")) if other_path.exists() else None
     lineups = (pd.read_csv(lineups_path, dtype={"event_id": str, "player": str}) if lineups_path.exists()
                else pd.DataFrame())
+    # baixes conegudes: històric (Transfermarkt) i, per als pròxims partits, lesionats i sancionats d'ara
+    inj_path = processed / "injuries.json"
+    if not offline:
+        try:
+            rows = futbolfantasy.fetch_absences(injuries_fetch)
+            inj_path.write_text(json.dumps({"fetched_utc": now.isoformat(), "rows": rows}, ensure_ascii=False, indent=1))
+            snap = pd.DataFrame(rows).assign(date=now.isoformat())
+            hist_path = processed / "injuries_history.csv"
+            snap.to_csv(hist_path, mode="a", header=not hist_path.exists(), index=False)
+        except Exception as exc:  # noqa: BLE001 - sense baixes d'aquesta execució, la resta continua
+            log.warning("Lesionats no disponibles: %s", exc)
+            sources["futbolfantasy"] = False
+    injuries = json.loads(inj_path.read_text())["rows"] if inj_path.exists() else []
+    known = known_absences(injuries, lineups)
     hist_abs = pd.read_csv(ext / "absences_history.csv") if (ext / "absences_history.csv").exists() else pd.DataFrame()
-    cur_abs = espn_absences(lineups, matches, season_of(now)) if len(lineups) else pd.DataFrame()
-    absences = pd.concat([hist_abs, cur_abs.drop(columns=["absent_names"], errors="ignore")], ignore_index=True)
+    upcoming = matches[(matches.status == "scheduled") & (pd.to_datetime(matches.kickoff_utc, utc=True) > now)]
+    live = [{"fixture_id": r.fixture_id, "side": side, "absent_imp": round(known.get(team, {}).get("absent_imp", 0.0), 3)}
+            for r in upcoming.itertuples() for side, team in (("home", r.home), ("away", r.away))]
+    absences = pd.concat([hist_abs, pd.DataFrame(live)], ignore_index=True)
     features = build_features(matches, absences, other)
     features.to_csv(processed / "context.csv", index_label="fixture_id")
-    absent_names = {}
-    for r in (cur_abs.itertuples() if len(cur_abs) else []):
-        absent_names.setdefault(r.fixture_id, {})[r.side] = list(r.absent_names)
-    (processed / "absent_names.json").write_text(json.dumps(absent_names, ensure_ascii=False))
+    absent_names = {r.fixture_id: {"home": known.get(r.home, {}).get("players", []),
+                                   "away": known.get(r.away, {}).get("players", [])} for r in upcoming.itertuples()}
 
     report_path = data_dir / "reports" / "backtest.json"
     if backtest is True or (backtest is None and _needs_backtest(report_path, now)):
