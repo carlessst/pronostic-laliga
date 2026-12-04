@@ -42,7 +42,7 @@ def waffle(p_home: float, p_draw: float, p_away: float, home: str, away: str) ->
 
 
 def poisson_bars(lam_h: float, lam_a: float, home: str, away: str, kmax: int = 6) -> str:
-    W, H, P, B = 640, 260, 40, 34
+    W, H, P, B = 640, 230, 40, 34
     k = np.arange(kmax + 1)
     ph, pa = poisson.pmf(k, lam_h), poisson.pmf(k, lam_a)
     top = max(ph.max(), pa.max())
@@ -62,7 +62,7 @@ def poisson_bars(lam_h: float, lam_a: float, home: str, away: str, kmax: int = 6
     body.append(f'<line x1="{P}" x2="{W - 10}" y1="{H - B}" y2="{H - B}" stroke="{LINE}"/>')
     body.append(f'<text x="{(W + P) / 2}" y="{H - 2}" class="axis" text-anchor="middle">Gols marcats en el partit</text>')
     label = f"Probabilitat de marcar 0, 1, 2… gols: {home} (esperats {num(lam_h)}) i {away} (esperats {num(lam_a)})"
-    return _svg(W, H, label, "".join(body))
+    return _svg(W, H, label, "".join(body), "explain c-poisson")
 
 
 def outcome_heatmap(grid, home: str, away: str, max_goals: int = 5) -> str:
@@ -95,7 +95,7 @@ def outcome_heatmap(grid, home: str, away: str, max_goals: int = 5) -> str:
 
 
 def weight_curve(half_life: float, years: int = 4) -> str:
-    W, H, P = 640, 220, 44
+    W, H, P = 640, 190, 44
     days = years * 365
     xs = np.linspace(0, days, 120)
     ws = np.exp(-math.log(2) * xs / half_life)
@@ -121,11 +121,11 @@ def weight_curve(half_life: float, years: int = 4) -> str:
                         f'<text x="{X(dd) + (-9 if right else 9):.1f}" y="{Y(w) - 10:.1f}" class="lbl" '
                         f'text-anchor="{"end" if right else "start"}">{"pes complet" if mult == 0 else "pesa " + pct(w, 0)}</text>')
     label = f"Pes d'un partit segons l'antiguitat: la meitat cada {int(half_life)} dies"
-    return _svg(W, H, label, "".join(body))
+    return _svg(W, H, label, "".join(body), "explain c-line")
 
 
 def surprise_curve() -> str:
-    W, H, P = 640, 240, 48
+    W, H, P = 640, 210, 48
     ps = np.linspace(0.03, 1, 150)
 
     def X(p):
@@ -149,7 +149,7 @@ def surprise_curve() -> str:
     body.append(f'<text x="{P - 8}" y="{Y(3) + 4:.1f}" class="axis" text-anchor="end">3</text>'
                 f'<text x="{P - 8}" y="{Y(0) + 4:.1f}" class="axis" text-anchor="end">0</text>')
     label = "Sorpresa (log loss) segons la probabilitat que s'havia donat al resultat que va passar"
-    return _svg(W, H, label, "".join(body))
+    return _svg(W, H, label, "".join(body), "explain c-line")
 
 
 def backtest_timeline() -> str:
@@ -169,7 +169,7 @@ def backtest_timeline() -> str:
     for y in (2005, 2010, 2015, 2020, 2022, 2024, 2026):
         body.append(f'<text x="{X(y):.1f}" y="82" class="axis" text-anchor="middle">{y}</text>')
     body.append(f'<text x="{W / 2}" y="104" class="axis" text-anchor="middle">Cada setmana, el model només coneix els partits anteriors</text>')
-    return _svg(W, H, "Línia del temps del backtest: aprenentatge, validació, test i temporada actual", "".join(body))
+    return _svg(W, H, "Línia del temps del backtest: aprenentatge, validació, test i temporada actual", "".join(body), "explain c-wide")
 
 
 def model_bars(summary: dict, names: dict, part: str = "test") -> str:
@@ -191,11 +191,11 @@ def model_bars(summary: dict, names: dict, part: str = "test") -> str:
                     f'<rect x="{L}" y="{y}" width="{X(v) - L:.1f}" height="{bh}" rx="4" fill="{fill}"/>'
                     f'<text x="{X(v) + 6:.1f}" y="{y + bh / 2 + 5}" class="lbl">{num(v, 3)}</text>')
     body.append(f'<text x="{L}" y="{H - 6}" class="axis">Més curt és millor (menys sorpresa)</text>')
-    return _svg(W, H, "Log loss de cada model a les temporades de test", "".join(body))
+    return _svg(W, H, "Log loss de cada model a les temporades de test", "".join(body), "explain c-wide")
 
 
 def strengths_scatter(strengths: list[dict]) -> str:
-    W, H, P = 680, 500, 56
+    W, H, P = 680, 440, 56
     xs = [s["attack"] for s in strengths]
     ys = [1 / s["defense"] for s in strengths]
     x0, x1 = min(xs + [1]) - 0.08, max(xs + [1]) + 0.08
@@ -232,4 +232,4 @@ def strengths_scatter(strengths: list[dict]) -> str:
         bx, by = next(((a, b) for a, b in options if free(a, b, w_, h_)), options[0] if options else (cx + 9, cy - 6))
         placed.append((bx, by, w_, h_))
         body.append(f'<text x="{bx:.1f}" y="{by + 10:.1f}" class="tiny">{escape(s["team"])}</text>')
-    return _svg(W, H, "Mapa d'equips segons atac i defensa", "".join(body))
+    return _svg(W, H, "Mapa d'equips segons atac i defensa", "".join(body), "explain c-scatter")

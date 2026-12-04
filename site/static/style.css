@@ -106,7 +106,7 @@ a.mlink[href]:hover { background: var(--panel); }
 .xgbig .home { color: var(--home); } .xgbig .away { color: var(--away); } .xgbig .sep { color: var(--draw); margin: 0 .3rem; }
 .tops { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .4rem .9rem; }
 .tops b { font-family: var(--display); font-size: 1.3rem; margin-right: .2rem; }
-.heatmap { width: 100%; max-width: 320px; height: auto; }
+.heatmap { width: 100%; max-width: 280px; height: auto; }
 .heatmap .axis { font: 600 14px var(--body); fill: var(--ink-soft); }
 .heatmap .cell { font: 600 12px var(--body); }
 
@@ -133,11 +133,11 @@ tr.official td, tr.main th, tr.main td { background: #fdf6dc; }
 .key { display: inline-block; width: 1.2rem; height: 4px; vertical-align: middle; margin: 0 .35rem 0 .8rem; border-radius: 2px; }
 .key:first-child { margin-left: 0; }
 .key.home { background: var(--home); } .key.away { background: var(--away); } .key.draw { background: var(--draw); }
-.linechart { width: 100%; height: auto; }
+.linechart { width: 100%; max-width: 560px; height: auto; }
 .linechart .line, .calib .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
 .linechart .grid { stroke: var(--line); }
 .linechart .axis, .calib .axis { font: 12px var(--body); fill: var(--ink-soft); }
-.calib { width: 100%; max-width: 380px; height: auto; }
+.calib { width: 100%; max-width: 300px; height: auto; }
 .calib .frame { fill: var(--panel); stroke: var(--line); }
 .calib .diag { stroke: var(--ink-soft); stroke-dasharray: 4 4; }
 .calib circle { fill-opacity: .8; }
@@ -201,14 +201,17 @@ img.crest { width: auto; max-width: calc(var(--s, 22px) * 1.2); }
 .callout { background: var(--panel); border-radius: 8px; padding: 1rem 1.25rem; margin: 1.25rem 0; max-width: calc(var(--measure) + 2.5rem); }
 .callout p { margin: .4rem 0; }
 .math { font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; text-align: center; max-width: none; }
-.figure.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.5rem 2.5rem; align-items: start; margin: 1rem 0; }
-svg.explain { width: 100%; height: auto; display: block; margin: 1rem 0; max-width: 680px; }
-svg.explain .axis { font: 13px var(--body); fill: var(--ink-soft); }
-svg.explain .lbl { font: 600 14px var(--body); fill: var(--ink); }
+.figure.two { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem 2.5rem; align-items: start; margin: 1rem 0; }
+svg.explain { width: 100%; height: auto; display: block; margin: 1rem 0; max-width: 640px; }
+svg.c-poisson, svg.c-line { max-width: 520px; }
+svg.c-scatter { max-width: 580px; }
+svg.c-wide { max-width: 600px; }
+svg.explain .axis { font: 14px var(--body); fill: var(--ink-soft); }
+svg.explain .lbl { font: 600 15px var(--body); fill: var(--ink); }
 svg.explain .cell { font: 600 12px var(--body); }
 svg.explain .tiny { font: 12px var(--body); fill: var(--ink); }
-svg.waffle { max-width: 300px; margin: 0; }
-svg.heat2 { max-width: 360px; margin: 0; }
+svg.waffle { max-width: 220px; margin: 0; }
+svg.heat2 { max-width: 300px; margin: 0; }
 .keylist { list-style: none; padding: 0; }
 .keylist li { margin: .3rem 0; }
 .keylist .key { margin-left: 0; }
