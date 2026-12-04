@@ -11,6 +11,7 @@
     <li><a href="#probabilitat">Què vol dir «un 55&nbsp;%»</a></li>
     <li><a href="#idea">La idea: comptar gols</a></li>
     <li><a href="#forca">La força de cada equip</a></li>
+    <li><a href="#xg">Gols reals i gols esperats (xG)</a></li>
     <li><a href="#casa">Jugar a casa</a></li>
     <li><a href="#temps">Els partits recents pesen més</a></li>
     <li><a href="#esperats">Els gols esperats d'un partit</a></li>
@@ -47,7 +48,7 @@
 <section id="idea">
 <h2>La idea: comptar gols</h2>
 <p>Un partit es guanya marcant més gols que el rival. Per tant, en lloc d'intentar endevinar directament qui guanyarà, el model fa una pregunta més concreta: <b>quants gols és d'esperar que marqui cada equip?</b> Si ho sabem, la resta és càlcul.</p>
-<p>Per respondre-ho només fa servir una cosa: els <b>resultats dels partits de LaLiga</b> dels últims anys (qui jugava, on, quan i com va acabar). Res més. Aquesta senzillesa és volguda: és un model clàssic de l'estadística esportiva, publicat per Mark Dixon i Stuart Coles el 1997, i encara avui és la base de molts models professionals.</p>
+<p>Per respondre-ho fa servir els <b>resultats dels partits de LaLiga</b> dels últims anys (qui jugava, on, quan i com va acabar) i, quan n'hi ha, l'<b>xG</b> de cada partit (ho expliquem més avall). Aquesta senzillesa és volguda: és un model clàssic de l'estadística esportiva, publicat per Mark Dixon i Stuart Coles el 1997, i encara avui és la base de molts models professionals.</p>
 {% if facts %}
 <div class="facts">
   <div><b>{{ facts.goals | num(2) }}</b><span>gols per partit de mitjana a LaLiga (últimes 5 temporades)</span></div>
@@ -86,6 +87,25 @@
   </div>
 </details>
 {% endif %}
+</section>
+
+<section id="xg">
+<h2>Gols reals i gols esperats (xG)</h2>
+<p>Els gols tenen molta sort: un xut des de 30 metres que entra per l'escaire compta igual que un penal. Per això el model també fa servir l'<b>xG</b> (<i>expected goals</i>): cada xut rep un valor entre 0 i 1 segons la probabilitat que acabés en gol, mirant des d'on es va xutar, de quina manera i en quina jugada. Un penal val uns 0,76; un xut de lluny, 0,03. Sumant els xuts d'un equip en un partit tenim el seu xG: <b>els gols que «mereixia»</b> per les ocasions que va crear.</p>
+<div class="duel">
+  <div class="card">
+    <h3>Partit A</h3>
+    <p>Guanya 1-0 amb un xut de lluny (xG 0,1 contra 2,3 del rival).</p>
+    <p class="muted">Els gols diuen que ha estat millor; l'xG diu que ha tingut sort.</p>
+  </div>
+  <div class="card">
+    <h3>Partit B</h3>
+    <p>Perd 0-1 havent creat ocasions per valor de 2,5 xG.</p>
+    <p class="muted">L'xG detecta que l'equip juga bé encara que no hagi marcat.</p>
+  </div>
+</div>
+<p>L'xG varia menys per sort que els gols, i per això prediu millor el futur. Però no ho és tot: els bons rematadors i porters fan que els gols reals s'allunyin de l'xG de manera constant. Per això el model fa servir <b>una barreja</b>: per a cada partit compta {% if xg_weight %}un {{ ((1 - xg_weight) * 100) | round | int }}&nbsp;% els gols reals i un {{ (xg_weight * 100) | round | int }}&nbsp;% l'xG{% else %}només els gols reals, perquè a les proves l'xG no ha millorat les prediccions{% endif %}. La proporció no l'hem triada a ull: s'ha escollit provant-ne diverses sobre temporades passades (vegeu <a href="rendiment.html">Rendiment</a>).</p>
+<p class="hint">L'xG ve d'Understat (2014/15–2024/25) i de Football-Data.co.uk (des del 2026/27). Per als partits sense xG, només es fan servir els gols.</p>
 </section>
 
 <section id="casa">
@@ -179,12 +199,12 @@
   <li>Rotacions per partits de Champions o de Copa</li>
   <li>Canvis d'entrenador recents</li>
   <li>Fitxatges fins que no juguen</li>
-  <li>Expected goals (xG), tirs o possessió</li>
+  <li>Tirs, possessió o pressió (més enllà de l'xG)</li>
   <li>Motivació: descens, títol, derbi</li>
   <li>Clima, horari o estat del camp</li>
   <li>Quotes de les cases d'apostes</li>
 </ul>
-<p>Si el millor jugador d'un equip es lesiona el dia abans, la predicció no ho sabrà. Les cases d'apostes sí que tenen aquesta informació, i per això, com es veu a <a href="rendiment.html">Rendiment</a>, encara prediuen una mica millor. Afegir algunes d'aquestes dades (començant per l'xG) és el pas següent previst.</p>
+<p>Si el millor jugador d'un equip es lesiona el dia abans, la predicció no ho sabrà. Les cases d'apostes sí que tenen aquesta informació, i per això, com es veu a <a href="rendiment.html">Rendiment</a>, encara prediuen una mica millor. Afegir-hi les baixes i el calendari és el pas següent previst.</p>
 </section>
 
 <section id="glossari">
@@ -192,7 +212,8 @@
 <dl class="glossary">
   <dt>Probabilitat</dt><dd>Proporció de vegades que passaria una cosa si es pogués repetir moltes vegades. S'expressa en tant per cent: com més alta, més habitual seria aquell resultat.</dd>
   <dt>1X2</dt><dd>Els tres resultats possibles: 1 guanya el local, X empat, 2 guanya el visitant. Es compta el resultat als 90 minuts més el temps afegit.</dd>
-  <dt>Gols esperats (λ)</dt><dd>Mitjana de gols que marcaria un equip si el partit es jugués moltes vegades. No s'ha de confondre amb l'xG, que mesura la qualitat de les ocasions que ja s'han creat.</dd>
+  <dt>Gols esperats (λ)</dt><dd>Mitjana de gols que marcaria un equip si el partit es jugués moltes vegades. És una previsió d'un partit futur; no s'ha de confondre amb l'xG.</dd>
+  <dt>xG (expected goals)</dt><dd>Gols que mereixia un equip en un partit ja jugat, segons la qualitat de les ocasions que va crear.</dd>
   <dt>Distribució de Poisson</dt><dd>Fórmula que, a partir d'una mitjana, dona la probabilitat de veure 0, 1, 2… casos d'un esdeveniment rar.</dd>
   <dt>Atac i defensa</dt><dd>Multiplicadors de cada equip respecte d'un equip mitjà (1,00). Atac alt és bo; defensa baixa és bona.</dd>
   <dt>Semivida</dt><dd>Temps que ha de passar perquè un partit compti la meitat ({{ half_life }} dies).</dd>

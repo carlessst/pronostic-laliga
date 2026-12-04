@@ -22,9 +22,10 @@ class PoissonModel:
     use_rho = False
 
     def __init__(self, half_life_days: float = 365, window_days: int = 4 * 365, ridge: float = 2.0,
-                 newcomer_ridge: float = 40.0, new_team_matches: int = 60):
+                 newcomer_ridge: float = 40.0, new_team_matches: int = 60, xg_weight: float = 0.0):
         self.half_life_days, self.window_days, self.ridge = half_life_days, window_days, ridge
         self.newcomer_ridge, self.new_team_matches = newcomer_ridge, new_team_matches
+        self.xg_weight = xg_weight
         self.promoted_prior = (-0.2, 0.2)
         self.mu, self.home_adv, self.rho = 0.1, 0.25, 0.0
         self.attack: dict[str, float] = {}
@@ -40,6 +41,13 @@ class PoissonModel:
         n = len(teams)
         hi, ai = h.home.map(idx).to_numpy(), h.away.map(idx).to_numpy()
         hg, ag = h.home_goals.to_numpy(float), h.away_goals.to_numpy(float)
+        goals_h, goals_a = hg.copy(), ag.copy()
+        if self.xg_weight > 0 and "home_xg" in h and "away_xg" in h:
+            # objectiu = barreja de gols reals i xG (quan n'hi ha); la versemblança de Poisson admet valors no enters
+            hx, ax = h.home_xg.to_numpy(float), h.away_xg.to_numpy(float)
+            w = self.xg_weight
+            hg = np.where(np.isfinite(hx), (1 - w) * hg + w * hx, hg)
+            ag = np.where(np.isfinite(ax), (1 - w) * ag + w * ax, ag)
         age = (as_of - h.kickoff_utc).dt.total_seconds().to_numpy() / 86400
         w = np.exp(-np.log(2) * age / self.half_life_days)
         w = w / w.mean()
@@ -88,7 +96,7 @@ class PoissonModel:
         self.n_matches = dict(zip(teams, map(int, n_team)))
         if self.use_rho:
             lh = np.exp(mu + ha + att[hi] + de[ai]); la = np.exp(mu + att[ai] + de[hi])
-            hgi, agi = hg.astype(int), ag.astype(int)
+            hgi, agi = goals_h.astype(int), goals_a.astype(int)
 
             low = (hgi <= 1) & (agi <= 1)
             lh_l, la_l, hg_l, ag_l, w_l = lh[low], la[low], hgi[low], agi[low], w[low]

@@ -66,3 +66,13 @@ def test_merge_prefers_football_data_and_played():
     assert merged.fixture_id.is_unique
     assert merged.kickoff_utc.is_monotonic_increasing
     assert errors == []
+
+
+def test_xg_and_round_are_parsed_and_merged():
+    csv = ("Div,Date,Time,HomeTeam,AwayTeam,FTHG,FTAG,HxG,AxG\n"
+           "SP1,20/09/2026,20:00,Real Madrid,Barcelona,2,2,1.85,0.92\n")
+    fd, _ = parse_football_data(csv, "2026-27")
+    of, _ = parse_openfootball(OF_RAW, "2026-27")
+    merged, _ = merge_sources([of, fd])
+    r = merged.set_index("fixture_id").loc["2026-27_real-madrid_fc-barcelona"]
+    assert (r.home_xg, r.away_xg, r["round"]) == (1.85, 0.92, 5)

@@ -72,16 +72,20 @@ def summarize(preds: pd.DataFrame) -> dict:
 
 
 def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01",
-                 half_lives: tuple[int, ...] = (180, 365, 730)) -> dict:
-    """Ajusta la semivida de Dixon–Coles a validació i avalua tots els models."""
+                 half_lives: tuple[int, ...] = (365, 730), xg_weights: tuple[float, ...] = (0.0, 0.5, 0.7, 0.85)) -> dict:
+    """Ajusta la semivida i el pes de l'xG de Dixon–Coles a validació i avalua tots els models."""
     end = "2100-01-01"
     preds = [walk_forward(matches, f, start, end) for f in (FrequencyModel, EloModel, PoissonModel)]
-    dc_runs = {hl: walk_forward(matches, lambda hl=hl: DixonColesModel(half_life_days=hl), start, end)
-               for hl in half_lives}
-    val_ll = {hl: summarize(df)["dixon-coles"].get("validation", {}).get("log_loss", np.inf)
-              for hl, df in dc_runs.items()}
+    dc_runs = {(hl, w): walk_forward(matches, lambda hl=hl, w=w: DixonColesModel(half_life_days=hl, xg_weight=w),
+                                     start, end)
+               for hl in half_lives for w in xg_weights}
+    val_ll = {k: summarize(df)["dixon-coles"].get("validation", {}).get("log_loss", np.inf)
+              for k, df in dc_runs.items()}
     best = min(val_ll, key=val_ll.get)
     preds.append(dc_runs[best])
+    no_xg = min((k for k in dc_runs if k[1] == 0.0), key=val_ll.get, default=None)
+    if no_xg is not None and no_xg != best:
+        preds.append(dc_runs[no_xg].assign(model="dixon-coles-goals"))
     preds.append(market_rows(matches, start))
     allp = pd.concat([p for p in preds if len(p)], ignore_index=True)
     test = allp[pd.to_datetime(allp.kickoff_utc, utc=True) >= pd.Timestamp(PARTITIONS["test"][0], tz="UTC")]
@@ -90,8 +94,9 @@ def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01
         "generated_at": pd.Timestamp.now(tz="UTC").isoformat(),
         "model_version": MODEL_VERSION,
         "start": start,
-        "best_half_life_days": int(best),
-        "validation_log_loss_by_half_life": {str(k): float(v) for k, v in val_ll.items()},
+        "best_half_life_days": int(best[0]),
+        "best_xg_weight": float(best[1]),
+        "validation_log_loss_by_half_life": {f"{k[0]} dies, xG {k[1]:g}": float(v) for k, v in val_ll.items()},
         "summary": summarize(allp),
         "calibration_dixon_coles_test": calibration(dct[["p_home", "p_draw", "p_away"]].to_numpy(),
                                                     dct.outcome.to_numpy()) if len(dct) else [],

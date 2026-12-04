@@ -11,7 +11,7 @@ import pandas as pd
 from .markets import derive_markets
 from .models.dixon_coles import DixonColesModel
 
-MODEL_VERSION = "dc-1.1"  # 1.1: contracció dels equips amb pocs partits
+MODEL_VERSION = "dc-1.2"  # 1.1: contracció ascendits; 1.2: xG
 DEFAULT_DIR = Path("data/predictions")
 
 
@@ -55,15 +55,15 @@ def closing_prediction(fixture_id: str, kickoff_utc, out_dir: Path = DEFAULT_DIR
 
 
 def generate(matches: pd.DataFrame, now: pd.Timestamp, horizon_days: int = 7,
-             out_dir: Path = DEFAULT_DIR, half_life_days: float = 365) -> list[Path]:
+             out_dir: Path = DEFAULT_DIR, half_life_days: float = 365, xg_weight: float = 0.0) -> list[Path]:
     out_dir = Path(out_dir)
     ko = pd.to_datetime(matches.kickoff_utc, utc=True)
     up = matches[(matches.status == "scheduled") & (ko > now) & (ko <= now + pd.Timedelta(days=horizon_days))]
     if not len(up):
         return []
-    model = DixonColesModel(half_life_days=half_life_days)
+    model = DixonColesModel(half_life_days=half_life_days, xg_weight=xg_weight)
     model.fit(matches, now)
-    version = f"{MODEL_VERSION}-hl{int(half_life_days)}"
+    version = f"{MODEL_VERSION}-hl{int(half_life_days)}-xg{xg_weight:g}"
     dv = data_version(matches, now)
     written = []
     for r in up.assign(kickoff_utc=ko[up.index]).itertuples(index=False):
@@ -82,7 +82,8 @@ def generate(matches: pd.DataFrame, now: pd.Timestamp, horizon_days: int = 7,
             "markets": derive_markets(f.grid, f.lam_home, f.lam_away),
             "grid": np.round(f.grid, 6).tolist(),
             "factors": {"mu": model.mu, "home_adv": model.home_adv, "rho": model.rho,
-                        "half_life_days": half_life_days, "attack_home": ah, "defense_home": dh,
+                        "half_life_days": half_life_days, "xg_weight": xg_weight,
+                        "attack_home": ah, "defense_home": dh,
                         "attack_away": aa, "defense_away": da,
                         "n_home": model.n_matches.get(r.home, 0), "n_away": model.n_matches.get(r.away, 0)},
             "quality": quality(model.n_matches.get(r.home, 0), model.n_matches.get(r.away, 0), r.home, r.away),

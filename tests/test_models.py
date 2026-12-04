@@ -82,3 +82,25 @@ def test_newcomer_with_few_matches_is_shrunk(factory, league):
     # amb 5 partits encara no pot ser més fort que el millor equip de la lliga
     assert m.attack["Nou"] < m.attack["T0"]
     assert m.predict("Nou", "T0").p_home < m.predict("T0", "Nou").p_home
+
+
+def test_xg_weight_uses_expected_goals(league):
+    df = league.copy()
+    # xG diu que T5 crea molt més del que marca
+    df["home_xg"] = np.where(df.home == "T5", df.home_goals + 1.5, df.home_goals)
+    df["away_xg"] = np.where(df.away == "T5", df.away_goals + 1.5, df.away_goals)
+    as_of = df.kickoff_utc.iloc[-1] + pd.Timedelta(days=1)
+    m0, m1 = DixonColesModel(xg_weight=0.0), DixonColesModel(xg_weight=0.7)
+    m0.fit(df, as_of)
+    m1.fit(df, as_of)
+    assert m1.attack["T5"] > m0.attack["T5"] + 0.1
+
+
+def test_xg_missing_falls_back_to_goals(league):
+    df = league.copy()
+    df["home_xg"], df["away_xg"] = np.nan, np.nan
+    as_of = df.kickoff_utc.iloc[-1] + pd.Timedelta(days=1)
+    a, b = DixonColesModel(xg_weight=0.0), DixonColesModel(xg_weight=0.7)
+    a.fit(df, as_of)
+    b.fit(df, as_of)
+    assert a.attack["T0"] == pytest.approx(b.attack["T0"])

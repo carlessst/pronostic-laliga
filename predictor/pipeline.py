@@ -17,6 +17,7 @@ from .crests import http_json, update_crests
 from .ingest import download
 from .ingest.football_data import FIXTURES_URL, RESULTS_URL, parse_fixtures_csv, parse_football_data, season_code
 from .ingest.merge import merge_sources
+from .ingest.xg import attach_external_xg
 from .ingest.openfootball import URL as OF_URL
 from .ingest.openfootball import parse_openfootball
 from .predict import MODEL_VERSION, generate
@@ -86,6 +87,7 @@ def ingest(data_dir: Path, now: pd.Timestamp, first_season: str, offline: bool,
             frames = [f[~((f.source == "openfootball") & (f.status == "scheduled") & (f.kickoff_utc <= limit))]
                       if len(f) else f for f in frames]
     matches, merge_errors = merge_sources(frames)
+    matches = attach_external_xg(matches)
     return matches, errors + merge_errors, ok
 
 
@@ -122,13 +124,15 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
     if backtest is True or (backtest is None and _needs_backtest(report_path, now)):
         log.info("Executant backtest…")
         run_backtest(matches, report_path)
-    half_life = 365
+    half_life, xg_weight = 365, 0.0
     if report_path.exists():
-        half_life = json.loads(report_path.read_text()).get("best_half_life_days", 365)
+        rep = json.loads(report_path.read_text())
+        half_life, xg_weight = rep.get("best_half_life_days", 365), rep.get("best_xg_weight", 0.0)
 
-    written = generate(matches, now, out_dir=data_dir / "predictions", half_life_days=half_life)
+    written = generate(matches, now, out_dir=data_dir / "predictions", half_life_days=half_life,
+                       xg_weight=xg_weight)
     status = {"last_success_utc": now.isoformat(), "sources": sources, "n_matches": int(len(matches)),
-              "n_errors": len(errors), "new_predictions": len(written), "half_life_days": half_life,
+              "n_errors": len(errors), "new_predictions": len(written), "half_life_days": half_life, "xg_weight": xg_weight,
               "crests_missing": crests_missing}
     (processed / "status.json").write_text(json.dumps(status, indent=1))
     build_site(data_dir, site_dir, now)

@@ -24,7 +24,7 @@ from . import charts, explain, fmt
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES, STATIC = ROOT / "site" / "templates", ROOT / "site" / "static"
 
-MODEL_NAMES = {"dixon-coles": "Dixon–Coles (principal)", "poisson": "Poisson", "elo": "Elo",
+MODEL_NAMES = {"dixon-coles": "Dixon–Coles (principal)", "dixon-coles-goals": "Dixon–Coles només amb gols", "poisson": "Poisson", "elo": "Elo",
                "frequencies": "Freqüències de la lliga", "mercat": "Mercat (quotes sense marge)"}
 PART_NAMES = {"validation": "Validació 2022/23–2023/24", "test": "Test 2024/25–2025/26",
               "current": "Temporada actual (simulada)"}
@@ -162,7 +162,7 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     track = track_record(m, pred_dir, now)
     render("track.html", "encerts.html", track=track)
 
-    dc = DixonColesModel(half_life_days=status.get("half_life_days", 365))
+    dc = DixonColesModel(half_life_days=status.get("half_life_days", 365), xg_weight=status.get("xg_weight", 0.0))
     dc.fit(m, now)
     strengths = []
     for row in table:
@@ -190,7 +190,7 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
                  "p_away": float((y == 2).mean()), "goals": float((recent5.home_goals + recent5.away_goals).mean()),
                  "home_goals": float(recent5.home_goals.mean()), "away_goals": float(recent5.away_goals.mean())}
     render("how.html", "com-funciona.html", strengths=strengths, example=example, facts=facts,
-           half_life=status.get("half_life_days", 365))
+           half_life=status.get("half_life_days", 365), xg_weight=status.get("xg_weight", 0.0))
 
     render("performance.html", "rendiment.html", backtest=backtest, live=track["metrics"],
            calib=charts.calibration_plot(backtest["calibration_dixon_coles_test"]) if backtest and backtest.get("calibration_dixon_coles_test") else None)

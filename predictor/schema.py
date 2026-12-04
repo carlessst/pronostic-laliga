@@ -6,7 +6,7 @@ from .teams import slugify
 MATCH_COLUMNS: list[str] = [
     "fixture_id", "season", "kickoff_utc", "home", "away", "home_goals", "away_goals",
     "status", "source", "home_shots", "away_shots", "home_sot", "away_sot",
-    "odds_home", "odds_draw", "odds_away",
+    "odds_home", "odds_draw", "odds_away", "home_xg", "away_xg", "round",
 ]
 
 

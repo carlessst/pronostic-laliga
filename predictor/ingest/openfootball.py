@@ -24,5 +24,7 @@ def parse_openfootball(raw: dict, season: str) -> tuple[pd.DataFrame, list[str]]
             continue
         ft = _ft(m.get("score"))
         kickoff = local_to_utc(m["date"], m.get("time"), "Europe/Madrid")
-        rows.append(make_row(season, kickoff, *teams, *(ft or (None, None)), source="openfootball"))
+        rnd = str(m.get("round", "")).split()[-1] if m.get("round") else None
+        rows.append(make_row(season, kickoff, *teams, *(ft or (None, None)), source="openfootball",
+                             round=int(rnd) if rnd and rnd.isdigit() else None))
     return to_frame(rows), errors

@@ -85,7 +85,7 @@
 <p>La regla d'or és no deixar-li veure res del futur. Si el model pogués mirar, encara que fos sense voler, els resultats que ha de predir, semblaria molt millor del que és.</p>
 {{ explain.backtest_timeline() | safe }}
 <ul>
-  <li><b>Validació (2022/23 i 2023/24):</b> temporades per triar els ajustos del model, com la rapidesa amb què perden pes els partits antics. Es proven diverses opcions i ens quedem amb la millor{% if backtest %} (ara, una semivida de {{ backtest.best_half_life_days }} dies){% endif %}.</li>
+  <li><b>Validació (2022/23 i 2023/24):</b> temporades per triar els ajustos del model, com la rapidesa amb què perden pes els partits antics. Es proven diverses opcions i ens quedem amb la millor{% if backtest %} (ara, una semivida de {{ backtest.best_half_life_days }} dies i un pes de l'xG del {{ ((backtest.best_xg_weight or 0) * 100) | round | int }}&nbsp;%){% endif %}.</li>
   <li><b>Test (2024/25 i 2025/26):</b> temporades que <b>no s'han fet servir per triar res</b>. Són l'examen final i les que donen la xifra de qualitat honesta.</li>
   <li><b>Ara (2026/27):</b> temporada en curs. Les prediccions reals publicades es comproven a <a href="encerts.html">Encerts</a>.</li>
 </ul>
@@ -100,6 +100,7 @@
   <dt>Freqüències de la lliga</dt><dd>Sempre els mateixos percentatges: els de LaLiga en general (el local guanya més sovint). No mira qui juga.</dd>
   <dt>Elo</dt><dd>Un rànquing com el dels escacs: cada equip té una puntuació que puja quan guanya i baixa quan perd, més o menys segons la força del rival.</dd>
   <dt>Poisson</dt><dd>El mateix model que el principal però sense la correcció dels marcadors baixos.</dd>
+  <dt>Dixon–Coles només amb gols</dt><dd>El model principal sense fer servir l'xG: serveix per veure quant aporta l'xG.</dd>
   <dt>Mercat</dt><dd>Les probabilitats que es dedueixen de les quotes de les cases d'apostes, un cop treta la comissió. Tenen informació que nosaltres no tenim (alineacions, lesions…), així que són el llistó a batre.</dd>
 </dl>
 {{ explain.model_bars(backtest.summary, model_names) | safe }}
@@ -142,7 +143,7 @@
   </div>
   {% endfor %}
   <p class="hint">«Temporada actual (simulada)» és backtest de la temporada en curs, no prediccions publicades. Validació: sorpresa segons la semivida provada:
-  {% for hl, v in backtest.validation_log_loss_by_half_life | dictsort %}{{ hl }} dies → {{ v | num(4) }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+  {% for k, v in backtest.validation_log_loss_by_half_life | dictsort %}{{ k }} → {{ v | num(4) }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
 </details>
 {% endif %}
 </section>

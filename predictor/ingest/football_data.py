@@ -50,6 +50,7 @@ def _parse(df: pd.DataFrame, season: str, with_score: bool) -> tuple[pd.DataFram
         hg = _num(r.get("FTHG")) if with_score else np.nan
         ag = _num(r.get("FTAG")) if with_score else np.nan
         extra = dict(home_shots=_num(r.get("HS")), away_shots=_num(r.get("AS")),
+                     home_xg=_num(r.get("HxG")), away_xg=_num(r.get("AxG")),
                      home_sot=_num(r.get("HST")), away_sot=_num(r.get("AST")), **_odds(r))
         played = np.isfinite(hg) and np.isfinite(ag)
         rows.append(make_row(season, kickoff, *teams, hg if played else None, ag if played else None,
