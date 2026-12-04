@@ -9,6 +9,8 @@ GitHub Actions i GitHub Pages.
   porteria a zero i marcadors més probables.
 - **Prediccions immutables:** cada versió es guarda a `data/predictions/<partit>/<instant>.json`
   i no es modifica mai. L'oficial és l'última calculada com a mínim 24 h abans.
+- **Pestanyes:** Partits, Encerts (historial real d'encerts i errors i fiabilitat vista), Classificació,
+  Com funciona (algorisme explicat amb un exemple), Rendiment (backtest) i Metodologia.
 - **Avaluació:** backtest walk-forward sense data leakage (log loss, Brier, RPS, calibratge) i
   avaluació de les prediccions reals a mesura que es juguen els partits.
 
