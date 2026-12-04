@@ -8118,9 +8118,9 @@ fixture_id,season,kickoff_utc,home,away,home_goals,away_goals,status,source,home
 2026-27_celta_villarreal,2026-27,2026-11-29 17:30:00+00:00,Celta,Villarreal,1.0,2.0,played,football-data,11.0,5.0,3.0,2.0,2.7,3.45,2.46,0.88,1.07,
 2026-27_real-sociedad_sevilla,2026-27,2026-11-29 20:00:00+00:00,Real Sociedad,Sevilla,2.0,4.0,played,football-data,20.0,9.0,9.0,7.0,2.12,3.49,3.2,1.31,1.28,
 2026-27_espanyol_getafe,2026-27,2026-11-30 20:00:00+00:00,Espanyol,Getafe,0.0,0.0,played,football-data,12.0,11.0,3.0,3.0,2.06,3.13,3.82,1.39,0.43,
-2026-27_real-sociedad_real-madrid,2026-27,2026-12-02 18:00:00+00:00,Real Sociedad,Real Madrid,0.0,4.0,played,football-data,8.0,16.0,3.0,9.0,5.81,5.19,1.43,0.25,1.61,23.0
-2026-27_fc-barcelona_atletico-de-madrid,2026-27,2026-12-02 20:30:00+00:00,FC Barcelona,Atlético de Madrid,2.0,1.0,played,football-data,13.0,10.0,7.0,5.0,1.38,5.43,6.24,2.56,0.57,23.0
-2026-27_alaves_espanyol,2026-27,2026-12-04 20:00:00+00:00,Alavés,Espanyol,,,scheduled,football-data,,,,,1.93,3.38,3.98,,,
+2026-27_real-sociedad_real-madrid,2026-27,2026-12-02 18:00:00+00:00,Real Sociedad,Real Madrid,0.0,4.0,played,football-data,8.0,16.0,3.0,9.0,5.81,5.19,1.43,0.25,1.61,
+2026-27_fc-barcelona_atletico-de-madrid,2026-27,2026-12-02 20:30:00+00:00,FC Barcelona,Atlético de Madrid,2.0,1.0,played,football-data,13.0,10.0,7.0,5.0,1.38,5.43,6.24,2.56,0.57,
+2026-27_alaves_espanyol,2026-27,2026-12-04 20:00:00+00:00,Alavés,Espanyol,2.0,2.0,played,espn,,,,,1.93,3.38,3.98,,,
 2026-27_racing-de-santander_deportivo,2026-27,2026-12-05 13:00:00+00:00,Racing de Santander,Deportivo,,,scheduled,football-data,,,,,2.3,3.71,2.77,,,
 2026-27_rayo-vallecano_levante,2026-27,2026-12-05 15:15:00+00:00,Rayo Vallecano,Levante,,,scheduled,football-data,,,,,1.77,3.77,4.26,,,
 2026-27_villarreal_real-sociedad,2026-27,2026-12-05 17:30:00+00:00,Villarreal,Real Sociedad,,,scheduled,football-data,,,,,1.77,4.18,3.83,,,
@@ -8130,231 +8130,74 @@ fixture_id,season,kickoff_utc,home,away,home_goals,away_goals,status,source,home
 2026-27_getafe_valencia,2026-27,2026-12-06 17:30:00+00:00,Getafe,Valencia,,,scheduled,football-data,,,,,2.44,2.9,3.16,,,
 2026-27_atletico-de-madrid_real-betis,2026-27,2026-12-06 20:00:00+00:00,Atlético de Madrid,Real Betis,,,scheduled,football-data,,,,,1.6,4.31,4.77,,,
 2026-27_sevilla_malaga,2026-27,2026-12-07 20:00:00+00:00,Sevilla,Málaga,,,scheduled,football-data,,,,,1.42,4.51,6.98,,,
-2026-27_atletico-de-madrid_valencia,2026-27,2026-12-13 11:00:00+00:00,Atlético de Madrid,Valencia,,,scheduled,openfootball,,,,,,,,,,16.0
-2026-27_deportivo_athletic-club,2026-27,2026-12-13 11:00:00+00:00,Deportivo,Athletic Club,,,scheduled,openfootball,,,,,,,,,,16.0
-2026-27_elche_sevilla,2026-27,2026-12-13 11:00:00+00:00,Elche,Sevilla,,,scheduled,openfootball,,,,,,,,,,16.0
-2026-27_espanyol_celta,2026-27,2026-12-13 11:00:00+00:00,Espanyol,Celta,,,scheduled,openfootball,,,,,,,,,,16.0
-2026-27_levante_alaves,2026-27,2026-12-13 11:00:00+00:00,Levante,Alavés,,,scheduled,openfootball,,,,,,,,,,16.0
-2026-27_malaga_fc-barcelona,2026-27,2026-12-13 11:00:00+00:00,Málaga,FC Barcelona,,,scheduled,openfootball,,,,,,,,,,16.0
-2026-27_real-betis_racing-de-santander,2026-27,2026-12-13 11:00:00+00:00,Real Betis,Racing de Santander,,,scheduled,openfootball,,,,,,,,,,16.0
-2026-27_real-madrid_osasuna,2026-27,2026-12-13 11:00:00+00:00,Real Madrid,Osasuna,,,scheduled,openfootball,,,,,,,,,,16.0
-2026-27_real-sociedad_getafe,2026-27,2026-12-13 11:00:00+00:00,Real Sociedad,Getafe,,,scheduled,openfootball,,,,,,,,,,16.0
-2026-27_villarreal_rayo-vallecano,2026-27,2026-12-13 11:00:00+00:00,Villarreal,Rayo Vallecano,,,scheduled,openfootball,,,,,,,,,,16.0
-2026-27_alaves_elche,2026-27,2026-12-20 11:00:00+00:00,Alavés,Elche,,,scheduled,openfootball,,,,,,,,,,17.0
-2026-27_athletic-club_real-betis,2026-27,2026-12-20 11:00:00+00:00,Athletic Club,Real Betis,,,scheduled,openfootball,,,,,,,,,,17.0
-2026-27_celta_atletico-de-madrid,2026-27,2026-12-20 11:00:00+00:00,Celta,Atlético de Madrid,,,scheduled,openfootball,,,,,,,,,,17.0
-2026-27_deportivo_real-madrid,2026-27,2026-12-20 11:00:00+00:00,Deportivo,Real Madrid,,,scheduled,openfootball,,,,,,,,,,17.0
-2026-27_fc-barcelona_real-sociedad,2026-27,2026-12-20 11:00:00+00:00,FC Barcelona,Real Sociedad,,,scheduled,openfootball,,,,,,,,,,17.0
-2026-27_getafe_levante,2026-27,2026-12-20 11:00:00+00:00,Getafe,Levante,,,scheduled,openfootball,,,,,,,,,,17.0
-2026-27_osasuna_villarreal,2026-27,2026-12-20 11:00:00+00:00,Osasuna,Villarreal,,,scheduled,openfootball,,,,,,,,,,17.0
-2026-27_rayo-vallecano_malaga,2026-27,2026-12-20 11:00:00+00:00,Rayo Vallecano,Málaga,,,scheduled,openfootball,,,,,,,,,,17.0
-2026-27_sevilla_racing-de-santander,2026-27,2026-12-20 11:00:00+00:00,Sevilla,Racing de Santander,,,scheduled,openfootball,,,,,,,,,,17.0
-2026-27_valencia_espanyol,2026-27,2026-12-20 11:00:00+00:00,Valencia,Espanyol,,,scheduled,openfootball,,,,,,,,,,17.0
-2026-27_celta_deportivo,2026-27,2027-01-03 11:00:00+00:00,Celta,Deportivo,,,scheduled,openfootball,,,,,,,,,,18.0
-2026-27_espanyol_fc-barcelona,2026-27,2027-01-03 11:00:00+00:00,Espanyol,FC Barcelona,,,scheduled,openfootball,,,,,,,,,,18.0
-2026-27_levante_valencia,2026-27,2027-01-03 11:00:00+00:00,Levante,Valencia,,,scheduled,openfootball,,,,,,,,,,18.0
-2026-27_malaga_elche,2026-27,2027-01-03 11:00:00+00:00,Málaga,Elche,,,scheduled,openfootball,,,,,,,,,,18.0
-2026-27_racing-de-santander_athletic-club,2026-27,2027-01-03 11:00:00+00:00,Racing de Santander,Athletic Club,,,scheduled,openfootball,,,,,,,,,,18.0
-2026-27_rayo-vallecano_atletico-de-madrid,2026-27,2027-01-03 11:00:00+00:00,Rayo Vallecano,Atlético de Madrid,,,scheduled,openfootball,,,,,,,,,,18.0
-2026-27_real-betis_alaves,2026-27,2027-01-03 11:00:00+00:00,Real Betis,Alavés,,,scheduled,openfootball,,,,,,,,,,18.0
-2026-27_real-madrid_getafe,2026-27,2027-01-03 11:00:00+00:00,Real Madrid,Getafe,,,scheduled,openfootball,,,,,,,,,,18.0
-2026-27_real-sociedad_osasuna,2026-27,2027-01-03 11:00:00+00:00,Real Sociedad,Osasuna,,,scheduled,openfootball,,,,,,,,,,18.0
-2026-27_villarreal_sevilla,2026-27,2027-01-03 11:00:00+00:00,Villarreal,Sevilla,,,scheduled,openfootball,,,,,,,,,,18.0
-2026-27_alaves_real-sociedad,2026-27,2027-01-10 11:00:00+00:00,Alavés,Real Sociedad,,,scheduled,openfootball,,,,,,,,,,19.0
-2026-27_athletic-club_villarreal,2026-27,2027-01-10 11:00:00+00:00,Athletic Club,Villarreal,,,scheduled,openfootball,,,,,,,,,,19.0
-2026-27_atletico-de-madrid_racing-de-santander,2026-27,2027-01-10 11:00:00+00:00,Atlético de Madrid,Racing de Santander,,,scheduled,openfootball,,,,,,,,,,19.0
-2026-27_deportivo_rayo-vallecano,2026-27,2027-01-10 11:00:00+00:00,Deportivo,Rayo Vallecano,,,scheduled,openfootball,,,,,,,,,,19.0
-2026-27_elche_getafe,2026-27,2027-01-10 11:00:00+00:00,Elche,Getafe,,,scheduled,openfootball,,,,,,,,,,19.0
-2026-27_espanyol_real-betis,2026-27,2027-01-10 11:00:00+00:00,Espanyol,Real Betis,,,scheduled,openfootball,,,,,,,,,,19.0
-2026-27_osasuna_fc-barcelona,2026-27,2027-01-10 11:00:00+00:00,Osasuna,FC Barcelona,,,scheduled,openfootball,,,,,,,,,,19.0
-2026-27_real-madrid_levante,2026-27,2027-01-10 11:00:00+00:00,Real Madrid,Levante,,,scheduled,openfootball,,,,,,,,,,19.0
-2026-27_sevilla_celta,2026-27,2027-01-10 11:00:00+00:00,Sevilla,Celta,,,scheduled,openfootball,,,,,,,,,,19.0
-2026-27_valencia_malaga,2026-27,2027-01-10 11:00:00+00:00,Valencia,Málaga,,,scheduled,openfootball,,,,,,,,,,19.0
-2026-27_atletico-de-madrid_real-sociedad,2026-27,2027-01-17 11:00:00+00:00,Atlético de Madrid,Real Sociedad,,,scheduled,openfootball,,,,,,,,,,20.0
-2026-27_celta_valencia,2026-27,2027-01-17 11:00:00+00:00,Celta,Valencia,,,scheduled,openfootball,,,,,,,,,,20.0
-2026-27_fc-barcelona_elche,2026-27,2027-01-17 11:00:00+00:00,FC Barcelona,Elche,,,scheduled,openfootball,,,,,,,,,,20.0
-2026-27_getafe_athletic-club,2026-27,2027-01-17 11:00:00+00:00,Getafe,Athletic Club,,,scheduled,openfootball,,,,,,,,,,20.0
-2026-27_levante_espanyol,2026-27,2027-01-17 11:00:00+00:00,Levante,Espanyol,,,scheduled,openfootball,,,,,,,,,,20.0
-2026-27_malaga_real-madrid,2026-27,2027-01-17 11:00:00+00:00,Málaga,Real Madrid,,,scheduled,openfootball,,,,,,,,,,20.0
-2026-27_racing-de-santander_osasuna,2026-27,2027-01-17 11:00:00+00:00,Racing de Santander,Osasuna,,,scheduled,openfootball,,,,,,,,,,20.0
-2026-27_rayo-vallecano_sevilla,2026-27,2027-01-17 11:00:00+00:00,Rayo Vallecano,Sevilla,,,scheduled,openfootball,,,,,,,,,,20.0
-2026-27_real-betis_deportivo,2026-27,2027-01-17 11:00:00+00:00,Real Betis,Deportivo,,,scheduled,openfootball,,,,,,,,,,20.0
-2026-27_villarreal_alaves,2026-27,2027-01-17 11:00:00+00:00,Villarreal,Alavés,,,scheduled,openfootball,,,,,,,,,,20.0
-2026-27_alaves_fc-barcelona,2026-27,2027-01-24 11:00:00+00:00,Alavés,FC Barcelona,,,scheduled,openfootball,,,,,,,,,,21.0
-2026-27_athletic-club_levante,2026-27,2027-01-24 11:00:00+00:00,Athletic Club,Levante,,,scheduled,openfootball,,,,,,,,,,21.0
-2026-27_deportivo_atletico-de-madrid,2026-27,2027-01-24 11:00:00+00:00,Deportivo,Atlético de Madrid,,,scheduled,openfootball,,,,,,,,,,21.0
-2026-27_elche_rayo-vallecano,2026-27,2027-01-24 11:00:00+00:00,Elche,Rayo Vallecano,,,scheduled,openfootball,,,,,,,,,,21.0
-2026-27_espanyol_villarreal,2026-27,2027-01-24 11:00:00+00:00,Espanyol,Villarreal,,,scheduled,openfootball,,,,,,,,,,21.0
-2026-27_getafe_osasuna,2026-27,2027-01-24 11:00:00+00:00,Getafe,Osasuna,,,scheduled,openfootball,,,,,,,,,,21.0
-2026-27_racing-de-santander_celta,2026-27,2027-01-24 11:00:00+00:00,Racing de Santander,Celta,,,scheduled,openfootball,,,,,,,,,,21.0
-2026-27_real-madrid_real-betis,2026-27,2027-01-24 11:00:00+00:00,Real Madrid,Real Betis,,,scheduled,openfootball,,,,,,,,,,21.0
-2026-27_real-sociedad_malaga,2026-27,2027-01-24 11:00:00+00:00,Real Sociedad,Málaga,,,scheduled,openfootball,,,,,,,,,,21.0
-2026-27_valencia_sevilla,2026-27,2027-01-24 11:00:00+00:00,Valencia,Sevilla,,,scheduled,openfootball,,,,,,,,,,21.0
-2026-27_atletico-de-madrid_espanyol,2026-27,2027-01-31 11:00:00+00:00,Atlético de Madrid,Espanyol,,,scheduled,openfootball,,,,,,,,,,22.0
-2026-27_celta_getafe,2026-27,2027-01-31 11:00:00+00:00,Celta,Getafe,,,scheduled,openfootball,,,,,,,,,,22.0
-2026-27_fc-barcelona_valencia,2026-27,2027-01-31 11:00:00+00:00,FC Barcelona,Valencia,,,scheduled,openfootball,,,,,,,,,,22.0
-2026-27_levante_real-sociedad,2026-27,2027-01-31 11:00:00+00:00,Levante,Real Sociedad,,,scheduled,openfootball,,,,,,,,,,22.0
-2026-27_malaga_alaves,2026-27,2027-01-31 11:00:00+00:00,Málaga,Alavés,,,scheduled,openfootball,,,,,,,,,,22.0
-2026-27_osasuna_deportivo,2026-27,2027-01-31 11:00:00+00:00,Osasuna,Deportivo,,,scheduled,openfootball,,,,,,,,,,22.0
-2026-27_rayo-vallecano_real-madrid,2026-27,2027-01-31 11:00:00+00:00,Rayo Vallecano,Real Madrid,,,scheduled,openfootball,,,,,,,,,,22.0
-2026-27_real-betis_elche,2026-27,2027-01-31 11:00:00+00:00,Real Betis,Elche,,,scheduled,openfootball,,,,,,,,,,22.0
-2026-27_sevilla_athletic-club,2026-27,2027-01-31 11:00:00+00:00,Sevilla,Athletic Club,,,scheduled,openfootball,,,,,,,,,,22.0
-2026-27_villarreal_racing-de-santander,2026-27,2027-01-31 11:00:00+00:00,Villarreal,Racing de Santander,,,scheduled,openfootball,,,,,,,,,,22.0
-2026-27_alaves_celta,2026-27,2027-02-07 11:00:00+00:00,Alavés,Celta,,,scheduled,openfootball,,,,,,,,,,23.0
-2026-27_athletic-club_osasuna,2026-27,2027-02-07 11:00:00+00:00,Athletic Club,Osasuna,,,scheduled,openfootball,,,,,,,,,,23.0
-2026-27_deportivo_malaga,2026-27,2027-02-07 11:00:00+00:00,Deportivo,Málaga,,,scheduled,openfootball,,,,,,,,,,23.0
-2026-27_elche_levante,2026-27,2027-02-07 11:00:00+00:00,Elche,Levante,,,scheduled,openfootball,,,,,,,,,,23.0
-2026-27_espanyol_rayo-vallecano,2026-27,2027-02-07 11:00:00+00:00,Espanyol,Rayo Vallecano,,,scheduled,openfootball,,,,,,,,,,23.0
-2026-27_getafe_villarreal,2026-27,2027-02-07 11:00:00+00:00,Getafe,Villarreal,,,scheduled,openfootball,,,,,,,,,,23.0
-2026-27_real-betis_sevilla,2026-27,2027-02-07 11:00:00+00:00,Real Betis,Sevilla,,,scheduled,openfootball,,,,,,,,,,23.0
-2026-27_valencia_racing-de-santander,2026-27,2027-02-07 11:00:00+00:00,Valencia,Racing de Santander,,,scheduled,openfootball,,,,,,,,,,23.0
-2026-27_celta_rayo-vallecano,2026-27,2027-02-14 11:00:00+00:00,Celta,Rayo Vallecano,,,scheduled,openfootball,,,,,,,,,,24.0
-2026-27_elche_deportivo,2026-27,2027-02-14 11:00:00+00:00,Elche,Deportivo,,,scheduled,openfootball,,,,,,,,,,24.0
-2026-27_levante_malaga,2026-27,2027-02-14 11:00:00+00:00,Levante,Málaga,,,scheduled,openfootball,,,,,,,,,,24.0
-2026-27_osasuna_atletico-de-madrid,2026-27,2027-02-14 11:00:00+00:00,Osasuna,Atlético de Madrid,,,scheduled,openfootball,,,,,,,,,,24.0
-2026-27_racing-de-santander_getafe,2026-27,2027-02-14 11:00:00+00:00,Racing de Santander,Getafe,,,scheduled,openfootball,,,,,,,,,,24.0
-2026-27_real-madrid_athletic-club,2026-27,2027-02-14 11:00:00+00:00,Real Madrid,Athletic Club,,,scheduled,openfootball,,,,,,,,,,24.0
-2026-27_real-sociedad_real-betis,2026-27,2027-02-14 11:00:00+00:00,Real Sociedad,Real Betis,,,scheduled,openfootball,,,,,,,,,,24.0
-2026-27_sevilla_espanyol,2026-27,2027-02-14 11:00:00+00:00,Sevilla,Espanyol,,,scheduled,openfootball,,,,,,,,,,24.0
-2026-27_valencia_alaves,2026-27,2027-02-14 11:00:00+00:00,Valencia,Alavés,,,scheduled,openfootball,,,,,,,,,,24.0
-2026-27_villarreal_fc-barcelona,2026-27,2027-02-14 11:00:00+00:00,Villarreal,FC Barcelona,,,scheduled,openfootball,,,,,,,,,,24.0
-2026-27_alaves_racing-de-santander,2026-27,2027-02-21 11:00:00+00:00,Alavés,Racing de Santander,,,scheduled,openfootball,,,,,,,,,,25.0
-2026-27_athletic-club_celta,2026-27,2027-02-21 11:00:00+00:00,Athletic Club,Celta,,,scheduled,openfootball,,,,,,,,,,25.0
-2026-27_atletico-de-madrid_elche,2026-27,2027-02-21 11:00:00+00:00,Atlético de Madrid,Elche,,,scheduled,openfootball,,,,,,,,,,25.0
-2026-27_deportivo_real-sociedad,2026-27,2027-02-21 11:00:00+00:00,Deportivo,Real Sociedad,,,scheduled,openfootball,,,,,,,,,,25.0
-2026-27_espanyol_osasuna,2026-27,2027-02-21 11:00:00+00:00,Espanyol,Osasuna,,,scheduled,openfootball,,,,,,,,,,25.0
-2026-27_fc-barcelona_levante,2026-27,2027-02-21 11:00:00+00:00,FC Barcelona,Levante,,,scheduled,openfootball,,,,,,,,,,25.0
-2026-27_malaga_real-betis,2026-27,2027-02-21 11:00:00+00:00,Málaga,Real Betis,,,scheduled,openfootball,,,,,,,,,,25.0
-2026-27_rayo-vallecano_getafe,2026-27,2027-02-21 11:00:00+00:00,Rayo Vallecano,Getafe,,,scheduled,openfootball,,,,,,,,,,25.0
-2026-27_sevilla_real-madrid,2026-27,2027-02-21 11:00:00+00:00,Sevilla,Real Madrid,,,scheduled,openfootball,,,,,,,,,,25.0
-2026-27_villarreal_valencia,2026-27,2027-02-21 11:00:00+00:00,Villarreal,Valencia,,,scheduled,openfootball,,,,,,,,,,25.0
-2026-27_athletic-club_fc-barcelona,2026-27,2027-02-28 11:00:00+00:00,Athletic Club,FC Barcelona,,,scheduled,openfootball,,,,,,,,,,26.0
-2026-27_celta_espanyol,2026-27,2027-02-28 11:00:00+00:00,Celta,Espanyol,,,scheduled,openfootball,,,,,,,,,,26.0
-2026-27_getafe_alaves,2026-27,2027-02-28 11:00:00+00:00,Getafe,Alavés,,,scheduled,openfootball,,,,,,,,,,26.0
-2026-27_levante_deportivo,2026-27,2027-02-28 11:00:00+00:00,Levante,Deportivo,,,scheduled,openfootball,,,,,,,,,,26.0
-2026-27_malaga_atletico-de-madrid,2026-27,2027-02-28 11:00:00+00:00,Málaga,Atlético de Madrid,,,scheduled,openfootball,,,,,,,,,,26.0
-2026-27_osasuna_sevilla,2026-27,2027-02-28 11:00:00+00:00,Osasuna,Sevilla,,,scheduled,openfootball,,,,,,,,,,26.0
-2026-27_racing-de-santander_rayo-vallecano,2026-27,2027-02-28 11:00:00+00:00,Racing de Santander,Rayo Vallecano,,,scheduled,openfootball,,,,,,,,,,26.0
-2026-27_real-betis_villarreal,2026-27,2027-02-28 11:00:00+00:00,Real Betis,Villarreal,,,scheduled,openfootball,,,,,,,,,,26.0
-2026-27_real-madrid_valencia,2026-27,2027-02-28 11:00:00+00:00,Real Madrid,Valencia,,,scheduled,openfootball,,,,,,,,,,26.0
-2026-27_real-sociedad_elche,2026-27,2027-02-28 11:00:00+00:00,Real Sociedad,Elche,,,scheduled,openfootball,,,,,,,,,,26.0
-2026-27_alaves_athletic-club,2026-27,2027-03-07 11:00:00+00:00,Alavés,Athletic Club,,,scheduled,openfootball,,,,,,,,,,27.0
-2026-27_atletico-de-madrid_celta,2026-27,2027-03-07 11:00:00+00:00,Atlético de Madrid,Celta,,,scheduled,openfootball,,,,,,,,,,27.0
-2026-27_deportivo_getafe,2026-27,2027-03-07 11:00:00+00:00,Deportivo,Getafe,,,scheduled,openfootball,,,,,,,,,,27.0
-2026-27_elche_malaga,2026-27,2027-03-07 11:00:00+00:00,Elche,Málaga,,,scheduled,openfootball,,,,,,,,,,27.0
-2026-27_espanyol_racing-de-santander,2026-27,2027-03-07 11:00:00+00:00,Espanyol,Racing de Santander,,,scheduled,openfootball,,,,,,,,,,27.0
-2026-27_fc-barcelona_real-betis,2026-27,2027-03-07 11:00:00+00:00,FC Barcelona,Real Betis,,,scheduled,openfootball,,,,,,,,,,27.0
-2026-27_rayo-vallecano_osasuna,2026-27,2027-03-07 11:00:00+00:00,Rayo Vallecano,Osasuna,,,scheduled,openfootball,,,,,,,,,,27.0
-2026-27_sevilla_real-sociedad,2026-27,2027-03-07 11:00:00+00:00,Sevilla,Real Sociedad,,,scheduled,openfootball,,,,,,,,,,27.0
-2026-27_valencia_levante,2026-27,2027-03-07 11:00:00+00:00,Valencia,Levante,,,scheduled,openfootball,,,,,,,,,,27.0
-2026-27_villarreal_real-madrid,2026-27,2027-03-07 11:00:00+00:00,Villarreal,Real Madrid,,,scheduled,openfootball,,,,,,,,,,27.0
-2026-27_alaves_sevilla,2026-27,2027-03-14 11:00:00+00:00,Alavés,Sevilla,,,scheduled,openfootball,,,,,,,,,,28.0
-2026-27_athletic-club_valencia,2026-27,2027-03-14 11:00:00+00:00,Athletic Club,Valencia,,,scheduled,openfootball,,,,,,,,,,28.0
-2026-27_elche_villarreal,2026-27,2027-03-14 11:00:00+00:00,Elche,Villarreal,,,scheduled,openfootball,,,,,,,,,,28.0
-2026-27_fc-barcelona_deportivo,2026-27,2027-03-14 11:00:00+00:00,FC Barcelona,Deportivo,,,scheduled,openfootball,,,,,,,,,,28.0
-2026-27_getafe_real-sociedad,2026-27,2027-03-14 11:00:00+00:00,Getafe,Real Sociedad,,,scheduled,openfootball,,,,,,,,,,28.0
-2026-27_malaga_rayo-vallecano,2026-27,2027-03-14 11:00:00+00:00,Málaga,Rayo Vallecano,,,scheduled,openfootball,,,,,,,,,,28.0
-2026-27_osasuna_celta,2026-27,2027-03-14 11:00:00+00:00,Osasuna,Celta,,,scheduled,openfootball,,,,,,,,,,28.0
-2026-27_racing-de-santander_atletico-de-madrid,2026-27,2027-03-14 11:00:00+00:00,Racing de Santander,Atlético de Madrid,,,scheduled,openfootball,,,,,,,,,,28.0
-2026-27_real-betis_levante,2026-27,2027-03-14 11:00:00+00:00,Real Betis,Levante,,,scheduled,openfootball,,,,,,,,,,28.0
-2026-27_real-madrid_espanyol,2026-27,2027-03-14 11:00:00+00:00,Real Madrid,Espanyol,,,scheduled,openfootball,,,,,,,,,,28.0
-2026-27_atletico-de-madrid_getafe,2026-27,2027-03-21 11:00:00+00:00,Atlético de Madrid,Getafe,,,scheduled,openfootball,,,,,,,,,,29.0
-2026-27_celta_real-madrid,2026-27,2027-03-21 11:00:00+00:00,Celta,Real Madrid,,,scheduled,openfootball,,,,,,,,,,29.0
-2026-27_espanyol_athletic-club,2026-27,2027-03-21 11:00:00+00:00,Espanyol,Athletic Club,,,scheduled,openfootball,,,,,,,,,,29.0
-2026-27_levante_osasuna,2026-27,2027-03-21 11:00:00+00:00,Levante,Osasuna,,,scheduled,openfootball,,,,,,,,,,29.0
-2026-27_racing-de-santander_real-betis,2026-27,2027-03-21 11:00:00+00:00,Racing de Santander,Real Betis,,,scheduled,openfootball,,,,,,,,,,29.0
-2026-27_rayo-vallecano_fc-barcelona,2026-27,2027-03-21 11:00:00+00:00,Rayo Vallecano,FC Barcelona,,,scheduled,openfootball,,,,,,,,,,29.0
-2026-27_real-sociedad_alaves,2026-27,2027-03-21 11:00:00+00:00,Real Sociedad,Alavés,,,scheduled,openfootball,,,,,,,,,,29.0
-2026-27_sevilla_elche,2026-27,2027-03-21 11:00:00+00:00,Sevilla,Elche,,,scheduled,openfootball,,,,,,,,,,29.0
-2026-27_valencia_deportivo,2026-27,2027-03-21 11:00:00+00:00,Valencia,Deportivo,,,scheduled,openfootball,,,,,,,,,,29.0
-2026-27_villarreal_malaga,2026-27,2027-03-21 11:00:00+00:00,Villarreal,Málaga,,,scheduled,openfootball,,,,,,,,,,29.0
-2026-27_athletic-club_racing-de-santander,2026-27,2027-04-04 10:00:00+00:00,Athletic Club,Racing de Santander,,,scheduled,openfootball,,,,,,,,,,30.0
-2026-27_deportivo_villarreal,2026-27,2027-04-04 10:00:00+00:00,Deportivo,Villarreal,,,scheduled,openfootball,,,,,,,,,,30.0
-2026-27_elche_alaves,2026-27,2027-04-04 10:00:00+00:00,Elche,Alavés,,,scheduled,openfootball,,,,,,,,,,30.0
-2026-27_fc-barcelona_sevilla,2026-27,2027-04-04 10:00:00+00:00,FC Barcelona,Sevilla,,,scheduled,openfootball,,,,,,,,,,30.0
-2026-27_getafe_espanyol,2026-27,2027-04-04 10:00:00+00:00,Getafe,Espanyol,,,scheduled,openfootball,,,,,,,,,,30.0
-2026-27_levante_rayo-vallecano,2026-27,2027-04-04 10:00:00+00:00,Levante,Rayo Vallecano,,,scheduled,openfootball,,,,,,,,,,30.0
-2026-27_malaga_osasuna,2026-27,2027-04-04 10:00:00+00:00,Málaga,Osasuna,,,scheduled,openfootball,,,,,,,,,,30.0
-2026-27_real-betis_celta,2026-27,2027-04-04 10:00:00+00:00,Real Betis,Celta,,,scheduled,openfootball,,,,,,,,,,30.0
-2026-27_real-madrid_atletico-de-madrid,2026-27,2027-04-04 10:00:00+00:00,Real Madrid,Atlético de Madrid,,,scheduled,openfootball,,,,,,,,,,30.0
-2026-27_real-sociedad_valencia,2026-27,2027-04-04 10:00:00+00:00,Real Sociedad,Valencia,,,scheduled,openfootball,,,,,,,,,,30.0
-2026-27_alaves_real-betis,2026-27,2027-04-11 10:00:00+00:00,Alavés,Real Betis,,,scheduled,openfootball,,,,,,,,,,31.0
-2026-27_atletico-de-madrid_levante,2026-27,2027-04-11 10:00:00+00:00,Atlético de Madrid,Levante,,,scheduled,openfootball,,,,,,,,,,31.0
-2026-27_celta_elche,2026-27,2027-04-11 10:00:00+00:00,Celta,Elche,,,scheduled,openfootball,,,,,,,,,,31.0
-2026-27_espanyol_malaga,2026-27,2027-04-11 10:00:00+00:00,Espanyol,Málaga,,,scheduled,openfootball,,,,,,,,,,31.0
-2026-27_osasuna_real-madrid,2026-27,2027-04-11 10:00:00+00:00,Osasuna,Real Madrid,,,scheduled,openfootball,,,,,,,,,,31.0
-2026-27_racing-de-santander_fc-barcelona,2026-27,2027-04-11 10:00:00+00:00,Racing de Santander,FC Barcelona,,,scheduled,openfootball,,,,,,,,,,31.0
-2026-27_rayo-vallecano_real-sociedad,2026-27,2027-04-11 10:00:00+00:00,Rayo Vallecano,Real Sociedad,,,scheduled,openfootball,,,,,,,,,,31.0
-2026-27_sevilla_deportivo,2026-27,2027-04-11 10:00:00+00:00,Sevilla,Deportivo,,,scheduled,openfootball,,,,,,,,,,31.0
-2026-27_valencia_getafe,2026-27,2027-04-11 10:00:00+00:00,Valencia,Getafe,,,scheduled,openfootball,,,,,,,,,,31.0
-2026-27_villarreal_athletic-club,2026-27,2027-04-11 10:00:00+00:00,Villarreal,Athletic Club,,,scheduled,openfootball,,,,,,,,,,31.0
-2026-27_alaves_rayo-vallecano,2026-27,2027-04-18 10:00:00+00:00,Alavés,Rayo Vallecano,,,scheduled,openfootball,,,,,,,,,,32.0
-2026-27_atletico-de-madrid_sevilla,2026-27,2027-04-18 10:00:00+00:00,Atlético de Madrid,Sevilla,,,scheduled,openfootball,,,,,,,,,,32.0
-2026-27_deportivo_celta,2026-27,2027-04-18 10:00:00+00:00,Deportivo,Celta,,,scheduled,openfootball,,,,,,,,,,32.0
-2026-27_elche_osasuna,2026-27,2027-04-18 10:00:00+00:00,Elche,Osasuna,,,scheduled,openfootball,,,,,,,,,,32.0
-2026-27_fc-barcelona_espanyol,2026-27,2027-04-18 10:00:00+00:00,FC Barcelona,Espanyol,,,scheduled,openfootball,,,,,,,,,,32.0
-2026-27_getafe_real-madrid,2026-27,2027-04-18 10:00:00+00:00,Getafe,Real Madrid,,,scheduled,openfootball,,,,,,,,,,32.0
-2026-27_levante_villarreal,2026-27,2027-04-18 10:00:00+00:00,Levante,Villarreal,,,scheduled,openfootball,,,,,,,,,,32.0
-2026-27_malaga_valencia,2026-27,2027-04-18 10:00:00+00:00,Málaga,Valencia,,,scheduled,openfootball,,,,,,,,,,32.0
-2026-27_real-betis_athletic-club,2026-27,2027-04-18 10:00:00+00:00,Real Betis,Athletic Club,,,scheduled,openfootball,,,,,,,,,,32.0
-2026-27_real-sociedad_racing-de-santander,2026-27,2027-04-18 10:00:00+00:00,Real Sociedad,Racing de Santander,,,scheduled,openfootball,,,,,,,,,,32.0
-2026-27_athletic-club_deportivo,2026-27,2027-04-21 10:00:00+00:00,Athletic Club,Deportivo,,,scheduled,openfootball,,,,,,,,,,33.0
-2026-27_celta_fc-barcelona,2026-27,2027-04-21 10:00:00+00:00,Celta,FC Barcelona,,,scheduled,openfootball,,,,,,,,,,33.0
-2026-27_espanyol_real-sociedad,2026-27,2027-04-21 10:00:00+00:00,Espanyol,Real Sociedad,,,scheduled,openfootball,,,,,,,,,,33.0
-2026-27_getafe_real-betis,2026-27,2027-04-21 10:00:00+00:00,Getafe,Real Betis,,,scheduled,openfootball,,,,,,,,,,33.0
-2026-27_osasuna_alaves,2026-27,2027-04-21 10:00:00+00:00,Osasuna,Alavés,,,scheduled,openfootball,,,,,,,,,,33.0
-2026-27_racing-de-santander_malaga,2026-27,2027-04-21 10:00:00+00:00,Racing de Santander,Málaga,,,scheduled,openfootball,,,,,,,,,,33.0
-2026-27_real-madrid_elche,2026-27,2027-04-21 10:00:00+00:00,Real Madrid,Elche,,,scheduled,openfootball,,,,,,,,,,33.0
-2026-27_sevilla_levante,2026-27,2027-04-21 10:00:00+00:00,Sevilla,Levante,,,scheduled,openfootball,,,,,,,,,,33.0
-2026-27_valencia_rayo-vallecano,2026-27,2027-04-21 10:00:00+00:00,Valencia,Rayo Vallecano,,,scheduled,openfootball,,,,,,,,,,33.0
-2026-27_villarreal_atletico-de-madrid,2026-27,2027-04-21 10:00:00+00:00,Villarreal,Atlético de Madrid,,,scheduled,openfootball,,,,,,,,,,33.0
-2026-27_atletico-de-madrid_alaves,2026-27,2027-05-02 10:00:00+00:00,Atlético de Madrid,Alavés,,,scheduled,openfootball,,,,,,,,,,34.0
-2026-27_celta_sevilla,2026-27,2027-05-02 10:00:00+00:00,Celta,Sevilla,,,scheduled,openfootball,,,,,,,,,,34.0
-2026-27_deportivo_racing-de-santander,2026-27,2027-05-02 10:00:00+00:00,Deportivo,Racing de Santander,,,scheduled,openfootball,,,,,,,,,,34.0
-2026-27_elche_espanyol,2026-27,2027-05-02 10:00:00+00:00,Elche,Espanyol,,,scheduled,openfootball,,,,,,,,,,34.0
-2026-27_fc-barcelona_osasuna,2026-27,2027-05-02 10:00:00+00:00,FC Barcelona,Osasuna,,,scheduled,openfootball,,,,,,,,,,34.0
-2026-27_levante_real-madrid,2026-27,2027-05-02 10:00:00+00:00,Levante,Real Madrid,,,scheduled,openfootball,,,,,,,,,,34.0
-2026-27_malaga_getafe,2026-27,2027-05-02 10:00:00+00:00,Málaga,Getafe,,,scheduled,openfootball,,,,,,,,,,34.0
-2026-27_rayo-vallecano_villarreal,2026-27,2027-05-02 10:00:00+00:00,Rayo Vallecano,Villarreal,,,scheduled,openfootball,,,,,,,,,,34.0
-2026-27_real-betis_valencia,2026-27,2027-05-02 10:00:00+00:00,Real Betis,Valencia,,,scheduled,openfootball,,,,,,,,,,34.0
-2026-27_real-sociedad_athletic-club,2026-27,2027-05-02 10:00:00+00:00,Real Sociedad,Athletic Club,,,scheduled,openfootball,,,,,,,,,,34.0
-2026-27_alaves_levante,2026-27,2027-05-09 10:00:00+00:00,Alavés,Levante,,,scheduled,openfootball,,,,,,,,,,35.0
-2026-27_athletic-club_malaga,2026-27,2027-05-09 10:00:00+00:00,Athletic Club,Málaga,,,scheduled,openfootball,,,,,,,,,,35.0
-2026-27_getafe_elche,2026-27,2027-05-09 10:00:00+00:00,Getafe,Elche,,,scheduled,openfootball,,,,,,,,,,35.0
-2026-27_osasuna_real-sociedad,2026-27,2027-05-09 10:00:00+00:00,Osasuna,Real Sociedad,,,scheduled,openfootball,,,,,,,,,,35.0
-2026-27_racing-de-santander_sevilla,2026-27,2027-05-09 10:00:00+00:00,Racing de Santander,Sevilla,,,scheduled,openfootball,,,,,,,,,,35.0
-2026-27_rayo-vallecano_deportivo,2026-27,2027-05-09 10:00:00+00:00,Rayo Vallecano,Deportivo,,,scheduled,openfootball,,,,,,,,,,35.0
-2026-27_real-betis_espanyol,2026-27,2027-05-09 10:00:00+00:00,Real Betis,Espanyol,,,scheduled,openfootball,,,,,,,,,,35.0
-2026-27_real-madrid_fc-barcelona,2026-27,2027-05-09 10:00:00+00:00,Real Madrid,FC Barcelona,,,scheduled,openfootball,,,,,,,,,,35.0
-2026-27_valencia_atletico-de-madrid,2026-27,2027-05-09 10:00:00+00:00,Valencia,Atlético de Madrid,,,scheduled,openfootball,,,,,,,,,,35.0
-2026-27_villarreal_celta,2026-27,2027-05-09 10:00:00+00:00,Villarreal,Celta,,,scheduled,openfootball,,,,,,,,,,35.0
-2026-27_atletico-de-madrid_rayo-vallecano,2026-27,2027-05-16 10:00:00+00:00,Atlético de Madrid,Rayo Vallecano,,,scheduled,openfootball,,,,,,,,,,36.0
-2026-27_deportivo_alaves,2026-27,2027-05-16 10:00:00+00:00,Deportivo,Alavés,,,scheduled,openfootball,,,,,,,,,,36.0
-2026-27_elche_athletic-club,2026-27,2027-05-16 10:00:00+00:00,Elche,Athletic Club,,,scheduled,openfootball,,,,,,,,,,36.0
-2026-27_espanyol_valencia,2026-27,2027-05-16 10:00:00+00:00,Espanyol,Valencia,,,scheduled,openfootball,,,,,,,,,,36.0
-2026-27_levante_getafe,2026-27,2027-05-16 10:00:00+00:00,Levante,Getafe,,,scheduled,openfootball,,,,,,,,,,36.0
-2026-27_malaga_celta,2026-27,2027-05-16 10:00:00+00:00,Málaga,Celta,,,scheduled,openfootball,,,,,,,,,,36.0
-2026-27_osasuna_real-betis,2026-27,2027-05-16 10:00:00+00:00,Osasuna,Real Betis,,,scheduled,openfootball,,,,,,,,,,36.0
-2026-27_real-madrid_racing-de-santander,2026-27,2027-05-16 10:00:00+00:00,Real Madrid,Racing de Santander,,,scheduled,openfootball,,,,,,,,,,36.0
-2026-27_real-sociedad_fc-barcelona,2026-27,2027-05-16 10:00:00+00:00,Real Sociedad,FC Barcelona,,,scheduled,openfootball,,,,,,,,,,36.0
-2026-27_sevilla_villarreal,2026-27,2027-05-16 10:00:00+00:00,Sevilla,Villarreal,,,scheduled,openfootball,,,,,,,,,,36.0
-2026-27_alaves_real-madrid,2026-27,2027-05-23 10:00:00+00:00,Alavés,Real Madrid,,,scheduled,openfootball,,,,,,,,,,37.0
-2026-27_atletico-de-madrid_athletic-club,2026-27,2027-05-23 10:00:00+00:00,Atlético de Madrid,Athletic Club,,,scheduled,openfootball,,,,,,,,,,37.0
-2026-27_celta_real-sociedad,2026-27,2027-05-23 10:00:00+00:00,Celta,Real Sociedad,,,scheduled,openfootball,,,,,,,,,,37.0
-2026-27_deportivo_espanyol,2026-27,2027-05-23 10:00:00+00:00,Deportivo,Espanyol,,,scheduled,openfootball,,,,,,,,,,37.0
-2026-27_fc-barcelona_malaga,2026-27,2027-05-23 10:00:00+00:00,FC Barcelona,Málaga,,,scheduled,openfootball,,,,,,,,,,37.0
-2026-27_racing-de-santander_levante,2026-27,2027-05-23 10:00:00+00:00,Racing de Santander,Levante,,,scheduled,openfootball,,,,,,,,,,37.0
-2026-27_rayo-vallecano_real-betis,2026-27,2027-05-23 10:00:00+00:00,Rayo Vallecano,Real Betis,,,scheduled,openfootball,,,,,,,,,,37.0
-2026-27_sevilla_getafe,2026-27,2027-05-23 10:00:00+00:00,Sevilla,Getafe,,,scheduled,openfootball,,,,,,,,,,37.0
-2026-27_valencia_elche,2026-27,2027-05-23 10:00:00+00:00,Valencia,Elche,,,scheduled,openfootball,,,,,,,,,,37.0
-2026-27_villarreal_osasuna,2026-27,2027-05-23 10:00:00+00:00,Villarreal,Osasuna,,,scheduled,openfootball,,,,,,,,,,37.0
-2026-27_athletic-club_rayo-vallecano,2026-27,2027-05-30 10:00:00+00:00,Athletic Club,Rayo Vallecano,,,scheduled,openfootball,,,,,,,,,,38.0
-2026-27_elche_racing-de-santander,2026-27,2027-05-30 10:00:00+00:00,Elche,Racing de Santander,,,scheduled,openfootball,,,,,,,,,,38.0
-2026-27_espanyol_alaves,2026-27,2027-05-30 10:00:00+00:00,Espanyol,Alavés,,,scheduled,openfootball,,,,,,,,,,38.0
-2026-27_getafe_fc-barcelona,2026-27,2027-05-30 10:00:00+00:00,Getafe,FC Barcelona,,,scheduled,openfootball,,,,,,,,,,38.0
-2026-27_levante_celta,2026-27,2027-05-30 10:00:00+00:00,Levante,Celta,,,scheduled,openfootball,,,,,,,,,,38.0
-2026-27_malaga_sevilla,2026-27,2027-05-30 10:00:00+00:00,Málaga,Sevilla,,,scheduled,openfootball,,,,,,,,,,38.0
-2026-27_osasuna_valencia,2026-27,2027-05-30 10:00:00+00:00,Osasuna,Valencia,,,scheduled,openfootball,,,,,,,,,,38.0
-2026-27_real-betis_atletico-de-madrid,2026-27,2027-05-30 10:00:00+00:00,Real Betis,Atlético de Madrid,,,scheduled,openfootball,,,,,,,,,,38.0
-2026-27_real-madrid_deportivo,2026-27,2027-05-30 10:00:00+00:00,Real Madrid,Deportivo,,,scheduled,openfootball,,,,,,,,,,38.0
-2026-27_real-sociedad_villarreal,2026-27,2027-05-30 10:00:00+00:00,Real Sociedad,Villarreal,,,scheduled,openfootball,,,,,,,,,,38.0
+2026-27_rayo-vallecano_athletic-club,2026-27,2026-12-09 19:00:00+00:00,Rayo Vallecano,Athletic Club,,,scheduled,espn,,,,,,,,,,
+2026-27_elche_sevilla,2026-27,2026-12-11 20:00:00+00:00,Elche,Sevilla,,,scheduled,espn,,,,,,,,,,
+2026-27_levante_alaves,2026-27,2026-12-12 13:00:00+00:00,Levante,Alavés,,,scheduled,espn,,,,,,,,,,
+2026-27_villarreal_rayo-vallecano,2026-27,2026-12-12 15:15:00+00:00,Villarreal,Rayo Vallecano,,,scheduled,espn,,,,,,,,,,
+2026-27_malaga_fc-barcelona,2026-27,2026-12-12 17:30:00+00:00,Málaga,FC Barcelona,,,scheduled,espn,,,,,,,,,,
+2026-27_real-betis_racing-de-santander,2026-27,2026-12-12 20:00:00+00:00,Real Betis,Racing de Santander,,,scheduled,espn,,,,,,,,,,
+2026-27_atletico-de-madrid_valencia,2026-27,2026-12-13 13:00:00+00:00,Atlético de Madrid,Valencia,,,scheduled,espn,,,,,,,,,,
+2026-27_deportivo_athletic-club,2026-27,2026-12-13 15:15:00+00:00,Deportivo,Athletic Club,,,scheduled,espn,,,,,,,,,,
+2026-27_real-sociedad_getafe,2026-27,2026-12-13 17:30:00+00:00,Real Sociedad,Getafe,,,scheduled,espn,,,,,,,,,,
+2026-27_real-madrid_osasuna,2026-27,2026-12-13 20:00:00+00:00,Real Madrid,Osasuna,,,scheduled,espn,,,,,,,,,,
+2026-27_espanyol_celta,2026-27,2026-12-14 20:00:00+00:00,Espanyol,Celta,,,scheduled,espn,,,,,,,,,,
+2026-27_sevilla_racing-de-santander,2026-27,2026-12-19 13:00:00+00:00,Sevilla,Racing de Santander,,,scheduled,espn,,,,,,,,,,
+2026-27_valencia_espanyol,2026-27,2026-12-19 15:15:00+00:00,Valencia,Espanyol,,,scheduled,espn,,,,,,,,,,
+2026-27_osasuna_villarreal,2026-27,2026-12-19 17:30:00+00:00,Osasuna,Villarreal,,,scheduled,espn,,,,,,,,,,
+2026-27_fc-barcelona_real-sociedad,2026-27,2026-12-19 20:00:00+00:00,FC Barcelona,Real Sociedad,,,scheduled,espn,,,,,,,,,,
+2026-27_rayo-vallecano_malaga,2026-27,2026-12-20 13:00:00+00:00,Rayo Vallecano,Málaga,,,scheduled,espn,,,,,,,,,,
+2026-27_celta_atletico-de-madrid,2026-27,2026-12-20 15:15:00+00:00,Celta,Atlético de Madrid,,,scheduled,espn,,,,,,,,,,
+2026-27_alaves_elche,2026-27,2026-12-20 17:30:00+00:00,Alavés,Elche,,,scheduled,espn,,,,,,,,,,
+2026-27_getafe_levante,2026-27,2026-12-20 17:30:00+00:00,Getafe,Levante,,,scheduled,espn,,,,,,,,,,
+2026-27_deportivo_real-madrid,2026-27,2026-12-20 20:00:00+00:00,Deportivo,Real Madrid,,,scheduled,espn,,,,,,,,,,
+2026-27_athletic-club_real-betis,2026-27,2026-12-21 20:00:00+00:00,Athletic Club,Real Betis,,,scheduled,espn,,,,,,,,,,
+2026-27_celta_deportivo,2026-27,2027-01-03 20:00:00+00:00,Celta,Deportivo,,,scheduled,espn,,,,,,,,,,
+2026-27_espanyol_fc-barcelona,2026-27,2027-01-03 20:00:00+00:00,Espanyol,FC Barcelona,,,scheduled,espn,,,,,,,,,,
+2026-27_levante_valencia,2026-27,2027-01-03 20:00:00+00:00,Levante,Valencia,,,scheduled,espn,,,,,,,,,,
+2026-27_malaga_elche,2026-27,2027-01-03 20:00:00+00:00,Málaga,Elche,,,scheduled,espn,,,,,,,,,,
+2026-27_racing-de-santander_athletic-club,2026-27,2027-01-03 20:00:00+00:00,Racing de Santander,Athletic Club,,,scheduled,espn,,,,,,,,,,
+2026-27_rayo-vallecano_atletico-de-madrid,2026-27,2027-01-03 20:00:00+00:00,Rayo Vallecano,Atlético de Madrid,,,scheduled,espn,,,,,,,,,,
+2026-27_real-betis_alaves,2026-27,2027-01-03 20:00:00+00:00,Real Betis,Alavés,,,scheduled,espn,,,,,,,,,,
+2026-27_real-madrid_getafe,2026-27,2027-01-03 20:00:00+00:00,Real Madrid,Getafe,,,scheduled,espn,,,,,,,,,,
+2026-27_real-sociedad_osasuna,2026-27,2027-01-03 20:00:00+00:00,Real Sociedad,Osasuna,,,scheduled,espn,,,,,,,,,,
+2026-27_villarreal_sevilla,2026-27,2027-01-03 20:00:00+00:00,Villarreal,Sevilla,,,scheduled,espn,,,,,,,,,,
+2026-27_alaves_real-sociedad,2026-27,2027-01-10 20:00:00+00:00,Alavés,Real Sociedad,,,scheduled,espn,,,,,,,,,,
+2026-27_athletic-club_villarreal,2026-27,2027-01-10 20:00:00+00:00,Athletic Club,Villarreal,,,scheduled,espn,,,,,,,,,,
+2026-27_atletico-de-madrid_racing-de-santander,2026-27,2027-01-10 20:00:00+00:00,Atlético de Madrid,Racing de Santander,,,scheduled,espn,,,,,,,,,,
+2026-27_deportivo_rayo-vallecano,2026-27,2027-01-10 20:00:00+00:00,Deportivo,Rayo Vallecano,,,scheduled,espn,,,,,,,,,,
+2026-27_elche_getafe,2026-27,2027-01-10 20:00:00+00:00,Elche,Getafe,,,scheduled,espn,,,,,,,,,,
+2026-27_espanyol_real-betis,2026-27,2027-01-10 20:00:00+00:00,Espanyol,Real Betis,,,scheduled,espn,,,,,,,,,,
+2026-27_osasuna_fc-barcelona,2026-27,2027-01-10 20:00:00+00:00,Osasuna,FC Barcelona,,,scheduled,espn,,,,,,,,,,
+2026-27_real-madrid_levante,2026-27,2027-01-10 20:00:00+00:00,Real Madrid,Levante,,,scheduled,espn,,,,,,,,,,
+2026-27_sevilla_celta,2026-27,2027-01-10 20:00:00+00:00,Sevilla,Celta,,,scheduled,espn,,,,,,,,,,
+2026-27_valencia_malaga,2026-27,2027-01-10 20:00:00+00:00,Valencia,Málaga,,,scheduled,espn,,,,,,,,,,
+2026-27_atletico-de-madrid_real-sociedad,2026-27,2027-01-17 20:00:00+00:00,Atlético de Madrid,Real Sociedad,,,scheduled,espn,,,,,,,,,,
+2026-27_celta_valencia,2026-27,2027-01-17 20:00:00+00:00,Celta,Valencia,,,scheduled,espn,,,,,,,,,,
+2026-27_fc-barcelona_elche,2026-27,2027-01-17 20:00:00+00:00,FC Barcelona,Elche,,,scheduled,espn,,,,,,,,,,
+2026-27_getafe_athletic-club,2026-27,2027-01-17 20:00:00+00:00,Getafe,Athletic Club,,,scheduled,espn,,,,,,,,,,
+2026-27_levante_espanyol,2026-27,2027-01-17 20:00:00+00:00,Levante,Espanyol,,,scheduled,espn,,,,,,,,,,
+2026-27_malaga_real-madrid,2026-27,2027-01-17 20:00:00+00:00,Málaga,Real Madrid,,,scheduled,espn,,,,,,,,,,
+2026-27_racing-de-santander_osasuna,2026-27,2027-01-17 20:00:00+00:00,Racing de Santander,Osasuna,,,scheduled,espn,,,,,,,,,,
+2026-27_rayo-vallecano_sevilla,2026-27,2027-01-17 20:00:00+00:00,Rayo Vallecano,Sevilla,,,scheduled,espn,,,,,,,,,,
+2026-27_real-betis_deportivo,2026-27,2027-01-17 20:00:00+00:00,Real Betis,Deportivo,,,scheduled,espn,,,,,,,,,,
+2026-27_villarreal_alaves,2026-27,2027-01-17 20:00:00+00:00,Villarreal,Alavés,,,scheduled,espn,,,,,,,,,,
+2026-27_alaves_fc-barcelona,2026-27,2027-01-24 20:00:00+00:00,Alavés,FC Barcelona,,,scheduled,espn,,,,,,,,,,
+2026-27_athletic-club_levante,2026-27,2027-01-24 20:00:00+00:00,Athletic Club,Levante,,,scheduled,espn,,,,,,,,,,
+2026-27_deportivo_atletico-de-madrid,2026-27,2027-01-24 20:00:00+00:00,Deportivo,Atlético de Madrid,,,scheduled,espn,,,,,,,,,,
+2026-27_elche_rayo-vallecano,2026-27,2027-01-24 20:00:00+00:00,Elche,Rayo Vallecano,,,scheduled,espn,,,,,,,,,,
+2026-27_espanyol_villarreal,2026-27,2027-01-24 20:00:00+00:00,Espanyol,Villarreal,,,scheduled,espn,,,,,,,,,,
+2026-27_getafe_osasuna,2026-27,2027-01-24 20:00:00+00:00,Getafe,Osasuna,,,scheduled,espn,,,,,,,,,,
+2026-27_racing-de-santander_celta,2026-27,2027-01-24 20:00:00+00:00,Racing de Santander,Celta,,,scheduled,espn,,,,,,,,,,
+2026-27_real-madrid_real-betis,2026-27,2027-01-24 20:00:00+00:00,Real Madrid,Real Betis,,,scheduled,espn,,,,,,,,,,
+2026-27_real-sociedad_malaga,2026-27,2027-01-24 20:00:00+00:00,Real Sociedad,Málaga,,,scheduled,espn,,,,,,,,,,
+2026-27_valencia_sevilla,2026-27,2027-01-24 20:00:00+00:00,Valencia,Sevilla,,,scheduled,espn,,,,,,,,,,
+2026-27_atletico-de-madrid_espanyol,2026-27,2027-01-31 20:00:00+00:00,Atlético de Madrid,Espanyol,,,scheduled,espn,,,,,,,,,,
+2026-27_celta_getafe,2026-27,2027-01-31 20:00:00+00:00,Celta,Getafe,,,scheduled,espn,,,,,,,,,,
+2026-27_fc-barcelona_valencia,2026-27,2027-01-31 20:00:00+00:00,FC Barcelona,Valencia,,,scheduled,espn,,,,,,,,,,
+2026-27_levante_real-sociedad,2026-27,2027-01-31 20:00:00+00:00,Levante,Real Sociedad,,,scheduled,espn,,,,,,,,,,
+2026-27_malaga_alaves,2026-27,2027-01-31 20:00:00+00:00,Málaga,Alavés,,,scheduled,espn,,,,,,,,,,
+2026-27_osasuna_deportivo,2026-27,2027-01-31 20:00:00+00:00,Osasuna,Deportivo,,,scheduled,espn,,,,,,,,,,
+2026-27_rayo-vallecano_real-madrid,2026-27,2027-01-31 20:00:00+00:00,Rayo Vallecano,Real Madrid,,,scheduled,espn,,,,,,,,,,
+2026-27_real-betis_elche,2026-27,2027-01-31 20:00:00+00:00,Real Betis,Elche,,,scheduled,espn,,,,,,,,,,
+2026-27_sevilla_athletic-club,2026-27,2027-01-31 20:00:00+00:00,Sevilla,Athletic Club,,,scheduled,espn,,,,,,,,,,
+2026-27_villarreal_racing-de-santander,2026-27,2027-01-31 20:00:00+00:00,Villarreal,Racing de Santander,,,scheduled,espn,,,,,,,,,,
