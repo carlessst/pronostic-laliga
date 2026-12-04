@@ -214,9 +214,9 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
                            if (data_dir / "processed" / "context.csv").exists() else pd.DataFrame())):
         from ..models.adjusted import AdjustedDCModel, EFFECTS
         am = AdjustedDCModel(features=features_df, half_life_days=status.get("half_life_days", 365),
-                             xg_weight=status.get("xg_weight", 0.0))
+                             xg_weight=status.get("xg_weight", 0.0), use="both")
         am.fit(m, now)
-        effects = {k: float(np.exp(b) - 1) for k, b in zip(EFFECTS, am.beta)}
+        effects = {k: float(b) for k, b in zip(EFFECTS, am.beta)}
     render("how.html", "com-funciona.html", strengths=strengths, example=example, facts=facts, effects=effects,
            use_context=status.get("use_context", False),
            half_life=status.get("half_life_days", 365), xg_weight=status.get("xg_weight", 0.0))

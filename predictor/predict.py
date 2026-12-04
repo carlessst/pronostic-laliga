@@ -12,7 +12,7 @@ from .markets import derive_markets
 from .models.adjusted import EFFECTS, AdjustedDCModel
 from .models.dixon_coles import DixonColesModel
 
-MODEL_VERSION = "dc-1.3"  # 1.1: contracció ascendits; 1.2: xG; 1.3: context (baixes i calendari)
+MODEL_VERSION = "dc-1.4"  # 1.2: xG; 1.3: context; 1.4: baixes per qualitat i variants separades
 DEFAULT_DIR = Path("data/predictions")
 
 
@@ -38,9 +38,11 @@ def _context(fid: str, features, names, model) -> dict | None:
     nm = (names or {}).get(fid, {})
     out = {"applied": model is not None,
            "source": "FútbolFantasy",
-           "home": {"absent": nm.get("home", []), "absent_imp": float(x.h_abs), "rest_days": float(x.get("h_rest", 99)),
+           "home": {"absent": nm.get("home", []), "att_abs": float(x.h_att), "def_abs": float(x.h_def),
+                    "rest_days": float(x.get("h_rest", 99)),
                     "short_rest": bool(x.h_short), "load": float(x.h_load)},
-           "away": {"absent": nm.get("away", []), "absent_imp": float(x.a_abs), "rest_days": float(x.get("a_rest", 99)),
+           "away": {"absent": nm.get("away", []), "att_abs": float(x.a_att), "def_abs": float(x.a_def),
+                    "rest_days": float(x.get("a_rest", 99)),
                     "short_rest": bool(x.a_short), "load": float(x.a_load)}}
     if model is not None:
         out["effects"] = dict(zip(EFFECTS, map(float, model.beta)))
@@ -73,7 +75,7 @@ def closing_prediction(fixture_id: str, kickoff_utc, out_dir: Path = DEFAULT_DIR
 
 def generate(matches: pd.DataFrame, now: pd.Timestamp, horizon_days: int = 7,
              out_dir: Path = DEFAULT_DIR, half_life_days: float = 365, xg_weight: float = 0.0,
-             features: pd.DataFrame | None = None, use_context: bool = False,
+             features: pd.DataFrame | None = None, use_context: str | bool = False,
              absent_names: dict | None = None) -> list[Path]:
     out_dir = Path(out_dir)
     ko = pd.to_datetime(matches.kickoff_utc, utc=True)
@@ -81,11 +83,11 @@ def generate(matches: pd.DataFrame, now: pd.Timestamp, horizon_days: int = 7,
     if not len(up):
         return []
     if use_context and features is not None:
-        model = AdjustedDCModel(features=features, half_life_days=half_life_days, xg_weight=xg_weight)
+        model = AdjustedDCModel(features=features, use=use_context, half_life_days=half_life_days, xg_weight=xg_weight)
     else:
         model = DixonColesModel(half_life_days=half_life_days, xg_weight=xg_weight)
     model.fit(matches, now)
-    version = f"{MODEL_VERSION}-hl{int(half_life_days)}-xg{xg_weight:g}" + ("-ctx" if use_context else "")
+    version = f"{MODEL_VERSION}-hl{int(half_life_days)}-xg{xg_weight:g}" + (f"-{use_context}" if use_context else "")
     dv = data_version(matches, now)
     if features is not None and len(features):
         ctx_rows = features.reindex(up.fixture_id)

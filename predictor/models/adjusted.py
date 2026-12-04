@@ -9,7 +9,8 @@ from ..markets import score_grid
 from .base import Forecast, history
 from .dixon_coles import DixonColesModel
 
-EFFECTS = ["own_abs", "opp_abs", "own_short", "opp_short", "own_load", "opp_load"]
+EFFECTS = ["own_att_abs", "opp_def_abs", "own_short", "opp_short", "own_load", "opp_load"]
+GROUPS = {"abs": [0, 1], "cal": [2, 3, 4, 5]}
 
 
 class AdjustedDCModel(DixonColesModel):
@@ -22,8 +23,12 @@ class AdjustedDCModel(DixonColesModel):
     name = "dixon-coles-plus"
     uses_fixture = True
 
-    def __init__(self, features: pd.DataFrame | None = None, beta_ridge: float = 20.0, **kw):
+    def __init__(self, features: pd.DataFrame | None = None, beta_ridge: float = 20.0, use: str = "both", **kw):
         super().__init__(**kw)
+        self.use = use
+        self.mask = np.zeros(len(EFFECTS))
+        for g in (("abs", "cal") if use == "both" else (use,)):
+            self.mask[GROUPS[g]] = 1.0
         self.features = features if features is not None else pd.DataFrame()
         self.beta_ridge = beta_ridge
         self.beta = np.zeros(len(EFFECTS))
@@ -32,9 +37,9 @@ class AdjustedDCModel(DixonColesModel):
         if fid is None or fid not in self.features.index:
             return np.zeros(len(EFFECTS)), np.zeros(len(EFFECTS))
         r = self.features.loc[fid]
-        xh = np.array([r.h_abs, r.a_abs, r.h_short, r.a_short, r.h_load, r.a_load], dtype=float)
-        xa = np.array([r.a_abs, r.h_abs, r.a_short, r.h_short, r.a_load, r.h_load], dtype=float)
-        return np.nan_to_num(xh), np.nan_to_num(xa)
+        xh = np.array([r.h_att, r.a_def, r.h_short, r.a_short, r.h_load, r.a_load], dtype=float)
+        xa = np.array([r.a_att, r.h_def, r.a_short, r.h_short, r.a_load, r.h_load], dtype=float)
+        return np.nan_to_num(xh) * self.mask, np.nan_to_num(xa) * self.mask
 
     def fit(self, matches: pd.DataFrame, as_of: pd.Timestamp) -> None:
         super().fit(matches, as_of)

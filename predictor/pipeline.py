@@ -13,10 +13,10 @@ from typing import Callable
 import pandas as pd
 
 from .backtest import run_backtest
-from .availability import known_absences
+from .quality import Profiles
 from .ingest import futbolfantasy
 from .crests import http_json, update_crests
-from .features import build_features
+from .features import build_features, quality_absences
 from .ingest import espn
 from .ingest import download
 from .ingest.football_data import FIXTURES_URL, RESULTS_URL, parse_fixtures_csv, parse_football_data, season_code
@@ -102,6 +102,47 @@ def ingest(data_dir: Path, now: pd.Timestamp, first_season: str, offline: bool,
     return matches, errors + merge_errors, ok
 
 
+def context_features(matches: pd.DataFrame, players: pd.DataFrame, injuries: list[dict], other, ext: Path,
+                     now: pd.Timestamp) -> tuple[pd.DataFrame, dict]:
+    """Variables de context de cada partit: baixes (pes en atac i defensa) i calendari."""
+    known_path = ext / "known_out_history.csv"
+    known = pd.read_csv(known_path) if known_path.exists() else pd.DataFrame(columns=["season", "team", "round", "name"])
+    known_idx = {k: list(g["name"]) for k, g in known.groupby(["season", "team", "round"])}
+    ff = {}
+    for r in injuries:
+        ff.setdefault(r["team"], []).append(r)
+    ko = pd.to_datetime(matches.kickoff_utc, utc=True)
+    upcoming = matches[(matches.status == "scheduled") & (ko > now)]
+    up_ids = set(upcoming.fixture_id)
+
+    def absent_for(r, team):
+        if r.fixture_id in up_ids:
+            return [(x["player"], 1.0 - float(x.get("p_play", 0.0))) for x in ff.get(team, [])
+                    if float(x.get("p_play", 0.0)) <= 0.5]
+        rnd = getattr(r, "round", None)
+        if rnd is None or pd.isna(rnd):
+            return []
+        return [(n, 1.0) for n in known_idx.get((r.season, team, int(rnd)), [])]
+
+    absences = pd.DataFrame(columns=["fixture_id", "side", "att_abs", "def_abs", "detail"])
+    if len(players):
+        prof = Profiles(players)
+        relevant = matches[matches.season.isin(set(known.season)) | matches.fixture_id.isin(up_ids)]
+        absences = quality_absences(relevant, prof, absent_for)
+    features = build_features(matches, absences, other)
+    names = {}
+    by_fix = {(r.fixture_id, r.side): r.detail for r in absences.itertuples()}
+    for r in upcoming.itertuples():
+        names[r.fixture_id] = {}
+        for side, team in (("home", r.home), ("away", r.away)):
+            q = {d["name"]: d for d in by_fix.get((r.fixture_id, side), [])}
+            names[r.fixture_id][side] = sorted(
+                [{**x, "ga_share": q.get(x["player"], {}).get("ga_share", 0.0),
+                  "starts": q.get(x["player"], {}).get("starts", 0.0)} for x in ff.get(team, [])],
+                key=lambda d: -(d["ga_share"] + d["starts"]))
+    return features, names
+
+
 def _needs_backtest(report: Path, now: pd.Timestamp) -> bool:
     if not report.exists():
         return True
@@ -154,16 +195,11 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
             log.warning("Lesionats no disponibles: %s", exc)
             sources["futbolfantasy"] = False
     injuries = json.loads(inj_path.read_text())["rows"] if inj_path.exists() else []
-    known = known_absences(injuries, lineups)
-    hist_abs = pd.read_csv(ext / "absences_history.csv") if (ext / "absences_history.csv").exists() else pd.DataFrame()
-    upcoming = matches[(matches.status == "scheduled") & (pd.to_datetime(matches.kickoff_utc, utc=True) > now)]
-    live = [{"fixture_id": r.fixture_id, "side": side, "absent_imp": round(known.get(team, {}).get("absent_imp", 0.0), 3)}
-            for r in upcoming.itertuples() for side, team in (("home", r.home), ("away", r.away))]
-    absences = pd.concat([hist_abs, pd.DataFrame(live)], ignore_index=True)
-    features = build_features(matches, absences, other)
+    hist_players = ext / "espn_players.csv.gz"
+    players = pd.concat([pd.read_csv(hist_players, dtype={"event_id": str, "player": str}) if hist_players.exists()
+                         else pd.DataFrame(), lineups], ignore_index=True)
+    features, absent_names = context_features(matches, players, injuries, other, ext, now)
     features.to_csv(processed / "context.csv", index_label="fixture_id")
-    absent_names = {r.fixture_id: {"home": known.get(r.home, {}).get("players", []),
-                                   "away": known.get(r.away, {}).get("players", [])} for r in upcoming.itertuples()}
 
     report_path = data_dir / "reports" / "backtest.json"
     if backtest is True or (backtest is None and _needs_backtest(report_path, now)):

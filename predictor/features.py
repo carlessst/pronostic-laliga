@@ -4,7 +4,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-COLUMNS = ["h_abs", "a_abs", "h_short", "a_short", "h_load", "a_load"]
+COLUMNS = ["h_att", "a_att", "h_def", "a_def", "h_short", "a_short", "h_load", "a_load"]
 
 
 def schedule_features(matches: pd.DataFrame, other: pd.DataFrame | None = None) -> pd.DataFrame:
@@ -35,10 +35,30 @@ def schedule_features(matches: pd.DataFrame, other: pd.DataFrame | None = None) 
 
 def build_features(matches: pd.DataFrame, absences: pd.DataFrame | None = None,
                    other: pd.DataFrame | None = None) -> pd.DataFrame:
+    """`absences`: fixture_id, side (home/away), att_abs, def_abs."""
     f = schedule_features(matches, other)
-    f["h_abs"], f["a_abs"] = 0.0, 0.0
+    for c in ("h_att", "a_att", "h_def", "a_def"):
+        f[c] = 0.0
     if absences is not None and len(absences):
-        piv = absences.pivot_table(index="fixture_id", columns="side", values="absent_imp", aggfunc="first")
-        f["h_abs"] = piv.get("home", pd.Series(dtype=float)).reindex(f.index).fillna(0.0)
-        f["a_abs"] = piv.get("away", pd.Series(dtype=float)).reindex(f.index).fillna(0.0)
+        for val, (hc, ac) in (("att_abs", ("h_att", "a_att")), ("def_abs", ("h_def", "a_def"))):
+            piv = absences.pivot_table(index="fixture_id", columns="side", values=val, aggfunc="first")
+            f[hc] = piv.get("home", pd.Series(dtype=float)).reindex(f.index).fillna(0.0)
+            f[ac] = piv.get("away", pd.Series(dtype=float)).reindex(f.index).fillna(0.0)
     return f
+
+
+def quality_absences(matches: pd.DataFrame, profiles, absent_for) -> pd.DataFrame:
+    """Per a cada partit i equip, pes de les baixes en atac i defensa. `absent_for(fixture_row, team)`
+    retorna [(nom, probabilitat de no jugar)]."""
+    ko = pd.to_datetime(matches.kickoff_utc, utc=True)
+    from .quality import team_absence
+    rows = []
+    for r, t in zip(matches.itertuples(), ko):
+        for side, team in (("home", r.home), ("away", r.away)):
+            absent = absent_for(r, team)
+            if not absent:
+                continue
+            att, dfn, detail = team_absence(profiles.at(team, t), absent)
+            rows.append({"fixture_id": r.fixture_id, "side": side, "att_abs": round(att, 4), "def_abs": round(dfn, 4),
+                         "detail": detail})
+    return pd.DataFrame(rows, columns=["fixture_id", "side", "att_abs", "def_abs", "detail"])

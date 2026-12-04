@@ -16,7 +16,7 @@ def test_parse_summary_squad_and_cards():
         "keyEvents": [{"type": {"type": "yellow-card"}, "team": {"displayName": "Barcelona"},
                        "participants": [{"athlete": {"id": "1"}}]}]}
     squad, cards = parse_summary(data)
-    assert squad[0] == {"team": "FC Barcelona", "player": "1", "name": "Lamine Yamal", "status": "start"}
+    assert squad[0] == {"team": "FC Barcelona", "player": "1", "name": "Lamine Yamal", "status": "start", "pos": ""}
     assert cards == [{"team": "FC Barcelona", "player": "1", "card": "yellow-card"}]
 
 

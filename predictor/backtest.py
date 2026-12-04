@@ -86,13 +86,17 @@ def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01
               for k, df in dc_runs.items()}
     best = min(val_ll, key=val_ll.get)
     preds.append(dc_runs[best])
-    use_context, plus_val = False, None
+    use_context, plus_val, variant_ll = False, None, {}
     if features is not None and len(features):
-        plus = walk_forward(matches, lambda: AdjustedDCModel(features=features, half_life_days=best[0],
-                                                             xg_weight=best[1]), start, end)
-        plus_val = summarize(plus)["dixon-coles-plus"].get("validation", {}).get("log_loss", np.inf)
-        use_context = plus_val < val_ll[best]
-        preds.append(plus)
+        for use in ("cal", "abs", "both"):
+            pv = walk_forward(matches, lambda use=use: AdjustedDCModel(features=features, use=use, half_life_days=best[0],
+                                                                        xg_weight=best[1]), start, end)
+            pv = pv.assign(model=f"dixon-coles+{use}")
+            variant_ll[use] = summarize(pv)[f"dixon-coles+{use}"].get("validation", {}).get("log_loss", np.inf)
+            preds.append(pv)
+        best_use = min(variant_ll, key=variant_ll.get)
+        plus_val = variant_ll[best_use]
+        use_context = best_use if plus_val < val_ll[best] else False
     no_xg = min((k for k in dc_runs if k[1] == 0.0), key=val_ll.get, default=None)
     if no_xg is not None and no_xg != best:
         preds.append(dc_runs[no_xg].assign(model="dixon-coles-goals"))
@@ -106,7 +110,8 @@ def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01
         "start": start,
         "best_half_life_days": int(best[0]),
         "best_xg_weight": float(best[1]),
-        "use_context": bool(use_context),
+        "use_context": use_context,
+        "context_validation_by_variant": {k: float(v) for k, v in variant_ll.items()},
         "context_validation_log_loss": None if plus_val is None else float(plus_val),
         "validation_log_loss_by_half_life": {f"{k[0]} dies, xG {k[1]:g}": float(v) for k, v in val_ll.items()},
         "summary": summarize(allp),

@@ -1,0 +1,65 @@
+"""Importància dels jugadors per qualitat i pes de les baixes en atac i en defensa.
+
+- Atac: fracció dels gols i assistències de l'equip (últims 20 partits) que aporta el jugador.
+- Defensa: per a porters i defenses, fracció dels últims 20 partits que han estat titulars.
+Una baixa compta multiplicada per la probabilitat que no jugui."""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from .availability import _norm
+
+DEF_POS = {"G", "GK", "CD", "CD-L", "CD-R", "CB", "CB-L", "CB-R", "LB", "RB", "LWB", "RWB", "D", "SW", "LCB", "RCB"}
+
+
+class Profiles:
+    def __init__(self, players: pd.DataFrame, window: int = 20):
+        p = players.copy()
+        p["date"] = pd.to_datetime(p["date"], utc=True)
+        p["key"] = p["name"].astype(str).map(_norm)
+        p["ga"] = p["goals"].fillna(0) + p["assists"].fillna(0)
+        pos = p[~p["pos"].isin(["SUB", "", None]) & p["pos"].notna()]
+        self.pos = pos.groupby(["team", "key"])["pos"].agg(lambda s: s.mode().iat[0]).to_dict()
+        self.window = window
+        self.by_team = {t: g.sort_values("date") for t, g in p.groupby("team")}
+        self.dates = {t: np.sort(g.drop_duplicates("fixture_id")["date"].to_numpy()) for t, g in self.by_team.items()}
+
+    def at(self, team: str, when: pd.Timestamp) -> dict[str, tuple[float, float, bool]]:
+        """nom normalitzat -> (part de G+A de l'equip, fracció de titularitats, és defensa) abans de `when`."""
+        g = self.by_team.get(team)
+        if g is None:
+            return {}
+        ds = self.dates[team]
+        prev = ds[ds < np.datetime64(when.tz_convert(None) if when.tzinfo else when)]
+        if not len(prev):
+            return {}
+        start = prev[max(0, len(prev) - self.window)]
+        w = g[(g["date"] >= start) & (g["date"] < when)]
+        n = w["fixture_id"].nunique()
+        team_ga = max(float(w["ga"].sum()), 1.0)
+        agg = w.groupby("key").agg(ga=("ga", "sum"), starts=("status", lambda s: (s == "start").sum()))
+        return {k: (float(r.ga) / team_ga, float(r.starts) / n, self.pos.get((team, k), "") in DEF_POS)
+                for k, r in agg.iterrows()}
+
+
+def lookup(name: str, prof: dict) -> tuple[float, float, bool] | None:
+    n = _norm(name)
+    if n in prof:
+        return prof[n]
+    last = n.split()[-1] if n else ""
+    c = [k for k in prof if last and (k.split()[-1] == last or n in k or k in n)]
+    return prof[c[0]] if len(c) == 1 else None
+
+
+def team_absence(prof: dict, absent: list[tuple[str, float]]) -> tuple[float, float, list[dict]]:
+    att = dfn = 0.0
+    detail = []
+    for name, miss in absent:
+        q = lookup(name, prof)
+        share, starts, is_def = q if q else (0.0, 0.0, False)
+        att += share * miss
+        if is_def:
+            dfn += starts * miss
+        detail.append({"name": name, "ga_share": round(share, 3), "starts": round(starts, 2), "defender": bool(is_def)})
+    return att, dfn, detail
