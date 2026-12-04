@@ -90,7 +90,7 @@
         {% if c.absent %}
         <ul class="absences">
         {% for p in c.absent %}{% if p is string %}<li><b>{{ p }}</b></li>{% else %}
-          <li><b>{{ p.player }}</b>{% if p.ga_share >= 0.1 %} <span class="tag">{{ p.ga_share | pct(0) }} dels gols i assistències</span>{% elif p.starts >= 0.5 %} <span class="tag">titular habitual</span>{% endif %}
+          <li><b>{{ p.player }}</b>{% if (p.ga_share or 0) >= 0.1 %} <span class="tag">{{ p.ga_share | pct(0) }} dels gols i assistències</span>{% elif (p.starts or 0) >= 0.5 or (p.importance or 0) >= 0.3 %} <span class="tag">titular habitual</span>{% endif %}
             <span class="muted">{{ p.kind }}{% if p.detail %}: {{ p.detail }}{% endif %}{% if p.status %}. {{ p.status }}{% endif %}{% if p.p_play > 0 %}. Probabilitat de jugar: {{ p.p_play | pct(0) }}{% endif %}</span></li>
         {% endif %}{% endfor %}
         </ul>

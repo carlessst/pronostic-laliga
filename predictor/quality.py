@@ -16,7 +16,12 @@ DEF_POS = {"G", "GK", "CD", "CD-L", "CD-R", "CB", "CB-L", "CB-R", "LB", "RB", "L
 class Profiles:
     def __init__(self, players: pd.DataFrame, window: int = 20):
         p = players.copy()
-        p["date"] = pd.to_datetime(p["date"], utc=True)
+        p["date"] = pd.to_datetime(p["date"], utc=True, format="mixed").dt.tz_convert(None)
+        for c in ("goals", "assists"):
+            if c not in p:
+                p[c] = 0
+        if "pos" not in p:
+            p["pos"] = ""
         p["key"] = p["name"].astype(str).map(_norm)
         p["ga"] = p["goals"].fillna(0) + p["assists"].fillna(0)
         pos = p[~p["pos"].isin(["SUB", "", None]) & p["pos"].notna()]
@@ -30,11 +35,13 @@ class Profiles:
         g = self.by_team.get(team)
         if g is None:
             return {}
+        when = pd.Timestamp(when)
+        when = when.tz_convert(None) if when.tzinfo else when
         ds = self.dates[team]
-        prev = ds[ds < np.datetime64(when.tz_convert(None) if when.tzinfo else when)]
+        prev = ds[ds < np.datetime64(when)]
         if not len(prev):
             return {}
-        start = prev[max(0, len(prev) - self.window)]
+        start = pd.Timestamp(prev[max(0, len(prev) - self.window)])
         w = g[(g["date"] >= start) & (g["date"] < when)]
         n = w["fixture_id"].nunique()
         team_ga = max(float(w["ga"].sum()), 1.0)

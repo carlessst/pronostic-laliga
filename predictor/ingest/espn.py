@@ -157,6 +157,8 @@ def update_laliga_lineups(cache: Path, season: str, now: pd.Timestamp, fetch: Fe
     cols = ["event_id", "fixture_id", "date", "team", "player", "name", "status", "pos", "goals", "assists",
             "yellow", "red"]
     df = pd.read_csv(cache, dtype={"event_id": str, "player": str}) if cache.exists() else pd.DataFrame(columns=cols)
+    if "goals" not in df.columns:  # memòria cau d'una versió anterior sense gols ni posicions: es refà
+        df = pd.DataFrame(columns=cols)
     have = set(df.event_id.astype(str))
     y = int(season[:4])
     months = [m for m in _months(f"{y}-08", now) if m <= f"{y + 1}06"]
