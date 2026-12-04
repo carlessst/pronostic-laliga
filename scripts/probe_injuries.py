@@ -1,6 +1,4 @@
-"""Sonda temporal: estructura HTML de les pàgines de lesionats i sancionats de FútbolFantasy
-(robots.txt ho permet). User-Agent honest, una petició per pàgina."""
-import collections
+"""Sonda temporal: capçaleres d'equip i elements a FútbolFantasy. User-Agent honest."""
 import re
 import urllib.request
 
@@ -8,10 +6,10 @@ UA = "pronostic-laliga/0.1 (https://github.com/carlessst/pronostic-laliga; ús p
 for url in ("https://www.futbolfantasy.com/laliga/lesionados", "https://www.futbolfantasy.com/laliga/sancionados"):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     body = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "replace")
-    classes = collections.Counter(c for cl in re.findall(r'class="([^"]+)"', body) for c in cl.split())
-    print("CLASSES", url, [c for c, n in classes.most_common(400) if re.search(r"lesi|sanci|juga|player|equipo|team|baja|motivo|fecha|retorno|elemento|nombre", c, re.I)][:60])
-    for kw in ("Lamine", "Espart", "De Jong", "Garc"):
-        i = body.find(kw)
-        if i > 0:
-            print("SNIP", url, kw, repr(body[max(0, i - 1500):i + 1500]))
-            break
+    i = body.find('class="teamsection')
+    print("TEAMSEC", url, repr(re.sub(r"\s+", " ", body[i - 300:i + 1800])))
+    j = body.find('class="headerequipo')
+    print("HEADER", url, repr(re.sub(r"\s+", " ", body[j - 200:j + 700])))
+    k = body.find('class="jugador"', i)
+    print("ELEM", url, repr(re.sub(r"\s+", " ", body[k - 2500:k + 900])))
+    print("COUNTS", body.count('class="jugador"'), body.count('teamsection'), len(re.findall(r'prob-\d+', body)))
