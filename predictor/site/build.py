@@ -25,7 +25,7 @@ from . import charts, explain, fmt
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES, STATIC = ROOT / "site" / "templates", ROOT / "site" / "static"
 
-MODEL_NAMES = {"dixon-coles": "Dixon–Coles (principal)", "dixon-coles-goals": "Dixon–Coles només amb gols", "poisson": "Poisson", "elo": "Elo",
+MODEL_NAMES = {"dixon-coles": "Dixon–Coles (principal)", "dixon-coles-goals": "Dixon–Coles només amb gols", "dixon-coles-plus": "Dixon–Coles + baixes i calendari", "poisson": "Poisson", "elo": "Elo",
                "frequencies": "Freqüències de la lliga", "mercat": "Mercat (quotes sense marge)"}
 PART_NAMES = {"validation": "Validació 2022/23–2023/24", "test": "Test 2024/25–2025/26",
               "current": "Temporada actual (simulada)"}
@@ -209,7 +209,16 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     render("standings.html", "classificacio.html", table=table, xtable=xtable, projection=projection,
            n_teams=len(table))
 
-    render("how.html", "com-funciona.html", strengths=strengths, example=example, facts=facts,
+    effects = None
+    if len(features_df := (pd.read_csv(data_dir / "processed" / "context.csv", index_col="fixture_id")
+                           if (data_dir / "processed" / "context.csv").exists() else pd.DataFrame())):
+        from ..models.adjusted import AdjustedDCModel, EFFECTS
+        am = AdjustedDCModel(features=features_df, half_life_days=status.get("half_life_days", 365),
+                             xg_weight=status.get("xg_weight", 0.0))
+        am.fit(m, now)
+        effects = {k: float(np.exp(b) - 1) for k, b in zip(EFFECTS, am.beta)}
+    render("how.html", "com-funciona.html", strengths=strengths, example=example, facts=facts, effects=effects,
+           use_context=status.get("use_context", False),
            half_life=status.get("half_life_days", 365), xg_weight=status.get("xg_weight", 0.0))
 
     render("performance.html", "rendiment.html", backtest=backtest, live=track["metrics"],

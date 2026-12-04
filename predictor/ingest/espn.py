@@ -1,0 +1,149 @@
+"""API pública d'ESPN (sense clau): alineacions i targetes de LaLiga i dates dels partits de
+Champions, Europa League, Conference League, Copa i Supercopa. S'identifica amb el User-Agent del
+projecte, fa poques peticions i guarda tot en memòria cau perquè no es repeteixin."""
+from __future__ import annotations
+
+import json
+import logging
+import time
+import urllib.request
+from pathlib import Path
+from typing import Callable
+
+import pandas as pd
+
+from ..schema import make_fixture_id
+from ..teams import UnknownTeamError, canonical_team
+
+log = logging.getLogger(__name__)
+BASE = "https://site.api.espn.com/apis/site/v2/sports/soccer"
+UA = "pronostic-laliga/0.1 (https://github.com/carlessst/pronostic-laliga; ús personal)"
+OTHER = {"uefa.champions": "Champions League", "uefa.europa": "Europa League",
+         "uefa.europa.conf": "Conference League", "esp.copa_del_rey": "Copa del Rei", "esp.super_cup": "Supercopa"}
+
+Fetch = Callable[[str], dict]
+
+
+def http_get(path: str) -> dict:
+    req = urllib.request.Request(f"{BASE}/{path}", headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.loads(r.read().decode("utf-8"))
+    time.sleep(0.3)
+    return data
+
+
+def _canon(name: str) -> str | None:
+    try:
+        return canonical_team(name)
+    except UnknownTeamError:
+        return None
+
+
+def _months(start: str, end: pd.Timestamp) -> list[str]:
+    return [p.strftime("%Y%m") for p in pd.period_range(start, end.tz_convert(None).to_period("M"), freq="M")]
+
+
+def _events(data: dict) -> list[dict]:
+    out = []
+    for e in data.get("events", []):
+        comp = (e.get("competitions") or [{}])[0]
+        teams = {c.get("homeAway"): c for c in comp.get("competitors", [])}
+        if "home" not in teams or "away" not in teams:
+            continue
+        out.append({"event_id": str(e["id"]), "date": e["date"],
+                    "completed": bool(comp.get("status", {}).get("type", {}).get("completed")),
+                    "home": teams["home"]["team"]["displayName"], "away": teams["away"]["team"]["displayName"],
+                    "home_id": teams["home"]["team"]["id"], "away_id": teams["away"]["team"]["id"]})
+    return out
+
+
+def update_other_competitions(cache: Path, now: pd.Timestamp, fetch: Fetch = http_get,
+                              start: str = "2015-07") -> pd.DataFrame:
+    """Partits d'altres competicions amb algun equip de LaLiga. Només es demanen els mesos que falten
+    i els dos últims (que encara poden canviar). Un mes sense partits es marca amb una fila buida."""
+    cache = Path(cache)
+    cols = ["month", "competition", "date", "home", "away"]
+    df = pd.read_csv(cache, dtype=str).fillna("") if cache.exists() else pd.DataFrame(columns=cols)
+    have = set(df.month)
+    months = _months(start, now)
+    todo = [m for m in months if m not in have] + [m for m in months[-2:] if m in have]
+    for month in todo:
+        rows = []
+        try:
+            for code in OTHER:
+                for e in _events(fetch(f"{code}/scoreboard?dates={month}")):
+                    h, a = _canon(e["home"]), _canon(e["away"])
+                    if h or a:
+                        rows.append({"month": month, "competition": OTHER[code], "date": e["date"],
+                                     "home": h or e["home"], "away": a or e["away"]})
+        except Exception as exc:  # noqa: BLE001 - es tornarà a provar a la propera execució
+            log.warning("ESPN altres competicions %s: %s", month, exc)
+            break
+        rows = rows or [{"month": month, "competition": "", "date": "", "home": "", "away": ""}]
+        df = pd.concat([df[df.month != month], pd.DataFrame(rows, columns=cols)], ignore_index=True)
+    if len(df):
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        df.sort_values(["month", "date"]).to_csv(cache, index=False)
+    return df
+
+
+def other_matches(df: pd.DataFrame) -> pd.DataFrame:
+    return df[df.date.astype(str).str.len() > 0]
+
+
+def parse_summary(data: dict) -> tuple[list[dict], list[dict]]:
+    """Convocatòria (titulars i suplents) i targetes d'un partit."""
+    squad, cards = [], []
+    for r in data.get("rosters", []):
+        team = _canon(r.get("team", {}).get("displayName", ""))
+        for p in r.get("roster", []):
+            a = p.get("athlete", {})
+            squad.append({"team": team, "player": str(a.get("id")), "name": a.get("displayName"),
+                          "status": "start" if p.get("starter") else "bench"})
+    for k in data.get("keyEvents", []):
+        t = k.get("type", {}).get("type", "")
+        if t in ("yellow-card", "red-card", "yellow-red-card"):
+            for part in k.get("participants", [])[:1]:
+                cards.append({"team": _canon(k.get("team", {}).get("displayName", "")),
+                              "player": str(part.get("athlete", {}).get("id")), "card": t})
+    return squad, cards
+
+
+def update_laliga_lineups(cache: Path, season: str, now: pd.Timestamp, fetch: Fetch = http_get) -> pd.DataFrame:
+    """Convocatòries i targetes dels partits de LaLiga jugats aquesta temporada (només els que falten)."""
+    cache = Path(cache)
+    cols = ["event_id", "fixture_id", "date", "team", "player", "name", "status", "yellow", "red"]
+    df = pd.read_csv(cache, dtype={"event_id": str, "player": str}) if cache.exists() else pd.DataFrame(columns=cols)
+    have = set(df.event_id.astype(str))
+    y = int(season[:4])
+    months = [m for m in _months(f"{y}-08", now) if m <= f"{y + 1}06"]
+    rows = []
+    for month in months:
+        try:
+            evs = _events(fetch(f"esp.1/scoreboard?dates={month}"))
+        except Exception as exc:  # noqa: BLE001
+            log.warning("ESPN LaLiga %s: %s", month, exc)
+            break
+        for e in evs:
+            if not e["completed"] or e["event_id"] in have:
+                continue
+            h, a = _canon(e["home"]), _canon(e["away"])
+            if not (h and a):
+                continue
+            try:
+                squad, cards = parse_summary(fetch(f"esp.1/summary?event={e['event_id']}"))
+            except Exception as exc:  # noqa: BLE001
+                log.warning("ESPN partit %s: %s", e["event_id"], exc)
+                continue
+            yel = {c["player"] for c in cards if c["card"] == "yellow-card"}
+            red = {c["player"] for c in cards if c["card"] in ("red-card", "yellow-red-card")}
+            for s in squad:
+                if s["team"]:
+                    rows.append({"event_id": e["event_id"], "fixture_id": make_fixture_id(season, h, a), "date": e["date"],
+                                 "team": s["team"], "player": s["player"], "name": s["name"], "status": s["status"],
+                                 "yellow": int(s["player"] in yel), "red": int(s["player"] in red)})
+    if rows:
+        df = pd.concat([df, pd.DataFrame(rows)], ignore_index=True)
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(cache, index=False)
+    return df

@@ -61,6 +61,9 @@ Si un nom d'equip no és a `predictor/teams.py`, el partit no es publica i l'av�
 
 - [Football-Data.co.uk](https://www.football-data.co.uk/) — resultats, tirs i quotes.
 - [openfootball/football.json](https://github.com/openfootball/football.json) — calendari i resultats (domini públic).
+- [Understat](https://understat.com/) via l'arxiu públic de [worldfootballR_data](https://github.com/JaseZiv/worldfootballR_data) — xG 2014/15–2024/25 (`data/external/understat_xg.csv`).
+- [availability-data](https://github.com/withqwerty/availability-data) — convocatòries 2015/16–2025/26 (Transfermarkt) per mesurar l'efecte de les baixes (`data/external/absences_history.csv`).
+- API pública d'ESPN — convocatòries i targetes de la temporada actual i calendari de Champions, Europa League, Conference, Copa i Supercopa.
 - [Wikipedia](https://en.wikipedia.org/) (API de MediaWiki) — URL dels escuts (s'enllacen, no es copien; cau a `data/processed/crests.json`).
 
 Ús exclusivament personal; sense relació amb LaLiga ni amb cap club.

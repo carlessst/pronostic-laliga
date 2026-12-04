@@ -9,9 +9,10 @@ import numpy as np
 import pandas as pd
 
 from .markets import derive_markets
+from .models.adjusted import EFFECTS, AdjustedDCModel
 from .models.dixon_coles import DixonColesModel
 
-MODEL_VERSION = "dc-1.2"  # 1.1: contracció ascendits; 1.2: xG
+MODEL_VERSION = "dc-1.3"  # 1.1: contracció ascendits; 1.2: xG; 1.3: context (baixes i calendari)
 DEFAULT_DIR = Path("data/predictions")
 
 
@@ -28,6 +29,21 @@ def quality(n_home: int, n_away: int, home: str, away: str) -> dict:
     tier = "alta" if low >= 20 else "mitjana" if low >= 5 else "baixa"
     reasons.append("Sense alineacions ni lesions (no hi ha font gratuïta fiable)")
     return {"tier": tier, "reasons": reasons}
+
+
+def _context(fid: str, features, names, model) -> dict | None:
+    if features is None or fid not in features.index:
+        return None
+    x = features.loc[fid]
+    nm = (names or {}).get(fid, {})
+    out = {"applied": model is not None,
+           "home": {"absent": nm.get("home", []), "absent_imp": float(x.h_abs), "rest_days": float(x.get("h_rest", 99)),
+                    "short_rest": bool(x.h_short), "load": float(x.h_load)},
+           "away": {"absent": nm.get("away", []), "absent_imp": float(x.a_abs), "rest_days": float(x.get("a_rest", 99)),
+                    "short_rest": bool(x.a_short), "load": float(x.a_load)}}
+    if model is not None:
+        out["effects"] = dict(zip(EFFECTS, map(float, model.beta)))
+    return out
 
 
 def load_versions(fixture_id: str, out_dir: Path = DEFAULT_DIR) -> list[dict]:
@@ -55,23 +71,32 @@ def closing_prediction(fixture_id: str, kickoff_utc, out_dir: Path = DEFAULT_DIR
 
 
 def generate(matches: pd.DataFrame, now: pd.Timestamp, horizon_days: int = 7,
-             out_dir: Path = DEFAULT_DIR, half_life_days: float = 365, xg_weight: float = 0.0) -> list[Path]:
+             out_dir: Path = DEFAULT_DIR, half_life_days: float = 365, xg_weight: float = 0.0,
+             features: pd.DataFrame | None = None, use_context: bool = False,
+             absent_names: dict | None = None) -> list[Path]:
     out_dir = Path(out_dir)
     ko = pd.to_datetime(matches.kickoff_utc, utc=True)
     up = matches[(matches.status == "scheduled") & (ko > now) & (ko <= now + pd.Timedelta(days=horizon_days))]
     if not len(up):
         return []
-    model = DixonColesModel(half_life_days=half_life_days, xg_weight=xg_weight)
+    if use_context and features is not None:
+        model = AdjustedDCModel(features=features, half_life_days=half_life_days, xg_weight=xg_weight)
+    else:
+        model = DixonColesModel(half_life_days=half_life_days, xg_weight=xg_weight)
     model.fit(matches, now)
-    version = f"{MODEL_VERSION}-hl{int(half_life_days)}-xg{xg_weight:g}"
+    version = f"{MODEL_VERSION}-hl{int(half_life_days)}-xg{xg_weight:g}" + ("-ctx" if use_context else "")
     dv = data_version(matches, now)
+    if features is not None and len(features):
+        ctx_rows = features.reindex(up.fixture_id)
+        dv = hashlib.sha256((dv + ctx_rows.round(3).to_csv()).encode()).hexdigest()[:16]
     written = []
     for r in up.assign(kickoff_utc=ko[up.index]).itertuples(index=False):
         kickoff = r.kickoff_utc.isoformat()
         prev = load_versions(r.fixture_id, out_dir)
         if prev and (prev[-1]["data_version"], prev[-1]["model_version"], prev[-1]["kickoff_utc"]) == (dv, version, kickoff):
             continue
-        f = model.predict(r.home, r.away)
+        f = (model.predict(r.home, r.away, fixture_id=r.fixture_id) if use_context and features is not None
+             else model.predict(r.home, r.away))
         (ah, dh), (aa, da) = model.team_params(r.home), model.team_params(r.away)
         doc = {
             "fixture_id": r.fixture_id, "season": r.season, "home": r.home, "away": r.away,
@@ -87,6 +112,7 @@ def generate(matches: pd.DataFrame, now: pd.Timestamp, horizon_days: int = 7,
                         "attack_away": aa, "defense_away": da,
                         "n_home": model.n_matches.get(r.home, 0), "n_away": model.n_matches.get(r.away, 0)},
             "quality": quality(model.n_matches.get(r.home, 0), model.n_matches.get(r.away, 0), r.home, r.away),
+            "context": _context(r.fixture_id, features, absent_names, model if use_context else None),
         }
         path = out_dir / r.fixture_id / f"{now.strftime('%Y%m%dT%H%M%SZ')}.json"
         if path.exists():  # mai sobreescriure

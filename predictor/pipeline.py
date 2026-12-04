@@ -13,7 +13,10 @@ from typing import Callable
 import pandas as pd
 
 from .backtest import run_backtest
+from .availability import espn_absences
 from .crests import http_json, update_crests
+from .features import build_features
+from .ingest import espn
 from .ingest import download
 from .ingest.football_data import FIXTURES_URL, RESULTS_URL, parse_fixtures_csv, parse_football_data, season_code
 from .ingest.merge import merge_sources
@@ -103,7 +106,7 @@ def _needs_backtest(report: Path, now: pd.Timestamp) -> bool:
 def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = FIRST_SEASON,
         offline: bool = False, backtest: bool | None = None,
         downloader: Callable[[str, Path], bool] = download,
-        crest_fetch: Callable[[str], dict] = http_json) -> dict:
+        crest_fetch: Callable[[str], dict] = http_json, espn_fetch: Callable[[str], dict] = espn.http_get) -> dict:
     data_dir, site_dir = Path(data_dir), Path(site_dir)
     processed = data_dir / "processed"
     processed.mkdir(parents=True, exist_ok=True)
@@ -120,19 +123,40 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
         found = update_crests(team_list, processed / "crests.json", crest_fetch)
         crests_missing = [t for t in team_list if t not in found]
 
+    # context: altres competicions (calendari) i convocatòries de la temporada actual (baixes)
+    ext = data_dir / "external"
+    other_path, lineups_path = ext / "other_competitions.csv", processed / "espn_lineups.csv"
+    if not offline:
+        espn.update_other_competitions(other_path, now, espn_fetch)
+        espn.update_laliga_lineups(lineups_path, season_of(now), now, espn_fetch)
+    other = espn.other_matches(pd.read_csv(other_path, dtype=str).fillna("")) if other_path.exists() else None
+    lineups = (pd.read_csv(lineups_path, dtype={"event_id": str, "player": str}) if lineups_path.exists()
+               else pd.DataFrame())
+    hist_abs = pd.read_csv(ext / "absences_history.csv") if (ext / "absences_history.csv").exists() else pd.DataFrame()
+    cur_abs = espn_absences(lineups, matches, season_of(now)) if len(lineups) else pd.DataFrame()
+    absences = pd.concat([hist_abs, cur_abs.drop(columns=["absent_names"], errors="ignore")], ignore_index=True)
+    features = build_features(matches, absences, other)
+    features.to_csv(processed / "context.csv", index_label="fixture_id")
+    absent_names = {}
+    for r in (cur_abs.itertuples() if len(cur_abs) else []):
+        absent_names.setdefault(r.fixture_id, {})[r.side] = list(r.absent_names)
+    (processed / "absent_names.json").write_text(json.dumps(absent_names, ensure_ascii=False))
+
     report_path = data_dir / "reports" / "backtest.json"
     if backtest is True or (backtest is None and _needs_backtest(report_path, now)):
         log.info("Executant backtest…")
-        run_backtest(matches, report_path)
-    half_life, xg_weight = 365, 0.0
+        run_backtest(matches, report_path, features=features)
+    half_life, xg_weight, use_context = 365, 0.0, False
     if report_path.exists():
         rep = json.loads(report_path.read_text())
         half_life, xg_weight = rep.get("best_half_life_days", 365), rep.get("best_xg_weight", 0.0)
+        use_context = rep.get("use_context", False)
 
     written = generate(matches, now, out_dir=data_dir / "predictions", half_life_days=half_life,
-                       xg_weight=xg_weight)
+                       xg_weight=xg_weight, features=features, use_context=use_context,
+                       absent_names=absent_names)
     status = {"last_success_utc": now.isoformat(), "sources": sources, "n_matches": int(len(matches)),
-              "n_errors": len(errors), "new_predictions": len(written), "half_life_days": half_life, "xg_weight": xg_weight,
+              "n_errors": len(errors), "new_predictions": len(written), "half_life_days": half_life, "xg_weight": xg_weight, "use_context": use_context,
               "crests_missing": crests_missing}
     (processed / "status.json").write_text(json.dumps(status, indent=1))
     build_site(data_dir, site_dir, now)

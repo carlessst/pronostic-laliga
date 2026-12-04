@@ -12,6 +12,7 @@ from .evaluate import all_metrics, calibration, market_probs
 from .models.base import Model, outcome
 from .predict import MODEL_VERSION
 from .models.baselines import FrequencyModel
+from .models.adjusted import AdjustedDCModel
 from .models.dixon_coles import DixonColesModel
 from .models.elo import EloModel
 from .models.poisson import PoissonModel
@@ -36,7 +37,8 @@ def walk_forward(matches: pd.DataFrame, model_factory: Callable[[], Model], star
             model = model_factory()
             model.fit(matches, t)
             for r in block.itertuples(index=False):
-                f = model.predict(r.home, r.away)
+                f = (model.predict(r.home, r.away, fixture_id=r.fixture_id) if getattr(model, "uses_fixture", False)
+                     else model.predict(r.home, r.away))
                 rows.append({"fixture_id": r.fixture_id, "kickoff_utc": r.kickoff_utc, "as_of": t,
                              "model": model.name, "p_home": f.p_home, "p_draw": f.p_draw, "p_away": f.p_away,
                              "outcome": int(outcome(r.home_goals, r.away_goals))})
@@ -72,7 +74,8 @@ def summarize(preds: pd.DataFrame) -> dict:
 
 
 def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01",
-                 half_lives: tuple[int, ...] = (365, 730), xg_weights: tuple[float, ...] = (0.0, 0.5, 0.7, 0.85)) -> dict:
+                 half_lives: tuple[int, ...] = (365, 730), xg_weights: tuple[float, ...] = (0.0, 0.5, 0.7, 0.85),
+                 features: pd.DataFrame | None = None) -> dict:
     """Ajusta la semivida i el pes de l'xG de Dixon–Coles a validació i avalua tots els models."""
     end = "2100-01-01"
     preds = [walk_forward(matches, f, start, end) for f in (FrequencyModel, EloModel, PoissonModel)]
@@ -83,6 +86,13 @@ def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01
               for k, df in dc_runs.items()}
     best = min(val_ll, key=val_ll.get)
     preds.append(dc_runs[best])
+    use_context, plus_val = False, None
+    if features is not None and len(features):
+        plus = walk_forward(matches, lambda: AdjustedDCModel(features=features, half_life_days=best[0],
+                                                             xg_weight=best[1]), start, end)
+        plus_val = summarize(plus)["dixon-coles-plus"].get("validation", {}).get("log_loss", np.inf)
+        use_context = plus_val < val_ll[best]
+        preds.append(plus)
     no_xg = min((k for k in dc_runs if k[1] == 0.0), key=val_ll.get, default=None)
     if no_xg is not None and no_xg != best:
         preds.append(dc_runs[no_xg].assign(model="dixon-coles-goals"))
@@ -96,6 +106,8 @@ def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01
         "start": start,
         "best_half_life_days": int(best[0]),
         "best_xg_weight": float(best[1]),
+        "use_context": bool(use_context),
+        "context_validation_log_loss": None if plus_val is None else float(plus_val),
         "validation_log_loss_by_half_life": {f"{k[0]} dies, xG {k[1]:g}": float(v) for k, v in val_ll.items()},
         "summary": summarize(allp),
         "calibration_dixon_coles_test": calibration(dct[["p_home", "p_draw", "p_away"]].to_numpy(),

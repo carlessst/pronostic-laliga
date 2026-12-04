@@ -18,6 +18,7 @@
     <li><a href="#poisson">De gols esperats a probabilitats: Poisson</a></li>
     <li><a href="#taula">La taula de marcadors</a></li>
     <li><a href="#ajustos">Dos ajustos finals</a></li>
+    <li><a href="#context">Baixes i calendari</a></li>
     <li><a href="#limits">Què no sap el model</a></li>
     <li><a href="#glossari">Glossari</a></li>
   </ol>
@@ -191,12 +192,27 @@
 <p>D'un equip que acaba de pujar de Segona hi ha pocs partits a Primera, i amb pocs partits un parell de golejades poden donar valors exagerats. Per evitar-ho, el model parteix d'una suposició prudent: un ascendit comença amb la força mitjana dels <b>tres equips més febles</b> de la lliga. A cada partit que juga, els seus resultats pesen més i aquesta suposició inicial pesa menys, fins que desapareix. A les fitxes dels partits, aquests casos surten marcats amb «fiabilitat mitjana» o «baixa».</p>
 </section>
 
+<section id="context">
+<h2>Baixes i calendari</h2>
+<p>No és el mateix el Barça amb Lamine Yamal que sense. El model ho intenta tenir en compte de manera automàtica, sense que ningú hagi d'apuntar res a mà:</p>
+<ul>
+  <li><b>Qui és important:</b> per a cada jugador es mira en quants dels últims 10 partits de lliga ha sortit de titular. Un jugador que ha estat titular en tots deu val 1; un que ho ha estat en la meitat, 0,5.</li>
+  <li><b>Qui falta:</b> un jugador important (titular en almenys 3 dels últims 10) que no era ni a l'onze ni a la banqueta de l'últim partit (normalment per lesió) o que està <b>sancionat</b> (una vermella o la 5a, 10a o 15a groga). La suma de la seva importància indica quants «titulars» li falten a l'equip.</li>
+  <li><b>Cansament:</b> els dies de descans des de l'últim partit de qualsevol competició (Lliga, Champions, Europa League, Conference, Copa i Supercopa) i quants partits s'han jugat en les dues últimes setmanes.</li>
+</ul>
+<p>Després, amb deu temporades d'històric, el model mesura quant afecten de veritat aquests factors als gols. {% if effects %}Ara mateix, cada titular habitual que falta canvia els gols esperats del seu equip un {{ (effects.own_abs * 100) | num(1) }}&nbsp;%, i jugar amb només 4 dies de descans o menys, un {{ (effects.own_short * 100) | num(1) }}&nbsp;%.{% endif %}</p>
+<div class="callout">
+  <p><b>S'aplica a les prediccions?</b> {% if use_context %}Sí: a les proves sobre temporades passades, afegir les baixes i el calendari ha millorat les prediccions.{% else %}De moment <b>no</b>. A les proves sobre temporades passades, afegir-los no ha millorat les prediccions: els efectes són petits (un o dos gols de cada cent per baixa) i la manera automàtica de detectar baixes té soroll (un jugador que descansa per rotació sembla una baixa). Les baixes i el descans es mostren igualment a cada fitxa de partit, i cada setmana es torna a comprovar: si algun dia milloren les prediccions, el model els començarà a fer servir sol.{% endif %}</p>
+</div>
+<p class="hint">Fonts: convocatòries de cada jornada 2015/16–2025/26 del conjunt de dades obert <a href="https://github.com/withqwerty/availability-data">availability-data</a> (Transfermarkt) i, per a la temporada actual, convocatòries, targetes i calendari de l'API pública d'ESPN.</p>
+</section>
+
 <section id="limits">
 <h2>Què no sap el model</h2>
 <p>El model només veu resultats. Per tant, <b>no té en compte</b>:</p>
 <ul class="cols">
-  <li>Alineacions, lesions i sancions</li>
-  <li>Rotacions per partits de Champions o de Copa</li>
+  <li>Lesions noves que encara no s'han vist en una convocatòria</li>
+  <li>Qui substitueix el jugador que falta</li>
   <li>Canvis d'entrenador recents</li>
   <li>Fitxatges fins que no juguen</li>
   <li>Tirs, possessió o pressió (més enllà de l'xG)</li>
@@ -204,7 +220,7 @@
   <li>Clima, horari o estat del camp</li>
   <li>Quotes de les cases d'apostes</li>
 </ul>
-<p>Si el millor jugador d'un equip es lesiona el dia abans, la predicció no ho sabrà. Les cases d'apostes sí que tenen aquesta informació, i per això, com es veu a <a href="rendiment.html">Rendiment</a>, encara prediuen una mica millor. Afegir-hi les baixes i el calendari és el pas següent previst.</p>
+<p>Si el millor jugador d'un equip es lesiona el dia abans, la predicció no ho sabrà. Les cases d'apostes sí que tenen aquesta informació, i per això, com es veu a <a href="rendiment.html">Rendiment</a>, encara prediuen una mica millor. Les baixes que el model detecta arriben amb un partit de retard, i les rotacions es poden confondre amb baixes.</p>
 </section>
 
 <section id="glossari">
