@@ -53,7 +53,8 @@ def _events(data: dict) -> list[dict]:
         out.append({"event_id": str(e["id"]), "date": e["date"],
                     "completed": bool(comp.get("status", {}).get("type", {}).get("completed")),
                     "home": teams["home"]["team"]["displayName"], "away": teams["away"]["team"]["displayName"],
-                    "home_id": teams["home"]["team"]["id"], "away_id": teams["away"]["team"]["id"]})
+                    "home_id": teams["home"]["team"]["id"], "away_id": teams["away"]["team"]["id"],
+                    "home_score": teams["home"].get("score"), "away_score": teams["away"].get("score")})
     return out
 
 
@@ -89,6 +90,28 @@ def update_other_competitions(cache: Path, now: pd.Timestamp, fetch: Fetch = htt
 
 def other_matches(df: pd.DataFrame) -> pd.DataFrame:
     return df[df.date.astype(str).str.len() > 0]
+
+
+def laliga_matches(season: str, now: pd.Timestamp, fetch: Fetch = http_get) -> pd.DataFrame:
+    """Resultats i calendari de LaLiga de la temporada (ESPN publica el resultat en acabar el partit)."""
+    from ._common import make_row, to_frame
+    y = int(season[:4])
+    rows = []
+    for month in [m for m in _months(f"{y}-08", now + pd.Timedelta(days=40)) if m <= f"{y + 1}06"]:
+        try:
+            evs = _events(fetch(f"esp.1/scoreboard?dates={month}"))
+        except Exception as exc:  # noqa: BLE001
+            log.warning("ESPN resultats %s: %s", month, exc)
+            continue
+        for e in evs:
+            h, a = _canon(e["home"]), _canon(e["away"])
+            if not (h and a):
+                continue
+            done = e["completed"] and e["home_score"] not in (None, "") and e["away_score"] not in (None, "")
+            rows.append(make_row(season, pd.Timestamp(e["date"]), h, a,
+                                 int(e["home_score"]) if done else None, int(e["away_score"]) if done else None,
+                                 source="espn"))
+    return to_frame(rows)
 
 
 def parse_summary(data: dict) -> tuple[list[dict], list[dict]]:

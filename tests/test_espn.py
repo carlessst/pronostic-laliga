@@ -36,3 +36,19 @@ def test_other_competitions_cached_by_month(tmp_path):
     n = len(calls)
     update_other_competitions(cache, pd.Timestamp("2026-11-15", tz="UTC"), fetch, start="2026-09")
     assert len(calls) - n == 2 * 5  # només es tornen a demanar els dos últims mesos
+
+
+def test_laliga_results_from_espn():
+    from predictor.ingest.espn import laliga_matches
+    ev = _ev("1", "2026-12-04T20:00Z", "Alavés", "Espanyol")
+    ev["competitions"][0]["competitors"][0]["score"] = "2"
+    ev["competitions"][0]["competitors"][1]["score"] = "1"
+    fut = _ev("2", "2026-12-12T20:00Z", "Barcelona", "Celta", done=False)
+
+    def fetch(path):
+        return {"events": [ev, fut]} if "202612" in path else {"events": []}
+
+    df = laliga_matches("2026-27", pd.Timestamp("2026-12-05", tz="UTC"), fetch).set_index("fixture_id")
+    r = df.loc["2026-27_alaves_espanyol"]
+    assert (r.home_goals, r.away_goals, r.status, r.source) == (2, 1, "played", "espn")
+    assert df.loc["2026-27_fc-barcelona_celta"].status == "scheduled"

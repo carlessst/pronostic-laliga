@@ -47,7 +47,7 @@ def _fetch(url: str, dest: Path, refresh: bool, downloader: Callable[[str, Path]
 
 
 def ingest(data_dir: Path, now: pd.Timestamp, first_season: str, offline: bool,
-           downloader: Callable[[str, Path], bool]) -> tuple[pd.DataFrame, list[str], dict]:
+           downloader: Callable[[str, Path], bool], espn_fetch=None) -> tuple[pd.DataFrame, list[str], dict]:
     raw = data_dir / "raw"
     current = season_of(now)
     seasons = seasons_between(first_season, current)
@@ -89,6 +89,13 @@ def ingest(data_dir: Path, now: pd.Timestamp, first_season: str, offline: bool,
             limit = fixtures_frame.kickoff_utc.max()
             frames = [f[~((f.source == "openfootball") & (f.status == "scheduled") & (f.kickoff_utc <= limit))]
                       if len(f) else f for f in frames]
+    if not offline and espn_fetch is not None:
+        live = espn.laliga_matches(current, now, espn_fetch)
+        if len(live):
+            frames.append(live)
+            # ESPN té les dates bones: els programats d'openfootball de la temporada actual sobren
+            frames = [f[~((f.source == "openfootball") & (f.status == "scheduled") & (f.season == current))]
+                      if len(f) else f for f in frames]
     matches, merge_errors = merge_sources(frames)
     matches = attach_external_xg(matches)
     return matches, errors + merge_errors, ok
@@ -110,7 +117,7 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
     data_dir, site_dir = Path(data_dir), Path(site_dir)
     processed = data_dir / "processed"
     processed.mkdir(parents=True, exist_ok=True)
-    matches, errors, sources = ingest(data_dir, now, first_season, offline, downloader)
+    matches, errors, sources = ingest(data_dir, now, first_season, offline, downloader, espn_fetch)
     if not len(matches):
         raise RuntimeError("No hi ha cap partit disponible: comprova les fonts de dades.")
     matches.to_csv(processed / "matches.csv", index=False)

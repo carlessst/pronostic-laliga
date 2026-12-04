@@ -5,7 +5,7 @@ import pandas as pd
 
 from ..schema import MATCH_COLUMNS
 
-_SOURCE_RANK = {"football-data": 0, "openfootball": 1}
+_SOURCE_RANK = {"football-data": 0, "espn": 1, "openfootball": 2}
 
 
 def merge_sources(frames: list[pd.DataFrame]) -> tuple[pd.DataFrame, list[str]]:
