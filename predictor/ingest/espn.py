@@ -122,9 +122,17 @@ def parse_summary(data: dict) -> tuple[list[dict], list[dict]]:
         for p in r.get("roster", []):
             a = p.get("athlete", {})
             squad.append({"team": team, "player": str(a.get("id")), "name": a.get("displayName"),
-                          "status": "start" if p.get("starter") else "bench"})
+                          "status": "start" if p.get("starter") else "bench",
+                          "pos": (p.get("position") or {}).get("abbreviation", "")})
     for k in data.get("keyEvents", []):
         t = k.get("type", {}).get("type", "")
+        if k.get("scoringPlay") and "own goal" not in (k.get("text") or "").lower():
+            parts = k.get("participants", [])
+            team_g = _canon(k.get("team", {}).get("displayName", ""))
+            if parts:
+                cards.append({"team": team_g, "player": str(parts[0].get("athlete", {}).get("id")), "card": "goal"})
+            if len(parts) > 1:
+                cards.append({"team": team_g, "player": str(parts[1].get("athlete", {}).get("id")), "card": "assist"})
         if t in ("yellow-card", "red-card", "yellow-red-card"):
             for part in k.get("participants", [])[:1]:
                 cards.append({"team": _canon(k.get("team", {}).get("displayName", "")),
@@ -132,10 +140,22 @@ def parse_summary(data: dict) -> tuple[list[dict], list[dict]]:
     return squad, cards
 
 
+def lineup_rows(e: dict, season: str, h: str, a: str, squad: list[dict], cards: list[dict]) -> list[dict]:
+    yel = {c["player"] for c in cards if c["card"] == "yellow-card"}
+    red = {c["player"] for c in cards if c["card"] in ("red-card", "yellow-red-card")}
+    goals = pd.Series([c["player"] for c in cards if c["card"] == "goal"]).value_counts().to_dict()
+    assists = pd.Series([c["player"] for c in cards if c["card"] == "assist"]).value_counts().to_dict()
+    return [{"event_id": e["event_id"], "fixture_id": make_fixture_id(season, h, a), "date": e["date"],
+             "team": s["team"], "player": s["player"], "name": s["name"], "status": s["status"], "pos": s.get("pos", ""),
+             "goals": int(goals.get(s["player"], 0)), "assists": int(assists.get(s["player"], 0)),
+             "yellow": int(s["player"] in yel), "red": int(s["player"] in red)} for s in squad if s["team"]]
+
+
 def update_laliga_lineups(cache: Path, season: str, now: pd.Timestamp, fetch: Fetch = http_get) -> pd.DataFrame:
     """Convocatòries i targetes dels partits de LaLiga jugats aquesta temporada (només els que falten)."""
     cache = Path(cache)
-    cols = ["event_id", "fixture_id", "date", "team", "player", "name", "status", "yellow", "red"]
+    cols = ["event_id", "fixture_id", "date", "team", "player", "name", "status", "pos", "goals", "assists",
+            "yellow", "red"]
     df = pd.read_csv(cache, dtype={"event_id": str, "player": str}) if cache.exists() else pd.DataFrame(columns=cols)
     have = set(df.event_id.astype(str))
     y = int(season[:4])
@@ -158,13 +178,7 @@ def update_laliga_lineups(cache: Path, season: str, now: pd.Timestamp, fetch: Fe
             except Exception as exc:  # noqa: BLE001
                 log.warning("ESPN partit %s: %s", e["event_id"], exc)
                 continue
-            yel = {c["player"] for c in cards if c["card"] == "yellow-card"}
-            red = {c["player"] for c in cards if c["card"] in ("red-card", "yellow-red-card")}
-            for s in squad:
-                if s["team"]:
-                    rows.append({"event_id": e["event_id"], "fixture_id": make_fixture_id(season, h, a), "date": e["date"],
-                                 "team": s["team"], "player": s["player"], "name": s["name"], "status": s["status"],
-                                 "yellow": int(s["player"] in yel), "red": int(s["player"] in red)})
+            rows += lineup_rows(e, season, h, a, squad, cards)
     if rows:
         df = pd.concat([df, pd.DataFrame(rows)], ignore_index=True)
         cache.parent.mkdir(parents=True, exist_ok=True)
