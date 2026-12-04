@@ -24,7 +24,8 @@ def fake_download(url: str, dest: Path) -> bool:
 def test_pipeline_survives_football_data_outage(tmp_path):
     now = pd.Timestamp("2026-10-07T06:00Z")
     status = pipeline.run(tmp_path / "data", tmp_path / "_site", now, first_season="2022-23",
-                          downloader=fake_download, backtest=False)
+                          downloader=fake_download, backtest=False,
+                          crest_fetch=lambda q: {"teams": None})
     assert status["sources"] == {"football-data": False, "openfootball": True}
     saved = json.loads((tmp_path / "data" / "processed" / "status.json").read_text())
     assert saved["sources"]["football-data"] is False
@@ -34,7 +35,7 @@ def test_pipeline_survives_football_data_outage(tmp_path):
     assert len(preds) == 10
     # segona execució sense dades noves: cap fitxer nou
     pipeline.run(tmp_path / "data", tmp_path / "_site", now + pd.Timedelta(hours=6), first_season="2022-23",
-                 downloader=fake_download, backtest=False)
+                 downloader=fake_download, backtest=False, crest_fetch=lambda q: {"teams": None})
     assert len(list((tmp_path / "data" / "predictions").rglob("*.json"))) == 10
 
 

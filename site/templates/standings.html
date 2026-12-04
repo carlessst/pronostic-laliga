@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Classificació · Pronòstic LaLiga{% endblock %}
+{% from "_macros.html" import crest %}
 {% block content %}
 <section class="intro">
   <h1>Classificació {{ season | replace('-', '/') }}</h1>
@@ -12,7 +13,7 @@
   {% for t in table %}
     <tr>
       <td>{{ loop.index }}</td>
-      <th scope="row"><a href="equip/{{ t.team | slug }}.html">{{ t.team }}</a></th>
+      <th scope="row"><a class="tn" href="equip/{{ t.team | slug }}.html">{{ crest(t.team) }}{{ t.team }}</a></th>
       <td>{{ t.pj }}</td><td>{{ t.g }}</td><td>{{ t.e }}</td><td>{{ t.p }}</td><td>{{ t.gf }}</td><td>{{ t.gc }}</td>
       <td>{{ '%+d' % t.dg }}</td><td class="pts">{{ t.pts }}</td><td>{{ t.elo | num(0) }}</td>
     </tr>

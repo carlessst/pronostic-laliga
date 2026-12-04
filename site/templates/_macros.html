@@ -15,3 +15,5 @@
 {% if not items %}<li class="f-none">Sense partits recents</li>{% endif %}
 </ol>
 {% endmacro %}
+
+{% macro crest(team, size=22) %}{% if crests.get(team) %}<img class="crest" src="{{ crests[team] }}" style="--s: {{ size }}px" alt="" width="{{ size }}" height="{{ size }}" loading="lazy" decoding="async">{% else %}<span class="crest crest-none" style="--s: {{ size }}px" aria-hidden="true">{{ team[:1] }}</span>{% endif %}{% endmacro %}

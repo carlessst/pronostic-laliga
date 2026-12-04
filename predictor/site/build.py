@@ -16,6 +16,7 @@ from ..models.dixon_coles import DixonColesModel
 from ..models.elo import EloModel
 from ..predict import closing_prediction, load_versions, official_prediction
 from ..teams import slugify
+from ..crests import load_crests
 from ..track import track_record
 from . import charts, fmt
 
@@ -89,6 +90,7 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     backtest = _json(data_dir / "reports" / "backtest.json")
     season = current_season(m, now)
     env = _env()
+    env.globals["crests"] = load_crests(data_dir / "processed" / "crests.json")
 
     if out_dir.exists():
         shutil.rmtree(out_dir)

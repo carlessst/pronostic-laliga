@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import probs %}
+{% from "_macros.html" import probs, crest %}
 {% block content %}
 <section class="intro">
   <h1>Pròxims partits de LaLiga</h1>
@@ -15,7 +15,7 @@
     <li class="match">
       <a class="mlink" {% if c.link %}href="partit/{{ c.fid }}.html"{% endif %}>
         <span class="time">{{ c.kickoff | hour }}</span>
-        <span class="teams"><span>{{ c.home }}</span><span>{{ c.away }}</span></span>
+        <span class="teams"><span>{{ crest(c.home) }}{{ c.home }}</span><span>{{ crest(c.away) }}{{ c.away }}</span></span>
         {% if c.pred %}
           {{ probs(c.pred.markets, c.home, c.away) }}
           <span class="xg">Gols esperats {{ c.pred.markets.exp_home | num(1) }}–{{ c.pred.markets.exp_away | num(1) }}</span>

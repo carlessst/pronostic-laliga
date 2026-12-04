@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% from "_macros.html" import formrow %}
+{% from "_macros.html" import formrow, crest %}
 {% block title %}{{ team }} · Pronòstic LaLiga{% endblock %}
 {% block content %}
 <section class="intro">
-  <h1>{{ team }}</h1>
+  <h1 class="tn">{{ crest(team, 56) }}{{ team }}</h1>
   <p class="lede">{{ row.pts }} punts en {{ row.pj }} partits ({{ row.g }} victòries, {{ row.e }} empats, {{ row.p }} derrotes). Gols {{ row.gf }} a favor i {{ row.gc }} en contra. Rating Elo {{ elo | num(0) }}.</p>
 </section>
 <section>

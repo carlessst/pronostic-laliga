@@ -83,7 +83,7 @@ a.mlink[href]:hover { background: var(--panel); }
 .pn.away b { color: var(--away); }
 .bar1x2 { display: block; width: 100%; height: 10px; border-radius: 5px; overflow: hidden; }
 .probs.big { background: var(--ink); color: #fff; padding: 1.5rem 1.5rem 1.25rem; border-radius: 10px; margin: 1.5rem 0 1rem; }
-.probs.big .pn b { font-size: clamp(2.6rem, 9vw, 4.5rem); }
+.probs.big .pn b { font-size: clamp(1.5rem, 7vw, 4.5rem); }
 .probs.big .pn small { color: #c9d3de; font-size: 1rem; }
 .probs.big .pn.home b { color: #3fd0ab; }
 .probs.big .pn.draw b { color: #dbe1e7; }
@@ -149,6 +149,10 @@ tr.official td, tr.main th, tr.main td { background: #fdf6dc; }
 .foot { border-top: 2px solid var(--ink); max-width: 980px; margin: 0 auto; padding: 1rem 1rem 3rem; color: var(--ink-soft); font-size: .92rem; }
 
 @media (max-width: 720px) {
+  .top nav { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .top nav a { white-space: nowrap; }
+  .mhead h1 { flex-direction: column; align-items: flex-start; }
+  .mhead .vs { font-size: .45em; margin: .1rem 0; }
   .mlink { grid-template-columns: 3rem 1fr; grid-template-areas: "time teams" "probs probs" "xg xg" "q q"; }
   .grid2 { grid-template-columns: 1fr; }
   .probs.big { padding: 1rem; }
@@ -180,3 +184,10 @@ tr.miss .verdict-tag { background: #c2453a; }
 @media (max-width: 720px) {
   .scoreboard { grid-template-columns: 1fr 1fr; }
 }
+
+/* escuts */
+.crest { width: var(--s, 22px); height: var(--s, 22px); object-fit: contain; vertical-align: middle; margin-right: .45em; flex: none; }
+img.crest { width: auto; max-width: calc(var(--s, 22px) * 1.2); }
+.crest-none { display: inline-grid; place-items: center; width: var(--s, 22px); border-radius: 50%; background: var(--line); color: var(--ink-soft); font: 700 calc(var(--s, 22px) * .5) / 1 var(--display); }
+.teams > span, .tn { display: inline-flex; align-items: center; }
+.mhead h1 .tn { gap: .1em; }

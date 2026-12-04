@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Com funciona · Pronòstic LaLiga{% endblock %}
+{% from "_macros.html" import crest %}
 {% block content %}
 <article class="prose how">
 <h1>Com es calculen les prediccions</h1>
@@ -68,7 +69,7 @@
   <thead><tr><th scope="col">Equip</th><th scope="col">Atac</th><th scope="col">Defensa</th><th scope="col">Partits recents</th></tr></thead>
   <tbody>
   {% for t in strengths %}
-    <tr><th scope="row"><a href="equip/{{ t.team | slug }}.html">{{ t.team }}</a></th><td>{{ t.attack | num(2) }}</td><td>{{ t.defense | num(2) }}</td><td>{{ t.n }}</td></tr>
+    <tr><th scope="row"><a class="tn" href="equip/{{ t.team | slug }}.html">{{ crest(t.team) }}{{ t.team }}</a></th><td>{{ t.attack | num(2) }}</td><td>{{ t.defense | num(2) }}</td><td>{{ t.n }}</td></tr>
   {% endfor %}
   </tbody>
 </table>

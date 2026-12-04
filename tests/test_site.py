@@ -21,6 +21,7 @@ def site(league, tmp_path):
     (data / "processed").mkdir(parents=True)
     df.to_csv(data / "processed" / "matches.csv", index=False)
     generate(df, now, out_dir=data / "predictions")
+    (data / "processed" / "crests.json").write_text(json.dumps({"T0": {"url": "https://img/t0.png", "checked": "2026-01-01T00:00:00+00:00"}}))
     out = tmp_path / "_site"
     build_site(data, out, now)
     return out
@@ -54,3 +55,10 @@ def test_new_pages_exist_and_explain(site):
     assert "Encara no hi ha" in track  # cap partit jugat amb predicció al fixture
     index = (site / "index.html").read_text()
     assert 'href="encerts.html"' in index and 'href="com-funciona.html"' in index
+
+
+def test_crests_shown_next_to_team_names(site):
+    index = (site / "index.html").read_text()
+    assert '<img class="crest" src="https://img/t0.png"' in index
+    assert 'class="crest crest-none"' in index  # equip sense escut: inicials
+    assert 'src="https://img/t0.png"' in (site / "classificacio.html").read_text()

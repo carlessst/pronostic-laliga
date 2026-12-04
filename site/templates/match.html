@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% from "_macros.html" import probs, formrow %}
+{% from "_macros.html" import probs, formrow, crest %}
 {% block title %}{{ r.home }} – {{ r.away }} · Pronòstic LaLiga{% endblock %}
 {% block content %}
 {% set mk = pred.markets %}
 <article class="matchpage">
   <header class="mhead">
     <p class="when">{{ r.kickoff_utc | dt }}</p>
-    <h1><span>{{ r.home }}</span> <span class="vs">contra</span> <span>{{ r.away }}</span></h1>
+    <h1><span class="tn">{{ crest(r.home, 48) }}{{ r.home }}</span> <span class="vs">contra</span> <span class="tn">{{ crest(r.away, 48) }}{{ r.away }}</span></h1>
     {% if played %}<p class="final">Resultat final <b>{{ score }}</b></p>{% endif %}
   </header>
 

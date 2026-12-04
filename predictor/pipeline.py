@@ -13,6 +13,7 @@ from typing import Callable
 import pandas as pd
 
 from .backtest import run_backtest
+from .crests import http_json, update_crests
 from .ingest import download
 from .ingest.football_data import FIXTURES_URL, RESULTS_URL, parse_fixtures_csv, parse_football_data, season_code
 from .ingest.merge import merge_sources
@@ -97,7 +98,8 @@ def _needs_backtest(report: Path, now: pd.Timestamp) -> bool:
 
 def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = FIRST_SEASON,
         offline: bool = False, backtest: bool | None = None,
-        downloader: Callable[[str, Path], bool] = download) -> dict:
+        downloader: Callable[[str, Path], bool] = download,
+        crest_fetch: Callable[[str], dict] = http_json) -> dict:
     data_dir, site_dir = Path(data_dir), Path(site_dir)
     processed = data_dir / "processed"
     processed.mkdir(parents=True, exist_ok=True)
@@ -106,6 +108,10 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
         raise RuntimeError("No hi ha cap partit disponible: comprova les fonts de dades.")
     matches.to_csv(processed / "matches.csv", index=False)
     (processed / "errors.json").write_text(json.dumps(errors, ensure_ascii=False, indent=1))
+
+    if not offline:
+        season_teams = matches[matches.season == season_of(now)]
+        update_crests(sorted(set(season_teams.home) | set(season_teams.away)), processed / "crests.json", crest_fetch)
 
     report_path = data_dir / "reports" / "backtest.json"
     if backtest is True or (backtest is None and _needs_backtest(report_path, now)):

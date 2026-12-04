@@ -61,5 +61,6 @@ Si un nom d'equip no és a `predictor/teams.py`, el partit no es publica i l'av�
 
 - [Football-Data.co.uk](https://www.football-data.co.uk/) — resultats, tirs i quotes.
 - [openfootball/football.json](https://github.com/openfootball/football.json) — calendari i resultats (domini públic).
+- [TheSportsDB](https://www.thesportsdb.com/) — URL dels escuts (s'enllacen, no es copien; cau a `data/processed/crests.json`).
 
 Ús exclusivament personal; sense relació amb LaLiga ni amb cap club.
