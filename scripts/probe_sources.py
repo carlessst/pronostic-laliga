@@ -1,28 +1,27 @@
-"""Sonda temporal: comprova si les fonts externes responen des de GitHub Actions i com és el format.
-S'identifica honestament (User-Agent del projecte) i fa una sola petició per adreça."""
+"""Sonda temporal (Understat): mira el format de la pàgina i de l'endpoint AJAX.
+S'identifica honestament (User-Agent del projecte)."""
+import re
 import urllib.request
 
 UA = "pronostic-laliga/0.1 (https://github.com/carlessst/pronostic-laliga; ús personal)"
-URLS = [
-    "https://understat.com/league/La_liga/2026",
-    "https://understat.com/getLeagueData/La_liga/2026",
-    "https://www.transfermarkt.com/laliga/verletztespieler/wettbewerb/ES1",
-    "https://www.transfermarkt.com/laliga/sperrenundausfaelle/wettbewerb/ES1",
-    "https://www.transfermarkt.com/fc-barcelona/ausfallzeiten/verein/131/saison_id/2026",
+TESTS = [
+    ("https://understat.com/league/La_liga/2025", {}),
+    ("https://understat.com/getLeagueData/La_liga/2025", {"X-Requested-With": "XMLHttpRequest",
+                                                        "Referer": "https://understat.com/league/La_liga/2025"}),
+    ("https://understat.com/getLeagueData/La_liga/2026", {"X-Requested-With": "XMLHttpRequest",
+                                                        "Referer": "https://understat.com/league/La_liga/2026"}),
 ]
-PATTERNS = ("JSON.parse", "datesData", "teamsData", "playersData", "verletzt", "Return expected",
-            "ausfallzeiten_", "Suspended")
-for url in URLS:
+for url, extra in TESTS:
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        req = urllib.request.Request(url, headers={"User-Agent": UA, **extra})
         with urllib.request.urlopen(req, timeout=30) as r:
             body = r.read().decode("utf-8", "replace")
-            print(f"=== {url} {r.status} len={len(body)}")
-            for pat in PATTERNS:
-                i = body.find(pat)
-                if i >= 0:
-                    print(f"  [{pat}] ...{body[max(0, i - 80):i + 220]!r}")
-            if body.lstrip().startswith("{"):
-                print("  JSON head:", body[:600])
+            print(f"=== {url} {r.status} final={r.geturl()} len={len(body)} type={r.headers.get('Content-Type')}")
+            m = re.search(r"<title>(.*?)</title>", body, re.S)
+            print("  title:", m.group(1).strip() if m else None)
+            print("  scripts:", re.findall(r'<script[^>]*src="([^"]+)"', body)[:12])
+            for v in re.findall(r"var\s+(\w+)\s*=", body)[:20]:
+                print("  var:", v)
+            print("  head:", body[:700].replace("\n", " "))
     except Exception as exc:
         print(f"=== {url} ERROR {exc}")
