@@ -13,14 +13,19 @@ class PoissonModel:
 
     log λ_local = μ + localia + atac_local + defensa_visitant
     log λ_visit = μ + atac_visitant + defensa_local
-    Regularització L2 suau (equival a un prior centrat en l'equip mitjà).
+    Regularització L2 cap a un valor previ: l'equip mitjà (0) per als equips establerts i
+    la força típica d'un ascendit per als que tenen menys de `new_team_matches` partits a la
+    finestra. `ridge` equival aproximadament al nombre de partits que «val» el prior.
     """
 
     name = "poisson"
     use_rho = False
 
-    def __init__(self, half_life_days: float = 365, window_days: int = 4 * 365, ridge: float = 2.0):
+    def __init__(self, half_life_days: float = 365, window_days: int = 4 * 365, ridge: float = 2.0,
+                 newcomer_ridge: float = 40.0, new_team_matches: int = 60):
         self.half_life_days, self.window_days, self.ridge = half_life_days, window_days, ridge
+        self.newcomer_ridge, self.new_team_matches = newcomer_ridge, new_team_matches
+        self.promoted_prior = (-0.2, 0.2)
         self.mu, self.home_adv, self.rho = 0.1, 0.25, 0.0
         self.attack: dict[str, float] = {}
         self.defense: dict[str, float] = {}
@@ -42,29 +47,45 @@ class PoissonModel:
         def unpack(x):
             return x[0], x[1], x[2:2 + n], x[2 + n:]
 
+        counts = pd.concat([h.home, h.away]).value_counts()
+        n_team = np.array([int(counts.get(t, 0)) for t in teams])
+        threshold = min(self.new_team_matches, 0.5 * n_team.max())
+        new = n_team < threshold
+        pa, pdf = np.zeros(n), np.zeros(n)
+        k = np.full(n, float(self.ridge))
+
         def f(x):
             mu, ha, att, de = unpack(x)
             lh = mu + ha + att[hi] + de[ai]
             la = mu + att[ai] + de[hi]
             eh, ea = np.exp(lh), np.exp(la)
             ll = (w * (hg * lh - eh + ag * la - ea)).sum()
-            pen = self.ridge * ((att ** 2).sum() + (de ** 2).sum())
+            pen = (k * ((att - pa) ** 2 + (de - pdf) ** 2)).sum()
             rh, ra = w * (hg - eh), w * (ag - ea)
             g = np.zeros_like(x)
             g[0] = rh.sum() + ra.sum()
             g[1] = rh.sum()
-            g[2:2 + n] = np.bincount(hi, rh, n) + np.bincount(ai, ra, n) - 2 * self.ridge * att
-            g[2 + n:] = np.bincount(ai, rh, n) + np.bincount(hi, ra, n) - 2 * self.ridge * de
+            g[2:2 + n] = np.bincount(hi, rh, n) + np.bincount(ai, ra, n) - 2 * k * (att - pa)
+            g[2 + n:] = np.bincount(ai, rh, n) + np.bincount(hi, ra, n) - 2 * k * (de - pdf)
             return -(ll - pen), -g
 
         x0 = np.zeros(2 + 2 * n); x0[0], x0[1] = 0.1, 0.25
         res = minimize(f, x0, jac=True, method="L-BFGS-B")
+        if new.any() and (~new).sum() >= 3:
+            # 2a passada: els equips nous s'acosten a la força d'un equip de la part baixa
+            _, _, att0, de0 = unpack(res.x)
+            est = np.where(~new)[0]
+            weakest = est[np.argsort((att0 - de0)[est])[:3]]
+            self.promoted_prior = (float(att0[weakest].mean()), float(de0[weakest].mean()))
+            pa[new], pdf[new] = self.promoted_prior
+            # la força del prior s'esvaeix a mesura que l'equip juga (sense salts al llindar)
+            k[new] = self.ridge + self.newcomer_ridge * (1 - n_team[new] / threshold)
+            res = minimize(f, res.x, jac=True, method="L-BFGS-B")
         mu, ha, att, de = unpack(res.x)
         self.mu, self.home_adv = float(mu), float(ha)
         self.attack = dict(zip(teams, map(float, att)))
         self.defense = dict(zip(teams, map(float, de)))
-        counts = pd.concat([h.home, h.away]).value_counts()
-        self.n_matches = {t: int(counts.get(t, 0)) for t in teams}
+        self.n_matches = dict(zip(teams, map(int, n_team)))
         if self.use_rho:
             lh = np.exp(mu + ha + att[hi] + de[ai]); la = np.exp(mu + att[ai] + de[hi])
             hgi, agi = hg.astype(int), ag.astype(int)
@@ -84,7 +105,7 @@ class PoissonModel:
         if team in self.attack:
             return self.attack[team], self.defense[team]
         if len(self.attack) < 3:
-            return -0.2, 0.2
+            return self.promoted_prior
         strength = sorted(self.attack, key=lambda t: self.attack[t] - self.defense[t])[:3]
         return (float(np.mean([self.attack[t] for t in strength])),
                 float(np.mean([self.defense[t] for t in strength])))

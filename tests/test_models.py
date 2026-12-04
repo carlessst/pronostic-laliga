@@ -59,3 +59,26 @@ def test_dixon_coles_recovers_parameters(league):
     assert m.attack["T0"] > m.attack["T5"] > m.attack["T9"]
     assert 0.1 < m.home_adv < 0.4
     assert m.predict("T0", "T9").grid.shape == (11, 11)
+
+
+def _with_newcomer(league, results):
+    """Afegeix un equip nou amb pocs partits recents (com un ascendit a principi de temporada)."""
+    rows = []
+    t = league.kickoff_utc.max()
+    for k, (rival, gf, ga) in enumerate(results):
+        r = league.iloc[0].copy()
+        r["fixture_id"], r["home"], r["away"] = f"nou{k}", "Nou", rival
+        r["home_goals"], r["away_goals"], r["kickoff_utc"] = gf, ga, t + pd.Timedelta(days=3 * (k + 1))
+        rows.append(r)
+    return pd.concat([league, pd.DataFrame(rows)], ignore_index=True)
+
+
+@pytest.mark.parametrize("factory", [PoissonModel, DixonColesModel])
+def test_newcomer_with_few_matches_is_shrunk(factory, league):
+    # 5 partits: un ascendit que ha marcat moltíssim contra rivals mitjans
+    df = _with_newcomer(league, [("T5", 5, 0), ("T6", 4, 0), ("T4", 5, 1), ("T7", 4, 0), ("T3", 4, 1)])
+    m = factory()
+    m.fit(df, df.kickoff_utc.max() + pd.Timedelta(days=1))
+    # amb 5 partits encara no pot ser més fort que el millor equip de la lliga
+    assert m.attack["Nou"] < m.attack["T0"]
+    assert m.predict("Nou", "T0").p_home < m.predict("T0", "Nou").p_home
