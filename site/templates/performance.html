@@ -1,24 +1,133 @@
 {% extends "base.html" %}
 {% block title %}Rendiment · Pronòstic LaLiga{% endblock %}
 {% block content %}
-<section class="intro">
-  <h1>Com d'encertat és el model</h1>
-  <p class="lede">Un bon model no és el que encerta més guanyadors, sinó el que dona probabilitats que es compleixen: dels partits on preveu un 60&nbsp;% de victòria local, n'hauria de guanyar el local aproximadament sis de cada deu.</p>
+<article class="prose perfpage">
+<h1>Com sabem si el model és bo</h1>
+<p class="lede">Encertar un partit pot ser sort. Per saber si un model de probabilitats és bo cal mirar-ne molts i fer-se la pregunta correcta: <b>les probabilitats que dona, es compleixen?</b> Aquesta pàgina explica com es mesura i què en surt.</p>
+
+<nav class="toc" aria-label="Continguts d'aquesta pàgina">
+  <ol>
+    <li><a href="#encert">Per què el percentatge d'encert no n'hi ha prou</a></li>
+    <li><a href="#sorpresa">La mesura principal: la sorpresa (log loss)</a></li>
+    <li><a href="#calibratge">Calibratge: es compleixen els percentatges?</a></li>
+    <li><a href="#backtest">La prova: predir el passat sense fer trampes</a></li>
+    <li><a href="#resultats">Resultats</a></li>
+    <li><a href="#detall">Detall per a curiosos</a></li>
+  </ol>
+</nav>
+
+<section id="encert">
+<h2>Per què el percentatge d'encert no n'hi ha prou</h2>
+<p>La manera més intuïtiva de valorar un pronosticador és comptar quantes vegades encerta el guanyador. Però amaga coses importants. Mira aquests dos pronosticadors davant del mateix partit, que acaba amb victòria visitant:</p>
+<div class="duel">
+  <div class="card">
+    <h3>Pronosticador A</h3>
+    <p>Local 90&nbsp;%, empat 5&nbsp;%, visitant 5&nbsp;%</p>
+    <p class="muted">Estava molt convençut i s'ha equivocat de ple.</p>
+  </div>
+  <div class="card">
+    <h3>Pronosticador B</h3>
+    <p>Local 45&nbsp;%, empat 28&nbsp;%, visitant 27&nbsp;%</p>
+    <p class="muted">Tenia el mateix favorit, però deixava molt marge a la sorpresa.</p>
+  </div>
+</div>
+<p>Comptant encerts, tots dos han fallat igual. Però B era molt més honest sobre la incertesa. Si A diu «90&nbsp;%» sovint i el favorit perd una de cada tres vegades, A enganya. Necessitem una mesura que premiï dir la probabilitat correcta, no només encertar el favorit.</p>
 </section>
 
-<section>
-  <h2>Prediccions reals registrades</h2>
-  {% if live %}
-  <p>{{ live.n }} partits avaluats amb la predicció oficial (24 h abans). Log loss {{ live.log_loss | num(4) }}, Brier {{ live.brier | num(4) }}, RPS {{ live.rps | num(4) }}, encert del favorit {{ live.accuracy | pct }}.</p>
-  {% else %}
-  <p>Encara no hi ha cap partit jugat amb una predicció registrada abans del partit. Aquesta secció s'omplirà a mesura que avanci la temporada.</p>
-  {% endif %}
+<section id="sorpresa">
+<h2>La mesura principal: la sorpresa (log loss)</h2>
+<p>La idea és senzilla: després de cada partit mirem <b>quina probabilitat s'havia donat al resultat que realment ha passat</b>. Si era alta, poca sorpresa; si era baixa, molta. La sorpresa es calcula com −ln(p), el logaritme natural canviat de signe, i el <b>log loss</b> és la mitjana de la sorpresa de tots els partits. <b>Com més baix, millor.</b></p>
+{{ explain.surprise_curve() | safe }}
+<div class="tablewrap">
+<table class="perf narrow">
+  <caption>Exemples de sorpresa</caption>
+  <thead><tr><th scope="col">Probabilitat que s'havia donat al resultat final</th><th scope="col">Sorpresa</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">90&nbsp;% (el model ho veia molt clar i ha passat)</th><td>0,11</td></tr>
+    <tr><th scope="row">50&nbsp;%</th><td>0,69</td></tr>
+    <tr><th scope="row">33&nbsp;% (no tenia ni idea)</th><td>1,10</td></tr>
+    <tr><th scope="row">10&nbsp;% (ha passat una cosa poc probable)</th><td>2,30</td></tr>
+    <tr><th scope="row">5&nbsp;% (el pronosticador A de dalt)</th><td>3,00</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Fixa't que la sorpresa creix molt de pressa quan la probabilitat és molt baixa. Això castiga sobretot l'excés de confiança: dir «5&nbsp;%» a una cosa que acaba passant costa molt més que el que es guanya dient «90&nbsp;%» quan s'encerta.</p>
+<div class="callout">
+  <p><b>Una referència per situar-se:</b> qui no sap res de futbol i dona un terç a cada resultat té sempre una sorpresa de <b>1,099</b>. Qualsevol model que no baixi d'aquí no aporta res.</p>
+  <p><b>Una manera de llegir-lo:</b> si calculem e<sup>−log&nbsp;loss</sup>, obtenim la probabilitat «típica» (mitjana geomètrica) que el model dona al resultat que acaba passant. Un log loss de 0,97 equival a un {{ exp(-0.97) | pct }}, i el d'algú que no sap res, a un 33,3&nbsp;%.</p>
+</div>
+<p>També es mostren dues mesures semblants: el <b>Brier</b>, la distància al quadrat entre les probabilitats i el resultat (0 seria perfecte), i el <b>RPS</b>, que a més té en compte que l'empat és «al mig» entre guanyar i perdre: predir victòria local quan acaba en empat és un error més petit que quan guanya el visitant.</p>
 </section>
 
-<section>
-  <h2>Backtest sobre temporades passades</h2>
-  {% if backtest %}
-  <p>Cada partit es prediu amb un model entrenat només amb els partits jugats abans de la seva setmana. La semivida de Dixon–Coles ({{ backtest.best_half_life_days }} dies) s'ha triat a validació; el test no s'ha fet servir per ajustar res.</p>
+<section id="calibratge">
+<h2>Calibratge: es compleixen els percentatges?</h2>
+<p>Un model està <b>ben calibrat</b> si, de tots els partits on diu «60&nbsp;%», el resultat es produeix aproximadament en 6 de cada 10. Per comprovar-ho s'agrupen les prediccions per franges (del 0 al 10&nbsp;%, del 10 al 20&nbsp;%…) i, per a cada franja, es compara la probabilitat mitjana amb el que realment ha passat.</p>
+{% if calib %}
+<div class="figure two">
+  <div>{{ calib | safe }}</div>
+  <div>
+    <p>A la gràfica, cada punt és una franja. L'eix horitzontal és el que deia el model i el vertical el que va passar. <b>La diagonal discontínua és el calibratge perfecte.</b></p>
+    <ul class="keylist">
+      <li><span class="key home"></span>Victòria local</li>
+      <li><span class="key draw"></span>Empat</li>
+      <li><span class="key away"></span>Victòria visitant</li>
+    </ul>
+    <p>Si els punts queden per sobre de la diagonal, el model és massa prudent (passa més del que diu); si queden per sota, massa confiat. Els punts grans tenen més partits i són més fiables.</p>
+  </div>
+</div>
+{% endif %}
+<p>A la pestanya <a href="encerts.html">Encerts</a> hi ha aquesta mateixa comprovació feta amb les prediccions reals publicades a la web.</p>
+</section>
+
+<section id="backtest">
+<h2>La prova: predir el passat sense fer trampes</h2>
+<p>No cal esperar anys per saber si el model funciona: podem fer-lo «viatjar en el temps». Ens situem a una setmana concreta del passat, li ensenyem <b>només els partits jugats fins aleshores</b> i li demanem que predigui els partits d'aquella setmana. Després avancem una setmana i repetim, fins arribar a avui. Això s'anomena <b>backtest</b>.</p>
+<p>La regla d'or és no deixar-li veure res del futur. Si el model pogués mirar, encara que fos sense voler, els resultats que ha de predir, semblaria molt millor del que és.</p>
+{{ explain.backtest_timeline() | safe }}
+<ul>
+  <li><b>Validació (2022/23 i 2023/24):</b> temporades per triar els ajustos del model, com la rapidesa amb què perden pes els partits antics. Es proven diverses opcions i ens quedem amb la millor{% if backtest %} (ara, una semivida de {{ backtest.best_half_life_days }} dies){% endif %}.</li>
+  <li><b>Test (2024/25 i 2025/26):</b> temporades que <b>no s'han fet servir per triar res</b>. Són l'examen final i les que donen la xifra de qualitat honesta.</li>
+  <li><b>Ara (2026/27):</b> temporada en curs. Les prediccions reals publicades es comproven a <a href="encerts.html">Encerts</a>.</li>
+</ul>
+</section>
+
+<section id="resultats">
+<h2>Resultats</h2>
+{% if backtest and backtest.summary %}
+<p>El model principal (Dixon–Coles) es compara amb altres maneres de predir, de la més ingènua a la més informada:</p>
+<dl class="glossary">
+  <dt>A l'atzar</dt><dd>Un terç per a cada resultat. La referència de no saber res.</dd>
+  <dt>Freqüències de la lliga</dt><dd>Sempre els mateixos percentatges: els de LaLiga en general (el local guanya més sovint). No mira qui juga.</dd>
+  <dt>Elo</dt><dd>Un rànquing com el dels escacs: cada equip té una puntuació que puja quan guanya i baixa quan perd, més o menys segons la força del rival.</dd>
+  <dt>Poisson</dt><dd>El mateix model que el principal però sense la correcció dels marcadors baixos.</dd>
+  <dt>Mercat</dt><dd>Les probabilitats que es dedueixen de les quotes de les cases d'apostes, un cop treta la comissió. Tenen informació que nosaltres no tenim (alineacions, lesions…), així que són el llistó a batre.</dd>
+</dl>
+{{ explain.model_bars(backtest.summary, model_names) | safe }}
+{% set dc = backtest.summary.get('dixon-coles', {}).get('test') %}
+{% set mk = backtest.summary.get('mercat', {}).get('test') %}
+{% if dc %}
+<div class="callout">
+  <p><b>Com es llegeix:</b> a les temporades de test, el model principal té una sorpresa de <b>{{ dc.log_loss | num(3) }}</b>, clarament per sota de l'1,099 de qui no sap res. Dit d'una altra manera, dona de mitjana un <b>{{ exp(-dc.log_loss) | pct }}</b> al resultat que acaba passant, en comptes del 33,3&nbsp;% d'endevinar a l'atzar.{% if mk %} Les cases d'apostes arriben a un {{ exp(-mk.log_loss) | pct }}: és normal que estiguin per davant, perquè coneixen les alineacions i lesions.{% endif %}</p>
+  <p>El favorit del model guanya el <b>{{ dc.accuracy | pct }}</b> dels partits. Pot semblar poc, però al futbol hi ha molts empats i sorpreses: fins i tot les cases d'apostes{% if mk %} encerten el {{ mk.accuracy | pct }}{% else %} rarament passen del 55&nbsp;%{% endif %}.</p>
+</div>
+{% endif %}
+{% else %}
+<p>El backtest encara no s'ha executat.</p>
+{% endif %}
+
+<h3>Les prediccions reals d'aquesta web</h3>
+{% if live %}
+<p>{{ live.n }} partits avaluats amb la predicció oficial (24 h abans): sorpresa {{ live.log_loss | num(3) }}, encert del favorit {{ live.accuracy | pct }}. El detall partit a partit és a <a href="encerts.html">Encerts</a>.</p>
+{% else %}
+<p>Encara no hi ha cap partit jugat amb una predicció publicada abans del partit. Aquesta xifra s'omplirà a mesura que avanci la temporada.</p>
+{% endif %}
+</section>
+
+<section id="detall">
+<h2>Detall per a curiosos</h2>
+{% if backtest %}
+<details>
+  <summary>Totes les mètriques per model i període</summary>
   {% for part in ['validation', 'test', 'current'] %}
   <div class="tablewrap">
   <table class="perf">
@@ -32,14 +141,10 @@
   </table>
   </div>
   {% endfor %}
-  <p class="hint">Log loss, Brier i RPS: com més baix, millor. Predir sempre un terç per a cada resultat dona un log loss de 1,0986. «Temporada actual (simulada)» és backtest, no prediccions publicades.</p>
-  {% if calib %}
-  <h2>Calibratge del model principal (test)</h2>
-  <p class="legend"><span class="key home"></span>Victòria local <span class="key draw"></span>Empat <span class="key away"></span>Victòria visitant. La diagonal és el calibratge perfecte; la mida del punt indica el nombre de partits.</p>
-  {{ calib | safe }}
-  {% endif %}
-  {% else %}
-  <p>El backtest encara no s'ha executat.</p>
-  {% endif %}
+  <p class="hint">«Temporada actual (simulada)» és backtest de la temporada en curs, no prediccions publicades. Validació: sorpresa segons la semivida provada:
+  {% for hl, v in backtest.validation_log_loss_by_half_life | dictsort %}{{ hl }} dies → {{ v | num(4) }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+</details>
+{% endif %}
 </section>
+</article>
 {% endblock %}

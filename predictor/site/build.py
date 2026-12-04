@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import shutil
 from collections import defaultdict
 from pathlib import Path
@@ -18,7 +19,7 @@ from ..predict import closing_prediction, load_versions, official_prediction
 from ..teams import slugify
 from ..crests import load_crests
 from ..track import track_record
-from . import charts, fmt
+from . import charts, explain, fmt
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES, STATIC = ROOT / "site" / "templates", ROOT / "site" / "static"
@@ -33,7 +34,7 @@ def _env() -> Environment:
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
     env.filters.update(de=fmt.de, pct=fmt.pct, num=fmt.num, day=fmt.day, hour=fmt.hour, dt=fmt.datetime_ca, slug=slugify)
-    env.globals.update(source_names={"football-data": "Football-Data", "openfootball": "openfootball"}, model_names=MODEL_NAMES, part_names=PART_NAMES, charts=charts)
+    env.globals.update(explain=explain, exp=math.exp, source_names={"football-data": "Football-Data", "openfootball": "openfootball"}, model_names=MODEL_NAMES, part_names=PART_NAMES, charts=charts)
     return env
 
 
@@ -181,7 +182,14 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
                    "home_adv": float(np.exp(dc.home_adv)), "att_h": float(np.exp(ah)), "def_h": float(np.exp(dh)),
                    "att_a": float(np.exp(aa)), "def_a": float(np.exp(da)), "lam_h": f.lam_home,
                    "lam_a": f.lam_away, "rho": dc.rho, "grid": f.grid, "mk": derive_markets(f.grid)}
-    render("how.html", "com-funciona.html", strengths=strengths, example=example,
+    recent5 = m[(m.status == "played") & (m.kickoff_utc < now) & (m.kickoff_utc >= now - pd.Timedelta(days=5 * 365))]
+    facts = None
+    if len(recent5):
+        y = outcome(recent5.home_goals.astype(int), recent5.away_goals.astype(int))
+        facts = {"n": int(len(recent5)), "p_home": float((y == 0).mean()), "p_draw": float((y == 1).mean()),
+                 "p_away": float((y == 2).mean()), "goals": float((recent5.home_goals + recent5.away_goals).mean()),
+                 "home_goals": float(recent5.home_goals.mean()), "away_goals": float(recent5.away_goals.mean())}
+    render("how.html", "com-funciona.html", strengths=strengths, example=example, facts=facts,
            half_life=status.get("half_life_days", 365))
 
     render("performance.html", "rendiment.html", backtest=backtest, live=track["metrics"],

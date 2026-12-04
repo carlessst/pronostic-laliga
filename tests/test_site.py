@@ -49,7 +49,7 @@ def test_no_forbidden_words_and_lang(site):
 
 def test_new_pages_exist_and_explain(site):
     how = (site / "com-funciona.html").read_text()
-    assert "Gols esperats" in how and "Avantatge de jugar a casa" in how
+    assert "gols esperats" in how and "Jugar a casa" in how and "Poisson" in how
     assert "T0" in how  # exemple resolt amb un partit real
     track = (site / "encerts.html").read_text()
     assert "Encara no hi ha" in track  # cap partit jugat amb predicció al fixture
@@ -62,3 +62,12 @@ def test_crests_shown_next_to_team_names(site):
     assert '<img class="crest" src="https://img/t0.png"' in index
     assert 'class="crest crest-none"' in index  # equip sense escut: inicials
     assert 'src="https://img/t0.png"' in (site / "classificacio.html").read_text()
+
+
+def test_explainer_pages_have_visuals(site):
+    how = (site / "com-funciona.html").read_text()
+    assert how.count("<svg") >= 4 and "glossari" in how
+    perf = (site / "rendiment.html").read_text()
+    assert "backtest" in perf.lower() and "sorpresa" in perf
+    meth = (site / "metodologia.html").read_text()
+    assert "La vida d'una predicció" in meth

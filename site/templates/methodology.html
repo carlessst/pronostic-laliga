@@ -1,36 +1,84 @@
 {% extends "base.html" %}
 {% block title %}Metodologia · Pronòstic LaLiga{% endblock %}
 {% block content %}
-<article class="prose">
-<h1>Metodologia</h1>
-<p class="lede">Com es calculen les probabilitats, d'on surten les dades i què no té en compte el model.</p>
+<article class="prose method">
+<h1>Metodologia: d'on surt cada número</h1>
+<p class="lede">Aquesta pàgina explica el camí que fan les dades des que es juga un partit fins que apareix una predicció a la web, quan es calcula cada cosa i quines regles es fan servir perquè tot sigui comprovable. Com funciona el model per dins és a <a href="com-funciona.html">Com funciona</a>.</p>
 
-<h2>El model</h2>
-<p>El model principal és un model de gols de Dixon–Coles. Cada equip té un paràmetre d'atac i un de defensa, i hi ha un avantatge per jugar a casa. Amb aquests paràmetres s'estimen els gols esperats de cada equip i, a partir d'aquí, la probabilitat de cada marcador entre 0-0 i 10-10. La correcció de Dixon–Coles ajusta els marcadors baixos (0-0, 1-0, 0-1, 1-1), que una distribució de Poisson independent no descriu bé.</p>
-<p>Els partits recents pesen més que els antics: el pes d'un partit es redueix a la meitat cada cert nombre de dies (la semivida), que es tria comparant opcions en temporades de validació.</p>
-<p>Totes les probabilitats que es mostren (1X2, doble oportunitat, gols totals, marquen tots dos) surten de la mateixa matriu de marcadors, de manera que són coherents entre elles. El 1X2 es refereix al resultat als 90 minuts més el temps afegit.</p>
-<p>Els equips acabats d'ascendir, sense partits recents a Primera, comencen amb la força mitjana dels tres equips més febles de la lliga i la fiabilitat es marca com a baixa.</p>
+<section>
+<h2>El recorregut de les dades</h2>
+<p>Tot el procés és automàtic i gratuït. Cada sis hores, un ordinador de GitHub executa aquests passos en ordre:</p>
+<ol class="flow">
+  <li><b>Descarregar</b><span>Resultats, calendari i quotes de LaLiga des del 2005/06.</span></li>
+  <li><b>Netejar</b><span>Unificar noms d'equip («Ath Madrid» = «Atlético de Madrid»), convertir hores i comprovar dades.</span></li>
+  <li><b>Ajustar el model</b><span>Calcular l'atac i la defensa de cada equip amb tots els resultats fins ara.</span></li>
+  <li><b>Predir</b><span>Calcular els partits dels pròxims set dies i guardar cada predicció amb data i hora.</span></li>
+  <li><b>Avaluar</b><span>Comparar les prediccions dels partits ja jugats amb el resultat.</span></li>
+  <li><b>Publicar</b><span>Generar aquesta web i posar-la en línia.</span></li>
+</ol>
+</section>
 
-<h2>Com es comprova</h2>
-<p>El model es compara amb tres referències: les freqüències històriques de la lliga, un rating Elo i un model de Poisson sense correcció. Si hi ha quotes disponibles, també es compara amb les probabilitats del mercat després de treure el marge de les cases d'apostes. Les quotes només s'utilitzen per comparar, mai com a dada d'entrada.</p>
-<p>La mètrica principal és el log loss, que penalitza molt donar poca probabilitat a un resultat que després passa. També es mostren el Brier, el RPS i el calibratge.</p>
+<section>
+<h2>La vida d'una predicció</h2>
+<p>Cada partit passa per aquestes etapes. L'important és que una predicció <b>mai es modifica després de publicar-se</b>: si hi ha dades noves, se'n crea una versió nova i l'antiga es conserva.</p>
+<ol class="timeline">
+  <li><b>7 dies abans</b><span>Primera predicció. A partir d'aquí apareix a la pàgina de Partits.</span></li>
+  <li><b>Cada 6 hores</b><span>Si s'ha jugat algun partit (i per tant ha canviat la força d'algun equip), es calcula una versió nova. Totes queden a l'historial de versions de la fitxa del partit.</span></li>
+  <li class="milestone"><b>24 hores abans</b><span>L'última versió calculada fins aquí és la <b>predicció oficial</b>. És la que compta per a Encerts.</span></li>
+  <li><b>Inici del partit</b><span>Ja no es calcula res més per a aquest partit.</span></li>
+  <li><b>Després del partit</b><span>S'incorpora el resultat, s'avalua la predicció oficial i el resultat passa a formar part de la força dels equips per als partits següents.</span></li>
+</ol>
+<p>Per què 24 hores? Perquè és un moment concret i igual per a tots els partits. Així no es pot «triar» la versió que va encertar després de veure el resultat.</p>
+</section>
 
-<h2>Quan es calcula</h2>
-<p>Les dades s'actualitzen cada sis hores. Cada vegada que hi ha resultats nous es calcula una versió nova de la predicció dels partits dels pròxims set dies. La predicció oficial és l'última calculada com a mínim 24 hores abans del partit. Cap versió s'esborra ni es modifica.</p>
+<section>
+<h2>Les fonts de dades</h2>
+<div class="tablewrap">
+<table class="sources">
+  <thead><tr><th scope="col">Font</th><th scope="col">Què aporta</th><th scope="col">Per a què es fa servir</th></tr></thead>
+  <tbody>
+    <tr><th scope="row"><a href="https://www.football-data.co.uk/">Football-Data.co.uk</a></th><td>Resultats des del 2005/06, tirs i quotes de diverses cases d'apostes. També el calendari de la pròxima jornada.</td><td>Font principal del model. Les quotes només es fan servir per comparar a Rendiment, mai per calcular les prediccions.</td></tr>
+    <tr><th scope="row"><a href="https://github.com/openfootball/football.json">openfootball</a></th><td>Calendari i resultats en un format obert (domini públic).</td><td>Reserva si Football-Data falla, i calendari de jornades més llunyanes.</td></tr>
+    <tr><th scope="row"><a href="https://en.wikipedia.org/">Wikipedia</a></th><td>Imatge de l'escut de la fitxa de cada club.</td><td>Només decoració. S'enllaça la imatge, no se'n fa còpia. Els escuts són marques dels seus clubs.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Si una font no respon, la web continua funcionant amb les últimes dades disponibles i ho indica al peu de pàgina. Si apareix un nom d'equip desconegut, aquell partit no es publica fins que es corregeix, per no inventar res.</p>
+</section>
 
-<h2>Què no té en compte</h2>
-<ul>
-<li>Alineacions, lesions i sancions: no hi ha cap font gratuïta amb històric fiable.</li>
-<li>Expected goals (xG): previst per a una fase posterior.</li>
-<li>Copes, competicions europees i el calendari d'aquests partits.</li>
+<section>
+<h2>Regles que garanteixen que tot és comprovable</h2>
+<ul class="rules">
+  <li><b>Sense informació del futur.</b> Cada predicció i cada prova del backtest només fa servir partits jugats abans del moment del càlcul.</li>
+  <li><b>Sense esborrar errors.</b> Totes les prediccions es guarden en fitxers que no es modifiquen, i l'historial complet és públic al <a href="https://github.com/carlessst/pronostic-laliga">repositori del projecte</a>, amb la data de cada canvi.</li>
+  <li><b>Sense retocar a mà.</b> Cap probabilitat s'ajusta manualment. Si el model canvia, canvia la versió (que surt a cada predicció) i es torna a avaluar sobre el passat.</li>
+  <li><b>Sense prometre encerts.</b> Es mostren probabilitats, no certeses, i es publica tant el que s'encerta com el que es falla.</li>
+  <li><b>Coherència.</b> Totes les probabilitats d'un partit surten de la mateixa taula de marcadors: no es pot donar un 60&nbsp;% de victòria local i alhora un 50&nbsp;% d'empat.</li>
 </ul>
+</section>
 
-<h2>Fonts de dades</h2>
+<section>
+<h2>Definicions</h2>
+<dl class="glossary">
+  <dt>Resultat (1X2)</dt><dd>Al final del temps reglamentari, incloent-hi el temps afegit. No compten pròrrogues ni penals.</dd>
+  <dt>Partits ajornats</dt><dd>Mantenen la mateixa identitat; la predicció antiga es conserva i se'n fa una de nova per a la data nova.</dd>
+  <dt>Fiabilitat de les dades</dt><dd>Alta si els dos equips tenen almenys 20 partits recents a Primera; mitjana si algun en té entre 5 i 19; baixa si en té menys de 5. No és una probabilitat d'encert, sinó un avís sobre la quantitat d'informació disponible.</dd>
+  <dt>Hora</dt><dd>Totes les hores es mostren en hora de Madrid.</dd>
+</dl>
+</section>
+
+<section>
+<h2>Limitacions conegudes</h2>
 <ul>
-<li><a href="https://www.football-data.co.uk/">Football-Data.co.uk</a>: resultats, tirs i quotes de LaLiga.</li>
-<li><a href="https://github.com/openfootball/football.json">openfootball/football.json</a>: calendari i resultats (domini públic).</li>
-<li><a href="https://en.wikipedia.org/">Wikipedia</a>: imatges dels escuts, enllaçades directament des de l'article de cada club. Els escuts són marques dels seus clubs.</li>
+  <li>No hi ha alineacions, lesions ni sancions: no existeix cap font gratuïta amb històric fiable.</li>
+  <li>No es fan servir els expected goals (xG). Està previst afegir-los en una versió futura.</li>
+  <li>Només LaLiga: no es tenen en compte la Copa ni les competicions europees, ni el cansament que provoquen.</li>
 </ul>
-<p>Ús exclusivament personal. Aquest projecte no té relació amb LaLiga ni amb cap club, i no fomenta les apostes.</p>
+</section>
+
+<section>
+<h2>Sobre aquest projecte</h2>
+<p>Projecte personal sense ànim de lucre, sense relació amb LaLiga ni amb cap club, i que no fomenta les apostes. El codi és públic i es pot revisar al <a href="https://github.com/carlessst/pronostic-laliga">repositori de GitHub</a>.</p>
+</section>
 </article>
 {% endblock %}
