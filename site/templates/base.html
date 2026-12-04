@@ -26,7 +26,7 @@
 </main>
 <footer class="foot">
   <p>Dades actualitzades el {{ updated | dt }} (hora de Madrid).
-  {% for name, ok in (status.get('sources') or {}).items() %}{% if not ok %} <strong>{{ name }} no ha respost a l'última actualització</strong>; es mostren les darreres dades disponibles.{% endif %}{% endfor %}</p>
+  {% for name, ok in (status.get('sources') or {}).items() %}{% if not ok %} <strong>{{ source_names.get(name, name) }} no ha respost a l'última actualització</strong>; es mostren les darreres dades disponibles.{% endif %}{% endfor %}</p>
   <p>Probabilitats estimades, no certeses. Projecte personal sense relació amb LaLiga ni amb cap club. Fonts a <a href="{{ root }}metodologia.html">Metodologia</a>.</p>
 </footer>
 </body>

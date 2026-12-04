@@ -1,0 +1,143 @@
+"""Pipeline complet: descarregar → normalitzar → backtest → predir → web.
+
+Ús: python -m predictor.pipeline [--now ISO] [--offline] [--backtest auto|always|never]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+from pathlib import Path
+from typing import Callable
+
+import pandas as pd
+
+from .backtest import run_backtest
+from .ingest import download
+from .ingest.football_data import FIXTURES_URL, RESULTS_URL, parse_fixtures_csv, parse_football_data, season_code
+from .ingest.merge import merge_sources
+from .ingest.openfootball import URL as OF_URL
+from .ingest.openfootball import parse_openfootball
+from .predict import generate
+from .site.build import build_site
+
+log = logging.getLogger("predictor")
+FIRST_SEASON = "2005-06"
+OPENFOOTBALL_FIRST = "2012-13"
+
+
+def season_of(ts: pd.Timestamp) -> str:
+    y = ts.year if ts.month >= 7 else ts.year - 1
+    return f"{y}-{(y + 1) % 100:02d}"
+
+
+def seasons_between(first: str, last: str) -> list[str]:
+    return [f"{y}-{(y + 1) % 100:02d}" for y in range(int(first[:4]), int(last[:4]) + 1)]
+
+
+def _fetch(url: str, dest: Path, refresh: bool, downloader: Callable[[str, Path], bool]) -> bool:
+    if dest.exists() and not refresh:
+        return True
+    return downloader(url, dest)
+
+
+def ingest(data_dir: Path, now: pd.Timestamp, first_season: str, offline: bool,
+           downloader: Callable[[str, Path], bool]) -> tuple[pd.DataFrame, list[str], dict]:
+    raw = data_dir / "raw"
+    current = season_of(now)
+    seasons = seasons_between(first_season, current)
+    recent = set(seasons[-2:])
+    ok = {"football-data": True, "openfootball": True}
+    frames, errors = [], []
+    fixtures_frame = None
+    for s in seasons:
+        fd = raw / "football-data" / f"SP1_{season_code(s)}.csv"
+        if not offline:
+            got = _fetch(RESULTS_URL.format(code=season_code(s)), fd, s in recent, downloader)
+            if s == current and not got:
+                ok["football-data"] = False
+        if fd.exists():
+            df, err = parse_football_data(fd.read_text(encoding="utf-8", errors="ignore"), s)
+            frames.append(df); errors += [f"Football-Data {s}: {e}" for e in err]
+        if s >= OPENFOOTBALL_FIRST:
+            of = raw / "openfootball" / f"es_{s}.json"
+            if not offline:
+                got = _fetch(OF_URL.format(season=s), of, s in recent, downloader)
+                if s == current and not got:
+                    ok["openfootball"] = False
+            if of.exists():
+                try:
+                    df, err = parse_openfootball(json.loads(of.read_text()), s)
+                    frames.append(df); errors += [f"openfootball {s}: {e}" for e in err]
+                except ValueError as exc:
+                    errors.append(f"openfootball {s}: fitxer il·legible ({exc})")
+    fx = raw / "football-data" / "fixtures.csv"
+    if not offline and not downloader(FIXTURES_URL, fx):
+        ok["football-data"] = False
+    if fx.exists() and ok["football-data"]:
+        fixtures_frame, err = parse_fixtures_csv(fx.read_text(encoding="utf-8", errors="ignore"), current)
+        errors += [f"Football-Data fixtures: {e}" for e in err]
+        frames.append(fixtures_frame)
+        # El calendari d'openfootball pot tenir dates antigues: dins l'horitzó que cobreix
+        # fixtures.csv, els partits programats només surten de Football-Data.
+        if len(fixtures_frame):
+            limit = fixtures_frame.kickoff_utc.max()
+            frames = [f[~((f.source == "openfootball") & (f.status == "scheduled") & (f.kickoff_utc <= limit))]
+                      if len(f) else f for f in frames]
+    matches, merge_errors = merge_sources(frames)
+    return matches, errors + merge_errors, ok
+
+
+def _needs_backtest(report: Path, now: pd.Timestamp) -> bool:
+    if not report.exists():
+        return True
+    gen = pd.Timestamp(json.loads(report.read_text())["generated_at"])
+    return now - gen > pd.Timedelta(days=7)
+
+
+def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = FIRST_SEASON,
+        offline: bool = False, backtest: bool | None = None,
+        downloader: Callable[[str, Path], bool] = download) -> dict:
+    data_dir, site_dir = Path(data_dir), Path(site_dir)
+    processed = data_dir / "processed"
+    processed.mkdir(parents=True, exist_ok=True)
+    matches, errors, sources = ingest(data_dir, now, first_season, offline, downloader)
+    if not len(matches):
+        raise RuntimeError("No hi ha cap partit disponible: comprova les fonts de dades.")
+    matches.to_csv(processed / "matches.csv", index=False)
+    (processed / "errors.json").write_text(json.dumps(errors, ensure_ascii=False, indent=1))
+
+    report_path = data_dir / "reports" / "backtest.json"
+    if backtest is True or (backtest is None and _needs_backtest(report_path, now)):
+        log.info("Executant backtest…")
+        run_backtest(matches, report_path)
+    half_life = 365
+    if report_path.exists():
+        half_life = json.loads(report_path.read_text()).get("best_half_life_days", 365)
+
+    written = generate(matches, now, out_dir=data_dir / "predictions", half_life_days=half_life)
+    status = {"last_success_utc": now.isoformat(), "sources": sources, "n_matches": int(len(matches)),
+              "n_errors": len(errors), "new_predictions": len(written), "half_life_days": half_life}
+    (processed / "status.json").write_text(json.dumps(status, indent=1))
+    build_site(data_dir, site_dir, now)
+    log.info("Fet: %d partits, %d prediccions noves, %d avisos", len(matches), len(written), len(errors))
+    return status
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--now", help="Instant de càlcul (ISO, UTC). Per defecte, ara.")
+    ap.add_argument("--offline", action="store_true", help="No descarregar res; usar data/raw.")
+    ap.add_argument("--backtest", choices=["auto", "always", "never"], default="auto")
+    ap.add_argument("--data", default="data")
+    ap.add_argument("--site", default="_site")
+    a = ap.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    now = pd.Timestamp(a.now) if a.now else pd.Timestamp.now(tz="UTC").floor("min")
+    now = now.tz_localize("UTC") if now.tzinfo is None else now.tz_convert("UTC")
+    bt = {"auto": None, "always": True, "never": False}[a.backtest]
+    run(Path(a.data), Path(a.site), now, offline=a.offline, backtest=bt)
+
+
+if __name__ == "__main__":
+    main()

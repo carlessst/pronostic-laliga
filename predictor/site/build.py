@@ -30,7 +30,7 @@ def _env() -> Environment:
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
     env.filters.update(pct=fmt.pct, num=fmt.num, day=fmt.day, hour=fmt.hour, dt=fmt.datetime_ca, slug=slugify)
-    env.globals.update(model_names=MODEL_NAMES, part_names=PART_NAMES, charts=charts)
+    env.globals.update(source_names={"football-data": "Football-Data", "openfootball": "openfootball"}, model_names=MODEL_NAMES, part_names=PART_NAMES, charts=charts)
     return env
 
 
