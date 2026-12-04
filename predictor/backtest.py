@@ -1,0 +1,100 @@
+"""Backtest walk-forward sense data leakage."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Callable
+
+import numpy as np
+import pandas as pd
+
+from .evaluate import all_metrics, calibration, market_probs
+from .models.base import Model, outcome
+from .models.baselines import FrequencyModel
+from .models.dixon_coles import DixonColesModel
+from .models.elo import EloModel
+from .models.poisson import PoissonModel
+
+PARTITIONS = {
+    "validation": ("2022-07-01", "2024-07-01"),
+    "test": ("2024-07-01", "2026-07-01"),
+    "current": ("2026-07-01", "2100-01-01"),
+}
+
+
+def walk_forward(matches: pd.DataFrame, model_factory: Callable[[], Model], start: str, end: str,
+                 refit_days: int = 7) -> pd.DataFrame:
+    ko = pd.to_datetime(matches.kickoff_utc, utc=True)
+    played = matches[(matches.status == "played")].assign(kickoff_utc=ko)
+    t, stop = pd.Timestamp(start, tz="UTC"), pd.Timestamp(end, tz="UTC")
+    rows = []
+    while t < stop:
+        nxt = t + pd.Timedelta(days=refit_days)
+        block = played[(played.kickoff_utc >= t) & (played.kickoff_utc < nxt)]
+        if len(block):
+            model = model_factory()
+            model.fit(matches, t)
+            for r in block.itertuples(index=False):
+                f = model.predict(r.home, r.away)
+                rows.append({"fixture_id": r.fixture_id, "kickoff_utc": r.kickoff_utc, "as_of": t,
+                             "model": model.name, "p_home": f.p_home, "p_draw": f.p_draw, "p_away": f.p_away,
+                             "outcome": int(outcome(r.home_goals, r.away_goals))})
+        elif played.kickoff_utc.max() < t:
+            break
+        t = nxt
+    return pd.DataFrame(rows)
+
+
+def market_rows(matches: pd.DataFrame, start: str) -> pd.DataFrame:
+    m = matches[(matches.status == "played") & matches.odds_home.notna()].copy()
+    m["kickoff_utc"] = pd.to_datetime(m.kickoff_utc, utc=True)
+    m = m[m.kickoff_utc >= pd.Timestamp(start, tz="UTC")]
+    if not len(m):
+        return pd.DataFrame()
+    p = market_probs(m.odds_home, m.odds_draw, m.odds_away)
+    return pd.DataFrame({"fixture_id": m.fixture_id, "kickoff_utc": m.kickoff_utc, "as_of": m.kickoff_utc,
+                         "model": "mercat", "p_home": p[:, 0], "p_draw": p[:, 1], "p_away": p[:, 2],
+                         "outcome": outcome(m.home_goals.astype(int), m.away_goals.astype(int))})
+
+
+def summarize(preds: pd.DataFrame) -> dict:
+    out: dict = {}
+    ko = pd.to_datetime(preds.kickoff_utc, utc=True)
+    for name, g in preds.groupby("model"):
+        out[name] = {}
+        for part, (a, b) in PARTITIONS.items():
+            sel = (ko[g.index] >= pd.Timestamp(a, tz="UTC")) & (ko[g.index] < pd.Timestamp(b, tz="UTC"))
+            gg = g[sel.to_numpy()]
+            if len(gg):
+                out[name][part] = all_metrics(gg[["p_home", "p_draw", "p_away"]].to_numpy(), gg.outcome.to_numpy())
+    return out
+
+
+def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01",
+                 half_lives: tuple[int, ...] = (180, 365, 730)) -> dict:
+    """Ajusta la semivida de Dixon–Coles a validació i avalua tots els models."""
+    end = "2100-01-01"
+    preds = [walk_forward(matches, f, start, end) for f in (FrequencyModel, EloModel, PoissonModel)]
+    dc_runs = {hl: walk_forward(matches, lambda hl=hl: DixonColesModel(half_life_days=hl), start, end)
+               for hl in half_lives}
+    val_ll = {hl: summarize(df)["dixon-coles"].get("validation", {}).get("log_loss", np.inf)
+              for hl, df in dc_runs.items()}
+    best = min(val_ll, key=val_ll.get)
+    preds.append(dc_runs[best])
+    preds.append(market_rows(matches, start))
+    allp = pd.concat([p for p in preds if len(p)], ignore_index=True)
+    test = allp[pd.to_datetime(allp.kickoff_utc, utc=True) >= pd.Timestamp(PARTITIONS["test"][0], tz="UTC")]
+    dct = test[test.model == "dixon-coles"]
+    report = {
+        "generated_at": pd.Timestamp.now(tz="UTC").isoformat(),
+        "start": start,
+        "best_half_life_days": int(best),
+        "validation_log_loss_by_half_life": {str(k): float(v) for k, v in val_ll.items()},
+        "summary": summarize(allp),
+        "calibration_dixon_coles_test": calibration(dct[["p_home", "p_draw", "p_away"]].to_numpy(),
+                                                    dct.outcome.to_numpy()) if len(dct) else [],
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(report, indent=1, ensure_ascii=False))
+    allp.to_csv(out_path.with_name("backtest_predictions.csv"), index=False)
+    return report
