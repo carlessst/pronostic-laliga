@@ -44,3 +44,13 @@ def test_no_forbidden_words_and_lang(site):
         assert '<html lang="ca"' in html
         text = re.sub(r"<[^>]+>", " ", html).lower()
         assert not re.search(r"\bsegur\b|\bfix\b|100 %|100 %", text), page
+
+
+def test_new_pages_exist_and_explain(site):
+    how = (site / "com-funciona.html").read_text()
+    assert "Gols esperats" in how and "Avantatge de jugar a casa" in how
+    assert "T0" in how  # exemple resolt amb un partit real
+    track = (site / "encerts.html").read_text()
+    assert "Encara no hi ha" in track  # cap partit jugat amb predicció al fixture
+    index = (site / "index.html").read_text()
+    assert 'href="encerts.html"' in index and 'href="com-funciona.html"' in index

@@ -41,3 +41,11 @@ def hour(ts) -> str:
 def datetime_ca(ts) -> str:
     t = local(ts)
     return f"{t.day} {_de(MESOS[t.month - 1])} de {t.year}, {t.strftime('%H:%M')}"
+
+
+def de(name: str) -> str:
+    """Preposició «de» amb apostrofació: «d'Espanyol», «de Getafe»."""
+    import unicodedata
+    first = unicodedata.normalize("NFKD", name)[:2].lower()
+    vowel = first[:1] in "aeiou" or (first[:1] == "h" and first[1:2] in "aeiou")
+    return f"d'{name}" if vowel else f"de {name}"

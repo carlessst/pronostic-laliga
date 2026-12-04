@@ -80,7 +80,7 @@ class PoissonModel:
 
             self.rho = float(minimize_scalar(nll_rho_fast, bounds=(-0.3, 0.3), method="bounded").x)
 
-    def _team(self, team: str) -> tuple[float, float]:
+    def team_params(self, team: str) -> tuple[float, float]:
         if team in self.attack:
             return self.attack[team], self.defense[team]
         if len(self.attack) < 3:
@@ -90,8 +90,8 @@ class PoissonModel:
                 float(np.mean([self.defense[t] for t in strength])))
 
     def lambdas(self, home: str, away: str) -> tuple[float, float]:
-        ah, dh = self._team(home)
-        aa, da = self._team(away)
+        ah, dh = self.team_params(home)
+        aa, da = self.team_params(away)
         return float(np.exp(self.mu + self.home_adv + ah + da)), float(np.exp(self.mu + aa + dh))
 
     def predict(self, home: str, away: str) -> Forecast:

@@ -31,6 +31,13 @@ def test_generate_writes_versioned_json(league, tmp_path):
         assert k in d
     assert abs(sum(map(sum, d["grid"])) - 1) < 1e-5
     assert d["quality"]["tier"] == "alta"
+    f = d["factors"]
+    for k in ("mu", "home_adv", "rho", "half_life_days", "attack_home", "defense_home", "attack_away",
+              "defense_away", "n_home", "n_away"):
+        assert k in f
+    import math
+    lam = math.exp(f["mu"] + f["home_adv"] + f["attack_home"] + f["defense_away"])
+    assert abs(lam - d["lam_home"]) < 1e-9
 
 
 def test_idempotent_when_nothing_changes(league, tmp_path):

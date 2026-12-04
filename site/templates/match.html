@@ -30,7 +30,7 @@
     </div>
     <div>
       <h2>Probabilitat de cada marcador</h2>
-      <p class="hint">Files: gols de {{ r.home }}. Columnes: gols de {{ r.away }}.</p>
+      <p class="hint">Files: gols {{ r.home | de }}. Columnes: gols {{ r.away | de }}.</p>
       {{ charts.score_heatmap(pred.grid, r.home, r.away) | safe }}
     </div>
   </section>

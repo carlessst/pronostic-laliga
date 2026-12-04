@@ -10,11 +10,13 @@ import numpy as np
 import pandas as pd
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-from ..evaluate import all_metrics
+from ..markets import derive_markets
 from ..models.base import outcome
+from ..models.dixon_coles import DixonColesModel
 from ..models.elo import EloModel
 from ..predict import closing_prediction, load_versions, official_prediction
 from ..teams import slugify
+from ..track import track_record
 from . import charts, fmt
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -29,7 +31,7 @@ PART_NAMES = {"validation": "Validació 2022/23–2023/24", "test": "Test 2024/2
 def _env() -> Environment:
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
-    env.filters.update(pct=fmt.pct, num=fmt.num, day=fmt.day, hour=fmt.hour, dt=fmt.datetime_ca, slug=slugify)
+    env.filters.update(de=fmt.de, pct=fmt.pct, num=fmt.num, day=fmt.day, hour=fmt.hour, dt=fmt.datetime_ca, slug=slugify)
     env.globals.update(source_names={"football-data": "Football-Data", "openfootball": "openfootball"}, model_names=MODEL_NAMES, part_names=PART_NAMES, charts=charts)
     return env
 
@@ -77,18 +79,6 @@ def form(m: pd.DataFrame, team: str, now: pd.Timestamp, n: int = 5) -> list[dict
                     "rival": r.away if home else r.home, "home": home, "kickoff": r.kickoff_utc})
     return out
 
-
-def prospective(m: pd.DataFrame, pred_dir: Path, now: pd.Timestamp) -> dict | None:
-    rows = []
-    for r in m[(m.status == "played") & (m.kickoff_utc < now)].itertuples():
-        off = official_prediction(r.fixture_id, r.kickoff_utc, pred_dir)
-        if off and pd.Timestamp(off["generated_at"]) < r.kickoff_utc:
-            mk = off["markets"]
-            rows.append(([mk["p_home"], mk["p_draw"], mk["p_away"]], int(outcome(r.home_goals, r.away_goals))))
-    if not rows:
-        return None
-    P, y = np.array([a for a, _ in rows]), np.array([b for _, b in rows])
-    return all_metrics(P, y)
 
 
 def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
@@ -166,6 +156,32 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
                fixtures=[card(r) for r in tm.itertuples()],
                elo_chart=charts.line_chart({t: elo_hist.get(t, [])[-76:]}), elo=elo.ratings.get(t))
 
-    render("performance.html", "rendiment.html", backtest=backtest, live=prospective(m, pred_dir, now),
+    track = track_record(m, pred_dir, now)
+    render("track.html", "encerts.html", track=track)
+
+    dc = DixonColesModel(half_life_days=status.get("half_life_days", 365))
+    dc.fit(m, now)
+    strengths = []
+    for row in table:
+        a, d = dc.team_params(row["team"])
+        strengths.append({"team": row["team"], "attack": float(np.exp(a)), "defense": float(np.exp(d)),
+                          "n": dc.n_matches.get(row["team"], 0)})
+    strengths.sort(key=lambda x: x["attack"] / x["defense"], reverse=True)
+    example = None
+    nxt = upcoming[upcoming.fixture_id.isin(fixtures_with_preds)].head(1)
+    pair = (nxt.home.iloc[0], nxt.away.iloc[0], nxt.fixture_id.iloc[0]) if len(nxt) else (
+        (strengths[0]["team"], strengths[-1]["team"], None) if len(strengths) >= 2 else None)
+    if pair and dc.attack:
+        h, a, fid = pair
+        f = dc.predict(h, a)
+        (ah, dh), (aa, da) = dc.team_params(h), dc.team_params(a)
+        example = {"home": h, "away": a, "fid": fid, "base": float(np.exp(dc.mu)),
+                   "home_adv": float(np.exp(dc.home_adv)), "att_h": float(np.exp(ah)), "def_h": float(np.exp(dh)),
+                   "att_a": float(np.exp(aa)), "def_a": float(np.exp(da)), "lam_h": f.lam_home,
+                   "lam_a": f.lam_away, "rho": dc.rho, "grid": f.grid, "mk": derive_markets(f.grid)}
+    render("how.html", "com-funciona.html", strengths=strengths, example=example,
+           half_life=status.get("half_life_days", 365))
+
+    render("performance.html", "rendiment.html", backtest=backtest, live=track["metrics"],
            calib=charts.calibration_plot(backtest["calibration_dixon_coles_test"]) if backtest and backtest.get("calibration_dixon_coles_test") else None)
     render("methodology.html", "metodologia.html")

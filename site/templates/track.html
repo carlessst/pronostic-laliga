@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Encerts i errors · Pronòstic LaLiga{% endblock %}
+{% block content %}
+<section class="intro">
+  <h1>Encerts i errors</h1>
+  <p class="lede">Totes les prediccions oficials publicades en aquesta web (calculades 24 hores abans del partit) comparades amb el resultat final. No s'amaga cap error ni es corregeix cap predicció després del partit.</p>
+</section>
+
+{% if track.n %}
+<section class="scoreboard" aria-label="Resum">
+  <div><b>{{ track.n }}</b><span>partits avaluats</span></div>
+  <div class="ok"><b>{{ track.hits }}</b><span>encerts del favorit</span></div>
+  <div class="ko"><b>{{ track.misses }}</b><span>errors</span></div>
+  <div><b>{{ track.hit_rate | pct }}</b><span>percentatge d'encert</span></div>
+</section>
+
+<section>
+  <h2>Fiabilitat vista</h2>
+  <p>De mitjana, el model donava un <b>{{ track.mean_fav_prob | pct }}</b> de probabilitat al seu favorit, i el favorit ha guanyat el <b>{{ track.hit_rate | pct }}</b> de les vegades.
+  {% set diff = track.hit_rate - track.mean_fav_prob %}
+  {% if track.n < 50 %}Amb {{ track.n }} partits la mostra encara és petita: diferències de diversos punts són normals.
+  {% elif diff > 0.05 %}El model està sent més prudent del que caldria.
+  {% elif diff < -0.05 %}El model està sent massa confiat amb els favorits.
+  {% else %}Les dues xifres són properes: les probabilitats es compleixen aproximadament.{% endif %}</p>
+  <div class="tablewrap">
+  <table class="perf">
+    <caption>Encert segons la probabilitat que es donava al favorit</caption>
+    <thead><tr><th scope="col">Probabilitat del favorit</th><th scope="col">Partits</th><th scope="col">Probabilitat mitjana</th><th scope="col">Encerts reals</th></tr></thead>
+    <tbody>
+    {% for b in track.buckets %}
+      <tr><th scope="row">{{ b.label }}</th><td>{{ b.n }}</td><td>{{ b.mean_p | pct }}</td><td>{% if b.n %}{{ b.hits }} ({{ b.rate | pct }}){% else %}–{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="hint">Si el model està ben calibrat, a cada fila els encerts reals s'han d'acostar a la probabilitat mitjana. Log loss acumulat: {{ track.metrics.log_loss | num(4) }} (predir un terç per a cada resultat donaria 1,0986).</p>
+</section>
+
+<section>
+  <h2>Tots els partits</h2>
+  <div class="tablewrap">
+  <table class="results trackt">
+    <thead><tr><th scope="col">Data</th><th scope="col">Partit</th><th scope="col">1 / X / 2 previst</th><th scope="col">Favorit</th><th scope="col">Resultat</th><th scope="col">Valoració</th></tr></thead>
+    <tbody>
+    {% for r in track.rows %}
+      <tr class="{{ 'hit' if r.hit else 'miss' }}">
+        <td>{{ r.kickoff | day }}</td>
+        <td><a href="partit/{{ r.fid }}.html">{{ r.home }} – {{ r.away }}</a></td>
+        <td>{{ r.p[0] | pct }} / {{ r.p[1] | pct }} / {{ r.p[2] | pct }}</td>
+        <td>{{ r.fav }} ({{ r.fav_p | pct }})</td>
+        <td class="score">{{ r.score }}</td>
+        <td><span class="verdict-tag">{{ 'Encert' if r.hit else 'Error' }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% else %}
+<section class="empty">
+  <h2>Encara no hi ha cap partit avaluat</h2>
+  <p>El comptador comença amb la primera predicció oficial publicada. Quan es jugui el primer partit amb predicció, aquí apareixeran els encerts, els errors i la fiabilitat observada.</p>
+</section>
+{% endif %}
+{% endblock %}

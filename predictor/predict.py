@@ -72,6 +72,7 @@ def generate(matches: pd.DataFrame, now: pd.Timestamp, horizon_days: int = 7,
         if prev and (prev[-1]["data_version"], prev[-1]["model_version"], prev[-1]["kickoff_utc"]) == (dv, version, kickoff):
             continue
         f = model.predict(r.home, r.away)
+        (ah, dh), (aa, da) = model.team_params(r.home), model.team_params(r.away)
         doc = {
             "fixture_id": r.fixture_id, "season": r.season, "home": r.home, "away": r.away,
             "kickoff_utc": kickoff, "generated_at": now.isoformat(), "cutoff": now.isoformat(),
@@ -80,6 +81,10 @@ def generate(matches: pd.DataFrame, now: pd.Timestamp, horizon_days: int = 7,
             "lam_home": f.lam_home, "lam_away": f.lam_away, "rho": model.rho,
             "markets": derive_markets(f.grid, f.lam_home, f.lam_away),
             "grid": np.round(f.grid, 6).tolist(),
+            "factors": {"mu": model.mu, "home_adv": model.home_adv, "rho": model.rho,
+                        "half_life_days": half_life_days, "attack_home": ah, "defense_home": dh,
+                        "attack_away": aa, "defense_away": da,
+                        "n_home": model.n_matches.get(r.home, 0), "n_away": model.n_matches.get(r.away, 0)},
             "quality": quality(model.n_matches.get(r.home, 0), model.n_matches.get(r.away, 0), r.home, r.away),
         }
         path = out_dir / r.fixture_id / f"{now.strftime('%Y%m%dT%H%M%SZ')}.json"

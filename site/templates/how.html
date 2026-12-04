@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Com funciona · Pronòstic LaLiga{% endblock %}
+{% block content %}
+<article class="prose how">
+<h1>Com es calculen les prediccions</h1>
+<p class="lede">L'algorisme no endevina el guanyador: calcula quants gols és d'esperar que marqui cada equip i, a partir d'aquí, la probabilitat de cada marcador possible. Totes les xifres de la web surten d'aquest càlcul.</p>
+
+<h2>Els factors que es tenen en compte</h2>
+<div class="tablewrap">
+<table class="factors">
+  <thead><tr><th scope="col">Factor</th><th scope="col">Com influeix</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Capacitat atacant de cada equip</th><td>Quants gols marca comparat amb un equip mitjà de LaLiga, tenint en compte contra qui els ha marcat.</td></tr>
+    <tr><th scope="row">Solidesa defensiva de cada equip</th><td>Quants gols encaixa comparat amb un equip mitjà, també ajustat pel rival.</td></tr>
+    <tr><th scope="row">Avantatge de jugar a casa</th><td>Un multiplicador comú per a tots els locals, estimat amb els partits recents.</td></tr>
+    <tr><th scope="row">Força del rival</th><td>Marcar tres gols al líder compta més que marcar-ne tres al cuer: atac i defensa s'estimen alhora per a tots els equips.</td></tr>
+    <tr><th scope="row">Antiguitat dels partits</th><td>Els partits recents pesen més. El pes d'un partit es redueix a la meitat cada {{ half_life }} dies.</td></tr>
+    <tr><th scope="row">Marcadors ajustats</th><td>Una correcció petita (la de Dixon i Coles) per als resultats 0-0, 1-0, 0-1 i 1-1, que es donen amb una freqüència diferent de la que preveu el càlcul bàsic.</td></tr>
+  </tbody>
+</table>
+</div>
+<p><b>No es tenen en compte</b>, de moment: alineacions, lesions i sancions, expected goals (xG), tirs, motivació o objectius de cada equip, competicions europees, clima i quotes de les cases d'apostes. Per això, una baixa important d'última hora no es reflecteix a la predicció.</p>
+
+<h2>Pas a pas</h2>
+<ol class="steps">
+  <li><b>Recollir resultats.</b> Es descarreguen tots els partits de LaLiga des del 2005/06 i es fan servir els dels últims quatre anys.</li>
+  <li><b>Estimar la força de cada equip.</b> Es busquen els valors d'atac, defensa i avantatge de local que fan més probables els resultats que realment s'han produït, donant més pes als partits recents.</li>
+  <li><b>Calcular els gols esperats.</b> Gols esperats del local = mitjana de la lliga × avantatge de casa × atac del local × defensa del visitant. Per al visitant, igual però sense l'avantatge de casa.</li>
+  <li><b>Probabilitat de cada marcador.</b> Amb els gols esperats es calcula la probabilitat de cada resultat entre 0-0 i 10-10 (distribució de Poisson amb la correcció de marcadors baixos).</li>
+  <li><b>Sumar marcadors.</b> La victòria local és la suma de tots els marcadors on el local fa més gols; l'empat, la diagonal; i així per a més/menys gols, marquen tots dos, etc.</li>
+  <li><b>Congelar la predicció.</b> Es guarda amb data i hora. La que compta és l'última calculada 24 hores abans del partit.</li>
+</ol>
+
+{% if example %}
+<h2>Exemple: {{ example.home }} contra {{ example.away }}</h2>
+<p>Valors que fa servir el model ara mateix. Un 1,00 és un equip mitjà; per sobre d'1 en atac vol dir que marca més; per sota d'1 en defensa vol dir que encaixa menys.</p>
+<div class="tablewrap">
+<table class="calc-table">
+  <tbody>
+    <tr><th scope="row">Gols per equip i partit en un camp neutral (mitjana de la lliga)</th><td>{{ example.base | num(2) }}</td></tr>
+    <tr><th scope="row">Avantatge de jugar a casa</th><td>× {{ example.home_adv | num(2) }}</td></tr>
+    <tr><th scope="row">Atac {{ example.home | de }}</th><td>× {{ example.att_h | num(2) }}</td></tr>
+    <tr><th scope="row">Defensa {{ example.away | de }}</th><td>× {{ example.def_a | num(2) }}</td></tr>
+    <tr class="total"><th scope="row">Gols esperats {{ example.home | de }}</th><td>{{ example.lam_h | num(2) }}</td></tr>
+    <tr><th scope="row">Atac {{ example.away | de }}</th><td>{{ example.base | num(2) }} × {{ example.att_a | num(2) }}</td></tr>
+    <tr><th scope="row">Defensa {{ example.home | de }}</th><td>× {{ example.def_h | num(2) }}</td></tr>
+    <tr class="total"><th scope="row">Gols esperats {{ example.away | de }}</th><td>{{ example.lam_a | num(2) }}</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Amb aquests gols esperats, el marcador més probable és el {{ example.mk.top_scores[0].score }} ({{ example.mk.top_scores[0].p | pct }}). Sumant tots els marcadors surt:</p>
+<div class="probs">
+  <div class="pnums">
+    <span class="pn home"><b>{{ example.mk.p_home | pct }}</b><small>{{ example.home }}</small></span>
+    <span class="pn draw"><b>{{ example.mk.p_draw | pct }}</b><small>Empat</small></span>
+    <span class="pn away"><b>{{ example.mk.p_away | pct }}</b><small>{{ example.away }}</small></span>
+  </div>
+  {{ charts.bar_1x2(example.mk.p_home, example.mk.p_draw, example.mk.p_away, example.home, example.away) | safe }}
+</div>
+{% if example.fid %}<p><a href="partit/{{ example.fid }}.html">Veure la fitxa completa del partit</a></p>{% endif %}
+{% endif %}
+
+{% if strengths %}
+<h2>Força actual de cada equip</h2>
+<p>Ordenats per la relació entre atac i defensa. Atac 1,30 vol dir que marca un 30&nbsp;% més que un equip mitjà; defensa 0,80 vol dir que encaixa un 20&nbsp;% menys.</p>
+<div class="tablewrap">
+<table class="strengths">
+  <thead><tr><th scope="col">Equip</th><th scope="col">Atac</th><th scope="col">Defensa</th><th scope="col">Partits recents</th></tr></thead>
+  <tbody>
+  {% for t in strengths %}
+    <tr><th scope="row"><a href="equip/{{ t.team | slug }}.html">{{ t.team }}</a></th><td>{{ t.attack | num(2) }}</td><td>{{ t.defense | num(2) }}</td><td>{{ t.n }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="hint">Els equips amb pocs partits recents a Primera (per exemple, ascendits) parteixen de la força mitjana dels tres equips més febles i s'ajusten a mesura que juguen.</p>
+{% endif %}
+
+<h2>Com sabem si funciona</h2>
+<p>Comparant les probabilitats amb el que passa: a la pestanya <a href="encerts.html">Encerts</a> hi ha cada predicció publicada amb el seu resultat, i a <a href="rendiment.html">Rendiment</a> la prova sobre temporades passades, on el model es compara amb altres mètodes més senzills.</p>
+</article>
+{% endblock %}
