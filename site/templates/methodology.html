@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Metodologia · Pronòstic LaLiga{% endblock %}
+{% block content %}
+<article class="prose">
+<h1>Metodologia</h1>
+<p class="lede">Com es calculen les probabilitats, d'on surten les dades i què no té en compte el model.</p>
+
+<h2>El model</h2>
+<p>El model principal és un model de gols de Dixon–Coles. Cada equip té un paràmetre d'atac i un de defensa, i hi ha un avantatge per jugar a casa. Amb aquests paràmetres s'estimen els gols esperats de cada equip i, a partir d'aquí, la probabilitat de cada marcador entre 0-0 i 10-10. La correcció de Dixon–Coles ajusta els marcadors baixos (0-0, 1-0, 0-1, 1-1), que una distribució de Poisson independent no descriu bé.</p>
+<p>Els partits recents pesen més que els antics: el pes d'un partit es redueix a la meitat cada cert nombre de dies (la semivida), que es tria comparant opcions en temporades de validació.</p>
+<p>Totes les probabilitats que es mostren (1X2, doble oportunitat, gols totals, marquen tots dos) surten de la mateixa matriu de marcadors, de manera que són coherents entre elles. El 1X2 es refereix al resultat als 90 minuts més el temps afegit.</p>
+<p>Els equips acabats d'ascendir, sense partits recents a Primera, comencen amb la força mitjana dels tres equips més febles de la lliga i la fiabilitat es marca com a baixa.</p>
+
+<h2>Com es comprova</h2>
+<p>El model es compara amb tres referències: les freqüències històriques de la lliga, un rating Elo i un model de Poisson sense correcció. Si hi ha quotes disponibles, també es compara amb les probabilitats del mercat després de treure el marge de les cases d'apostes. Les quotes només s'utilitzen per comparar, mai com a dada d'entrada.</p>
+<p>La mètrica principal és el log loss, que penalitza molt donar poca probabilitat a un resultat que després passa. També es mostren el Brier, el RPS i el calibratge.</p>
+
+<h2>Quan es calcula</h2>
+<p>Les dades s'actualitzen cada sis hores. Cada vegada que hi ha resultats nous es calcula una versió nova de la predicció dels partits dels pròxims set dies. La predicció oficial és l'última calculada com a mínim 24 hores abans del partit. Cap versió s'esborra ni es modifica.</p>
+
+<h2>Què no té en compte</h2>
+<ul>
+<li>Alineacions, lesions i sancions: no hi ha cap font gratuïta amb històric fiable.</li>
+<li>Expected goals (xG): previst per a una fase posterior.</li>
+<li>Copes, competicions europees i el calendari d'aquests partits.</li>
+</ul>
+
+<h2>Fonts de dades</h2>
+<ul>
+<li><a href="https://www.football-data.co.uk/">Football-Data.co.uk</a>: resultats, tirs i quotes de LaLiga.</li>
+<li><a href="https://github.com/openfootball/football.json">openfootball/football.json</a>: calendari i resultats (domini públic).</li>
+</ul>
+<p>Ús exclusivament personal. Aquest projecte no té relació amb LaLiga ni amb cap club, i no fomenta les apostes.</p>
+</article>
+{% endblock %}

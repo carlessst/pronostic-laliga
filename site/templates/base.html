@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Pronòstic LaLiga{% endblock %}</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ root }}style.css">
+</head>
+<body>
+<a class="skip" href="#main">Salta al contingut</a>
+<header class="top">
+  <a class="brand" href="{{ root }}index.html">Pronòstic<span> LaLiga</span></a>
+  <nav aria-label="Seccions">
+    <a href="{{ root }}index.html"{% if page == 'index.html' %} aria-current="page"{% endif %}>Partits</a>
+    <a href="{{ root }}classificacio.html"{% if page in ('standings.html', 'team.html') %} aria-current="page"{% endif %}>Classificació</a>
+    <a href="{{ root }}rendiment.html"{% if page == 'performance.html' %} aria-current="page"{% endif %}>Rendiment</a>
+    <a href="{{ root }}metodologia.html"{% if page == 'methodology.html' %} aria-current="page"{% endif %}>Metodologia</a>
+  </nav>
+</header>
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+<footer class="foot">
+  <p>Dades actualitzades el {{ updated | dt }} (hora de Madrid).
+  {% for name, ok in (status.get('sources') or {}).items() %}{% if not ok %} <strong>{{ name }} no ha respost a l'última actualització</strong>; es mostren les darreres dades disponibles.{% endif %}{% endfor %}</p>
+  <p>Probabilitats estimades, no certeses. Projecte personal sense relació amb LaLiga ni amb cap club. Fonts a <a href="{{ root }}metodologia.html">Metodologia</a>.</p>
+</footer>
+</body>
+</html>

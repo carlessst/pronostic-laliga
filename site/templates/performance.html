@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Rendiment · Pronòstic LaLiga{% endblock %}
+{% block content %}
+<section class="intro">
+  <h1>Com d'encertat és el model</h1>
+  <p class="lede">Un bon model no és el que encerta més guanyadors, sinó el que dona probabilitats que es compleixen: dels partits on preveu un 60&nbsp;% de victòria local, n'hauria de guanyar el local aproximadament sis de cada deu.</p>
+</section>
+
+<section>
+  <h2>Prediccions reals registrades</h2>
+  {% if live %}
+  <p>{{ live.n }} partits avaluats amb la predicció oficial (24 h abans). Log loss {{ live.log_loss | num(4) }}, Brier {{ live.brier | num(4) }}, RPS {{ live.rps | num(4) }}, encert del favorit {{ live.accuracy | pct }}.</p>
+  {% else %}
+  <p>Encara no hi ha cap partit jugat amb una predicció registrada abans del partit. Aquesta secció s'omplirà a mesura que avanci la temporada.</p>
+  {% endif %}
+</section>
+
+<section>
+  <h2>Backtest sobre temporades passades</h2>
+  {% if backtest %}
+  <p>Cada partit es prediu amb un model entrenat només amb els partits jugats abans de la seva setmana. La semivida de Dixon–Coles ({{ backtest.best_half_life_days }} dies) s'ha triat a validació; el test no s'ha fet servir per ajustar res.</p>
+  {% for part in ['validation', 'test', 'current'] %}
+  <div class="tablewrap">
+  <table class="perf">
+    <caption>{{ part_names[part] }}</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">Partits</th><th scope="col">Log loss</th><th scope="col">Brier</th><th scope="col">RPS</th><th scope="col">Encert del favorit</th></tr></thead>
+    <tbody>
+    {% for name, parts in backtest.summary | dictsort %}{% if part in parts %}{% set s = parts[part] %}
+      <tr{% if name == 'dixon-coles' %} class="main"{% endif %}><th scope="row">{{ model_names.get(name, name) }}</th><td>{{ s.n }}</td><td>{{ s.log_loss | num(4) }}</td><td>{{ s.brier | num(4) }}</td><td>{{ s.rps | num(4) }}</td><td>{{ s.accuracy | pct }}</td></tr>
+    {% endif %}{% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endfor %}
+  <p class="hint">Log loss, Brier i RPS: com més baix, millor. Predir sempre un terç per a cada resultat dona un log loss de 1,0986. «Temporada actual (simulada)» és backtest, no prediccions publicades.</p>
+  {% if calib %}
+  <h2>Calibratge del model principal (test)</h2>
+  <p class="legend"><span class="key home"></span>Victòria local <span class="key draw"></span>Empat <span class="key away"></span>Victòria visitant. La diagonal és el calibratge perfecte; la mida del punt indica el nombre de partits.</p>
+  {{ calib | safe }}
+  {% endif %}
+  {% else %}
+  <p>El backtest encara no s'ha executat.</p>
+  {% endif %}
+</section>
+{% endblock %}

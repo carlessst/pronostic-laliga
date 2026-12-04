@@ -1,0 +1,17 @@
+{% macro probs(p, home, away, size='') %}
+<div class="probs {{ size }}">
+  <div class="pnums">
+    <span class="pn home"><b>{{ p.p_home | pct }}</b><small>{{ home }}</small></span>
+    <span class="pn draw"><b>{{ p.p_draw | pct }}</b><small>Empat</small></span>
+    <span class="pn away"><b>{{ p.p_away | pct }}</b><small>{{ away }}</small></span>
+  </div>
+  {{ charts.bar_1x2(p.p_home, p.p_draw, p.p_away, home, away) | safe }}
+</div>
+{% endmacro %}
+
+{% macro formrow(items) %}
+<ol class="form" aria-label="Últims partits, del més antic al més recent">
+{% for f in items %}<li class="f-{{ f.res }}" title="{{ 'a casa' if f.home else 'a fora' }} contra {{ f.rival }}: {{ f.score }}">{{ f.res }}</li>{% endfor %}
+{% if not items %}<li class="f-none">Sense partits recents</li>{% endif %}
+</ol>
+{% endmacro %}

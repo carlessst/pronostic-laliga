@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Classificació · Pronòstic LaLiga{% endblock %}
+{% block content %}
+<section class="intro">
+  <h1>Classificació {{ season | replace('-', '/') }}</h1>
+  <p class="lede">Classificació calculada a partir dels resultats. El rating Elo mesura la força actual de cada equip tenint en compte el rival i la diferència de gols.</p>
+</section>
+<div class="tablewrap">
+<table class="standings">
+  <thead><tr><th scope="col">Pos.</th><th scope="col">Equip</th><th scope="col">PJ</th><th scope="col">G</th><th scope="col">E</th><th scope="col">P</th><th scope="col">GF</th><th scope="col">GC</th><th scope="col">DG</th><th scope="col">Punts</th><th scope="col">Elo</th></tr></thead>
+  <tbody>
+  {% for t in table %}
+    <tr>
+      <td>{{ loop.index }}</td>
+      <th scope="row"><a href="equip/{{ t.team | slug }}.html">{{ t.team }}</a></th>
+      <td>{{ t.pj }}</td><td>{{ t.g }}</td><td>{{ t.e }}</td><td>{{ t.p }}</td><td>{{ t.gf }}</td><td>{{ t.gc }}</td>
+      <td>{{ '%+d' % t.dg }}</td><td class="pts">{{ t.pts }}</td><td>{{ t.elo | num(0) }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

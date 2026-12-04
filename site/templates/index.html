@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from "_macros.html" import probs %}
+{% block content %}
+<section class="intro">
+  <h1>Pròxims partits de LaLiga</h1>
+  <p class="lede">Probabilitats de victòria local, empat i victòria visitant per als partits dels pròxims set dies. La predicció que compta és la calculada 24 hores abans del partit.</p>
+</section>
+
+{% if days %}
+{% for d, cards in days.items() %}
+<section class="day">
+  <h2>{{ d | capitalize }}</h2>
+  <ul class="matches">
+  {% for c in cards %}
+    <li class="match">
+      <a class="mlink" {% if c.link %}href="partit/{{ c.fid }}.html"{% endif %}>
+        <span class="time">{{ c.kickoff | hour }}</span>
+        <span class="teams"><span>{{ c.home }}</span><span>{{ c.away }}</span></span>
+        {% if c.pred %}
+          {{ probs(c.pred.markets, c.home, c.away) }}
+          <span class="xg">Gols esperats {{ c.pred.markets.exp_home | num(1) }}–{{ c.pred.markets.exp_away | num(1) }}</span>
+          {% if c.pred.quality.tier != 'alta' %}<span class="q q-{{ c.pred.quality.tier }}">Fiabilitat {{ c.pred.quality.tier }}</span>{% endif %}
+        {% else %}
+          <span class="nopred">Encara sense predicció: es calcula quan falten 7 dies o menys.</span>
+        {% endif %}
+      </a>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% else %}
+<section class="empty">
+  <h2>No hi ha partits en els pròxims set dies</h2>
+  <p>{% if next_after %}El pròxim partit és el {{ next_after | dt }}. Les prediccions apareixeran aquí quan faltin set dies.{% else %}El calendari no té més partits programats.{% endif %}</p>
+</section>
+{% endif %}
+
+<section class="recent">
+  <h2>Resultats recents</h2>
+  {% if recent %}
+  <table class="results">
+    <caption class="sr">Últims resultats de la temporada {{ season }} amb la probabilitat que el model donava al resultat final</caption>
+    <thead><tr><th scope="col">Data</th><th scope="col">Partit</th><th scope="col">Resultat</th><th scope="col">Probabilitat prevista del resultat</th></tr></thead>
+    <tbody>
+    {% for c in recent %}
+    <tr>
+      <td>{{ c.kickoff | day }}</td>
+      <td>{% if c.link %}<a href="partit/{{ c.fid }}.html">{{ c.home }} – {{ c.away }}</a>{% else %}{{ c.home }} – {{ c.away }}{% endif %}</td>
+      <td class="score">{{ c.score }}</td>
+      <td>{% if c.pred %}{% set ps = [c.pred.markets.p_home, c.pred.markets.p_draw, c.pred.markets.p_away] %}{{ ps[c.outcome] | pct }}{% if ps[c.outcome] == ps | max %} (era el resultat més probable){% endif %}{% else %}<span class="muted">Sense predicció registrada</span>{% endif %}</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p>Encara no s'ha jugat cap partit aquesta temporada.</p>{% endif %}
+</section>
+{% endblock %}

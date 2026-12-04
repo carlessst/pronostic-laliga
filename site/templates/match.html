@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% from "_macros.html" import probs, formrow %}
+{% block title %}{{ r.home }} – {{ r.away }} · Pronòstic LaLiga{% endblock %}
+{% block content %}
+{% set mk = pred.markets %}
+<article class="matchpage">
+  <header class="mhead">
+    <p class="when">{{ r.kickoff_utc | dt }}</p>
+    <h1><span>{{ r.home }}</span> <span class="vs">contra</span> <span>{{ r.away }}</span></h1>
+    {% if played %}<p class="final">Resultat final <b>{{ score }}</b></p>{% endif %}
+  </header>
+
+  {{ probs(mk, r.home, r.away, 'big') }}
+
+  <p class="calc">Calculat el {{ pred.generated_at | dt }}, {{ pred.horizon_hours | num(0) }} hores abans del partit, amb el model {{ pred.model_version }}.
+  {% if played %}Es mostra l'última predicció abans del xiulet inicial.{% endif %}
+  {% if official and official.generated_at != pred.generated_at %}La predicció oficial (24 h abans) donava {{ official.markets.p_home | pct }}, {{ official.markets.p_draw | pct }} i {{ official.markets.p_away | pct }}.{% endif %}</p>
+
+  {% if played %}
+  {% set ps = [mk.p_home, mk.p_draw, mk.p_away] %}
+  <p class="verdict">El model donava un {{ ps[outcome] | pct }} al resultat que es va produir{% if ps[outcome] == ps | max %}, que era el més probable segons el model{% else %}, que no era el més probable segons el model{% endif %}.</p>
+  {% endif %}
+
+  <section class="grid2">
+    <div>
+      <h2>Gols esperats</h2>
+      <p class="xgbig"><span class="home">{{ mk.exp_home | num(2) }}</span><span class="sep">–</span><span class="away">{{ mk.exp_away | num(2) }}</span></p>
+      <h3>Marcadors més probables</h3>
+      <ol class="tops">{% for s in mk.top_scores %}<li><b>{{ s.score }}</b> {{ s.p | pct }}</li>{% endfor %}</ol>
+    </div>
+    <div>
+      <h2>Probabilitat de cada marcador</h2>
+      <p class="hint">Files: gols de {{ r.home }}. Columnes: gols de {{ r.away }}.</p>
+      {{ charts.score_heatmap(pred.grid, r.home, r.away) | safe }}
+    </div>
+  </section>
+
+  <section>
+    <h2>Mercats derivats</h2>
+    <div class="markets">
+      <table>
+        <caption>Doble oportunitat</caption>
+        <tbody>
+          <tr><th scope="row">{{ r.home }} o empat (1X)</th><td>{{ mk.p_1x | pct }}</td></tr>
+          <tr><th scope="row">Empat o {{ r.away }} (X2)</th><td>{{ mk.p_x2 | pct }}</td></tr>
+          <tr><th scope="row">No hi ha empat (12)</th><td>{{ mk.p_12 | pct }}</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Gols totals</caption>
+        <thead><tr><th scope="col">Línia</th><th scope="col">Més</th><th scope="col">Menys</th></tr></thead>
+        <tbody>
+        {% for l in ['0.5', '1.5', '2.5', '3.5', '4.5'] %}
+          <tr><th scope="row">{{ l | replace('.', ',') }}</th><td>{{ mk['over_' ~ l] | pct }}</td><td>{{ mk['under_' ~ l] | pct }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <table>
+        <caption>Gols per equip</caption>
+        <tbody>
+          <tr><th scope="row">Marquen tots dos</th><td>{{ mk.btts | pct }}</td></tr>
+          <tr><th scope="row">{{ r.home }} no encaixa</th><td>{{ mk.home_clean_sheet | pct }}</td></tr>
+          <tr><th scope="row">{{ r.away }} no encaixa</th><td>{{ mk.away_clean_sheet | pct }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div>
+      <h2>Forma recent</h2>
+      <h3>{{ r.home }}</h3>{{ formrow(form_home) }}
+      <h3>{{ r.away }}</h3>{{ formrow(form_away) }}
+      <p class="hint">V victòria, E empat, D derrota. Últims cinc partits de lliga abans d'aquest.</p>
+    </div>
+    <div>
+      <h2>Evolució del rating Elo</h2>
+      <p class="legend"><span class="key home"></span>{{ r.home }} <span class="key away"></span>{{ r.away }}</p>
+      {{ elo_chart | safe }}
+    </div>
+  </section>
+
+  <section>
+    <h2>Fiabilitat de les dades: {{ pred.quality.tier }}</h2>
+    <ul class="reasons">{% for x in pred.quality.reasons %}<li>{{ x }}</li>{% endfor %}</ul>
+  </section>
+
+  <section>
+    <h2>Historial de versions</h2>
+    <p class="hint">Cada recàlcul es guarda com una versió nova; cap predicció s'esborra ni es modifica.</p>
+    <table class="versions">
+      <thead><tr><th scope="col">Calculada</th><th scope="col">1</th><th scope="col">X</th><th scope="col">2</th><th scope="col">Model</th></tr></thead>
+      <tbody>
+      {% for v in versions | reverse %}
+        <tr{% if official and v.generated_at == official.generated_at %} class="official"{% endif %}>
+          <td>{{ v.generated_at | dt }}{% if official and v.generated_at == official.generated_at %} <span class="tag">oficial</span>{% endif %}</td>
+          <td>{{ v.markets.p_home | pct }}</td><td>{{ v.markets.p_draw | pct }}</td><td>{{ v.markets.p_away | pct }}</td>
+          <td>{{ v.model_version }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</article>
+{% endblock %}

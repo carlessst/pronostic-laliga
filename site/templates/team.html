@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_macros.html" import formrow %}
+{% block title %}{{ team }} · Pronòstic LaLiga{% endblock %}
+{% block content %}
+<section class="intro">
+  <h1>{{ team }}</h1>
+  <p class="lede">{{ row.pts }} punts en {{ row.pj }} partits ({{ row.g }} victòries, {{ row.e }} empats, {{ row.p }} derrotes). Gols {{ row.gf }} a favor i {{ row.gc }} en contra. Rating Elo {{ elo | num(0) }}.</p>
+</section>
+<section>
+  <h2>Forma recent</h2>
+  {{ formrow(form) }}
+  <p class="hint">Últims deu partits de lliga, del més antic al més recent.</p>
+</section>
+<section>
+  <h2>Evolució del rating Elo</h2>
+  {{ elo_chart | safe }}
+</section>
+<section>
+  <h2>Partits de la temporada</h2>
+  <div class="tablewrap">
+  <table class="results">
+    <thead><tr><th scope="col">Data</th><th scope="col">Partit</th><th scope="col">Resultat</th><th scope="col">Predicció 1 / X / 2</th></tr></thead>
+    <tbody>
+    {% for c in fixtures %}
+      <tr>
+        <td>{{ c.kickoff | day }}</td>
+        <td>{% if c.link %}<a href="../partit/{{ c.fid }}.html">{{ c.home }} – {{ c.away }}</a>{% else %}{{ c.home }} – {{ c.away }}{% endif %}</td>
+        <td class="score">{{ c.score or 'Pendent' }}</td>
+        <td>{% if c.pred %}{{ c.pred.markets.p_home | pct }} / {{ c.pred.markets.p_draw | pct }} / {{ c.pred.markets.p_away | pct }}{% else %}<span class="muted">–</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endblock %}
