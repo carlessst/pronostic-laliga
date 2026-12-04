@@ -1,4 +1,4 @@
-"""Sonda temporal: estructura de l'API pública d'ESPN. User-Agent honest, poques peticions."""
+"""Sonda temporal: rangs de dates de l'API pública d'ESPN. User-Agent honest."""
 import json
 import urllib.request
 
@@ -12,23 +12,16 @@ def get(url):
         return json.loads(r.read().decode())
 
 
-sb = get(S + "/esp.1/scoreboard?dates=20261129")
-e = sb["events"][1]
-print("EVENT", json.dumps({k: e[k] for k in ("id", "date", "name")}), json.dumps(e["competitions"][0]["competitors"][0])[:700])
-s = get(S + f"/esp.1/summary?event={e['id']}")
-r = s["rosters"][0]
-print("ROSTER TEAM", json.dumps(r.get("team"))[:300], "keys", list(r.keys()))
-for p in r["roster"][:2] + r["roster"][-2:]:
-    print("PLAYER", json.dumps(p)[:1200])
-print("KEYEVENTS", json.dumps(s.get("keyEvents", [])[:4])[:2500])
-for lg in ("uefa.champions", "uefa.europa", "uefa.europa.conf", "esp.copa_del_rey"):
+for q in ("uefa.champions/scoreboard?dates=20231001-20231031", "uefa.champions/scoreboard?dates=20231003",
+          "uefa.champions/scoreboard?dates=20231001-20231031&limit=100", "uefa.champions/scoreboard?dates=202310",
+          "esp.copa_del_rey/scoreboard?dates=20240101-20240131", "esp.copa_del_rey/scoreboard?dates=20240117",
+          "uefa.europa/scoreboard?dates=20231005", "uefa.europa.conf/scoreboard?dates=20231005",
+          "esp.1/scoreboard?dates=20160101-20160131", "esp.1/scoreboard?dates=20160110",
+          "uefa.champions/scoreboard?dates=20151021", "esp.super_cup/scoreboard?dates=20240111",
+          "esp.copa_del_rey/scoreboard?dates=20161130"):
     try:
-        x = get(S + f"/{lg}/scoreboard?dates=20231001-20231031&limit=500")
+        x = get(f"{S}/{q}")
         ev = x.get("events", [])
-        print("LEAGUE", lg, len(ev), [(v["date"], v["name"]) for v in ev[:3]])
+        print("Q", q, len(ev), [(v["date"][:10], v["name"]) for v in ev[:4]])
     except Exception as exc:
-        print("LEAGUE", lg, "ERROR", exc)
-x = get(S + "/esp.1/scoreboard?dates=20150801-20160630&limit=1000")
-print("HIST LALIGA 2015-16 events", len(x.get("events", [])))
-t = get(S + "/esp.1/teams")
-print("TEAMS", [(z["team"]["id"], z["team"]["displayName"]) for z in t["sports"][0]["leagues"][0]["teams"]])
+        print("Q", q, "ERROR", exc)
