@@ -1,0 +1,91 @@
+"""Prediccions immutables i versionades."""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from .markets import derive_markets
+from .models.dixon_coles import DixonColesModel
+
+MODEL_VERSION = "dc-1.0"
+DEFAULT_DIR = Path("data/predictions")
+
+
+def data_version(matches: pd.DataFrame, now: pd.Timestamp) -> str:
+    ko = pd.to_datetime(matches.kickoff_utc, utc=True)
+    p = matches[(matches.status == "played") & (ko < now)]
+    key = p[["fixture_id", "home_goals", "away_goals"]].astype(str).sort_values("fixture_id")
+    return hashlib.sha256(key.to_csv(index=False).encode()).hexdigest()[:16]
+
+
+def quality(n_home: int, n_away: int, home: str, away: str) -> dict:
+    reasons = [f"{t}: només {n} partits recents a Primera" for t, n in ((home, n_home), (away, n_away)) if n < 20]
+    low = min(n_home, n_away)
+    tier = "alta" if low >= 20 else "mitjana" if low >= 5 else "baixa"
+    reasons.append("Sense alineacions ni lesions (no hi ha font gratuïta fiable)")
+    return {"tier": tier, "reasons": reasons}
+
+
+def load_versions(fixture_id: str, out_dir: Path = DEFAULT_DIR) -> list[dict]:
+    d = Path(out_dir) / fixture_id
+    if not d.exists():
+        return []
+    vs = [json.loads(p.read_text()) for p in d.glob("*.json")]
+    return sorted(vs, key=lambda v: v["generated_at"])
+
+
+def official_prediction(fixture_id: str, kickoff_utc, out_dir: Path = DEFAULT_DIR) -> dict | None:
+    """Última versió generada com a molt a T−24 h; si no n'hi ha, la primera."""
+    vs = load_versions(fixture_id, out_dir)
+    if not vs:
+        return None
+    cutoff = pd.Timestamp(kickoff_utc) - pd.Timedelta(hours=24)
+    before = [v for v in vs if pd.Timestamp(v["generated_at"]) <= cutoff]
+    return before[-1] if before else vs[0]
+
+
+def closing_prediction(fixture_id: str, kickoff_utc, out_dir: Path = DEFAULT_DIR) -> dict | None:
+    ko = pd.Timestamp(kickoff_utc)
+    before = [v for v in load_versions(fixture_id, out_dir) if pd.Timestamp(v["generated_at"]) < ko]
+    return before[-1] if before else None
+
+
+def generate(matches: pd.DataFrame, now: pd.Timestamp, horizon_days: int = 7,
+             out_dir: Path = DEFAULT_DIR, half_life_days: float = 365) -> list[Path]:
+    out_dir = Path(out_dir)
+    ko = pd.to_datetime(matches.kickoff_utc, utc=True)
+    up = matches[(matches.status == "scheduled") & (ko > now) & (ko <= now + pd.Timedelta(days=horizon_days))]
+    if not len(up):
+        return []
+    model = DixonColesModel(half_life_days=half_life_days)
+    model.fit(matches, now)
+    version = f"{MODEL_VERSION}-hl{int(half_life_days)}"
+    dv = data_version(matches, now)
+    written = []
+    for r in up.assign(kickoff_utc=ko[up.index]).itertuples(index=False):
+        kickoff = r.kickoff_utc.isoformat()
+        prev = load_versions(r.fixture_id, out_dir)
+        if prev and (prev[-1]["data_version"], prev[-1]["model_version"], prev[-1]["kickoff_utc"]) == (dv, version, kickoff):
+            continue
+        f = model.predict(r.home, r.away)
+        doc = {
+            "fixture_id": r.fixture_id, "season": r.season, "home": r.home, "away": r.away,
+            "kickoff_utc": kickoff, "generated_at": now.isoformat(), "cutoff": now.isoformat(),
+            "horizon_hours": round((r.kickoff_utc - now).total_seconds() / 3600, 1),
+            "model_version": version, "data_version": dv,
+            "lam_home": f.lam_home, "lam_away": f.lam_away, "rho": model.rho,
+            "markets": derive_markets(f.grid, f.lam_home, f.lam_away),
+            "grid": np.round(f.grid, 6).tolist(),
+            "quality": quality(model.n_matches.get(r.home, 0), model.n_matches.get(r.away, 0), r.home, r.away),
+        }
+        path = out_dir / r.fixture_id / f"{now.strftime('%Y%m%dT%H%M%SZ')}.json"
+        if path.exists():  # mai sobreescriure
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(doc, ensure_ascii=False, indent=1))
+        written.append(path)
+    return written
