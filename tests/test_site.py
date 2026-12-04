@@ -21,7 +21,7 @@ def site(league, tmp_path):
     (data / "processed").mkdir(parents=True)
     df.to_csv(data / "processed" / "matches.csv", index=False)
     generate(df, now, out_dir=data / "predictions")
-    (data / "processed" / "crests.json").write_text(json.dumps({"T0": {"url": "https://img/t0.png", "checked": "2026-01-01T00:00:00+00:00"}}))
+    (data / "processed" / "crests.json").write_text(json.dumps({"T0": {"url": "https://img/t0.png", "checked": "2026-01-01T00:00:00+00:00", "version": "wiki-infobox-1"}}))
     out = tmp_path / "_site"
     build_site(data, out, now)
     return out

@@ -1,9 +1,11 @@
-"""Escuts dels equips: miniatura de l'article de Wikipedia de cada club, obtinguda amb l'API
-oficial de MediaWiki. Només es guarda l'adreça; la imatge s'enllaça, no se'n fa cap còpia."""
+"""Escuts dels equips: la imatge de la fitxa (infobox) de l'article de Wikipedia de cada club,
+obtinguda amb l'API oficial de MediaWiki. Només es guarda l'adreça (Special:FilePath); la imatge
+s'enllaça, no se'n fa cap còpia."""
 from __future__ import annotations
 
 import json
 import logging
+import re
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -12,8 +14,11 @@ from typing import Callable
 import pandas as pd
 
 log = logging.getLogger(__name__)
-API = ("https://en.wikipedia.org/w/api.php?action=query&format=json&prop=pageimages&pithumbsize=96"
-       "&redirects=1&titles={titles}")
+API = ("https://en.wikipedia.org/w/api.php?action=query&format=json&prop=revisions&rvprop=content"
+       "&rvslots=main&redirects=1&titles={titles}")
+FILEPATH = "https://en.wikipedia.org/wiki/Special:FilePath/{file}?width=96"
+SOURCE_VERSION = "wiki-infobox-1"
+_IMAGE = re.compile(r"^\s*\|\s*(?:image|logo)\s*=\s*(.+?)\s*$", re.M | re.I)
 USER_AGENT = "pronostic-laliga/0.1 (https://github.com/carlessst/pronostic-laliga; ús personal)"
 RETRY_DAYS = 7
 
@@ -40,11 +45,35 @@ def http_json(titles: list[str]) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
+def infobox_image(wikitext: str) -> str | None:
+    """Nom del fitxer del camp `image` (o `logo`) de la fitxa del club."""
+    start = wikitext.lower().find("{{infobox")
+    if start < 0:
+        return None
+    m = _IMAGE.search(wikitext, start)
+    if not m:
+        return None
+    v = m.group(1)
+    v = re.sub(r"^\[\[\s*(?:File|Image|Fitxer)\s*:", "", v, flags=re.I)
+    v = re.sub(r"^(?:File|Image)\s*:", "", v, flags=re.I)
+    v = v.split("|")[0].split("]]")[0].split("<!--")[0].strip()
+    return v if re.search(r"\.(svg|png|gif|jpe?g)$", v, re.I) else None
+
+
+def _text(page: dict) -> str:
+    rev = (page.get("revisions") or [{}])[0]
+    return (rev.get("slots", {}).get("main", {}).get("*") or rev.get("*") or "")
+
+
 def _resolve(data: dict, titles: list[str]) -> dict[str, str]:
-    """Títol demanat -> URL de la miniatura, seguint normalitzacions i redireccions."""
+    """Títol demanat -> URL de l'escut, seguint normalitzacions i redireccions."""
     q = data.get("query", {})
     hops = {x["from"]: x["to"] for x in q.get("normalized", []) + q.get("redirects", [])}
-    thumbs = {p.get("title"): p.get("thumbnail", {}).get("source") for p in q.get("pages", {}).values()}
+    thumbs = {}
+    for p in q.get("pages", {}).values():
+        f = infobox_image(_text(p))
+        if f:
+            thumbs[p.get("title")] = FILEPATH.format(file=urllib.parse.quote(f.replace(" ", "_")))
     out = {}
     for t in titles:
         cur, seen = t, set()
@@ -62,24 +91,31 @@ def update_crests(teams: list[str], cache_path: Path, fetch: Callable[[list[str]
     cache_path = Path(cache_path)
     cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
     now = pd.Timestamp.now(tz="UTC")
-    todo = [t for t in teams if t in WIKI_TITLES and not (
-        (e := cache.get(t)) and (e.get("url") or now - pd.Timestamp(e["checked"]) < pd.Timedelta(days=RETRY_DAYS)))]
+    def fresh(e: dict | None) -> bool:
+        return bool(e) and e.get("version") == SOURCE_VERSION and (
+            bool(e.get("url")) or now - pd.Timestamp(e["checked"]) < pd.Timedelta(days=RETRY_DAYS))
+
+    todo = [t for t in teams if t in WIKI_TITLES and not fresh(cache.get(t))]
     if todo:
         try:
-            titles = [WIKI_TITLES[t] for t in todo]
-            found = _resolve(fetch(titles), titles)
-            for t in todo:
-                cache[t] = {"url": found.get(WIKI_TITLES[t]), "checked": now.isoformat()}
+            for i in range(0, len(todo), 5):  # lots petits: el contingut dels articles és gran
+                chunk = todo[i:i + 5]
+                titles = [WIKI_TITLES[t] for t in chunk]
+                found = _resolve(fetch(titles), titles)
+                for t in chunk:
+                    cache[t] = {"url": found.get(WIKI_TITLES[t]), "checked": now.isoformat(),
+                                "version": SOURCE_VERSION}
         except Exception as exc:  # noqa: BLE001 - els escuts són opcionals
             log.warning("Escuts no disponibles: %s", exc)
     if cache:
         cache_path.parent.mkdir(parents=True, exist_ok=True)
         cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=1, sort_keys=True))
-    return {t: e["url"] for t, e in cache.items() if e.get("url")}
+    return {t: e["url"] for t, e in cache.items() if e.get("url") and e.get("version") == SOURCE_VERSION}
 
 
 def load_crests(cache_path: Path) -> dict[str, str]:
     cache_path = Path(cache_path)
     if not cache_path.exists():
         return {}
-    return {t: e["url"] for t, e in json.loads(cache_path.read_text()).items() if e.get("url")}
+    return {t: e["url"] for t, e in json.loads(cache_path.read_text()).items()
+            if e.get("url") and e.get("version") == SOURCE_VERSION}

@@ -111,9 +111,12 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
     matches.to_csv(processed / "matches.csv", index=False)
     (processed / "errors.json").write_text(json.dumps(errors, ensure_ascii=False, indent=1))
 
+    season_teams = matches[matches.season == season_of(now)]
+    team_list = sorted(set(season_teams.home) | set(season_teams.away))
+    crests_missing: list[str] = []
     if not offline:
-        season_teams = matches[matches.season == season_of(now)]
-        update_crests(sorted(set(season_teams.home) | set(season_teams.away)), processed / "crests.json", crest_fetch)
+        found = update_crests(team_list, processed / "crests.json", crest_fetch)
+        crests_missing = [t for t in team_list if t not in found]
 
     report_path = data_dir / "reports" / "backtest.json"
     if backtest is True or (backtest is None and _needs_backtest(report_path, now)):
@@ -125,7 +128,8 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
 
     written = generate(matches, now, out_dir=data_dir / "predictions", half_life_days=half_life)
     status = {"last_success_utc": now.isoformat(), "sources": sources, "n_matches": int(len(matches)),
-              "n_errors": len(errors), "new_predictions": len(written), "half_life_days": half_life}
+              "n_errors": len(errors), "new_predictions": len(written), "half_life_days": half_life,
+              "crests_missing": crests_missing}
     (processed / "status.json").write_text(json.dumps(status, indent=1))
     build_site(data_dir, site_dir, now)
     log.info("Fet: %d partits, %d prediccions noves, %d avisos", len(matches), len(written), len(errors))

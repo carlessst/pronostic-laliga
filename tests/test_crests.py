@@ -1,32 +1,61 @@
 import json
 
-from predictor.crests import WIKI_TITLES, update_crests
+from predictor.crests import SOURCE_VERSION, WIKI_TITLES, infobox_image, update_crests
+
+RM = """{{Short description|Spanish football club}}
+{{Infobox football club
+| clubname = Real Madrid
+| image = Real Madrid CF.svg
+| upright = 0.8
+| fullname = Real Madrid Club de Fútbol
+| ground = [[Santiago Bernabéu Stadium]]
+}}"""
+ATH = """{{Infobox football club
+| clubname    = Athletic Club
+| image       = [[File:Club Athletic Bilbao logo.svg|180px]]
+}}"""
+GET = """{{Infobox football club
+| clubname = Getafe
+| image = Getafe CF Logo.png
+| ground = Coliseum
+}}
+[[File:The Coliseum Alfonso Pérez in 2018.jpg|thumb]]"""
 
 
-def fake_api(calls):
+def test_infobox_image_variants():
+    assert infobox_image(RM) == "Real Madrid CF.svg"
+    assert infobox_image(ATH) == "Club Athletic Bilbao logo.svg"
+    assert infobox_image(GET) == "Getafe CF Logo.png"
+    assert infobox_image("Sense infobox") is None
+
+
+def fake_api(calls, pages):
     def fetch(titles):
         calls.append(list(titles))
-        pages = {}
-        for k, t in enumerate(titles):
-            if t == "FC_Barcelona":
-                pages[str(k)] = {"title": "FC Barcelona", "thumbnail": {"source": "https://upload/barca.png"}}
-            elif t == "Athletic_Bilbao":
-                pages[str(k)] = {"title": "Athletic Club", "thumbnail": {"source": "https://upload/ath.png"}}
-        return {"query": {"normalized": [{"from": "FC_Barcelona", "to": "FC Barcelona"},
-                                         {"from": "Athletic_Bilbao", "to": "Athletic Bilbao"}],
-                          "redirects": [{"from": "Athletic Bilbao", "to": "Athletic Club"}],
-                          "pages": pages}}
+        return {"query": {
+            "normalized": [{"from": t, "to": t.replace("_", " ")} for t in titles],
+            "redirects": [{"from": "Athletic Bilbao", "to": "Athletic Club"}],
+            "pages": {str(k): {"title": title, "revisions": [{"slots": {"main": {"*": text}}}]}
+                      for k, (title, text) in enumerate(pages.items())}}}
     return fetch
 
 
-def test_update_crests_resolves_redirects_and_caches(tmp_path):
+def test_update_crests_builds_filepath_urls_and_caches(tmp_path):
     calls, cache = [], tmp_path / "crests.json"
-    out = update_crests(["FC Barcelona", "Athletic Club", "Desconegut"], cache, fake_api(calls))
-    assert out == {"FC Barcelona": "https://upload/barca.png", "Athletic Club": "https://upload/ath.png"}
-    assert len(calls) == 1  # una sola petició per a tots els equips
-    update_crests(["FC Barcelona", "Athletic Club"], cache, fake_api(calls))
+    pages = {"Real Madrid CF": RM, "Athletic Club": ATH}
+    out = update_crests(["Real Madrid", "Athletic Club", "Desconegut"], cache, fake_api(calls, pages))
+    assert out["Real Madrid"] == "https://en.wikipedia.org/wiki/Special:FilePath/Real_Madrid_CF.svg?width=96"
+    assert out["Athletic Club"].endswith("Club_Athletic_Bilbao_logo.svg?width=96")
+    update_crests(["Real Madrid", "Athletic Club"], cache, fake_api(calls, pages))
     assert len(calls) == 1
-    assert json.loads(cache.read_text())["FC Barcelona"]["url"] == "https://upload/barca.png"
+    assert json.loads(cache.read_text())["Real Madrid"]["version"] == SOURCE_VERSION
+
+
+def test_old_cache_entries_are_refreshed(tmp_path):
+    cache = tmp_path / "crests.json"
+    cache.write_text(json.dumps({"Real Madrid": {"url": "https://stadium.jpg", "checked": "2026-12-04T00:00:00+00:00"}}))
+    out = update_crests(["Real Madrid"], cache, fake_api([], {"Real Madrid CF": RM}))
+    assert out["Real Madrid"].endswith("Real_Madrid_CF.svg?width=96")
 
 
 def test_every_current_team_has_a_wikipedia_title():
