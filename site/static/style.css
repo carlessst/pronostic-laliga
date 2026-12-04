@@ -261,3 +261,11 @@ summary { cursor: pointer; font-weight: 600; color: var(--ink-blue); }
   .facts { grid-template-columns: 1fr; }
   .flow { grid-template-columns: 1fr 1fr; }
 }
+
+/* classificacions */
+.posstrip { width: 120px; height: 14px; display: block; }
+td.up { color: var(--home); font-weight: 600; }
+td.down { color: #c2453a; font-weight: 600; }
+.proj td, .xpts td { white-space: nowrap; }
+.standings thead th:nth-child(2) { text-align: left; }
+.proj thead th:first-child { text-align: left; }

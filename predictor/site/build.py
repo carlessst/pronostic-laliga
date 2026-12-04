@@ -19,6 +19,7 @@ from ..predict import closing_prediction, load_versions, official_prediction
 from ..teams import slugify
 from ..crests import load_crests
 from ..track import track_record
+from ..standings import expected_points, simulate_season
 from . import charts, explain, fmt
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -33,7 +34,7 @@ PART_NAMES = {"validation": "Validació 2022/23–2023/24", "test": "Test 2024/2
 def _env() -> Environment:
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
-    env.filters.update(de=fmt.de, pct=fmt.pct, num=fmt.num, day=fmt.day, hour=fmt.hour, dt=fmt.datetime_ca, slug=slugify)
+    env.filters.update(prob=fmt.prob, de=fmt.de, pct=fmt.pct, num=fmt.num, day=fmt.day, hour=fmt.hour, dt=fmt.datetime_ca, slug=slugify)
     env.globals.update(explain=explain, exp=math.exp, source_names={"football-data": "Football-Data", "openfootball": "openfootball"}, model_names=MODEL_NAMES, part_names=PART_NAMES, charts=charts)
     return env
 
@@ -138,7 +139,6 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     table = standings(m, season, now)
     for row in table:
         row["elo"] = elo.ratings.get(row["team"])
-    render("standings.html", "classificacio.html", table=table)
 
     for fid, r in match_rows.items():
         versions = load_versions(fid, pred_dir)
@@ -189,6 +189,26 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
         facts = {"n": int(len(recent5)), "p_home": float((y == 0).mean()), "p_draw": float((y == 1).mean()),
                  "p_away": float((y == 2).mean()), "goals": float((recent5.home_goals + recent5.away_goals).mean()),
                  "home_goals": float(recent5.home_goals.mean()), "away_goals": float(recent5.away_goals.mean())}
+    bt_path = data_dir / "reports" / "backtest_predictions.csv"
+    bt = {}
+    if bt_path.exists():
+        b = pd.read_csv(bt_path)
+        b = b[b.model == "dixon-coles"]
+        bt = {r.fixture_id: (r.p_home, r.p_draw, r.p_away) for r in b.itertuples()}
+    kick = dict(zip(m.fixture_id, m.kickoff_utc))
+
+    def probs_for(fid):
+        off = official_prediction(fid, kick[fid], pred_dir) if fid in fixtures_with_preds else None
+        if off and pd.Timestamp(off["generated_at"]) < kick[fid]:
+            mk = off["markets"]
+            return mk["p_home"], mk["p_draw"], mk["p_away"]
+        return bt.get(fid)
+
+    xtable = expected_points(m, season, now, probs_for)
+    projection = simulate_season(m, dc, season, now, n=10000) if dc.attack else []
+    render("standings.html", "classificacio.html", table=table, xtable=xtable, projection=projection,
+           n_teams=len(table))
+
     render("how.html", "com-funciona.html", strengths=strengths, example=example, facts=facts,
            half_life=status.get("half_life_days", 365), xg_weight=status.get("xg_weight", 0.0))
 

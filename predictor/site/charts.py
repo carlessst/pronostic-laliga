@@ -113,3 +113,17 @@ def line_chart(series: dict[str, list[tuple[str, float]]], height: int = 160) ->
         out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="{color}"/>')
     out.append("</svg>")
     return "".join(out)
+
+
+def position_strip(dist: list[float]) -> str:
+    """Franja horitzontal amb la probabilitat de cada posició final."""
+    n = len(dist)
+    top = max(dist) or 1
+    cells = []
+    for i, p in enumerate(dist):
+        a = 0.06 + 0.94 * (p / top)
+        cells.append(f'<rect x="{i * 6}" y="0" width="5" height="14" fill="var(--ink-blue)" fill-opacity="{a:.2f}">'
+                     f'<title>{i + 1}a posició: {pct(p)}</title></rect>')
+    best = max(range(n), key=lambda i: dist[i]) + 1
+    return (f'<svg class="posstrip" viewBox="0 0 {n * 6} 14" role="img" aria-label="Posició més probable: {best}a">'
+            f'{"".join(cells)}</svg>')
