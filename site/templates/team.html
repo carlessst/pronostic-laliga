@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import formrow, crest %}
+{% from "_macros.html" import formlist, crest %}
 {% block title %}{{ team }} · Pronòstic LaLiga{% endblock %}
 {% block content %}
 <section class="intro">
@@ -8,7 +8,7 @@
 </section>
 <section>
   <h2>Forma recent</h2>
-  {{ formrow(form) }}
+  {{ formlist(form, root) }}
   <p class="hint">Últims deu partits de lliga, del més antic al més recent.</p>
 </section>
 <section>

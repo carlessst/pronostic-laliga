@@ -295,3 +295,39 @@ td.pos.z-ucl, td.pos.z-uel, td.pos.z-uecl, td.pos.z-rel { border-radius: 4px; }
 .zone.z- { background: transparent; }
 .zones-legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: .8rem 0 .3rem; font-size: .95rem; }
 .zones-legend .zone { height: .9rem; width: .9rem; }
+
+/* diferència de posició respecte a la classificació real */
+.xpos { white-space: nowrap; }
+.pdelta { display: inline-block; margin-left: .35em; font-size: .72em; font-weight: 600; vertical-align: .15em; font-variant-numeric: tabular-nums; }
+.pdelta.up { color: #2e7d4f; }
+.pdelta.down { color: #c2453a; }
+.pdelta.same { color: var(--muted, #7a8591); }
+
+/* forma recent detallada */
+.formlist { list-style: none; padding: 0; margin: .3rem 0 .9rem; display: grid; gap: .25rem; }
+.formlist li { display: grid; grid-template-columns: 1.6rem 2.6rem 1rem 1fr auto; align-items: center; gap: .5rem; font-size: .92rem; }
+.formlist .fres { width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 4px; font-family: var(--display); font-weight: 700; color: #fff; }
+.formlist .fscore { font-family: var(--display); font-weight: 600; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.formlist .venue { width: 15px; height: 15px; color: var(--ink-soft); }
+.formlist .frival { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .88rem; }
+.formlist .fdate { color: var(--ink-soft); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.formlist li.f-none { display: block; color: var(--ink-soft); }
+.linechart .vgrid { stroke: var(--line); stroke-dasharray: 2 4; opacity: .7; }
+.linechart .baseline { stroke: var(--ink-soft); stroke-width: 1; }
+.linechart .dot { opacity: .85; }
+.linechart .dot:hover { opacity: 1; r: 4.5; }
+
+/* alineacions */
+svg.pitch .pstat { font: 600 9.5px var(--body); fill: #ffe9a8; paint-order: stroke; stroke: rgba(0,0,0,.45); stroke-width: 3px; }
+.squadlists h3 { margin-top: 0; }
+.squadlists h3 + .xichanges, .squadlists h3 + .tablewrap { margin-top: .3rem; }
+.squadlists .tablewrap + .hint + h3, .squadlists .tablewrap + h3 { margin-top: 1.6rem; }
+table.squad { width: 100%; border-collapse: collapse; font-size: .9rem; }
+table.squad th, table.squad td { padding: .28rem .4rem; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+table.squad th[scope="row"], table.squad td.muted, table.squad thead th:nth-child(2), table.squad thead th:nth-child(3) { text-align: left; }
+table.squad th[scope="row"] { font-weight: 600; }
+table.squad td.dorsal { text-align: center; font-family: var(--display); font-weight: 700; color: var(--ink-soft); width: 2rem; }
+table.squad td.muted { font-size: .82rem; }
+.tag.doubt { display: inline-block; font-size: .72rem; font-weight: 600; padding: 0 .35rem; border-radius: 3px; background: #fff1c2; color: #7a5a00; }
+.xichanges { margin: .2rem 0 .5rem; padding-left: 1.1rem; font-size: .9rem; }
+svg.pitch .pname.tight { font-size: 9.5px; }

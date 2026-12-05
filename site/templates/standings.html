@@ -49,8 +49,9 @@
   <thead><tr><th scope="col">Pos.</th><th scope="col">Equip</th><th scope="col">PJ</th><th scope="col">Punts esperats</th><th scope="col">Punts reals</th><th scope="col">Diferència</th><th scope="col">xG a favor</th><th scope="col">xG en contra</th></tr></thead>
   <tbody>
   {% for t in xtable %}
+    {% set d = real_pos[t.team] - loop.index %}
     <tr>
-      <td>{{ loop.index }}</td>
+      <td class="xpos">{{ loop.index }}{% if d %}<span class="pdelta {{ 'up' if d > 0 else 'down' }}" title="{{ 'Pujaria' if d > 0 else 'Baixaria' }} {{ d | abs }} {{ 'posició' if d | abs == 1 else 'posicions' }} respecte a la classificació real ({{ real_pos[t.team] }}a)">{{ '▲' if d > 0 else '▼' }}{{ d | abs }}</span>{% else %}<span class="pdelta same" title="Mateixa posició que a la classificació real">=</span>{% endif %}</td>
       <th scope="row"><a class="tn" href="equip/{{ t.team | slug }}.html">{{ zone(t.team) }}{{ crest(t.team) }}{{ t.team }}</a></th>
       <td>{{ t.pj }}</td><td class="pts">{{ t.xpts | num(1) }}</td><td>{{ t.pts }}</td>
       <td class="{{ 'up' if t.diff > 1.5 else 'down' if t.diff < -1.5 else '' }}">{{ ('+' if t.diff > 0 else '') ~ (t.diff | num(1)) }}</td>
@@ -60,21 +61,21 @@
   </tbody>
 </table>
 </div>
-<p class="hint">Diferència positiva: l'equip ha tret més punts dels esperats (bon encert, bon porter o sort). Negativa: menys dels esperats. Per als partits jugats abans que la web publiqués prediccions, es fa servir la predicció que el model hauria fet aquell dia amb les dades d'aleshores (backtest), sense informació del futur.</p>
+<p class="hint">El numeret al costat de la posició compara amb la classificació real: <span class="pdelta up">▲3</span> vol dir que amb els punts que mereixia estaria 3 llocs més amunt que ara (li ha faltat sort); <span class="pdelta down">▼3</span>, 3 llocs més avall (ha tret més del que s'esperava). Diferència de punts positiva: l'equip ha tret més punts dels esperats (bon encert, bon porter o sort). Negativa: menys dels esperats. Per als partits jugats abans que la web publiqués prediccions, es fa servir la predicció que el model hauria fet aquell dia amb les dades d'aleshores (backtest), sense informació del futur.</p>
 </section>
 
 {% if projection %}
 <section id="projeccio">
 <h2>Projecció final: com pot acabar la lliga</h2>
-<p>El model juga la resta de la temporada <b>10.000 vegades</b>. A cada simulació, cada partit pendent acaba amb un marcador triat a l'atzar segons les probabilitats del model (un 2-1 que té un 8&nbsp;% de probabilitat surt en unes 800 de les 10.000 simulacions). Després es compta en quantes simulacions cada equip acaba campió, a places de Champions (top {{ 4 }}), d'Europa (top 6) o de descens (últims 3).</p>
+<p>El model juga la resta de la temporada <b>10.000 vegades</b>. A cada simulació, cada partit pendent acaba amb un marcador triat a l'atzar segons les probabilitats del model (un 2-1 que té un 8&nbsp;% de probabilitat surt en unes 800 de les 10.000 simulacions). Es juguen tots els partits que falten fins a la jornada 38, també els que encara no tenen data al calendari oficial (cada equip s'enfronta a tots els altres una vegada a casa i una a fora). Després es compta en quantes simulacions cada equip acaba campió, a places de Champions (top {{ 4 }}), d'Europa (top 6) o de descens (últims 3).</p>
 <div class="tablewrap">
 <table class="standings proj">
-  <thead><tr><th scope="col">Equip</th><th scope="col">Punts ara</th><th scope="col">Punts finals previstos</th><th scope="col">Campió</th><th scope="col">Champions</th><th scope="col">Europa</th><th scope="col">Descens</th><th scope="col">Posició final més probable</th></tr></thead>
+  <thead><tr><th scope="col">Equip</th><th scope="col">Punts ara</th><th scope="col">Partits que falten</th><th scope="col">Punts finals previstos</th><th scope="col">Campió</th><th scope="col">Champions</th><th scope="col">Europa</th><th scope="col">Descens</th><th scope="col">Posició final més probable</th></tr></thead>
   <tbody>
   {% for t in projection %}
     <tr>
       <th scope="row"><a class="tn" href="equip/{{ t.team | slug }}.html">{{ zone(t.team) }}{{ crest(t.team) }}{{ t.team }}</a></th>
-      <td>{{ t.points_now | num(0) }}</td>
+      <td>{{ t.points_now | num(0) }}</td><td>{{ t.matches_left }}</td>
       <td><span class="pts">{{ t.mean_points | num(0) }}</span> <span class="muted">({{ t.p10 | num(0) }}–{{ t.p90 | num(0) }})</span></td>
       <td>{{ t.p_first | prob }}</td><td>{{ t.p_champions | prob }}</td><td>{{ t.p_europe | prob }}</td><td class="{{ 'down' if t.p_relegation > 0.25 else '' }}">{{ t.p_relegation | prob }}</td>
       <td>{{ charts.position_strip(t.pos_dist) | safe }}</td>

@@ -16,7 +16,8 @@ def test_parse_summary_squad_and_cards():
         "keyEvents": [{"type": {"type": "yellow-card"}, "team": {"displayName": "Barcelona"},
                        "participants": [{"athlete": {"id": "1"}}]}]}
     squad, cards = parse_summary(data)
-    assert squad[0] == {"team": "FC Barcelona", "player": "1", "name": "Lamine Yamal", "status": "start", "pos": ""}
+    assert {k: squad[0][k] for k in ("team", "player", "name", "status", "pos")} == {
+        "team": "FC Barcelona", "player": "1", "name": "Lamine Yamal", "status": "start", "pos": ""}
     assert cards == [{"team": "FC Barcelona", "player": "1", "card": "yellow-card"}]
 
 
@@ -52,3 +53,13 @@ def test_laliga_results_from_espn():
     r = df.loc["2026-27_alaves_espanyol"]
     assert (r.home_goals, r.away_goals, r.status, r.source) == (2, 1, "played", "espn")
     assert df.loc["2026-27_fc-barcelona_celta"].status == "scheduled"
+
+
+def test_parse_summary_keeps_number_formation_and_subs():
+    data = {"rosters": [{"team": {"displayName": "Barcelona"}, "formation": "4-3-3", "roster": [
+        {"starter": True, "jersey": "10", "formationPlace": "11", "position": {"abbreviation": "RW"},
+         "athlete": {"id": "1", "displayName": "Lamine Yamal", "shortName": "L. Yamal"}},
+        {"starter": False, "subbedIn": True, "jersey": "21", "athlete": {"id": "2", "displayName": "Frenkie de Jong"}}]}]}
+    squad, _ = parse_summary(data)
+    assert squad[0]["number"] == "10" and squad[0]["short"] == "L. Yamal" and squad[0]["formation"] == "4-3-3"
+    assert squad[0]["subbed_in"] is False and squad[1]["subbed_in"] is True

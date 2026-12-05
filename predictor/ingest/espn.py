@@ -123,7 +123,9 @@ def parse_summary(data: dict) -> tuple[list[dict], list[dict]]:
             a = p.get("athlete", {})
             squad.append({"team": team, "player": str(a.get("id")), "name": a.get("displayName"),
                           "status": "start" if p.get("starter") else "bench",
-                          "pos": (p.get("position") or {}).get("abbreviation", "")})
+                          "pos": (p.get("position") or {}).get("abbreviation", ""),
+                          "number": p.get("jersey"), "short": a.get("shortName") or a.get("displayName"),
+                          "formation": r.get("formation"), "subbed_in": bool(p.get("subbedIn"))})
     for k in data.get("keyEvents", []):
         t = k.get("type", {}).get("type", "")
         if k.get("scoringPlay") and "own goal" not in (k.get("text") or "").lower():
@@ -148,16 +150,18 @@ def lineup_rows(e: dict, season: str, h: str, a: str, squad: list[dict], cards: 
     return [{"event_id": e["event_id"], "fixture_id": make_fixture_id(season, h, a), "date": e["date"],
              "team": s["team"], "player": s["player"], "name": s["name"], "status": s["status"], "pos": s.get("pos", ""),
              "goals": int(goals.get(s["player"], 0)), "assists": int(assists.get(s["player"], 0)),
-             "yellow": int(s["player"] in yel), "red": int(s["player"] in red)} for s in squad if s["team"]]
+             "yellow": int(s["player"] in yel), "red": int(s["player"] in red),
+             "number": s.get("number"), "short": s.get("short"), "formation": s.get("formation"),
+             "subbed_in": int(bool(s.get("subbed_in")))} for s in squad if s["team"]]
 
 
 def update_laliga_lineups(cache: Path, season: str, now: pd.Timestamp, fetch: Fetch = http_get) -> pd.DataFrame:
     """Convocatòries i targetes dels partits de LaLiga jugats aquesta temporada (només els que falten)."""
     cache = Path(cache)
     cols = ["event_id", "fixture_id", "date", "team", "player", "name", "status", "pos", "goals", "assists",
-            "yellow", "red"]
+            "yellow", "red", "number", "short", "formation", "subbed_in"]
     df = pd.read_csv(cache, dtype={"event_id": str, "player": str}) if cache.exists() else pd.DataFrame(columns=cols)
-    if "goals" not in df.columns:  # memòria cau d'una versió anterior sense gols ni posicions: es refà
+    if "subbed_in" not in df.columns:  # memòria cau d'una versió anterior (sense dorsals ni formació): es refà
         df = pd.DataFrame(columns=cols)
     have = set(df.event_id.astype(str))
     y = int(season[:4])

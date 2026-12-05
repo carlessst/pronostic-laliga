@@ -9,6 +9,21 @@
 </div>
 {% endmacro %}
 
+{% macro venue(home) %}{% if home %}<svg class="venue" viewBox="0 0 16 16" role="img" aria-label="a casa"><title>A casa</title><path d="M2 8 8 2.5 14 8M4 7v6.5h3V10h2v3.5h3V7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>{% else %}<svg class="venue" viewBox="0 0 16 16" role="img" aria-label="a fora"><title>A fora</title><path d="M8.8 1.6c.6 0 1 .5 1 1.1v3.6l4.7 2.8v1.5l-4.7-1.4v3l1.5 1.1v1.2L8.8 13.8l-2.5.7v-1.2l1.5-1.1v-3L3.1 10.6V9.1l4.7-2.8V2.7c0-.6.4-1.1 1-1.1z" fill="currentColor"/></svg>{% endif %}{% endmacro %}
+
+{% macro formlist(items, root='') %}
+<ol class="formlist" aria-label="Últims partits, del més antic al més recent">
+{% for f in items %}<li>
+  <span class="fres f-{{ f.res }}" title="{{ {'V': 'Victòria', 'E': 'Empat', 'D': 'Derrota'}[f.res] }}">{{ f.res }}</span>
+  <span class="fscore">{{ f.score }}</span>
+  {{ venue(f.home) }}
+  <a class="frival tn" href="{{ root }}equip/{{ f.rival | slug }}.html">{{ crest(f.rival, 16) }}{{ f.rival }}</a>
+  <time class="fdate" datetime="{{ f.kickoff.date() }}">{{ f.kickoff | ddmm }}</time>
+</li>{% endfor %}
+{% if not items %}<li class="f-none">Sense partits recents</li>{% endif %}
+</ol>
+{% endmacro %}
+
 {% macro formrow(items) %}
 <ol class="form" aria-label="Últims partits, del més antic al més recent">
 {% for f in items %}<li class="f-{{ f.res }}" title="{{ 'a casa' if f.home else 'a fora' }} contra {{ f.rival }}: {{ f.score }}">{{ f.res }}</li>{% endfor %}

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import probs, formrow, crest %}
+{% from "_macros.html" import probs, formlist, crest %}
 {% block title %}{{ r.home }} – {{ r.away }} · Pronòstic LaLiga{% endblock %}
 {% block content %}
 {% set mk = pred.markets %}
@@ -36,16 +36,52 @@
       </tbody>
     </table>
     </div>
+    <p class="hint">La predicció oficial (la que compta per als encerts principals) continua sent la de 24 hores abans. Les dues es comparen a la pestanya <a href="../encerts.html">Encerts</a>.</p>
+  </section>
+  {% endif %}
+
+  {% if squads %}{% set k = squads.kind %}
+  <section class="squads" id="alineacions">
+    <h2>{{ {'probable': 'Alineació probable', 'onze': 'Onzes confirmats', 'real': 'Alineacions del partit'}[k] }}</h2>
+    {% if k == 'probable' %}
+    <p>Encara no s'han publicat els onzes oficials (surten uns 60 minuts abans del partit). Mentrestant, aquesta és <b>l'alineació que calculem nosaltres</b>: l'onze que cada equip va fer servir al seu darrer partit de lliga, traient-ne els lesionats i sancionats i posant-hi el jugador disponible de la mateixa línia que més ha jugat últimament. És una estimació: l'entrenador pot sorprendre.</p>
+    {% elif k == 'onze' %}
+    <p>Onzes oficials publicats abans del partit. Les xifres de cada jugador són les seves dades de lliga d'aquesta temporada fins aquest partit.</p>
+    {% else %}
+    <p>Els onzes que van jugar d'inici. Les xifres de cada jugador són les de lliga d'aquesta temporada abans d'aquest partit.</p>
+    {% endif %}
     <div class="pitchwrap">
-      {{ charts.pitch(r.home, onze.lineups[r.home], r.away, onze.lineups[r.away]) | safe }}
-      <div class="benches">
-      {% for team in (r.home, r.away) %}{% set lu = onze.lineups[team] %}
+      {{ charts.pitch(r.home, squads.lineups[r.home], r.away, squads.lineups[r.away], {'probable': 'Alineació probable', 'onze': 'Onzes confirmats', 'real': 'Onzes inicials'}[k]) | safe }}
+      <div class="squadlists">
+      {% for team in (r.home, r.away) %}{% set lu = squads.lineups[team] %}
         <h3 class="tn">{{ crest(team) }}{{ team }}{% if lu.formation %} <span class="muted">({{ lu.formation }})</span>{% endif %}</h3>
-        <p class="hint">Suplents: {% for p in lu.players if not p.starter %}{{ p.short or p.name }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+        {% if k == 'probable' and squads.changes[team] %}
+        <ul class="xichanges">{% for c in squads.changes[team] %}<li>{% if c.why == 'rotació' %}Torna a entrar <b>{{ c['in'] }}</b>, habitual de titular, en lloc de {{ c.out }}{% else %}Entra <b>{{ c['in'] }}</b> per {{ c.out }}, que és baixa{% endif %}</li>{% endfor %}</ul>
+        {% endif %}
+        <div class="tablewrap">
+        <table class="squad">
+          <thead><tr><th scope="col"><abbr title="Dorsal">#</abbr></th><th scope="col">Jugador</th><th scope="col">Posició</th><th scope="col"><abbr title="Partits jugats a la lliga (titular + entrant de la banqueta)">PJ</abbr></th><th scope="col"><abbr title="Partits de titular">Tit.</abbr></th><th scope="col"><abbr title="Gols">G</abbr></th><th scope="col"><abbr title="Assistències">A</abbr></th><th scope="col"><abbr title="Targetes grogues">TG</abbr></th></tr></thead>
+          <tbody>
+          {% for p in lu.players if p.starter %}{% set st = p.st or {} %}
+            <tr>
+              <td class="dorsal">{{ p.number or '–' }}</td>
+              <th scope="row">{{ p.name }}{% if p.doubt %} <span class="tag doubt" title="{{ p.doubt }}">dubte</span>{% endif %}</th>
+              <td class="muted">{{ p.pos_ca or '–' }}</td>
+              <td>{{ st.apps if st else '–' }}</td><td>{{ st.starts if st else '–' }}</td>
+              <td>{% if st.goals %}<b>{{ st.goals }}</b>{% else %}{{ 0 if st else '–' }}{% endif %}</td>
+              <td>{% if st.assists %}<b>{{ st.assists }}</b>{% else %}{{ 0 if st else '–' }}{% endif %}</td>
+              <td>{{ st.yellow if st else '–' }}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        </div>
+        {% set bench = lu.players | rejectattr('starter') | list %}
+        {% if bench %}<p class="hint">Suplents: {% for p in bench %}{{ p.short or p.name }}{% if p.number %} ({{ p.number }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
       {% endfor %}
       </div>
     </div>
-    <p class="hint">La predicció oficial (la que compta per als encerts principals) continua sent la de 24 hores abans. Les dues es comparen a la pestanya <a href="../encerts.html">Encerts</a>.</p>
+    <p class="hint">PJ: partits de lliga jugats aquesta temporada (de titular o entrant des de la banqueta). Tit.: partits de titular. G i A: gols i assistències a la lliga. Al camp, el número és el dorsal, i a sota del nom hi ha els gols (G) i les assistències (A) de la temporada. {% if k == 'probable' %}Un punt groc al dorsal vol dir que el jugador és dubte. {% endif %}Dades d'ESPN.</p>
   </section>
   {% endif %}
 
@@ -102,14 +138,15 @@
   <section class="grid2">
     <div>
       <h2>Forma recent</h2>
-      <h3>{{ r.home }}</h3>{{ formrow(form_home) }}
-      <h3>{{ r.away }}</h3>{{ formrow(form_away) }}
-      <p class="hint">V victòria, E empat, D derrota. Últims cinc partits de lliga abans d'aquest.</p>
+      <h3>{{ r.home }}</h3>{{ formlist(form_home, root) }}
+      <h3>{{ r.away }}</h3>{{ formlist(form_away, root) }}
+      <p class="hint">V victòria, E empat, D derrota. Últims cinc partits de lliga abans d'aquest, del més antic al més recent. La caseta vol dir que va jugar a casa; l'avió, a fora. El resultat sempre es llegeix amb els gols de l'equip primer.</p>
     </div>
     <div>
       <h2>Evolució del rating Elo</h2>
       <p class="legend"><span class="key home"></span>{{ r.home }} <span class="key away"></span>{{ r.away }}</p>
       {{ elo_chart | safe }}
+      <p class="hint">Cada punt és un partit de lliga (passa-hi per sobre per veure la data i el rating). L'Elo puja quan l'equip guanya i baixa quan perd, i es mou més si el rival era més fort del que s'esperava. Els estius sense punts són les vacances entre temporades.</p>
     </div>
   </section>
 

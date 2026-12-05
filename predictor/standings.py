@@ -61,7 +61,17 @@ def simulate_season(matches: pd.DataFrame, model, season: str, now: pd.Timestamp
         pts0[h] += 3 if hg > ag else 1 if hg == ag else 0
         pts0[a] += 3 if ag > hg else 1 if hg == ag else 0
     pts = np.tile(pts0, (n, 1)); gf = np.tile(gf0, (n, 1)); ga = np.tile(ga0, (n, 1))
-    for r in s[~s.index.isin(done.index)].itertuples():
+    # Partits que falten: tots els enfrontaments (local, visitant) de la doble volta que encara
+    # no s'han jugat. Les fonts només publiquen el calendari amb dates unes setmanes endavant,
+    # així que els que encara no tenen data també s'han de simular.
+    played_pairs = set(zip(done.home, done.away))
+    remaining = [(h, a) for h in teams for a in teams if h != a and (h, a) not in played_pairs]
+    games = np.zeros(k)
+    for h, a in played_pairs:
+        games[idx[h]] += 1; games[idx[a]] += 1
+    for h, a in remaining:
+        games[idx[h]] += 1; games[idx[a]] += 1
+    for r in (pd.Series({"home": h, "away": a}) for h, a in remaining):
         g = np.asarray(model.predict(r.home, r.away).grid, dtype=float)
         size = g.shape[0]
         cells = rng.choice(size * size, size=n, p=(g / g.sum()).ravel())
@@ -79,7 +89,8 @@ def simulate_season(matches: pd.DataFrame, model, season: str, now: pd.Timestamp
     out = []
     for t, i in idx.items():
         p = pos[:, i]
-        out.append({"team": t, "points_now": float(pts0[i]), "mean_points": float(pts[:, i].mean()),
+        out.append({"team": t, "points_now": float(pts0[i]), "matches_total": int(games[i]),
+                    "matches_left": int(games[i]) - int((done.home == t).sum() + (done.away == t).sum()), "mean_points": float(pts[:, i].mean()),
                     "p10": float(np.percentile(pts[:, i], 10)), "p90": float(np.percentile(pts[:, i], 90)),
                     "mean_pos": float(p.mean()), "p_first": float((p == 1).mean()),
                     "p_champions": float((p <= CHAMPIONS).mean()), "p_europe": float((p <= EUROPE).mean()),

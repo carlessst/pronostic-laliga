@@ -1,6 +1,8 @@
 """Gràfics SVG generats al servidor (sense JavaScript)."""
 from __future__ import annotations
 
+import pandas as pd
+
 from html import escape
 
 import numpy as np
@@ -83,34 +85,74 @@ def calibration_plot(bins: list[dict]) -> str:
     return "".join(out)
 
 
-def line_chart(series: dict[str, list[tuple[str, float]]], height: int = 160) -> str:
-    """Una o més sèries (etiqueta -> [(data, valor)]). La primera en color local, la segona visitant."""
-    W, H, P = 640, height, 36
-    allv = [v for s in series.values() for _, v in s]
-    if not allv:
+_MES_CURT = ["gen", "feb", "març", "abr", "maig", "juny", "jul", "ag", "set", "oct", "nov", "des"]
+
+
+def line_chart(series: dict[str, list[tuple[str, float]]], height: int = 190) -> str:
+    """Una o més sèries (etiqueta -> [(data ISO, valor)]) sobre un eix de temps real.
+
+    La primera sèrie va en color local i la segona en visitant. L'eix X mostra els mesos
+    (i l'any quan canvia), i cada partit és un punt amb la data i el rating al passar-hi.
+    """
+    W, H = 640, height
+    L, R, T, B = 44, 10, 10, 30  # marges: esquerra (valors), dreta, dalt, baix (dates)
+    pts_all = [(pd.Timestamp(d), v) for s in series.values() for d, v in s]
+    if not pts_all:
         return ""
-    lo, hi = min(allv), max(allv)
-    if hi - lo < 1e-9:
-        hi, lo = hi + 1, lo - 1
-    n = max(len(s) for s in series.values())
+    vals = [v for _, v in pts_all]
+    lo, hi = min(vals), max(vals)
+    pad = max((hi - lo) * 0.08, 5)
+    lo, hi = lo - pad, hi + pad
+    t0, t1 = min(t for t, _ in pts_all), max(t for t, _ in pts_all)
+    span = max((t1 - t0).total_seconds(), 86400.0)
+
+    def X(t):
+        return L + (pd.Timestamp(t) - t0).total_seconds() / span * (W - L - R)
+
+    def Y(v):
+        return T + (hi - v) / (hi - lo) * (H - T - B)
+
     colors = [HOME, AWAY, DRAW]
     names = ", ".join(escape(k) for k in series)
-    out = [f'<svg class="linechart" viewBox="0 0 {W} {H}" role="img" aria-label="Evolució del rating Elo: {names}">'
-           f'<title>Evolució del rating Elo: {names}</title>']
-    for v in (lo, (lo + hi) / 2, hi):
-        y = H - P / 2 - (v - lo) / (hi - lo) * (H - P)
-        out.append(f'<line x1="{P}" x2="{W - 8}" y1="{y:.1f}" y2="{y:.1f}" class="grid"/>'
-                   f'<text x="{P - 6}" y="{y + 4:.1f}" class="axis" text-anchor="end">{v:.0f}</text>')
+    first = min(pts_all)[0]
+    title = f"Evolució del rating Elo de {names}, del {first.day}/{first.month}/{first.year} al {t1.day}/{t1.month}/{t1.year}"
+    out = [f'<svg class="linechart" viewBox="0 0 {W} {H}" role="img" aria-label="{title}"><title>{title}</title>']
+    # eix Y: tres valors arrodonits
+    step = 25 if hi - lo < 160 else 50 if hi - lo < 400 else 100
+    v = np.ceil(lo / step) * step
+    while v <= hi:
+        y = Y(v)
+        out.append(f'<line x1="{L}" x2="{W - R}" y1="{y:.1f}" y2="{y:.1f}" class="grid"/>'
+                   f'<text x="{L - 6}" y="{y + 4:.1f}" class="axis" text-anchor="end">{v:.0f}</text>')
+        v += step
+    # eix X: inici de cada mes, espaiat perquè no s'encavalquin les etiquetes
+    months = pd.date_range(t0.normalize().replace(day=1), t1, freq="MS")
+    months = [mo for mo in months if mo >= t0.normalize() - pd.Timedelta(days=1)] or [t0]
+    every = max(1, int(np.ceil(len(months) / 8)))
+    prev_year = None
+    for k, mo in enumerate(months):
+        x = X(mo)
+        out.append(f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{T}" y2="{H - B}" class="vgrid"/>')
+        if k % every:
+            continue
+        lab = _MES_CURT[mo.month - 1]
+        if mo.year != prev_year:
+            lab += f" {str(mo.year)[2:]}"
+            prev_year = mo.year
+        out.append(f'<text x="{x:.1f}" y="{H - B + 16}" class="axis" text-anchor="middle">{lab}</text>')
+    out.append(f'<line x1="{L}" x2="{W - R}" y1="{H - B}" y2="{H - B}" class="baseline"/>')
     for (name, s), color in zip(series.items(), colors):
         if not s:
             continue
-        off = n - len(s)
-        pts = [(P + (off + k) / max(n - 1, 1) * (W - P - 8), H - P / 2 - (v - lo) / (hi - lo) * (H - P))
-               for k, (_, v) in enumerate(s)]
-        d = " ".join(f"{'M' if k == 0 else 'L'}{x:.1f},{y:.1f}" for k, (x, y) in enumerate(pts))
+        pts = [(X(d), Y(v), d, v) for d, v in s]
+        d = " ".join(f"{'M' if k == 0 else 'L'}{x:.1f},{y:.1f}" for k, (x, y, _, _) in enumerate(pts))
         out.append(f'<path d="{d}" class="line" stroke="{color}"><title>{escape(name)}</title></path>')
-        x, y = pts[-1]
-        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="{color}"/>')
+        for x, y, dt, v in pts:
+            t = pd.Timestamp(dt)
+            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="{color}" class="dot">'
+                       f'<title>{escape(name)} · {t.day}/{t.month}/{t.year}: {v:.0f}</title></circle>')
+        x, y = pts[-1][:2]
+        out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{color}"/>')
     out.append("</svg>")
     return "".join(out)
 
@@ -131,7 +173,7 @@ def position_strip(dist: list[float]) -> str:
 
 _LINE = [({"G", "GK"}, 0), ({"CD", "CD-L", "CD-R", "CB", "LB", "RB", "LWB", "RWB", "D", "SW"}, 1), ({"DM", "DM-L", "DM-R", "CDM"}, 2),
          ({"CM", "CM-L", "CM-R", "LM", "RM", "M"}, 3), ({"AM", "AM-L", "AM-R", "LW", "RW", "CAM"}, 4),
-         ({"F", "CF", "CF-L", "CF-R", "ST", "SS", "FW"}, 5)]
+         ({"F", "CF", "CF-L", "CF-R", "ST", "SS", "FW", "LF", "RF"}, 5)]
 
 
 def _line(pos: str) -> int:
@@ -139,6 +181,29 @@ def _line(pos: str) -> int:
         if pos in s:
             return n
     return 3
+
+
+def _xorder(pos: str) -> int:
+    """Ordre d'esquerra a dreta dins d'una línia: lateral/extrem esquerre, interior esquerre, centre..."""
+    if pos in ("LB", "LWB", "LM", "LW", "LF"):
+        return 0
+    if pos in ("RB", "RWB", "RM", "RW", "RF"):
+        return 4
+    if pos.endswith("-L"):
+        return 1
+    if pos.endswith("-R"):
+        return 3
+    return 2
+
+
+def _short(name: str, crowded: bool) -> str:
+    """Nom per al camp: si la línia va plena, inicial + cognom («L. Yamal»)."""
+    if not crowded or len(name) <= 10:
+        return name
+    parts = name.split()
+    if len(parts) >= 2 and "." not in parts[0]:
+        name = f"{parts[0][0]}. {' '.join(parts[1:])}"
+    return name if len(name) <= 13 else name[:12] + "…"
 
 
 def _side(pos: str) -> int:
@@ -149,9 +214,9 @@ def _side(pos: str) -> int:
     return 1
 
 
-def pitch(home: str, home_lu: dict, away: str, away_lu: dict) -> str:
+def pitch(home: str, home_lu: dict, away: str, away_lu: dict, title: str = "Onzes inicials") -> str:
     """Camp amb els dos onzes: el local a baix, el visitant a dalt. Dorsal dins el cercle i nom a sota."""
-    W, H = 360, 560
+    W, H = 360, 640
 
     def place(lu, bottom: bool, color: str):
         starters = [p for p in lu.get("players", []) if p.get("starter")]
@@ -161,18 +226,35 @@ def pitch(home: str, home_lu: dict, away: str, away_lu: dict) -> str:
         used = sorted(lines)
         out = []
         for rank, ln in enumerate(used):
-            ps = sorted(lines[ln], key=lambda p: _side(p.get("pos", "")))
+            ps = sorted(lines[ln], key=lambda p: _xorder(p.get("pos", "")))
+            crowded = len(ps) >= 4
             frac = rank / max(len(used) - 1, 1)
             y = (H - 34 - frac * (H / 2 - 70)) if bottom else (34 + frac * (H / 2 - 70))
             for i, p in enumerate(ps):
                 x = W * (i + 1) / (len(ps) + 1)
                 if not bottom:
                     x = W - x  # el visitant ataca cap avall: la seva esquerra és a la dreta
-                name = escape(str(p.get("short") or p.get("name") or ""))
-                out.append(f'<g><title>{escape(str(p.get("name")))}</title>'
+                name = escape(_short(str(p.get("short") or p.get("name") or ""), crowded))
+                st = p.get("st") or {}
+                ga = []
+                if st.get("goals"):
+                    ga.append(f'{st["goals"]} G')
+                if st.get("assists"):
+                    ga.append(f'{st["assists"]} A')
+                tip = escape(str(p.get("name")))
+                if st:
+                    tip += escape(f" · {st.get('apps', 0)} partits, {st.get('goals', 0)} gols, {st.get('assists', 0)} assistències")
+                if p.get("doubt"):
+                    tip += escape(f" · dubte: {p['doubt']}")
+                out.append(f'<g><title>{tip}</title>'
                            f'<circle cx="{x:.0f}" cy="{y:.0f}" r="14" fill="{color}" stroke="#fff" stroke-width="2"/>'
                            f'<text x="{x:.0f}" y="{y + 5:.0f}" class="num" text-anchor="middle">{escape(str(p.get("number") or ""))}</text>'
-                           f'<text x="{x:.0f}" y="{y + 29:.0f}" class="pname" text-anchor="middle">{name}</text></g>')
+                           + (f'<circle cx="{x + 12:.0f}" cy="{y - 11:.0f}" r="5" fill="#e0a800" stroke="#fff" stroke-width="1.5"/>'
+                              if p.get("doubt") else "")
+                           + f'<text x="{x:.0f}" y="{y + 29:.0f}" class="pname{' tight' if len(ps) >= 5 else ''}" text-anchor="middle">{name}</text>'
+                           + (f'<text x="{x:.0f}" y="{y + 41:.0f}" class="pstat" text-anchor="middle">{" · ".join(ga)}</text>'
+                              if ga else "")
+                           + '</g>')
         return out
 
     body = [f'<rect x="0" y="0" width="{W}" height="{H}" rx="8" fill="#2f7d4f"/>',
@@ -183,6 +265,7 @@ def pitch(home: str, home_lu: dict, away: str, away_lu: dict) -> str:
             f'<rect x="{W / 2 - 36}" y="10" width="72" height="26"/><rect x="{W / 2 - 36}" y="{H - 36}" width="72" height="26"/></g>']
     body += place(away_lu, False, AWAY) + place(home_lu, True, HOME)
     fh, fa = home_lu.get("formation") or "", away_lu.get("formation") or ""
-    label = f"Onzes inicials: {home} ({fh}) a baix i {away} ({fa}) a dalt"
+    fh, fa = (f" ({fh})" if fh else ""), (f" ({fa})" if fa else "")
+    label = f"{title}: {home}{fh} a baix i {away}{fa} a dalt"
     return (f'<svg class="pitch" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(label)}"><title>{escape(label)}</title>'
             f'{"".join(body)}</svg>')

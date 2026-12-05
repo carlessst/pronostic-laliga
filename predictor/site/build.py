@@ -1,6 +1,8 @@
 """Construeix la web estàtica a partir de data/."""
 from __future__ import annotations
 
+import logging
+
 import json
 import math
 import shutil
@@ -34,7 +36,7 @@ PART_NAMES = {"validation": "Validació 2022/23–2023/24", "test": "Test 2024/2
 def _env() -> Environment:
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html"]),
                       trim_blocks=True, lstrip_blocks=True)
-    env.filters.update(prob=fmt.prob, de=fmt.de, pct=fmt.pct, num=fmt.num, day=fmt.day, hour=fmt.hour, dt=fmt.datetime_ca, slug=slugify)
+    env.filters.update(prob=fmt.prob, de=fmt.de, pct=fmt.pct, num=fmt.num, day=fmt.day, ddmm=fmt.ddmm, hour=fmt.hour, dt=fmt.datetime_ca, slug=slugify)
     env.globals.update(explain=explain, exp=math.exp, source_names={"football-data": "Football-Data", "openfootball": "openfootball"}, model_names=MODEL_NAMES, part_names=PART_NAMES, charts=charts)
     return env
 
@@ -82,6 +84,87 @@ def form(m: pd.DataFrame, team: str, now: pd.Timestamp, n: int = 5) -> list[dict
                     "rival": r.away if home else r.home, "home": home, "kickoff": r.kickoff_utc})
     return out
 
+
+
+log = logging.getLogger(__name__)
+
+POS_LINE = {0: "Porter", 1: "Defensa", 2: "Migcampista defensiu", 3: "Migcampista", 4: "Mitjapunta / extrem", 5: "Davanter"}
+
+
+def pos_label(pos: str) -> str:
+    """Posició d'ESPN (CD-L, AM-R...) en català planer."""
+    if not pos or pos == "SUB":
+        return ""
+    base = POS_LINE[charts._line(pos)]
+    side = charts._side(pos)
+    if pos in ("LB", "RB", "LWB", "RWB"):
+        base = "Lateral"
+    elif pos.startswith("CD") or pos in ("CB", "SW"):
+        base = "Central"
+    return base + (" (esquerra)" if side == 0 else " (dreta)" if side == 2 else "")
+
+
+def load_players(data_dir: Path) -> pd.DataFrame:
+    """Convocatòries de lliga d'ESPN: històric de temporades anteriors + temporada actual."""
+    frames = [pd.read_csv(p, dtype={"event_id": str, "player": str})
+              for p in (data_dir / "external" / "espn_players.csv.gz", data_dir / "processed" / "espn_lineups.csv")
+              if p.exists()]
+    if not frames:
+        return pd.DataFrame(columns=["event_id", "fixture_id", "date", "team", "player", "name", "status", "pos",
+                                     "goals", "assists", "yellow", "red"])
+    return pd.concat(frames, ignore_index=True).drop_duplicates(["event_id", "player"], keep="last")
+
+
+def match_squads(r, onze: dict | None, players: pd.DataFrame, absences: list[dict], now: pd.Timestamp) -> dict | None:
+    """Alineacions per a la fitxa: l'onze confirmat si hi és; si el partit ja s'ha jugat, el real d'ESPN;
+    si no, l'alineació probable. A cada jugador s'hi afegeixen les estadístiques de lliga de la temporada."""
+    from ..availability import _norm
+    from ..probable import probable_xi, season_stats
+    season = str(r.fixture_id).split("_")[0]
+    teams = (r.home, r.away)
+    lineups, changes, kind = {}, {}, None
+    if onze and onze.get("lineups") and all(t in onze["lineups"] for t in teams):
+        kind = "onze"
+        lineups = {t: {"formation": onze["lineups"][t].get("formation"),
+                       "players": [dict(p) for p in onze["lineups"][t].get("players", [])]} for t in teams}
+    elif r.status == "played":
+        rows = players[players.fixture_id == r.fixture_id]
+        if len(rows) and set(teams) <= set(rows.team):
+            kind = "real"
+            for t in teams:
+                tr = rows[rows.team == t]
+                fm = tr["formation"].dropna() if "formation" in tr else pd.Series(dtype=str)
+                lineups[t] = {"formation": fm.iloc[0] if len(fm) else None,
+                              "players": [{"id": str(x.player), "name": x.name, "short": getattr(x, "short", None)
+                                           if isinstance(getattr(x, "short", None), str) else x.name,
+                                           "number": getattr(x, "number", None), "pos": (x.pos if isinstance(x.pos, str) else "") if x.status == "start" else "",
+                                           "starter": x.status == "start"} for x in tr.itertuples()]}
+    elif r.kickoff_utc > now:
+        lus = {}
+        for t in teams:
+            out = [a["player"] for a in absences if a["team"] == t and a.get("p_play", 0) < 0.5]
+            lus[t] = probable_xi(players, t, r.kickoff_utc, out)
+        if all(lus.values()):
+            kind = "probable"
+            lineups = lus
+            changes = {t: lus[t]["changes"] for t in teams}
+    if not kind:
+        return None
+    doubts = {(a["team"], _norm(a["player"])): a for a in absences if 0.5 <= a.get("p_play", 0) < 1}
+    for t in teams:
+        st = season_stats(players, t, r.kickoff_utc, season_prefix=season)
+        by_name = {_norm(str(v["name"])): v for v in st.values()}
+        for p in lineups[t]["players"]:
+            num = p.get("number")
+            p["number"] = None if num is None or num != num else str(num).removesuffix(".0")
+            p["st"] = st.get(str(p.get("id"))) or by_name.get(_norm(str(p.get("name") or "")))
+            if not p["number"] and p["st"]:
+                p["number"] = p["st"]["number"]
+            p["pos_ca"] = pos_label(p.get("pos") or "")
+            d = doubts.get((t, _norm(str(p.get("name") or "")))) if kind == "probable" else None
+            p["doubt"] = d["status"] if d else None
+    return {"kind": kind, "lineups": lineups, "changes": changes,
+            "based_on": {t: lineups[t].get("based_on") for t in teams}}
 
 
 def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
@@ -145,6 +228,8 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     for row in table:
         row["elo"] = elo.ratings.get(row["team"])
 
+    players = load_players(data_dir)
+    absences = (_json(data_dir / "processed" / "injuries.json") or {}).get("rows", [])
     for fid, r in match_rows.items():
         all_versions = load_versions(fid, pred_dir)
         versions = [v for v in all_versions if v.get("stage") != "onze"] or all_versions
@@ -153,7 +238,13 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
         latest = versions[-1]
         shown = latest
         shown = shown or latest
+        try:
+            squads = match_squads(r, onze, players, absences, now)
+        except Exception as exc:  # noqa: BLE001 — una alineació mal formada no ha de tombar la web
+            log.warning("Alineacions %s: %s", fid, exc)
+            squads = None
         render("match.html", f"partit/{fid}.html", r=r, versions=versions, pred=shown, official=off, onze=onze,
+               squads=squads,
                played=r.status == "played", score=card(r)["score"], outcome=card(r)["outcome"],
                form_home=form(m, r.home, r.kickoff_utc), form_away=form(m, r.away, r.kickoff_utc),
                elo_chart=charts.line_chart({r.home: elo_hist.get(r.home, [])[-40:],
@@ -219,7 +310,7 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     for i, row in enumerate(table, start=1):
         zones[row["team"]] = "ucl" if i <= 4 else "uel" if i == 5 else "uecl" if i == 6 else "rel" if i > n - 3 else ""
     render("standings.html", "classificacio.html", table=table, xtable=xtable, projection=projection,
-           n_teams=n, zones=zones)
+           n_teams=n, zones=zones, real_pos={row["team"]: i for i, row in enumerate(table, start=1)})
 
     effects = None
     if len(features_df := (pd.read_csv(data_dir / "processed" / "context.csv", index_col="fixture_id")

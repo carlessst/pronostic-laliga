@@ -34,6 +34,12 @@ def day(ts) -> str:
     return f"{DIES[t.weekday()]} {t.day} {_de(MESOS[t.month - 1])}"
 
 
+def ddmm(ts) -> str:
+    """Data curta: «23/11»."""
+    t = local(ts)
+    return f"{t.day:02d}/{t.month:02d}"
+
+
 def hour(ts) -> str:
     return local(ts).strftime("%H:%M")
 

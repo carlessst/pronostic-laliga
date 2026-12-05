@@ -49,3 +49,12 @@ def test_expected_points_from_probabilities():
     assert abs(rows["A"]["xpts"] - (0.5 * 3 + 0.3 + 0.6 * 3 + 0.2)) < 1e-9
     assert abs(rows["B"]["xpts"] - (0.2 * 3 + 0.3)) < 1e-9
     assert rows["A"]["pts"] == 6
+
+
+def test_simulation_adds_fixtures_missing_from_calendar():
+    # només es coneixen 2 dels 6 partits (calendari publicat parcialment): els 4 que falten
+    # s'han de simular igualment, perquè cada equip juga contra tots a casa i a fora
+    m = _season(played=False).iloc[:2]
+    out = {r["team"]: r for r in simulate_season(m, Fixed(), "S", pd.Timestamp("2026-08-01", tz="UTC"), n=50)}
+    assert sum(r["mean_points"] for r in out.values()) == 6 * 3
+    assert all(r["matches_total"] == 4 for r in out.values())

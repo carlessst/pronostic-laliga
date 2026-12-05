@@ -50,7 +50,7 @@ def lineup_from_summary(data: dict) -> dict[str, dict]:
         team = espn._canon(r.get("team", {}).get("displayName", ""))
         if not team:
             continue
-        pl = [{"name": p.get("athlete", {}).get("displayName"), "short": p.get("athlete", {}).get("shortName")
+        pl = [{"id": str(p.get("athlete", {}).get("id")), "name": p.get("athlete", {}).get("displayName"), "short": p.get("athlete", {}).get("shortName")
                or p.get("athlete", {}).get("displayName"), "number": p.get("jersey"),
                "pos": (p.get("position") or {}).get("abbreviation", ""), "starter": bool(p.get("starter"))}
               for p in r.get("roster", [])]
