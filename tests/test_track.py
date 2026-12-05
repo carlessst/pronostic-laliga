@@ -47,3 +47,24 @@ def test_track_record_empty(tmp_path):
                               "status", "season"])
     m["kickoff_utc"] = pd.to_datetime(m.kickoff_utc, utc=True)
     assert track_record(m, tmp_path, pd.Timestamp("2026-11-01", tz="UTC"))["n"] == 0
+
+
+def test_market_hits(tmp_path):
+    pred = tmp_path / "predictions"
+    fid, ko = "S_x", "2026-10-01T19:00:00+00:00"
+    d = pred / fid
+    d.mkdir(parents=True)
+    (d / "a.json").write_text(json.dumps({"fixture_id": fid, "generated_at": "2026-09-29T06:00:00+00:00", "kickoff_utc": ko,
+        "markets": {"p_home": 0.5, "p_draw": 0.3, "p_away": 0.2, "btts": 0.6, "over_2.5": 0.4, "over_1.5": 0.7,
+                    "over_3.5": 0.2, "p_1x": 0.8, "p_x2": 0.5, "p_12": 0.7,
+                    "top_scores": [{"score": "2-1", "p": 0.1}]}}))
+    m = pd.DataFrame([dict(fixture_id=fid, kickoff_utc=ko, home="A", away="B", home_goals=2, away_goals=1,
+                           status="played", season="S")])
+    m["kickoff_utc"] = pd.to_datetime(m.kickoff_utc, utc=True)
+    t = track_record(m, pred, pd.Timestamp("2026-11-01", tz="UTC"))
+    mk = {x["key"]: x for x in t["markets"]}
+    assert mk["btts"]["hits"] == 1          # deia sí (60 %) i van marcar tots dos
+    assert mk["over_2.5"]["hits"] == 0      # deia menys (40 %) però hi va haver 3 gols -> error
+    assert mk["exact"]["hits"] == 1         # marcador més probable 2-1
+    row = t["rows"][0]
+    assert row["btts_hit"] is True and row["o25_hit"] is False

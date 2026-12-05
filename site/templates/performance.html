@@ -100,7 +100,8 @@
   <dt>Freqüències de la lliga</dt><dd>Sempre els mateixos percentatges: els de LaLiga en general (el local guanya més sovint). No mira qui juga.</dd>
   <dt>Elo</dt><dd>Un rànquing com el dels escacs: cada equip té una puntuació que puja quan guanya i baixa quan perd, més o menys segons la força del rival.</dd>
   <dt>Poisson</dt><dd>El mateix model que el principal però sense la correcció dels marcadors baixos.</dd>
-  <dt>Dixon–Coles + baixes i calendari</dt><dd>El model principal més els efectes de les baixes de titulars habituals i del descans entre partits.</dd>
+  <dt>Dixon–Coles + baixes / + calendari / + baixes i calendari</dt><dd>El model principal més l'efecte dels lesionats i sancionats (ponderats per la importància de cada jugador), del descans entre partits, o de tots dos. Es proven per separat i, si algun millora la validació, s'aplica sol a la predicció oficial.</dd>
+  <dt>Dixon–Coles amb l'onze confirmat</dt><dd>La versió que es calcula uns 60 minuts abans del partit, quan se sap l'onze inicial: té en compte quina part dels gols i assistències habituals de l'equip es queda fora de l'onze (per lesió, sanció o rotació). No substitueix l'oficial; es mostra a part.</dd>
   <dt>Dixon–Coles només amb gols</dt><dd>El model principal sense fer servir l'xG: serveix per veure quant aporta l'xG.</dd>
   <dt>Mercat</dt><dd>Les probabilitats que es dedueixen de les quotes de les cases d'apostes, un cop treta la comissió. Tenen informació que nosaltres no tenim (alineacions, lesions…), així que són el llistó a batre.</dd>
 </dl>
@@ -116,6 +117,9 @@
 {% else %}
 <p>El backtest encara no s'ha executat.</p>
 {% endif %}
+
+<h3>Més enllà del resultat</h3>
+<p>Totes les probabilitats (marquen tots dos, més o menys gols, doble oportunitat, marcador exacte) surten de la mateixa taula de marcadors, i també es comproven partit a partit amb les prediccions publicades a la pestanya <a href="encerts.html">Encerts</a>.</p>
 
 <h3>Les prediccions reals d'aquesta web</h3>
 {% if live %}

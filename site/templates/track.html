@@ -37,10 +37,28 @@
 </section>
 
 <section>
+  <h2>Altres pronòstics: marquen tots dos, gols…</h2>
+  <p>A cada mercat de sí o no, el pronòstic és «sí» si la probabilitat passa del 50&nbsp;%. Com en el resultat, el que importa no és només encertar, sinó que les probabilitats es compleixin: la columna de probabilitat mitjana s'ha d'assemblar a la de freqüència real.</p>
+  <div class="tablewrap">
+  <table class="perf">
+    <thead><tr><th scope="col">Pronòstic</th><th scope="col">Partits</th><th scope="col">Encerts</th><th scope="col">Probabilitat mitjana</th><th scope="col">Va passar</th>{% if track_onze and track_onze.n %}<th scope="col">Encerts amb l'onze</th>{% endif %}</tr></thead>
+    <tbody>
+    {% set onze_mk = {} %}{% if track_onze and track_onze.markets %}{% for x in track_onze.markets %}{% set _ = onze_mk.update({x.key: x}) %}{% endfor %}{% endif %}
+    {% for x in track.markets %}
+      <tr><th scope="row">{{ x.name }}</th><td>{{ x.n }}</td><td>{{ x.hits }} ({{ x.rate | pct }})</td><td>{{ x.mean_p | pct }}</td><td>{{ x.freq | pct }}</td>
+      {% if track_onze and track_onze.n %}<td>{% if x.key in onze_mk %}{{ onze_mk[x.key].hits }} de {{ onze_mk[x.key].n }} ({{ onze_mk[x.key].rate | pct }}){% else %}–{% endif %}</td>{% endif %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="hint">Al marcador exacte, la «probabilitat mitjana» és la que es donava al marcador més probable; encertar-ne un de cada deu ja és un resultat normal.</p>
+</section>
+
+<section>
   <h2>Tots els partits</h2>
   <div class="tablewrap">
   <table class="results trackt">
-    <thead><tr><th scope="col">Data</th><th scope="col">Partit</th><th scope="col">1 / X / 2 previst</th><th scope="col">Favorit</th><th scope="col">Resultat</th><th scope="col">Valoració</th></tr></thead>
+    <thead><tr><th scope="col">Data</th><th scope="col">Partit</th><th scope="col">1 / X / 2 previst</th><th scope="col">Favorit</th><th scope="col">Resultat</th><th scope="col">1X2</th><th scope="col">Marquen tots dos</th><th scope="col">Més de 2,5</th></tr></thead>
     <tbody>
     {% for r in track.rows %}
       <tr class="{{ 'hit' if r.hit else 'miss' }}">
@@ -50,6 +68,8 @@
         <td>{{ r.fav }} ({{ r.fav_p | pct }})</td>
         <td class="score">{{ r.score }}</td>
         <td><span class="verdict-tag">{{ 'Encert' if r.hit else 'Error' }}</span></td>
+        <td>{% if r.btts_hit is not none %}<span class="mk {{ 'ok' if r.btts_hit else 'ko' }}">{{ 'Sí' if r.p_btts > 0.5 else 'No' }} ({{ r.p_btts | pct(0) }}): {{ 'encert' if r.btts_hit else 'error' }}</span>{% else %}–{% endif %}</td>
+        <td>{% if r.o25_hit is not none %}<span class="mk {{ 'ok' if r.o25_hit else 'ko' }}">{{ 'Sí' if r.p_o25 > 0.5 else 'No' }} ({{ r.p_o25 | pct(0) }}): {{ 'encert' if r.o25_hit else 'error' }}</span>{% else %}–{% endif %}</td>
       </tr>
     {% endfor %}
     </tbody>

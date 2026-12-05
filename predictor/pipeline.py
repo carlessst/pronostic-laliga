@@ -207,7 +207,9 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
     report_path = data_dir / "reports" / "backtest.json"
     if backtest is True or (backtest is None and _needs_backtest(report_path, now)):
         log.info("Executant backtest…")
-        run_backtest(matches, report_path, features=features)
+        from .lineup_job import xi_history
+        xi = xi_history(data_dir, players, Profiles(players)) if len(players) else None
+        run_backtest(matches, report_path, features=features, xi_features=xi)
     half_life, xg_weight, use_context = 365, 0.0, False
     if report_path.exists():
         rep = json.loads(report_path.read_text())

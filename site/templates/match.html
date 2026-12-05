@@ -10,6 +10,7 @@
     {% if played %}<p class="final">Resultat final <b>{{ score }}</b></p>{% endif %}
   </header>
 
+  {% if onze %}<p class="stage">Predicció oficial, calculada abans de conèixer l'onze. Més avall, la versió amb l'onze confirmat.</p>{% endif %}
   {{ probs(mk, r.home, r.away, 'big') }}
 
 
@@ -21,7 +22,20 @@
   <section class="onze">
     <h2>Amb l'onze confirmat</h2>
     <p>Recalculada {{ (onze.horizon_hours * 60) | round | int }} minuts abans del partit, quan es van publicar els onzes inicials{% if onze.xi_missing.home.att > 0.05 or onze.xi_missing.away.att > 0.05 %}: fora de l'onze hi ha jugadors que sumen el {{ onze.xi_missing.home.att | pct(0) }} dels gols i assistències habituals {{ r.home | de }} i el {{ onze.xi_missing.away.att | pct(0) }} {{ r.away | de }}{% endif %}.</p>
-    {{ probs(onze.markets, r.home, r.away) }}
+    {% set o = onze.markets %}{% set b = (official or pred).markets %}
+    <div class="tablewrap">
+    <table class="perf compare">
+      <caption>Com canvia la predicció en saber l'onze</caption>
+      <thead><tr><th scope="col"></th><th scope="col">24 h abans (oficial)</th><th scope="col">Amb l'onze</th><th scope="col">Canvi</th></tr></thead>
+      <tbody>
+      {% for key, label in [('p_home', 'Victòria ' ~ (r.home | de)), ('p_draw', 'Empat'), ('p_away', 'Victòria ' ~ (r.away | de)), ('over_2.5', 'Més de 2,5 gols'), ('btts', 'Marquen tots dos')] %}
+        {% set d = ((o[key] - b[key]) * 1000) | round / 10 %}
+        <tr><th scope="row">{{ label }}</th><td>{{ b[key] | pct }}</td><td><b>{{ o[key] | pct }}</b></td>
+          <td class="{{ 'up' if d >= 0.5 else 'down' if d <= -0.5 else '' }}">{% if d == 0 %}igual{% else %}{% if d > 0 %}+{% endif %}{{ d | num(1) }} punts{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
     <div class="pitchwrap">
       {{ charts.pitch(r.home, onze.lineups[r.home], r.away, onze.lineups[r.away]) | safe }}
       <div class="benches">

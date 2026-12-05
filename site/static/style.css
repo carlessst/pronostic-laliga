@@ -280,3 +280,8 @@ svg.pitch .num { font: 700 12px var(--body); fill: #fff; }
 svg.pitch .pname { font: 600 11px var(--body); fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.45); stroke-width: 3px; }
 .onze { border-top: 2px solid var(--ink); margin-top: 1.5rem; }
 @media (max-width: 720px) { .pitchwrap { grid-template-columns: 1fr; } }
+
+.mk { font-size: .88rem; white-space: nowrap; }
+.mk.ok { color: var(--home); } .mk.ko { color: #c2453a; }
+table.compare { max-width: 620px; }
+.stage { margin: 1rem 0 -.5rem; color: var(--ink-soft); font-size: .95rem; }

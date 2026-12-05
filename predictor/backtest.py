@@ -75,7 +75,7 @@ def summarize(preds: pd.DataFrame) -> dict:
 
 def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01",
                  half_lives: tuple[int, ...] = (365, 730), xg_weights: tuple[float, ...] = (0.0, 0.5, 0.7, 0.85),
-                 features: pd.DataFrame | None = None) -> dict:
+                 features: pd.DataFrame | None = None, xi_features: pd.DataFrame | None = None) -> dict:
     """Ajusta la semivida i el pes de l'xG de Dixon–Coles a validació i avalua tots els models."""
     end = "2100-01-01"
     preds = [walk_forward(matches, f, start, end) for f in (FrequencyModel, EloModel, PoissonModel)]
@@ -97,6 +97,14 @@ def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01
         best_use = min(variant_ll, key=variant_ll.get)
         plus_val = variant_ll[best_use]
         use_context = best_use if plus_val < val_ll[best] else False
+    if features is not None and xi_features is not None and len(xi_features):
+        # versió «amb l'onze confirmat»: la qualitat habitual que es queda fora de l'onze inicial
+        fx = features.copy()
+        for c in ("h_att", "a_att", "h_def", "a_def"):
+            fx[c] = xi_features[c].reindex(fx.index).fillna(0.0) if c in xi_features else 0.0
+        preds.append(walk_forward(matches, lambda: AdjustedDCModel(features=fx, use="abs", half_life_days=best[0],
+                                                                   xg_weight=best[1]), start, end)
+                     .assign(model="dixon-coles+onze"))
     no_xg = min((k for k in dc_runs if k[1] == 0.0), key=val_ll.get, default=None)
     if no_xg is not None and no_xg != best:
         preds.append(dc_runs[no_xg].assign(model="dixon-coles-goals"))
