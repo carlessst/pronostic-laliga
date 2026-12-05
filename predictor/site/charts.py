@@ -88,7 +88,17 @@ def calibration_plot(bins: list[dict]) -> str:
 _MES_CURT = ["gen", "feb", "març", "abr", "maig", "juny", "jul", "ag", "set", "oct", "nov", "des"]
 
 
-def line_chart(series: dict[str, list[tuple[str, float]]], height: int = 260) -> str:
+def _nice_step(span: float) -> float:
+    raw = span / 5
+    mag = 10 ** np.floor(np.log10(raw)) if raw > 0 else 1
+    for m in (1, 2, 2.5, 5, 10):
+        if raw <= m * mag:
+            return m * mag
+    return 10 * mag
+
+
+def line_chart(series: dict[str, list[tuple[str, float]]], height: int = 260, label: str = "rating Elo",
+               decimals: int = 0) -> str:
     """Una o més sèries (etiqueta -> [(data ISO, valor)]) sobre un eix de temps real.
 
     La primera sèrie va en color local i la segona en visitant. L'eix X mostra els mesos
@@ -101,7 +111,7 @@ def line_chart(series: dict[str, list[tuple[str, float]]], height: int = 260) ->
         return ""
     vals = [v for _, v in pts_all]
     lo, hi = min(vals), max(vals)
-    pad = max((hi - lo) * 0.08, 5)
+    pad = max((hi - lo) * 0.08, 0.5 if decimals else 5)
     lo, hi = lo - pad, hi + pad
     t0, t1 = min(t for t, _ in pts_all), max(t for t, _ in pts_all)
     span = max((t1 - t0).total_seconds(), 86400.0)
@@ -115,15 +125,15 @@ def line_chart(series: dict[str, list[tuple[str, float]]], height: int = 260) ->
     colors = [HOME, AWAY, DRAW]
     names = ", ".join(escape(k) for k in series)
     first = min(pts_all)[0]
-    title = f"Evolució del rating Elo de {names}, del {first.day}/{first.month}/{first.year} al {t1.day}/{t1.month}/{t1.year}"
+    title = f"Evolució: {label} de {names}, del {first.day}/{first.month}/{first.year} al {t1.day}/{t1.month}/{t1.year}"
     out = [f'<svg class="linechart" viewBox="0 0 {W} {H}" role="img" aria-label="{title}"><title>{title}</title>']
     # eix Y: tres valors arrodonits
-    step = 25 if hi - lo < 160 else 50 if hi - lo < 400 else 100
+    step = _nice_step(hi - lo)
     v = np.ceil(lo / step) * step
     while v <= hi:
         y = Y(v)
         out.append(f'<line x1="{L}" x2="{W - R}" y1="{y:.1f}" y2="{y:.1f}" class="grid"/>'
-                   f'<text x="{L - 6}" y="{y + 4:.1f}" class="axis" text-anchor="end">{v:.0f}</text>')
+                   f'<text x="{L - 6}" y="{y + 4:.1f}" class="axis" text-anchor="end">{f"{v:.{0 if step >= 1 else 1}f}".replace(".", ",")}</text>')
         v += step
     # eix X: inici de cada mes, espaiat perquè no s'encavalquin les etiquetes
     months = pd.date_range(t0.normalize().replace(day=1), t1, freq="MS")
@@ -150,7 +160,7 @@ def line_chart(series: dict[str, list[tuple[str, float]]], height: int = 260) ->
         for x, y, dt, v in pts:
             t = pd.Timestamp(dt)
             out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{color}" class="dot">'
-                       f'<title>{escape(name)} · {t.day}/{t.month}/{t.year}: {v:.0f}</title></circle>')
+                       f'<title>{escape(name)} · {t.day}/{t.month}/{t.year}: {f"{v:.{decimals}f}".replace(".", ",")}</title></circle>')
         x, y = pts[-1][:2]
         out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{color}"/>')
     out.append("</svg>")

@@ -382,3 +382,30 @@ svg.pitch .cardnum { font: 800 8px var(--body); fill: #1d1d1d; }
 .ppill.sm { min-width: 0; font-size: .7rem; padding: 0 .3rem; }
 .tag.cardtag { display: inline-block; font-size: .7rem; font-weight: 700; padding: 0 .3rem; border-radius: 3px; background: #ffd400; color: #1d1d1d; }
 .cardrisk-n { background: #ffd400; padding: 0 .3rem; border-radius: 3px; }
+
+/* la prèvia en xifres */
+.cmphead { display: flex; justify-content: space-between; font: 700 1.05rem var(--display); margin: .4rem 0 .2rem; }
+.cmphead .tn { display: flex; align-items: center; gap: .4rem; }
+.cmpgrid { columns: 2 440px; column-gap: 2.2rem; }
+.cmpblock { break-inside: avoid; margin-bottom: .6rem; }
+.cmpgroup { display: flex; justify-content: space-between; align-items: center; margin: 0 0 .2rem; font-size: .95rem; color: var(--ink-soft); border-bottom: 1px solid var(--line); padding-bottom: .15rem; }
+.cmprow { display: grid; grid-template-columns: minmax(5.5rem, 1fr) minmax(0, 1.8fr) minmax(5.5rem, 1fr); align-items: center; gap: .45rem; padding: .16rem 0; border-bottom: 1px dotted var(--line); }
+.cmprow .cv { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .4rem; font-variant-numeric: tabular-nums; }
+.cmprow .cv.h { justify-content: flex-end; text-align: right; }
+.cmprow .cv b { font: 700 1.02rem var(--display); }
+.cmprow .cv b.win { text-decoration: underline 2px; text-underline-offset: 3px; }
+.cmprow .cv.h b.win { text-decoration-color: var(--home); } .cmprow .cv.a b.win { text-decoration-color: var(--away); }
+.cmprow .cv small { flex-basis: 100%; font-size: .72rem; color: var(--ink-soft); }
+.rk { display: inline-block; font: 700 .66rem var(--body); padding: 0 .3rem; border-radius: 99px; }
+.cmid { display: flex; flex-direction: column; gap: .15rem; }
+.clab { text-align: center; font-size: .8rem; color: var(--ink-soft); }
+.cbars { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.cb { height: 9px; background: rgba(0,0,0,.05); border-radius: 2px; display: flex; }
+.cb.h { justify-content: flex-end; }
+.cb i { display: block; height: 100%; border-radius: 2px; opacity: .55; }
+.cb.h i { background: var(--home); } .cb.a i { background: var(--away); }
+.cb i.win { opacity: 1; } .cb i.lose { opacity: .3; }
+@media (max-width: 600px) { .cmprow { grid-template-columns: 1fr 1.4fr 1fr; gap: .3rem; } .cmprow .cv b { font-size: .92rem; } .clab { font-size: .72rem; } }
+
+.cmphead .key { display: inline-block; width: 14px; height: 4px; border-radius: 2px; }
+.cmphead .key.home { background: var(--home); } .cmphead .key.away { background: var(--away); }

@@ -4,7 +4,7 @@
 {% block content %}
 <section class="intro">
   <h1 class="tn">{{ crest(team, 56) }}{{ team }}</h1>
-  <p class="lede">{{ row.pts }} punts en {{ row.pj }} partits ({{ row.g }} victòries, {{ row.e }} empats, {{ row.p }} derrotes). Gols {{ row.gf }} a favor i {{ row.gc }} en contra. Rating Elo {{ elo | num(0) }}.</p>
+  <p class="lede">{{ row.pts }} punts en {{ row.pj }} partits ({{ row.g }} victòries, {{ row.e }} empats, {{ row.p }} derrotes). Gols {{ row.gf }} a favor i {{ row.gc }} en contra. Força {{ force | num(1) }} sobre 100 (Elo {{ elo | num(0) }}).</p>
 </section>
 <section>
   <h2>Forma recent</h2>
@@ -12,8 +12,9 @@
   <p class="hint">Últims deu partits de lliga, del més antic al més recent.</p>
 </section>
 <section>
-  <h2>Evolució del rating Elo (últim any)</h2>
+  <h2>Evolució de la força (últim any)</h2>
   {{ elo_chart | safe }}
+  <p class="hint"><b>Força 0–100</b>: el rendiment que l'equip trauria, de mitjana, contra un rival mitjà de la LaLiga actual en camp neutral, comptant la victòria com 1 i l'empat com ½. 50 és un equip mitjà; 80 vol dir que contra un rival mitjà trauria l'equivalent a guanyar 8 partits de cada 10. Es calcula a partir del rating Elo, que puja quan l'equip guanya i baixa quan perd (més si el rival era més fort del que s'esperava). Cada punt del gràfic és un partit de lliga.</p>
 </section>
 <section>
   <h2>Partits de la temporada</h2>

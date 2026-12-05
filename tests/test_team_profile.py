@@ -1,0 +1,44 @@
+import pandas as pd
+
+from predictor.site.team_profile import comparison, long_table, profiles
+
+
+def _m():
+    rows = [("S_a_b", "A", "B", "2026-09-01", 2, 0, 10, 4, 5, 1), ("S_b_a", "B", "A", "2026-09-08", 1, 1, 8, 12, 3, 6),
+            ("S_a_c", "A", "C", "2026-09-15", 0, 1, 15, 5, 4, 2), ("S_c_b", "C", "B", "2026-12-20", None, None, None, None, None, None)]
+    return pd.DataFrame([dict(fixture_id=f, season="S", home=h, away=a, kickoff_utc=pd.Timestamp(d, tz="UTC"),
+                              status="played" if hg is not None else "scheduled", home_goals=hg, away_goals=ag,
+                              home_shots=hs, away_shots=as_, home_sot=hst, away_sot=ast, home_xg=None, away_xg=None)
+                         for f, h, a, d, hg, ag, hs, as_, hst, ast in rows])
+
+
+def _espn():
+    return pd.DataFrame([dict(fixture_id="S_a_b", team="A", stat="possessionPct", value=60.0),
+                         dict(fixture_id="S_a_b", team="B", stat="possessionPct", value=40.0),
+                         dict(fixture_id="S_a_b", team="A", stat="passPct", value=0.85)])
+
+
+def test_averages_and_derived_metrics():
+    p = profiles(long_table(_m(), _espn(), "S"), pd.Timestamp("2026-10-01", tz="UTC"))
+    a = p["A"]["all"]
+    assert a["n"] == 3 and abs(a["gf"] - 1.0) < 1e-9 and abs(a["ga"] - 2 / 3) < 1e-9
+    assert abs(a["pts"] - 4 / 3) < 1e-9  # victòria, empat, derrota
+    assert abs(a["shot_acc"] - 100 * 15 / 37) < 1e-9 and abs(a["conv"] - 10 * 3 / 37) < 1e-9
+    assert a["possessionPct"] == 60.0 and a["passPct"] == 85.0  # fracció d'ESPN passada a %
+    assert p["A"]["home"]["n"] == 2 and p["A"]["away"]["n"] == 1
+    assert abs(a["cs"] - 100 / 3) < 1e-9
+
+
+def test_ranks_respect_direction_and_cutoff():
+    p = profiles(long_table(_m(), _espn(), "S"), pd.Timestamp("2026-09-10", tz="UTC"))  # només 2 partits
+    assert p["A"]["rank"]["gf"] == 1  # A: 3 gols en 2 partits; B: 1 en 2
+    assert p["A"]["rank"]["ga"] == 1  # menys gols encaixats = millor
+    assert "C" not in p
+
+
+def test_comparison_rows():
+    p = profiles(long_table(_m(), _espn(), "S"), pd.Timestamp("2026-10-01", tz="UTC"))
+    rows = {r["key"]: r for r in comparison(p, "A", "B")}
+    assert rows["gf"]["edge"] == 1 and rows["ga"]["edge"] in (1, -1, 0)
+    assert rows["possessionPct"]["edge"] == 0  # mètrica neutra
+    assert comparison(p, "A", "Z") == []

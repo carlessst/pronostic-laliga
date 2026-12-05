@@ -1,0 +1,119 @@
+"""Perfil estadístic de cada equip per a la prèvia: mitjanes per partit de la temporada, rànquing a la lliga
+i el mateix només a casa o només a fora. Dades: Football-Data (gols, xG, xuts, faltes, córners, targetes)
+i ESPN (possessió, passades, entrades, intercepcions...)."""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+# clau, etiqueta, grup, millor (+1 més és millor, -1 menys és millor, 0 neutre), decimals, sufix
+METRICS = [
+    ("pts", "Punts per partit", "Resultats", 1, 2, ""),
+    ("gf", "Gols marcats", "Atac", 1, 2, ""),
+    ("xgf", "Gols esperats (xG) a favor", "Atac", 1, 2, ""),
+    ("shots", "Xuts", "Atac", 1, 1, ""),
+    ("sot", "Xuts a porteria", "Atac", 1, 1, ""),
+    ("shot_acc", "Xuts a porteria (%)", "Atac", 1, 0, " %"),
+    ("conv", "Gols per cada 10 xuts", "Atac", 1, 1, ""),
+    ("corners", "Córners a favor", "Atac", 1, 1, ""),
+    ("ht_gf", "Gols a la primera part", "Atac", 1, 2, ""),
+    ("ga", "Gols encaixats", "Defensa", -1, 2, ""),
+    ("xga", "Gols esperats (xG) en contra", "Defensa", -1, 2, ""),
+    ("shots_a", "Xuts rebuts", "Defensa", -1, 1, ""),
+    ("sot_a", "Xuts a porteria rebuts", "Defensa", -1, 1, ""),
+    ("cs", "Porteria a zero (%)", "Defensa", 1, 0, " %"),
+    ("saves", "Aturades del porter", "Defensa", 0, 1, ""),
+    ("possessionPct", "Possessió (%)", "Joc", 0, 1, " %"),
+    ("totalPasses", "Passades", "Joc", 0, 0, ""),
+    ("passPct", "Encert en la passada (%)", "Joc", 1, 0, " %"),
+    ("totalLongBalls", "Passades llargues", "Joc", 0, 1, ""),
+    ("totalCrosses", "Centrades", "Joc", 0, 1, ""),
+    ("totalTackles", "Entrades", "Joc", 0, 1, ""),
+    ("interceptions", "Intercepcions", "Joc", 0, 1, ""),
+    ("totalClearance", "Rebutjades", "Joc", 0, 1, ""),
+    ("offsides", "Fores de joc", "Joc", 0, 1, ""),
+    ("fouls", "Faltes comeses", "Disciplina", -1, 1, ""),
+    ("yellow", "Targetes grogues", "Disciplina", -1, 2, ""),
+    ("red", "Targetes vermelles", "Disciplina", -1, 2, ""),
+    ("btts", "Partits on marquen tots dos (%)", "Tendències", 0, 0, " %"),
+    ("over25", "Partits amb més de 2,5 gols (%)", "Tendències", 0, 0, " %"),
+]
+PCT_FROM_FRACTION = {"passPct"}  # ESPN dona aquests en fracció (0,83)
+ESPN_STATS = ["possessionPct", "totalPasses", "passPct", "totalLongBalls", "totalCrosses", "totalTackles",
+              "interceptions", "totalClearance", "offsides", "saves"]
+
+
+def long_table(m: pd.DataFrame, espn: pd.DataFrame | None, season: str) -> pd.DataFrame:
+    """Una fila per equip i partit jugat de la temporada, amb totes les mètriques."""
+    s = m[(m.season == season) & (m.status == "played")]
+    rows = []
+    for r in s.itertuples():
+        for side, opp in (("home", "away"), ("away", "home")):
+            g = lambda c, sd: getattr(r, f"{sd}_{c}", np.nan)  # noqa: E731
+            gf, ga = float(g("goals", side)), float(g("goals", opp))
+            rows.append({"fixture_id": r.fixture_id, "kickoff": r.kickoff_utc, "team": getattr(r, side),
+                         "venue": side, "gf": gf, "ga": ga, "pts": 3.0 if gf > ga else 1.0 if gf == ga else 0.0,
+                         "xgf": g("xg", side), "xga": g("xg", opp), "shots": g("shots", side), "shots_a": g("shots", opp),
+                         "sot": g("sot", side), "sot_a": g("sot", opp), "corners": g("corners", side),
+                         "fouls": g("fouls", side), "yellow": g("yellow", side), "red": g("red", side),
+                         "ht_gf": g("ht_goals", side), "cs": 100.0 * (ga == 0), "btts": 100.0 * (gf > 0 and ga > 0),
+                         "over25": 100.0 * (gf + ga > 2.5)})
+    df = pd.DataFrame(rows)
+    if not len(df):
+        return df
+    if espn is not None and len(espn):
+        e = espn[espn.stat.isin(ESPN_STATS) & espn.team.astype(str).str.len().gt(0)]
+        wide = e.pivot_table(index=["fixture_id", "team"], columns="stat", values="value", aggfunc="first").reset_index()
+        for c in PCT_FROM_FRACTION & set(wide.columns):
+            wide[c] = wide[c] * 100 if wide[c].max() <= 1.5 else wide[c]
+        df = df.merge(wide, on=["fixture_id", "team"], how="left")
+    for c in ESPN_STATS:
+        if c not in df:
+            df[c] = np.nan
+    return df
+
+
+def _aggregate(g: pd.DataFrame) -> dict:
+    out = {k: (float(g[k].mean()) if k in g and g[k].notna().any() else None) for k, *_ in METRICS
+           if k not in ("shot_acc", "conv")}
+    sh, st, gl = g["shots"].sum(), g["sot"].sum(), g["gf"].sum()
+    out["shot_acc"] = float(100 * st / sh) if g["shots"].notna().any() and sh else None
+    out["conv"] = float(10 * gl / sh) if g["shots"].notna().any() and sh else None
+    out["n"] = int(len(g))
+    return out
+
+
+def profiles(long: pd.DataFrame, cutoff) -> dict:
+    """team -> {"all": mètriques, "home": a casa, "away": a fora, "rank": rànquing 1-20 de cada mètrica}."""
+    if not len(long):
+        return {}
+    d = long[long.kickoff < pd.Timestamp(cutoff)]
+    out = {}
+    for team, g in d.groupby("team"):
+        out[team] = {"all": _aggregate(g), "home": _aggregate(g[g.venue == "home"]),
+                     "away": _aggregate(g[g.venue == "away"])}
+    for key, _lab, _grp, better, *_ in METRICS:
+        vals = {t: p["all"].get(key) for t, p in out.items() if p["all"].get(key) is not None}
+        order = sorted(vals, key=lambda t: -vals[t] if better >= 0 else vals[t])
+        for i, t in enumerate(order, start=1):
+            out[t].setdefault("rank", {})[key] = i
+    return out
+
+
+def comparison(prof: dict, home: str, away: str) -> list[dict]:
+    """Files per a la plantilla: mètrica, valors de cada equip (temporada i casa/fora) i rànquings."""
+    if home not in prof or away not in prof:
+        return []
+    n = len(prof)
+    rows = []
+    for key, label, group, better, dec, suffix in METRICS:
+        h, a = prof[home]["all"].get(key), prof[away]["all"].get(key)
+        if h is None or a is None:
+            continue
+        top = max(abs(h), abs(a)) or 1.0
+        rows.append({"key": key, "label": label, "group": group, "better": better, "dec": dec, "suffix": suffix,
+                     "h": h, "a": a, "hv": prof[home]["home"].get(key), "av": prof[away]["away"].get(key),
+                     "hr": prof[home].get("rank", {}).get(key), "ar": prof[away].get("rank", {}).get(key),
+                     "hw": h / top, "aw": a / top, "n": n,
+                     "edge": 0 if better == 0 or h == a else (1 if (h > a) == (better > 0) else -1)})
+    return rows

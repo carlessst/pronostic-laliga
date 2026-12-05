@@ -24,6 +24,7 @@ from ..track import track_record
 from ..standings import expected_points, simulate_season
 from . import charts, explain, fmt
 from .schedule_view import team_calendar
+from .team_profile import comparison, long_table, profiles
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES, STATIC = ROOT / "site" / "templates", ROOT / "site" / "static"
@@ -255,9 +256,17 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
 
     elo = EloModel()
     elo.fit(m, now)
+    # Força 0-100: punts (en %) que trauria contra un equip mitjà de la LaLiga actual en camp neutral
+    season_now = current_season(m, now)
+    cur_teams = set(m[m.season == season_now].home) | set(m[m.season == season_now].away)
+    elo_ref = float(np.mean([elo.ratings[t] for t in cur_teams if t in elo.ratings])) if elo.ratings else 1500.0
+
+    def force(r: float) -> float:
+        return 100.0 / (1.0 + 10 ** (-(r - elo_ref) / 400.0))
+
     elo_hist: dict[str, list[tuple[str, float]]] = defaultdict(list)
     for ko, team, rating in elo.history_ratings:
-        elo_hist[team].append((str(ko.date()), rating))
+        elo_hist[team].append((str(ko.date()), force(rating)))
 
     import hashlib
     css_v = hashlib.md5((STATIC / "style.css").read_bytes()).hexdigest()[:8]  # força el navegador a baixar el CSS nou
@@ -299,6 +308,7 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     table = standings(m, season, now)
     for row in table:
         row["elo"] = elo.ratings.get(row["team"])
+        row["force"] = force(row["elo"]) if row["elo"] is not None else None
 
     players = load_players(data_dir)
     absences = (_json(data_dir / "processed" / "injuries.json") or {}).get("rows", [])
@@ -306,6 +316,20 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     other_path = data_dir / "external" / "other_competitions.csv"
     other = (pd.read_csv(other_path, dtype=str).fillna("") if other_path.exists() else pd.DataFrame())
     other = other[other.date.astype(str).str.len() > 0] if len(other) else None
+    ts_path = data_dir / "processed" / "espn_team_stats.csv"
+    team_stats = pd.read_csv(ts_path) if ts_path.exists() else None
+    longs: dict[str, pd.DataFrame] = {}
+    prof_cache: dict[tuple, dict] = {}
+
+    def preview(r) -> list[dict]:
+        ssn = str(r.season)
+        if ssn not in longs:
+            longs[ssn] = long_table(m, team_stats, ssn)
+        cutoff = min(r.kickoff_utc, now)
+        key = (ssn, cutoff.floor("D") if r.kickoff_utc > now else cutoff)
+        if key not in prof_cache:
+            prof_cache[key] = profiles(longs[ssn], cutoff)
+        return comparison(prof_cache[key], r.home, r.away)
     for fid, r in match_rows.items():
         all_versions = load_versions(fid, pred_dir)
         versions = [v for v in all_versions if v.get("stage") != "onze"] or all_versions
@@ -325,18 +349,20 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
             log.warning("Calendari %s: %s", fid, exc)
             cals = None
         render("match.html", f"partit/{fid}.html", r=r, versions=versions, pred=shown, official=off, onze=onze,
-               squads=squads, cals=cals,
+               squads=squads, cals=cals, cmp=preview(r),
                played=r.status == "played", score=card(r)["score"], outcome=card(r)["outcome"],
                form_home=form(m, r.home, r.kickoff_utc), form_away=form(m, r.away, r.kickoff_utc),
                elo_chart=charts.line_chart({r.home: last_year(elo_hist.get(r.home, []), r.kickoff_utc),
-                                            r.away: last_year(elo_hist.get(r.away, []), r.kickoff_utc)}))
+                                            r.away: last_year(elo_hist.get(r.away, []), r.kickoff_utc)},
+                                           label="força (0-100)", decimals=1))
 
     for row in table:
         t = row["team"]
         tm = m[(m.season == season) & ((m.home == t) | (m.away == t))]
         render("team.html", f"equip/{slugify(t)}.html", team=t, row=row, form=form(m, t, now, 10),
                fixtures=[card(r) for r in tm.itertuples()],
-               elo_chart=charts.line_chart({t: last_year(elo_hist.get(t, []), now)}), elo=elo.ratings.get(t))
+               elo_chart=charts.line_chart({t: last_year(elo_hist.get(t, []), now)}, label="força (0-100)", decimals=1),
+               elo=elo.ratings.get(t), force=force(elo.ratings[t]) if t in elo.ratings else None)
 
     track = track_record(m, pred_dir, now)
     track_onze = track_record(m, pred_dir, now, pick=lineup_prediction)

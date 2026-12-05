@@ -129,6 +129,42 @@
     </div>
   </section>
 
+
+  {% if cmp %}
+  <section class="cmpsec" id="previa">
+    <h2>La prèvia en xifres</h2>
+    <p class="squadlede">Mitjanes per partit d'aquesta temporada a la lliga{% if not played %}, fins ara{% else %}, abans d'aquest partit{% endif %}. El número petit de colors és la posició de l'equip en aquella estadística entre els {{ cmp[0].n }} de LaLiga (verd, de les millors; vermell, de les pitjors). A sota, en gris, el mateix només <b>a casa</b> per {{ r.home }} i només <b>a fora</b> per {{ r.away }}.</p>
+    <div class="cmphead"><span class="tn"><span class="key home"></span>{{ crest(r.home, 22) }}{{ r.home }}</span><span class="tn">{{ r.away }}{{ crest(r.away, 22) }}<span class="key away"></span></span></div>
+    {% set groups = [] %}{% for row in cmp %}{% if row.group not in groups %}{% set _ = groups.append(row.group) %}{% endif %}{% endfor %}
+    <div class="cmpgrid">
+    {% for g in groups %}
+      <div class="cmpblock">
+      <h3 class="cmpgroup"><span>{{ crest(r.home, 16) }}</span>{{ g }}<span>{{ crest(r.away, 16) }}</span></h3>
+      {% for x in cmp if x.group == g %}
+      <div class="cmprow">
+        <span class="cv h">
+          {% if x.hr %}<span class="rk" style="background: {{ charts.prob_color(1 - (x.hr - 1) / ([x.n - 1, 1] | max), True) if x.better else '#e6e8ea' }}; color: {{ charts.prob_color(1 - (x.hr - 1) / ([x.n - 1, 1] | max)) if x.better else '#5b6570' }}" title="{{ x.hr }}a de {{ x.n }} a la lliga">{{ x.hr }}a</span>{% endif %}
+          <b class="{{ 'win' if x.edge == 1 else '' }}">{{ x.h | num(x.dec) }}{{ x.suffix }}</b>
+          {% if x.hv is not none %}<small>a casa {{ x.hv | num(x.dec) }}</small>{% endif %}
+        </span>
+        <span class="cmid">
+          <span class="clab">{{ x.label }}</span>
+          <span class="cbars"><span class="cb h"><i style="width: {{ (x.hw * 100) | round(1) }}%" class="{{ 'win' if x.edge == 1 else 'lose' if x.edge == -1 else '' }}"></i></span><span class="cb a"><i style="width: {{ (x.aw * 100) | round(1) }}%" class="{{ 'win' if x.edge == -1 else 'lose' if x.edge == 1 else '' }}"></i></span></span>
+        </span>
+        <span class="cv a">
+          <b class="{{ 'win' if x.edge == -1 else '' }}">{{ x.a | num(x.dec) }}{{ x.suffix }}</b>
+          {% if x.ar %}<span class="rk" style="background: {{ charts.prob_color(1 - (x.ar - 1) / ([x.n - 1, 1] | max), True) if x.better else '#e6e8ea' }}; color: {{ charts.prob_color(1 - (x.ar - 1) / ([x.n - 1, 1] | max)) if x.better else '#5b6570' }}" title="{{ x.ar }}a de {{ x.n }} a la lliga">{{ x.ar }}a</span>{% endif %}
+          {% if x.av is not none %}<small>a fora {{ x.av | num(x.dec) }}</small>{% endif %}
+        </span>
+      </div>
+      {% endfor %}
+      </div>
+    {% endfor %}
+    </div>
+    <p class="hint">La barra més intensa marca qui surt millor en aquella estadística; en les neutres (possessió, passades, entrades...) no hi ha «millor» i totes dues barres tenen la mateixa intensitat, i el rànquing va de més a menys. Gols, xG, xuts, faltes, córners i targetes de <a href="https://www.football-data.co.uk/">Football-Data</a>; possessió, passades, entrades, intercepcions, rebutjades, centrades, fores de joc i aturades d'ESPN.</p>
+  </section>
+  {% endif %}
+
   <section class="grid2">
     <div>
       <h2>Forma recent</h2>
@@ -137,10 +173,10 @@
       <p class="hint">V victòria, E empat, D derrota. Últims cinc partits de lliga abans d'aquest, del més antic al més recent. La caseta vol dir que va jugar a casa; l'avió, a fora. El resultat sempre es llegeix amb els gols de l'equip primer.</p>
     </div>
     <div>
-      <h2>Evolució del rating Elo (últim any)</h2>
+      <h2>Evolució de la força (últim any)</h2>
       <p class="legend"><span class="key home"></span>{{ r.home }} <span class="key away"></span>{{ r.away }}</p>
       {{ elo_chart | safe }}
-      <p class="hint">Cada punt és un partit de lliga (passa-hi per sobre per veure la data i el rating). L'Elo puja quan l'equip guanya i baixa quan perd, i es mou més si el rival era més fort del que s'esperava. Els estius sense punts són les vacances entre temporades.</p>
+      <p class="hint"><b>Força 0–100</b>: el rendiment que l'equip trauria, de mitjana, contra un rival mitjà de la LaLiga actual en camp neutral, comptant la victòria com 1 i l'empat com ½. 50 és un equip mitjà; 80 vol dir que contra un rival mitjà trauria l'equivalent a guanyar 8 partits de cada 10. Es calcula a partir del rating Elo, que puja quan l'equip guanya i baixa quan perd (més si el rival era més fort del que s'esperava). Cada punt del gràfic és un partit de lliga.</p>
     </div>
   </section>
 

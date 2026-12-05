@@ -19,14 +19,14 @@
 <h2>Classificació real</h2>
 <div class="tablewrap">
 <table class="standings">
-  <thead><tr><th scope="col">Pos.</th><th scope="col">Equip</th><th scope="col">PJ</th><th scope="col">G</th><th scope="col">E</th><th scope="col">P</th><th scope="col">GF</th><th scope="col">GC</th><th scope="col">DG</th><th scope="col">Punts</th><th scope="col">Elo</th></tr></thead>
+  <thead><tr><th scope="col">Pos.</th><th scope="col">Equip</th><th scope="col">PJ</th><th scope="col">G</th><th scope="col">E</th><th scope="col">P</th><th scope="col">GF</th><th scope="col">GC</th><th scope="col">DG</th><th scope="col">Punts</th><th scope="col"><abbr title="Força 0–100: rendiment esperat contra un rival mitjà de LaLiga en camp neutral (victòria = 1, empat = ½), a partir del rating Elo">Força</abbr></th></tr></thead>
   <tbody>
   {% for t in table %}
     <tr>
       <td class="pos z-{{ zones[t.team] }}">{{ loop.index }}</td>
       <th scope="row"><a class="tn" href="equip/{{ t.team | slug }}.html">{{ crest(t.team) }}{{ t.team }}</a></th>
       <td>{{ t.pj }}</td><td>{{ t.g }}</td><td>{{ t.e }}</td><td>{{ t.p }}</td><td>{{ t.gf }}</td><td>{{ t.gc }}</td>
-      <td>{{ '%+d' % t.dg }}</td><td class="pts">{{ t.pts }}</td><td>{{ t.elo | num(0) }}</td>
+      <td>{{ '%+d' % t.dg }}</td><td class="pts">{{ t.pts }}</td><td title="Elo {{ t.elo | num(0) }}">{{ t.force | num(1) }}</td>
     </tr>
   {% endfor %}
   </tbody>
