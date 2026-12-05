@@ -24,6 +24,7 @@ from ..track import track_record
 from ..standings import expected_points, simulate_season
 from . import charts, explain, fmt
 from .schedule_view import team_calendar
+from .history_view import head_to_head, positions_by_match
 from .team_profile import METRICS, comparison, long_table, profiles
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -333,6 +334,19 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     longs: dict[str, pd.DataFrame] = {}
     prof_cache: dict[tuple, dict] = {}
 
+    pos_cache: dict[tuple, dict] = {}
+
+    def trajectory(r) -> str:
+        ssn = str(r.season)
+        cutoff = min(r.kickoff_utc, now)
+        key = (ssn, cutoff.floor("D") if r.kickoff_utc > now else cutoff)
+        if key not in pos_cache:
+            pos_cache[key] = positions_by_match(m, ssn, cutoff)
+        pos = pos_cache[key]
+        n = len(pos) or 20
+        return charts.position_chart({r.home: pos.get(r.home, []), r.away: pos.get(r.away, [])}, n_teams=n,
+                                     n_rounds=2 * (n - 1))
+
     def preview(r) -> list[dict]:
         ssn = str(r.season)
         if ssn not in longs:
@@ -361,7 +375,8 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
             log.warning("Calendari %s: %s", fid, exc)
             cals = None
         render("match.html", f"partit/{fid}.html", r=r, versions=versions, pred=shown, official=off, onze=onze,
-               squads=squads, cals=cals, cmp=preview(r),
+               squads=squads, cals=cals, cmp=preview(r), pos_chart=trajectory(r),
+               h2h=head_to_head(r.home, r.away, r.kickoff_utc, m, other),
                played=r.status == "played", score=card(r)["score"], outcome=card(r)["outcome"],
                form_home=form(m, r.home, r.kickoff_utc, probs_for=probs_for),
                form_away=form(m, r.away, r.kickoff_utc, probs_for=probs_for),

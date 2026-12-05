@@ -148,7 +148,7 @@
           {% if x.hv is not none %}<small>a casa {{ x.hv | num(x.dec) }}</small>{% endif %}
         </span>
         <span class="cmid">
-          <span class="clab">{{ x.label }}</span>
+          <span class="clab">{{ x.label }}{% if x.key == 'tilt' %} <span class="approx" title="No és el field tilt oficial (tocs o passades a l'últim terç, que les fonts gratuïtes no publiquen): és la part dels xuts i córners del partit que són de l'equip.">⚠ aproximació</span>{% endif %}</span>
           <span class="cbars"><span class="cb h"><i style="width: {{ (x.hw * 100) | round(1) }}%" class="{{ 'win' if x.edge == 1 else 'lose' if x.edge == -1 else '' }}"></i></span><span class="cb a"><i style="width: {{ (x.aw * 100) | round(1) }}%" class="{{ 'win' if x.edge == -1 else 'lose' if x.edge == 1 else '' }}"></i></span></span>
         </span>
         <span class="cv a">
@@ -161,9 +161,38 @@
       </div>
     {% endfor %}
     </div>
-    <p class="hint">La barra més intensa marca qui surt millor en aquella estadística; en les neutres (possessió, passades, entrades...) no hi ha «millor» i totes dues barres tenen la mateixa intensitat, i el rànquing va de més a menys. Gols, xG, xuts, faltes, córners i targetes de <a href="https://www.football-data.co.uk/">Football-Data</a>; possessió, passades, entrades, intercepcions, rebutjades, centrades, fores de joc i aturades d'ESPN. El <b>Tilt</b> aproxima el domini territorial: la part de les accions d'atac del partit (xuts i córners) que són de l'equip. Més estadístiques i gràfics a <a href="../estadistica.html">Estadística</a>.</p>
+    <p class="hint">La barra més intensa marca qui surt millor en aquella estadística; en les neutres (possessió, passades, entrades...) no hi ha «millor» i totes dues barres tenen la mateixa intensitat, i el rànquing va de més a menys. Gols, xG, xuts, faltes, córners i targetes de <a href="https://www.football-data.co.uk/">Football-Data</a>; possessió, passades, entrades, intercepcions, rebutjades, centrades, fores de joc i aturades d'ESPN. <b>Atenció: el Tilt d'aquesta web és una aproximació pròpia.</b> El field tilt de veritat (el que fan servir els analistes) compta els tocs o les passades a l'últim terç del camp, i aquesta dada no és a cap font gratuïta. Aquí es fa servir la part dels xuts i córners del partit que són de l'equip, que hi està relacionada però no és el mateix. Més estadístiques i gràfics a <a href="../estadistica.html">Estadística</a>.</p>
   </section>
   {% endif %}
+
+
+  <section class="grid2 h2hsec" id="cara-a-cara">
+    <div>
+      <h2>Cara a cara</h2>
+      {% if h2h.games %}
+      <p class="h2hsum"><span class="tn">{{ crest(r.home, 20) }}<b>{{ h2h.wins_a }}</b></span> victòries {{ r.home | de }} · <b>{{ h2h.draws }}</b> {{ 'empat' if h2h.draws == 1 else 'empats' }} · <span class="tn"><b>{{ h2h.wins_b }}</b>{{ crest(r.away, 20) }}</span> {{ r.away | de }} <span class="muted">({{ h2h.goals_a }}–{{ h2h.goals_b }} en gols)</span></p>
+      <ol class="h2hlist">
+      {% for g in h2h.games %}
+        <li>
+          <time datetime="{{ g.local_date.date() }}">{{ g.local_date.day }}/{{ g.local_date.month }}/{{ g.local_date.year }}</time>
+          <span class="h2hcomp">{{ g.comp }}</span>
+          <span class="h2hm"><span class="{{ 'w' if (g.hg > g.ag) else '' }}">{{ g.home }}</span> <b>{{ g.hg }}-{{ g.ag }}</b> <span class="{{ 'w' if (g.ag > g.hg) else '' }}">{{ g.away }}</span></span>
+          <span class="fres f-{{ g.res_a }}" title="{{ {'V': 'Victòria', 'E': 'Empat', 'D': 'Derrota'}[g.res_a] }} {{ r.home | de }}">{{ g.res_a }}</span>
+        </li>
+      {% endfor %}
+      </ol>
+      <p class="hint">Últims {{ h2h.games | length }} partits entre tots dos, de qualsevol competició (lliga des del 2005; Copa, Supercopa i Europa des del 2015), del més recent al més antic. La lletra és el resultat per {{ r.home }}. En les eliminatòries, el resultat inclou la pròrroga però no els penals.</p>
+      {% else %}
+      <p>No tenim cap partit anterior entre aquests dos equips.</p>
+      {% endif %}
+    </div>
+    <div>
+      <h2>Posició jornada a jornada</h2>
+      <p class="legend"><span class="key home"></span>{{ r.home }} <span class="key away"></span>{{ r.away }}</p>
+      {{ pos_chart | safe }}
+      <p class="hint">Posició a la classificació després de cada partit de lliga d'aquesta temporada (1a a dalt). Franges: blau, Champions; taronja, Europa League; verd, Conference; vermell, descens. Passa per sobre dels punts per veure la data.</p>
+    </div>
+  </section>
 
   <section class="grid2">
     <div>

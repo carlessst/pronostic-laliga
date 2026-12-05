@@ -1,0 +1,76 @@
+name: Vigilant (substitut fiable de les tasques programades)
+
+# GitHub no garanteix les execucions programades (cron): es poden endarrerir hores o perdre's.
+# Aquest flux es queda despert unes 5 h 30 min i, cada 10 minuts:
+#   - si un partit comença en els pròxims 75 minuts, llança «Onze confirmat»;
+#   - si fa més de 6 hores de l'última actualització completa, llança el pipeline.
+# En acabar es torna a llançar ell mateix, i així la cadena no s'atura. Els crons de sota són
+# només de reserva, per si la cadena es trenca.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 */4 * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Vigilar
+        run: |
+          start=$(date +%s)
+          dispatched=""
+          while [ $(( $(date +%s) - start )) -lt 19800 ]; do
+            # calendari actual (sense clonar tot el repositori)
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+              "https://raw.githubusercontent.com/$REPO/main/data/processed/matches.csv" -o matches.csv || true
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+              "https://raw.githubusercontent.com/$REPO/main/data/processed/status.json" -o status.json || true
+            out=$(python3 - <<'PY'
+          import csv, datetime as dt, json
+          now = dt.datetime.now(dt.timezone.utc)
+          soon = []
+          try:
+              for r in csv.DictReader(open("matches.csv")):
+                  if r["status"] != "scheduled":
+                      continue
+                  ko = dt.datetime.fromisoformat(r["kickoff_utc"].replace("Z", "+00:00"))
+                  if now < ko <= now + dt.timedelta(minutes=75):
+                      soon.append(r["fixture_id"])
+          except Exception:
+              pass
+          stale = True
+          try:
+              last = dt.datetime.fromisoformat(json.load(open("status.json"))["last_success_utc"])
+              stale = now - last > dt.timedelta(hours=6)
+          except Exception:
+              pass
+          print(" ".join(soon) + "|" + ("stale" if stale else "fresh"))
+          PY
+            )
+            soon="${out%%|*}"; fresh="${out##*|}"
+            if [ -n "$soon" ]; then
+              echo "$(date -u +%H:%M) partits aviat: $soon -> Onze confirmat"
+              gh workflow run onze.yml --repo "$REPO" --ref main || true
+            fi
+            if [ "$fresh" = "stale" ] && [ "$dispatched" != "$(date -u +%Y%m%d%H)" ]; then
+              echo "$(date -u +%H:%M) dades de fa més de 6 h -> pipeline"
+              gh workflow run pipeline.yml --repo "$REPO" --ref main || true
+              dispatched="$(date -u +%Y%m%d%H)"
+            fi
+            sleep 600
+          done
+      - name: Continuar la cadena
+        if: always()
+        run: gh workflow run watch.yml --repo "$REPO" --ref main

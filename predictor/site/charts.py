@@ -311,3 +311,45 @@ def pitch(home: str, home_lu: dict, away: str, away_lu: dict, title: str = "Onze
     label = f"{title}: {home}{fh} a baix i {away}{fa} a dalt"
     return (f'<svg class="pitch" style="width:100%;max-width:340px;height:auto" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(label)}"><title>{escape(label)}</title>'
             f'{"".join(body)}</svg>')
+
+
+def position_chart(series: dict[str, list[tuple[int, int, str]]], n_teams: int = 20, n_rounds: int = 38) -> str:
+    """Posició a la classificació després de cada partit: X = jornada (partits jugats), Y = posició (1a a dalt).
+    Franges de color: Champions (1-4), Europa League (5), Conference (6) i descens (últims 3)."""
+    W, H = 520, 300
+    L, R, T, B = 30, 26, 10, 40
+    kmax = max([k for s in series.values() for k, *_ in s] + [1])
+    xmax = max(kmax + 1, min(n_rounds, kmax + 3))
+
+    def X(k):
+        return L + (k - 1) / max(xmax - 1, 1) * (W - L - R)
+
+    def Y(p):
+        return T + (p - 1) / max(n_teams - 1, 1) * (H - T - B)
+
+    out = [f'<svg class="poschart" viewBox="0 0 {W} {H}" role="img" aria-label="Posició a la classificació després de cada jornada">'
+           f'<title>Posició a la classificació després de cada jornada: {escape(", ".join(series))}</title>']
+    half = (H - T - B) / max(n_teams - 1, 1) / 2
+    for lo, hi, col in ((1, 4, "#1b3a8a"), (5, 5, "#e07b17"), (6, 6, "#2e9e4f"), (n_teams - 2, n_teams, "#c2453a")):
+        out.append(f'<rect x="{L}" y="{Y(lo) - half:.1f}" width="{W - L - R}" height="{Y(hi) - Y(lo) + 2 * half:.1f}" fill="{col}" opacity=".09"/>')
+    for p in (1, 5, 10, 15, n_teams):
+        out.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(p):.1f}" y2="{Y(p):.1f}" class="grid"/>'
+                   f'<text x="{L - 6}" y="{Y(p) + 4:.1f}" class="axis" text-anchor="end">{p}</text>')
+    step = 1 if xmax <= 12 else 2 if xmax <= 24 else 5
+    for k in range(1, xmax + 1):
+        if k == 1 or k % step == 0:
+            out.append(f'<text x="{X(k):.1f}" y="{H - B + 17}" class="axis" text-anchor="middle">{k}</text>')
+    out.append(f'<text x="{(L + W - R) / 2:.0f}" y="{H - 2}" class="axis" text-anchor="middle">Jornada (partits jugats)</text>')
+    for (name, s), color in zip(series.items(), (HOME, AWAY)):
+        if not s:
+            continue
+        d = " ".join(f"{'M' if i == 0 else 'L'}{X(k):.1f},{Y(p):.1f}" for i, (k, p, _) in enumerate(s))
+        out.append(f'<path d="{d}" class="line" stroke="{color}" fill="none" stroke-width="2.5" stroke-linejoin="round"/>')
+        for k, p, day in s:
+            y, mo, dd = day.split("-")
+            out.append(f'<circle cx="{X(k):.1f}" cy="{Y(p):.1f}" r="3" fill="{color}"><title>{escape(name)} · jornada {k} '
+                       f'({int(dd)}/{int(mo)}): {p}a</title></circle>')
+        k, p, _ = s[-1]
+        out.append(f'<text x="{X(k) + 7:.1f}" y="{Y(p) + 4:.1f}" class="poslbl" fill="{color}">{p}a</text>')
+    out.append("</svg>")
+    return "".join(out)

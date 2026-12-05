@@ -58,3 +58,14 @@ def test_simulation_adds_fixtures_missing_from_calendar():
     out = {r["team"]: r for r in simulate_season(m, Fixed(), "S", pd.Timestamp("2026-08-01", tz="UTC"), n=50)}
     assert sum(r["mean_points"] for r in out.values()) == 6 * 3
     assert all(r["matches_total"] == 4 for r in out.values())
+
+
+def test_xpts_from_match_xg():
+    from predictor.standings import xg_outcome_probs
+    ph, pd_, pa = xg_outcome_probs(2.0, 0.5)
+    assert abs(ph + pd_ + pa - 1) < 1e-6 and ph > 0.6 and pa < 0.15
+    m = _season(played=True).assign(home_xg=[2.0, 1.0, None, None, None, None], away_xg=[0.5, 1.0, None, None, None, None])
+    rows = {r["team"]: r for r in expected_points(m, "S", pd.Timestamp("2026-09-10", tz="UTC"), lambda fid: None)}
+    ph1, pd1, _ = xg_outcome_probs(2.0, 0.5)
+    ph2, pd2, _ = xg_outcome_probs(1.0, 1.0)
+    assert abs(rows["A"]["xpts_xg"] - (3 * ph1 + pd1 + 3 * ph2 + pd2)) < 1e-9

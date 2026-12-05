@@ -43,25 +43,34 @@
 
 <section id="esperada">
 <h2>Punts esperats: qui ha tingut sort i qui no</h2>
-<p>Per a cada partit jugat, el model donava una probabilitat de guanyar, empatar i perdre. Els <b>punts esperats</b> són els punts que, de mitjana, hauria tret cada equip amb aquestes probabilitats: si un equip tenia un 60&nbsp;% de victòria i un 25&nbsp;% d'empat, aquell partit li suma 3 × 0,60 + 1 × 0,25 = <b>2,05 punts esperats</b>, guanyi o perdi. Comparar-los amb els punts reals indica qui ha rendit per sobre o per sota del que s'esperava.</p>
+<p>Hi ha dues maneres de calcular els punts que «mereixia» cada equip, i responen preguntes diferents:</p>
+<ul class="prose">
+  <li><b>xPts (segons l'xG del partit)</b>: el càlcul habitual que fan webs com Understat. Per a cada partit ja jugat, es mira l'xG que va generar cada equip i es calcula quants punts hauria tret de mitjana amb aquelles ocasions. Per exemple, un partit que acaba 0-1 però amb un xG de 2,1 contra 0,4 dona a l'equip local uns 2,5 xPts tot i haver perdut. Respon: <i>amb les ocasions que va tenir, quants punts mereixia?</i> La taula s'ordena per aquesta columna.</li>
+  <li><b>Punts esperats segons la nostra predicció</b>: el que donava el model <i>abans</i> de jugar (si un equip tenia un 60&nbsp;% de victòria i un 25&nbsp;% d'empat, aquell partit li suma 3 × 0,60 + 0,25 = 2,05). Respon: <i>quants punts s'esperava que tragués, segons la força dels equips?</i></li>
+</ul>
+<p>Les nostres xifres d'xPts poden diferir una mica de les d'altres webs perquè cadascuna fa servir el seu propi xG (aquí, el de Football-Data i Understat) i Understat el calcula xut a xut, mentre que aquí es fa amb l'xG total de cada equip al partit.</p>
 <div class="tablewrap">
 <table class="standings xpts">
-  <thead><tr><th scope="col">Pos.</th><th scope="col">Equip</th><th scope="col">PJ</th><th scope="col">Punts esperats</th><th scope="col">Punts reals</th><th scope="col">Diferència</th><th scope="col">xG a favor</th><th scope="col">xG en contra</th></tr></thead>
+  <thead><tr><th scope="col">Pos.</th><th scope="col">Equip</th><th scope="col">PJ</th><th scope="col">xPts (xG)</th><th scope="col">Punts reals</th><th scope="col">Diferència</th><th scope="col">Esperats (predicció)</th><th scope="col">xG a favor</th><th scope="col">xG en contra</th></tr></thead>
   <tbody>
   {% for t in xtable %}
     {% set d = real_pos[t.team] - loop.index %}
     <tr>
       <td class="xpos">{{ loop.index }}{% if d %}<span class="pdelta {{ 'up' if d > 0 else 'down' }}" title="{{ 'Pujaria' if d > 0 else 'Baixaria' }} {{ d | abs }} {{ 'posició' if d | abs == 1 else 'posicions' }} respecte a la classificació real ({{ real_pos[t.team] }}a)">{{ '▲' if d > 0 else '▼' }}{{ d | abs }}</span>{% else %}<span class="pdelta same" title="Mateixa posició que a la classificació real">=</span>{% endif %}</td>
       <th scope="row"><a class="tn" href="equip/{{ t.team | slug }}.html">{{ zone(t.team) }}{{ crest(t.team) }}{{ t.team }}</a></th>
-      <td>{{ t.pj }}</td><td class="pts">{{ t.xpts | num(1) }}</td><td>{{ t.pts }}</td>
-      <td class="{{ 'up' if t.diff > 1.5 else 'down' if t.diff < -1.5 else '' }}">{{ ('+' if t.diff > 0 else '') ~ (t.diff | num(1)) }}</td>
+      <td>{{ t.pj }}</td>
+      <td class="pts">{% if t.n_xg %}{{ t.xpts_xg | num(1) }}{% if t.xpts_xg_est %}<sup title="{{ t.pj - t.n_xg }} {{ 'partit' if t.pj - t.n_xg == 1 else 'partits' }} encara sense xG: s'hi compta la mitjana d'xPts per partit de l'equip">*</sup>{% endif %}{% else %}–{% endif %}</td>
+      <td>{{ t.pts }}</td>
+      {% set dd = t.diff_xg if t.diff_xg is not none else t.diff %}
+      <td class="{{ 'up' if dd > 1.5 else 'down' if dd < -1.5 else '' }}">{{ ('+' if dd > 0 else '') ~ (dd | num(1)) }}</td>
+      <td>{{ t.xpts | num(1) }}</td>
       <td>{% if t.n_xg %}{{ t.xg_for | num(1) }}{% else %}–{% endif %}</td><td>{% if t.n_xg %}{{ t.xg_against | num(1) }}{% else %}–{% endif %}</td>
     </tr>
   {% endfor %}
   </tbody>
 </table>
 </div>
-<p class="hint">El numeret al costat de la posició compara amb la classificació real: <span class="pdelta up">▲3</span> vol dir que amb els punts que mereixia estaria 3 llocs més amunt que ara (li ha faltat sort); <span class="pdelta down">▼3</span>, 3 llocs més avall (ha tret més del que s'esperava). Diferència de punts positiva: l'equip ha tret més punts dels esperats (bon encert, bon porter o sort). Negativa: menys dels esperats. Per als partits jugats abans que la web publiqués prediccions, es fa servir la predicció que el model hauria fet aquell dia amb les dades d'aleshores (backtest), sense informació del futur.</p>
+<p class="hint">* Algun partit encara no té xG (la font el publica uns dies després): per a aquell partit es compta la mitjana d'xPts per partit de l'equip. Diferència = punts reals − xPts (xG). Positiva: l'equip ha tret més punts dels que mereixien les seves ocasions (bona punteria, bon porter o sort); negativa, menys. El numeret al costat de la posició compara amb la classificació real: <span class="pdelta up">▲3</span> vol dir que amb els xPts estaria 3 llocs més amunt; <span class="pdelta down">▼3</span>, 3 llocs més avall. A «Esperats (predicció)», per als partits jugats abans que la web publiqués prediccions es fa servir la predicció que el model hauria fet aquell dia amb les dades d'aleshores, sense informació del futur.</p>
 </section>
 
 {% if projection %}

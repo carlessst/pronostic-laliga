@@ -11,13 +11,23 @@ from .models.base import outcome
 CHAMPIONS, EUROPE, RELEGATION = 4, 6, 3
 
 
+def xg_outcome_probs(xg_home: float, xg_away: float, max_goals: int = 12) -> tuple[float, float, float]:
+    """Probabilitats de victòria local, empat i victòria visitant si els gols de cada equip fossin Poisson
+    amb mitjana l'xG que va generar en aquell partit (el càlcul habitual de l'xPts)."""
+    from scipy.stats import poisson
+    k = np.arange(max_goals + 1)
+    g = np.outer(poisson.pmf(k, max(xg_home, 1e-9)), poisson.pmf(k, max(xg_away, 1e-9)))
+    return float(np.tril(g, -1).sum()), float(np.trace(g)), float(np.triu(g, 1).sum())
+
+
 def expected_points(matches: pd.DataFrame, season: str, now: pd.Timestamp,
                     probs_for: Callable[[str], tuple[float, float, float] | None]) -> list[dict]:
     """Punts reals i punts esperats (3·P(victòria) + P(empat)) dels partits jugats."""
     ko = pd.to_datetime(matches.kickoff_utc, utc=True)
     s = matches[(matches.season == season)]
     teams = sorted(set(s.home) | set(s.away))
-    tab = {t: {"team": t, "pj": 0, "pts": 0, "xpts": 0.0, "n_pred": 0, "xg_for": 0.0, "xg_against": 0.0, "n_xg": 0}
+    tab = {t: {"team": t, "pj": 0, "pts": 0, "xpts": 0.0, "n_pred": 0, "xg_for": 0.0, "xg_against": 0.0, "n_xg": 0,
+               "xpts_xg": 0.0}
            for t in teams}
     played = s[(s.status == "played") & (ko[s.index] < now)]
     for r in played.itertuples():
@@ -34,14 +44,24 @@ def expected_points(matches: pd.DataFrame, season: str, now: pd.Timestamp,
             tab[r.away]["n_pred"] += 1
         hx, ax = getattr(r, "home_xg", np.nan), getattr(r, "away_xg", np.nan)
         if pd.notna(hx) and pd.notna(ax):
-            for t, f, c in ((r.home, hx, ax), (r.away, ax, hx)):
+            ph, pdr, pa = xg_outcome_probs(float(hx), float(ax))
+            for t, f, c, pw, pl in ((r.home, hx, ax, ph, pa), (r.away, ax, hx, pa, ph)):
                 tab[t]["xg_for"] += f
                 tab[t]["xg_against"] += c
                 tab[t]["n_xg"] += 1
+                tab[t]["xpts_xg"] += 3 * pw + pdr
     rows = list(tab.values())
     for r in rows:
         r["diff"] = r["pts"] - r["xpts"]
-    return sorted(rows, key=lambda r: (-r["xpts"], r["team"]))
+        # partits jugats que encara no tenen xG (la font el publica uns dies després): s'hi compta la mitjana
+        # d'xPts per partit de l'equip, i es marca com a estimat
+        r["xpts_xg_est"] = r["n_xg"] < r["pj"]
+        if r["n_xg"]:
+            r["xpts_xg"] = r["xpts_xg"] / r["n_xg"] * r["pj"]
+        r["diff_xg"] = r["pts"] - r["xpts_xg"] if r["n_xg"] else None
+    # ordre: xPts segons l'xG dels partits (l'estàndard); si no n'hi ha gens, la nostra predicció
+    any_xg = any(r["n_xg"] for r in rows)
+    return sorted(rows, key=lambda r: (-(r["xpts_xg"] if any_xg else r["xpts"]), r["team"]))
 
 
 def simulate_season(matches: pd.DataFrame, model, season: str, now: pd.Timestamp, n: int = 10000,

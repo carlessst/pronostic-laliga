@@ -6,6 +6,7 @@
   <p class="lede">On és cada equip en cada estadística. Cada gràfic en creua dues: un equip a la dreta és alt en la de l'eix horitzontal, i un equip a dalt, en la del vertical. Les línies discontínues són la mitjana de la lliga.</p>
 </section>
 
+<p class="callout">⚠ <b>El Tilt d'aquesta pàgina és una aproximació pròpia, no el field tilt oficial.</b> El field tilt es calcula amb els tocs o les passades a l'últim terç del camp, una dada que no publica cap font gratuïta. Aquí es calcula amb la part dels xuts i córners de cada partit que són de l'equip: s'hi assembla (tots dos mesuren qui juga més a prop de la porteria rival), però els valors no es poden comparar amb els d'altres webs.</p>
 <section class="statexp">
   <div class="presets" role="group" aria-label="Gràfics preparats">
   {% for p in presets %}<button type="button" data-x="{{ p.x }}" data-y="{{ p.y }}"{% if p.diag %} data-diag="1"{% endif %}{% if loop.first %} aria-pressed="true"{% endif %}>{{ p.label }}</button>{% endfor %}
@@ -27,7 +28,7 @@
   </table>
   </div>
   </details>
-  <p class="hint">Mitjanes per partit de lliga d'aquesta temporada ({{ n_matches }} partits jugats). Quan en una estadística és millor tenir-ne poc (gols encaixats, xuts rebuts, faltes...), l'eix es gira perquè <b>a dalt i a la dreta sigui sempre millor</b>; s'indica amb «(girat)». El <b>Tilt</b> és una aproximació del domini territorial: la part de les accions d'atac del partit (xuts i córners) que són de l'equip. El tilt «oficial» es calcula amb tocs o passades a l'últim terç, que les fonts gratuïtes no publiquen. Fonts: Football-Data, ESPN i Understat.</p>
+  <p class="hint">Mitjanes per partit de lliga d'aquesta temporada ({{ n_matches }} partits jugats). Quan en una estadística és millor tenir-ne poc (gols encaixats, xuts rebuts, faltes...), l'eix es gira perquè <b>a dalt i a la dreta sigui sempre millor</b>; s'indica amb «(girat)». Fonts: Football-Data, ESPN i Understat.</p>
 </section>
 
 <script>

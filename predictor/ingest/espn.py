@@ -64,8 +64,10 @@ def update_other_competitions(cache: Path, now: pd.Timestamp, fetch: Fetch = htt
     """Partits d'altres competicions amb algun equip de LaLiga. Només es demanen els mesos que falten
     i els dos últims (que encara poden canviar). Un mes sense partits es marca amb una fila buida."""
     cache = Path(cache)
-    cols = ["month", "competition", "date", "home", "away"]
+    cols = ["month", "competition", "date", "home", "away", "home_goals", "away_goals"]
     df = pd.read_csv(cache, dtype=str).fillna("") if cache.exists() else pd.DataFrame(columns=cols)
+    if "home_goals" not in df.columns:  # memòria cau sense resultats (versió anterior): es refà sencera una vegada
+        df = pd.DataFrame(columns=cols)
     have = set(df.month)
     months = _months(start, now + pd.Timedelta(days=31))  # també el mes vinent: calendari de les pròximes setmanes
     todo = [m for m in months if m not in have] + [m for m in months[-3:] if m in have]
@@ -76,12 +78,14 @@ def update_other_competitions(cache: Path, now: pd.Timestamp, fetch: Fetch = htt
                 for e in _events(fetch(f"{code}/scoreboard?dates={month}")):
                     h, a = _canon(e["home"]), _canon(e["away"])
                     if h or a:
+                        done = e["completed"] and e.get("home_score") not in (None, "")
                         rows.append({"month": month, "competition": OTHER[code], "date": e["date"],
-                                     "home": h or e["home"], "away": a or e["away"]})
+                                     "home": h or e["home"], "away": a or e["away"],
+                                     "home_goals": e["home_score"] if done else "", "away_goals": e["away_score"] if done else ""})
         except Exception as exc:  # noqa: BLE001 - es tornarà a provar a la propera execució
             log.warning("ESPN altres competicions %s: %s", month, exc)
             break
-        rows = rows or [{"month": month, "competition": "", "date": "", "home": "", "away": ""}]
+        rows = rows or [{"month": month, "competition": "", "date": "", "home": "", "away": "", "home_goals": "", "away_goals": ""}]
         df = pd.concat([df[df.month != month], pd.DataFrame(rows, columns=cols)], ignore_index=True)
     if len(df):
         cache.parent.mkdir(parents=True, exist_ok=True)

@@ -25,7 +25,7 @@ METRICS = [
     ("sot_a", "Xuts a porteria rebuts", "Defensa", -1, 1, ""),
     ("cs", "Porteria a zero (%)", "Defensa", 1, 0, " %"),
     ("saves", "Aturades del porter", "Defensa", 0, 1, ""),
-    ("tilt", "Tilt: domini territorial (%)", "Joc", 1, 1, " %"),
+    ("tilt", "Tilt APROXIMAT (xuts + córners, %)", "Joc", 1, 1, " %"),
     ("possessionPct", "Possessió (%)", "Joc", 0, 1, " %"),
     ("totalPasses", "Passades", "Joc", 0, 0, ""),
     ("passPct", "Encert en la passada (%)", "Joc", 1, 0, " %"),
