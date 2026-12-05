@@ -15,7 +15,7 @@ from ..markets import derive_markets
 from ..models.base import outcome
 from ..models.dixon_coles import DixonColesModel
 from ..models.elo import EloModel
-from ..predict import closing_prediction, load_versions, official_prediction
+from ..predict import closing_prediction, lineup_prediction, load_versions, official_prediction
 from ..teams import slugify
 from ..crests import load_crests
 from ..track import track_record
@@ -141,12 +141,14 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
         row["elo"] = elo.ratings.get(row["team"])
 
     for fid, r in match_rows.items():
-        versions = load_versions(fid, pred_dir)
+        all_versions = load_versions(fid, pred_dir)
+        versions = [v for v in all_versions if v.get("stage") != "onze"] or all_versions
         off = official_prediction(fid, r.kickoff_utc, pred_dir)
+        onze = lineup_prediction(fid, r.kickoff_utc, pred_dir)
         latest = versions[-1]
-        shown = closing_prediction(fid, r.kickoff_utc, pred_dir) if r.status == "played" else latest
+        shown = latest
         shown = shown or latest
-        render("match.html", f"partit/{fid}.html", r=r, versions=versions, pred=shown, official=off,
+        render("match.html", f"partit/{fid}.html", r=r, versions=versions, pred=shown, official=off, onze=onze,
                played=r.status == "played", score=card(r)["score"], outcome=card(r)["outcome"],
                form_home=form(m, r.home, r.kickoff_utc), form_away=form(m, r.away, r.kickoff_utc),
                elo_chart=charts.line_chart({r.home: elo_hist.get(r.home, [])[-40:],
@@ -160,7 +162,8 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
                elo_chart=charts.line_chart({t: elo_hist.get(t, [])[-76:]}), elo=elo.ratings.get(t))
 
     track = track_record(m, pred_dir, now)
-    render("track.html", "encerts.html", track=track)
+    track_onze = track_record(m, pred_dir, now, pick=lineup_prediction)
+    render("track.html", "encerts.html", track=track, track_onze=track_onze)
 
     dc = DixonColesModel(half_life_days=status.get("half_life_days", 365), xg_weight=status.get("xg_weight", 0.0))
     dc.fit(m, now)

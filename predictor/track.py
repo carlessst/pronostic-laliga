@@ -15,13 +15,13 @@ BUCKETS = [(0.0, 0.4, "Menys del 40 %"), (0.4, 0.5, "40–50 %"), (0.5, 0.6, "50
 LABELS = ("1", "X", "2")
 
 
-def track_record(matches: pd.DataFrame, pred_dir: Path, now: pd.Timestamp) -> dict:
+def track_record(matches: pd.DataFrame, pred_dir: Path, now: pd.Timestamp, pick=official_prediction) -> dict:
     """Només compten partits jugats amb una predicció oficial generada abans del xiulet inicial."""
     ko = pd.to_datetime(matches.kickoff_utc, utc=True)
     played = matches[(matches.status == "played") & (ko < now)].assign(kickoff_utc=ko)
     rows = []
     for r in played.sort_values("kickoff_utc").itertuples():
-        off = official_prediction(r.fixture_id, r.kickoff_utc, pred_dir)
+        off = pick(r.fixture_id, r.kickoff_utc, pred_dir)
         if not off or pd.Timestamp(off["generated_at"]) >= r.kickoff_utc:
             continue
         mk = off["markets"]

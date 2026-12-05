@@ -12,9 +12,28 @@
 
   {{ probs(mk, r.home, r.away, 'big') }}
 
+
   <p class="calc">Calculat el {{ pred.generated_at | dt }}, {{ pred.horizon_hours | num(0) }} hores abans del partit, amb el model {{ pred.model_version }}.
   {% if played %}Es mostra l'última predicció abans del xiulet inicial.{% endif %}
   {% if official and official.generated_at != pred.generated_at %}La predicció oficial (24 h abans) donava {{ official.markets.p_home | pct }}, {{ official.markets.p_draw | pct }} i {{ official.markets.p_away | pct }}.{% endif %}</p>
+
+  {% if onze %}
+  <section class="onze">
+    <h2>Amb l'onze confirmat</h2>
+    <p>Recalculada {{ (onze.horizon_hours * 60) | round | int }} minuts abans del partit, quan es van publicar els onzes inicials{% if onze.xi_missing.home.att > 0.05 or onze.xi_missing.away.att > 0.05 %}: fora de l'onze hi ha jugadors que sumen el {{ onze.xi_missing.home.att | pct(0) }} dels gols i assistències habituals {{ r.home | de }} i el {{ onze.xi_missing.away.att | pct(0) }} {{ r.away | de }}{% endif %}.</p>
+    {{ probs(onze.markets, r.home, r.away) }}
+    <div class="pitchwrap">
+      {{ charts.pitch(r.home, onze.lineups[r.home], r.away, onze.lineups[r.away]) | safe }}
+      <div class="benches">
+      {% for team in (r.home, r.away) %}{% set lu = onze.lineups[team] %}
+        <h3 class="tn">{{ crest(team) }}{{ team }}{% if lu.formation %} <span class="muted">({{ lu.formation }})</span>{% endif %}</h3>
+        <p class="hint">Suplents: {% for p in lu.players if not p.starter %}{{ p.short or p.name }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+      {% endfor %}
+      </div>
+    </div>
+    <p class="hint">La predicció oficial (la que compta per als encerts principals) continua sent la de 24 hores abans. Les dues es comparen a la pestanya <a href="../encerts.html">Encerts</a>.</p>
+  </section>
+  {% endif %}
 
   {% if played %}
   {% set ps = [mk.p_home, mk.p_draw, mk.p_away] %}

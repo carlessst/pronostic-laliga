@@ -127,3 +127,62 @@ def position_strip(dist: list[float]) -> str:
     best = max(range(n), key=lambda i: dist[i]) + 1
     return (f'<svg class="posstrip" viewBox="0 0 {n * 6} 14" role="img" aria-label="Posició més probable: {best}a">'
             f'{"".join(cells)}</svg>')
+
+
+_LINE = [({"G", "GK"}, 0), ({"CD", "CD-L", "CD-R", "CB", "LB", "RB", "LWB", "RWB", "D", "SW"}, 1), ({"DM", "DM-L", "DM-R", "CDM"}, 2),
+         ({"CM", "CM-L", "CM-R", "LM", "RM", "M"}, 3), ({"AM", "AM-L", "AM-R", "LW", "RW", "CAM"}, 4),
+         ({"F", "CF", "CF-L", "CF-R", "ST", "SS", "FW"}, 5)]
+
+
+def _line(pos: str) -> int:
+    for s, n in _LINE:
+        if pos in s:
+            return n
+    return 3
+
+
+def _side(pos: str) -> int:
+    if pos.endswith("-L") or pos in ("LB", "LM", "LW", "LWB"):
+        return 0
+    if pos.endswith("-R") or pos in ("RB", "RM", "RW", "RWB"):
+        return 2
+    return 1
+
+
+def pitch(home: str, home_lu: dict, away: str, away_lu: dict) -> str:
+    """Camp amb els dos onzes: el local a baix, el visitant a dalt. Dorsal dins el cercle i nom a sota."""
+    W, H = 360, 560
+
+    def place(lu, bottom: bool, color: str):
+        starters = [p for p in lu.get("players", []) if p.get("starter")]
+        lines: dict[int, list] = {}
+        for p in starters:
+            lines.setdefault(_line(p.get("pos", "")), []).append(p)
+        used = sorted(lines)
+        out = []
+        for rank, ln in enumerate(used):
+            ps = sorted(lines[ln], key=lambda p: _side(p.get("pos", "")))
+            frac = rank / max(len(used) - 1, 1)
+            y = (H - 34 - frac * (H / 2 - 70)) if bottom else (34 + frac * (H / 2 - 70))
+            for i, p in enumerate(ps):
+                x = W * (i + 1) / (len(ps) + 1)
+                if not bottom:
+                    x = W - x  # el visitant ataca cap avall: la seva esquerra és a la dreta
+                name = escape(str(p.get("short") or p.get("name") or ""))
+                out.append(f'<g><title>{escape(str(p.get("name")))}</title>'
+                           f'<circle cx="{x:.0f}" cy="{y:.0f}" r="14" fill="{color}" stroke="#fff" stroke-width="2"/>'
+                           f'<text x="{x:.0f}" y="{y + 5:.0f}" class="num" text-anchor="middle">{escape(str(p.get("number") or ""))}</text>'
+                           f'<text x="{x:.0f}" y="{y + 29:.0f}" class="pname" text-anchor="middle">{name}</text></g>')
+        return out
+
+    body = [f'<rect x="0" y="0" width="{W}" height="{H}" rx="8" fill="#2f7d4f"/>',
+            f'<g fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2">'
+            f'<rect x="10" y="10" width="{W - 20}" height="{H - 20}"/>'
+            f'<line x1="10" y1="{H / 2}" x2="{W - 10}" y2="{H / 2}"/><circle cx="{W / 2}" cy="{H / 2}" r="46"/>'
+            f'<rect x="{W / 2 - 80}" y="10" width="160" height="70"/><rect x="{W / 2 - 80}" y="{H - 80}" width="160" height="70"/>'
+            f'<rect x="{W / 2 - 36}" y="10" width="72" height="26"/><rect x="{W / 2 - 36}" y="{H - 36}" width="72" height="26"/></g>']
+    body += place(away_lu, False, AWAY) + place(home_lu, True, HOME)
+    fh, fa = home_lu.get("formation") or "", away_lu.get("formation") or ""
+    label = f"Onzes inicials: {home} ({fh}) a baix i {away} ({fa}) a dalt"
+    return (f'<svg class="pitch" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(label)}"><title>{escape(label)}</title>'
+            f'{"".join(body)}</svg>')

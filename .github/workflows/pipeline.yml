@@ -38,6 +38,7 @@ jobs:
           git add data
           if ! git diff --cached --quiet; then
             git commit -m "dades: actualització $(date -u +%Y-%m-%dT%H:%MZ)"
+            git pull --rebase origin main
             git push
           fi
       - uses: actions/upload-pages-artifact@v4

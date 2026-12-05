@@ -56,6 +56,12 @@
   </table>
   </div>
 </section>
+{% if track_onze and track_onze.n %}
+<section>
+  <h2>Amb l'onze confirmat</h2>
+  <p>Partits on també es va calcular la predicció quan es van publicar els onzes (uns 60 minuts abans): <b>{{ track_onze.n }}</b> partits, <b>{{ track_onze.hits }}</b> encerts del favorit ({{ track_onze.hit_rate | pct }}), sorpresa {{ track_onze.metrics.log_loss | num(3) }}.</p>
+</section>
+{% endif %}
 {% else %}
 <section class="empty">
   <h2>Encara no hi ha cap partit avaluat</h2>

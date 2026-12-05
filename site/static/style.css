@@ -273,3 +273,10 @@ td.down { color: #c2453a; font-weight: 600; }
 .absences { list-style: none; padding: 0; margin: .3rem 0; }
 .absences li { margin: .35rem 0; }
 .absences .muted { display: block; font-size: .9rem; }
+
+.pitchwrap { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 1.5rem; align-items: start; margin-top: 1rem; }
+svg.pitch { width: 100%; height: auto; }
+svg.pitch .num { font: 700 12px var(--body); fill: #fff; }
+svg.pitch .pname { font: 600 11px var(--body); fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.45); stroke-width: 3px; }
+.onze { border-top: 2px solid var(--ink); margin-top: 1.5rem; }
+@media (max-width: 720px) { .pitchwrap { grid-template-columns: 1fr; } }

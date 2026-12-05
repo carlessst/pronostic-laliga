@@ -59,12 +59,19 @@ def load_versions(fixture_id: str, out_dir: Path = DEFAULT_DIR) -> list[dict]:
 
 def official_prediction(fixture_id: str, kickoff_utc, out_dir: Path = DEFAULT_DIR) -> dict | None:
     """Última versió generada com a molt a T−24 h; si no n'hi ha, la primera."""
-    vs = load_versions(fixture_id, out_dir)
+    vs = [v for v in load_versions(fixture_id, out_dir) if v.get("stage") != "onze"]
     if not vs:
         return None
     cutoff = pd.Timestamp(kickoff_utc) - pd.Timedelta(hours=24)
     before = [v for v in vs if pd.Timestamp(v["generated_at"]) <= cutoff]
     return before[-1] if before else vs[0]
+
+
+def lineup_prediction(fixture_id: str, kickoff_utc, out_dir: Path = DEFAULT_DIR) -> dict | None:
+    """Última versió calculada amb l'onze confirmat, abans del xiulet inicial."""
+    ko = pd.Timestamp(kickoff_utc)
+    vs = [v for v in load_versions(fixture_id, out_dir) if v.get("stage") == "onze" and pd.Timestamp(v["generated_at"]) < ko]
+    return vs[-1] if vs else None
 
 
 def closing_prediction(fixture_id: str, kickoff_utc, out_dir: Path = DEFAULT_DIR) -> dict | None:
@@ -95,7 +102,7 @@ def generate(matches: pd.DataFrame, now: pd.Timestamp, horizon_days: int = 7,
     written = []
     for r in up.assign(kickoff_utc=ko[up.index]).itertuples(index=False):
         kickoff = r.kickoff_utc.isoformat()
-        prev = load_versions(r.fixture_id, out_dir)
+        prev = [v for v in load_versions(r.fixture_id, out_dir) if v.get("stage") != "onze"]
         if prev and (prev[-1]["data_version"], prev[-1]["model_version"], prev[-1]["kickoff_utc"]) == (dv, version, kickoff):
             continue
         f = (model.predict(r.home, r.away, fixture_id=r.fixture_id) if use_context and features is not None
