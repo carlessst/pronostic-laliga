@@ -54,6 +54,11 @@ def track_record(matches: pd.DataFrame, pred_dir: Path, now: pd.Timestamp, pick=
     out = {"n": n, "hits": sum(r["hit"] for r in rows), "rows": rows[::-1]}
     out["misses"] = n - out["hits"]
     out["markets"] = _market_summary(rows)
+    if n:
+        q = np.array([r["fav_p"] for r in rows])
+        h = sum(r["hit"] for r in rows)
+        out["markets"].insert(0, {"key": "1x2", "name": "Resultat (el favorit guanya)", "n": n, "hits": h, "rate": h / n,
+                                  "mean_p": float(q.mean()), "freq": None, "brier": None, **_expected(q, h)})
     if not n:
         out.update(hit_rate=None, mean_fav_prob=None, buckets=[], metrics=None, since=None)
         return out
@@ -88,6 +93,19 @@ def _market_summary(rows: list[dict]) -> list[dict]:
             continue
         p = np.array([a for a, _ in xs]); y = np.array([b for _, b in xs], dtype=float)
         hits = int(y.sum()) if key == "exact" else int(((p > 0.5) == (y == 1)).sum())
+        # probabilitat d'encertar cada pronòstic segons el mateix model: la de l'opció triada
+        q = p if key == "exact" else np.maximum(p, 1 - p)
         out.append({"key": key, "name": name, "n": len(xs), "hits": hits, "rate": hits / len(xs),
-                    "mean_p": float(p.mean()), "freq": float(y.mean()), "brier": float(((p - y) ** 2).mean())})
+                    "mean_p": float(p.mean()), "freq": float(y.mean()), "brier": float(((p - y) ** 2).mean()),
+                    **_expected(q, hits)})
     return out
+
+
+def _expected(q: np.ndarray, hits: int) -> dict:
+    """Encerts que el model esperava (suma de probabilitats), amb el marge normal per atzar (±2 desviacions)."""
+    n = len(q)
+    exp = float(q.sum())
+    sd = float(np.sqrt((q * (1 - q)).sum()))
+    lo, hi = max(0.0, exp - 2 * sd), min(float(n), exp + 2 * sd)
+    verdict = "dins" if lo <= hits <= hi else ("sobre" if hits > hi else "sota")
+    return {"exp_hits": exp, "exp_rate": exp / n, "lo_rate": lo / n, "hi_rate": hi / n, "verdict": verdict}

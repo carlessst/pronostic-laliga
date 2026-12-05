@@ -34,3 +34,20 @@ def test_btts_and_clean_sheets():
     assert abs(m["btts"] - g[1:, 1:].sum()) < 1e-12
     assert abs(m["home_clean_sheet"] - g[:, 0].sum()) < 1e-12
     assert 0 <= m["tail_mass"] < 1e-3
+
+
+def test_adjust_grid_draws_and_target_keep_coherence():
+    import numpy as np
+    from predictor.markets import adjust_grid, combine_1x2, derive_markets, score_grid
+    g = score_grid(1.6, 1.1, -0.05)
+    base = derive_markets(g)
+    g2 = adjust_grid(g, draw_boost=0.06)
+    m2 = derive_markets(g2)
+    assert abs(g2.sum() - 1) < 1e-12 and m2["p_draw"] > base["p_draw"]
+    # la versió 1X2 dona exactament el mateix que la graella
+    p = combine_1x2(np.array([[base["p_home"], base["p_draw"], base["p_away"]]]), None, 0.06, 1.0)[0]
+    assert np.allclose(p, [m2["p_home"], m2["p_draw"], m2["p_away"]])
+    g3 = adjust_grid(g, 0.06, (0.5, 0.3, 0.2))
+    m3 = derive_markets(g3)
+    assert np.allclose([m3["p_home"], m3["p_draw"], m3["p_away"]], [0.5, 0.3, 0.2])
+    assert 0 < m3["btts"] < 1 and abs(m3["p_1x"] - 0.8) < 1e-9

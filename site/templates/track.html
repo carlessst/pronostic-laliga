@@ -36,6 +36,26 @@
   <p class="hint">Si el model està ben calibrat, a cada fila els encerts reals s'han d'acostar a la probabilitat mitjana. Log loss acumulat: {{ track.metrics.log_loss | num(4) }} (predir un terç per a cada resultat donaria 1,0986).</p>
 </section>
 
+<section id="esperat">
+  <h2>Quant hauríem d'encertar?</h2>
+  <p>Cada predicció diu, ella mateixa, quina probabilitat té d'encertar: si el favorit tenia un 55&nbsp;%, esperàvem encertar-lo 55 de cada 100 vegades. Sumant-ho per a tots els partits surt el <b>percentatge d'encert que el model espera</b>. Si el real s'hi assembla, vol dir que les probabilitats són honestes. Com que és qüestió d'atzar, una mica amunt o avall és normal; la franja de color marca el marge normal (el 95&nbsp;% de les vegades el real hauria de caure-hi a dins).</p>
+  <ul class="expbars">
+  {% for x in track.markets %}
+    <li>
+      <span class="ename">{{ x.name }} <small>({{ x.n }} {{ 'partit' if x.n == 1 else 'partits' }})</small></span>
+      <span class="ebar" role="img" aria-label="Esperat {{ x.exp_rate | pct(0) }}, real {{ x.rate | pct(0) }}, marge normal entre {{ x.lo_rate | pct(0) }} i {{ x.hi_rate | pct(0) }}">
+        <i class="erange" style="left: {{ (x.lo_rate * 100) | round(1) }}%; width: {{ ((x.hi_rate - x.lo_rate) * 100) | round(1) }}%"></i>
+        <i class="eexp" style="left: {{ (x.exp_rate * 100) | round(1) }}%"></i>
+        <i class="ereal v-{{ x.verdict }}" style="left: {{ (x.rate * 100) | round(1) }}%"></i>
+      </span>
+      <span class="enums">Esperat <b>{{ x.exp_rate | pct(0) }}</b> · Real <b>{{ x.rate | pct(0) }}</b> ({{ x.hits }} de {{ x.n }})</span>
+      <span class="everdict v-{{ x.verdict }}">{{ {'dins': 'Dins del normal', 'sobre': 'Per sobre del normal', 'sota': 'Per sota del normal'}[x.verdict] }}</span>
+    </li>
+  {% endfor %}
+  </ul>
+  <p class="hint">Línia negra: el % que el model esperava encertar. Punt: el % real. Franja: el marge normal per atzar amb aquest nombre de partits (es fa més estret com més partits hi ha). Al resultat, es compta si guanya el favorit; als mercats de sí o no, el pronòstic és «sí» si la probabilitat passa del 50&nbsp;%; al marcador exacte, si surt el marcador més probable.</p>
+</section>
+
 <section>
   <h2>Altres pronòstics: marquen tots dos, gols…</h2>
   <p>A cada mercat de sí o no, el pronòstic és «sí» si la probabilitat passa del 50&nbsp;%. Com en el resultat, el que importa no és només encertar, sinó que les probabilitats es compleixin: la columna de probabilitat mitjana s'ha d'assemblar a la de freqüència real.</p>
@@ -44,7 +64,7 @@
     <thead><tr><th scope="col">Pronòstic</th><th scope="col">Partits</th><th scope="col">Encerts</th><th scope="col">Probabilitat mitjana</th><th scope="col">Va passar</th>{% if track_onze and track_onze.n %}<th scope="col">Encerts amb l'onze</th>{% endif %}</tr></thead>
     <tbody>
     {% set onze_mk = {} %}{% if track_onze and track_onze.markets %}{% for x in track_onze.markets %}{% set _ = onze_mk.update({x.key: x}) %}{% endfor %}{% endif %}
-    {% for x in track.markets %}
+    {% for x in track.markets if x.key != '1x2' %}
       <tr><th scope="row">{{ x.name }}</th><td>{{ x.n }}</td><td>{{ x.hits }} ({{ x.rate | pct }})</td><td>{{ x.mean_p | pct }}</td><td>{{ x.freq | pct }}</td>
       {% if track_onze and track_onze.n %}<td>{% if x.key in onze_mk %}{{ onze_mk[x.key].hits }} de {{ onze_mk[x.key].n }} ({{ onze_mk[x.key].rate | pct }}){% else %}–{% endif %}</td>{% endif %}</tr>
     {% endfor %}

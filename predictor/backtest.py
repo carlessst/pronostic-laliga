@@ -6,6 +6,8 @@ from pathlib import Path
 from typing import Callable
 
 import numpy as np
+
+from .markets import combine_1x2
 import pandas as pd
 
 from .evaluate import all_metrics, calibration, market_probs
@@ -73,6 +75,37 @@ def summarize(preds: pd.DataFrame) -> dict:
     return out
 
 
+DRAW_BOOSTS = (0.0, 0.03, 0.06, 0.09)
+ELO_WEIGHTS = (1.0, 0.95, 0.9, 0.85, 0.8, 0.75, 0.7)
+
+
+def _paired(dc: pd.DataFrame, elo: pd.DataFrame) -> pd.DataFrame:
+    return dc.merge(elo[["fixture_id", "p_home", "p_draw", "p_away"]], on="fixture_id", how="left", suffixes=("", "_elo"))
+
+
+def apply_combination(dc: pd.DataFrame, elo: pd.DataFrame, draw_boost: float, elo_weight: float) -> pd.DataFrame:
+    """Prediccions de Dixon–Coles amb l'ajust dels empats i barrejades amb l'Elo (model oficial)."""
+    x = _paired(dc, elo)
+    pe = x[["p_home_elo", "p_draw_elo", "p_away_elo"]].to_numpy()
+    has = ~np.isnan(pe).any(axis=1)
+    p = combine_1x2(x[["p_home", "p_draw", "p_away"]].to_numpy(), np.where(has[:, None], pe, x[["p_home", "p_draw", "p_away"]].to_numpy()),
+                    draw_boost, elo_weight)
+    out = dc.copy()
+    out[["p_home", "p_draw", "p_away"]] = p
+    return out.assign(model="dixon-coles")
+
+
+def combine_search(dc: pd.DataFrame, elo: pd.DataFrame) -> tuple[float, float, dict]:
+    """Tria l'ajust dels empats i el pes de Dixon–Coles (enfront de l'Elo) amb la menor sorpresa a validació."""
+    ll = {}
+    for b in DRAW_BOOSTS:
+        for w in ELO_WEIGHTS:
+            s = summarize(apply_combination(dc, elo, b, w))["dixon-coles"]
+            ll[(b, w)] = s.get("validation", {}).get("log_loss", np.inf)
+    best = min(ll, key=lambda k: (round(ll[k], 6), -k[1], k[0]))  # empat: el més simple
+    return best[0], best[1], {f"empats +{b:g}, Dixon–Coles {w:g}": float(v) for (b, w), v in ll.items()}
+
+
 def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01",
                  half_lives: tuple[int, ...] = (365, 730), xg_weights: tuple[float, ...] = (0.0, 0.5, 0.7, 0.85),
                  features: pd.DataFrame | None = None, xi_features: pd.DataFrame | None = None) -> dict:
@@ -85,7 +118,11 @@ def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01
     val_ll = {k: summarize(df)["dixon-coles"].get("validation", {}).get("log_loss", np.inf)
               for k, df in dc_runs.items()}
     best = min(val_ll, key=val_ll.get)
-    preds.append(dc_runs[best])
+    # combinació: ajust dels empats + barreja amb l'Elo, triats a validació (exacte sobre 1X2, sense reentrenar)
+    elo_p = preds[1]
+    draw_boost, elo_weight, comb_ll = combine_search(dc_runs[best], elo_p)
+    preds.append(dc_runs[best].assign(model="dixon-coles-sol"))
+    preds.append(apply_combination(dc_runs[best], elo_p, draw_boost, elo_weight))
     use_context, plus_val, variant_ll = False, None, {}
     if features is not None and len(features):
         for use in ("cal", "abs", "both"):
@@ -102,9 +139,9 @@ def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01
         fx = features.copy()
         for c in ("h_att", "a_att", "h_def", "a_def"):
             fx[c] = xi_features[c].reindex(fx.index).fillna(0.0) if c in xi_features else 0.0
-        preds.append(walk_forward(matches, lambda: AdjustedDCModel(features=fx, use="abs", half_life_days=best[0],
-                                                                   xg_weight=best[1]), start, end)
-                     .assign(model="dixon-coles+onze"))
+        onze = walk_forward(matches, lambda: AdjustedDCModel(features=fx, use="abs", half_life_days=best[0],
+                                                             xg_weight=best[1]), start, end)
+        preds.append(apply_combination(onze, elo_p, draw_boost, elo_weight).assign(model="dixon-coles+onze"))
     no_xg = min((k for k in dc_runs if k[1] == 0.0), key=val_ll.get, default=None)
     if no_xg is not None and no_xg != best:
         preds.append(dc_runs[no_xg].assign(model="dixon-coles-goals"))
@@ -118,6 +155,9 @@ def run_backtest(matches: pd.DataFrame, out_path: Path, start: str = "2022-07-01
         "start": start,
         "best_half_life_days": int(best[0]),
         "best_xg_weight": float(best[1]),
+        "best_draw_boost": float(draw_boost),
+        "best_elo_weight": float(elo_weight),
+        "validation_log_loss_by_combination": comb_ll,
         "use_context": use_context,
         "context_validation_by_variant": {k: float(v) for k, v in variant_ll.items()},
         "context_validation_log_loss": None if plus_val is None else float(plus_val),

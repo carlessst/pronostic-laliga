@@ -142,6 +142,11 @@
   <tbody>
     <tr><th scope="row">Barrejar gols amb xG</th><td>Millora clarament (per això el model en fa servir un {{ ((backtest.best_xg_weight or 0) * 100) | round | int if backtest else 85 }}&nbsp;%)</td><td class="up">Sí</td></tr>
     <tr><th scope="row">Omplir l'xG que falta amb un xG aproximat a partir dels xuts</th><td>Millora una mica al test i a la temporada actual (versió dc-1.7)</td><td class="up">Sí</td></tr>
+    <tr><th scope="row">Barrejar amb l'Elo (només resultats)</th><td>Millora a les tres particions (test 0,9712 → 0,9704; aquesta temporada 0,9618 → 0,9606)</td><td class="up">Sí (versió dc-1.8)</td></tr>
+    <tr><th scope="row">Una mica més d'empats</th><td>Millora petita però a les tres particions</td><td class="up">Sí (versió dc-1.8)</td></tr>
+    <tr><th scope="row">Avantatge de casa propi de cada equip</th><td>Igual o pitjor a validació</td><td class="down">No</td></tr>
+    <tr><th scope="row">Gols amb binomial negativa</th><td>Idèntic: els gols no són més dispersos que una Poisson</td><td class="down">No</td></tr>
+    <tr><th scope="row">Semivida més curta (6 o 9 mesos)</th><td>Pitjor</td><td class="down">No</td></tr>
     <tr><th scope="row">Donar pes als xuts a més de l'xG</th><td>Empitjora: l'xG ja recull el que diuen els xuts</td><td class="down">No</td></tr>
     <tr><th scope="row">Lesionats i sancionats (pes segons la importància de cada jugador)</th><td>Sense millora consistent</td><td>No (es mostren a la fitxa)</td></tr>
     <tr><th scope="row">Calendari: descans i partits acumulats</th><td>Sense millora consistent</td><td>No (es mostra a la fitxa)</td></tr>

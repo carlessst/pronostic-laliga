@@ -258,17 +258,19 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
         from .lineup_job import xi_history
         xi = xi_history(data_dir, players, Profiles(players)) if len(players) else None
         run_backtest(matches, report_path, features=features, xi_features=xi)
-    half_life, xg_weight, use_context = 365, 0.0, False
+    half_life, xg_weight, use_context, draw_boost, elo_weight = 365, 0.0, False, 0.0, 1.0
     if report_path.exists():
         rep = json.loads(report_path.read_text())
         half_life, xg_weight = rep.get("best_half_life_days", 365), rep.get("best_xg_weight", 0.0)
+        draw_boost, elo_weight = rep.get("best_draw_boost", 0.0), rep.get("best_elo_weight", 1.0)
         use_context = rep.get("use_context", False)
 
     written = generate(matches, now, out_dir=data_dir / "predictions", half_life_days=half_life,
                        xg_weight=xg_weight, features=features, use_context=use_context,
-                       absent_names=absent_names)
+                       absent_names=absent_names, draw_boost=draw_boost, elo_weight=elo_weight)
     status = {"last_success_utc": now.isoformat(), "sources": sources, "n_matches": int(len(matches)),
               "n_errors": len(errors), "new_predictions": len(written), "half_life_days": half_life, "xg_weight": xg_weight, "use_context": use_context,
+              "draw_boost": draw_boost, "elo_weight": elo_weight,
               "crests_missing": crests_missing}
     from .integrity import run_checks
     integ = run_checks(data_dir, now, season_of(now))

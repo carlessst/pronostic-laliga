@@ -22,9 +22,10 @@ class EloModel:
 
     name = "elo"
 
-    def __init__(self, k: float = 20, home_adv: float = 60, init: float = 1500,
-                 fit_window_days: int = 5 * 365):
+    def __init__(self, k: float = 12, home_adv: float = 60, init: float = 1500,
+                 fit_window_days: int = 5 * 365, regress: float = 0.0):
         self.k, self.home_adv, self.init, self.fit_window_days = k, home_adv, init, fit_window_days
+        self.regress = regress  # a cada estiu, els ratings tornen aquesta fracció cap a la mitjana
         self.ratings: dict[str, float] = {}
         self.history_ratings: list[tuple[pd.Timestamp, str, float]] = []
         self.coef = np.array([0.004, -0.35, 0.75])  # b, c1, c2 per defecte
@@ -41,7 +42,15 @@ class EloModel:
         h = history(matches, as_of)
         self.ratings, self.history_ratings = {}, []
         diffs, ys, times = [], [], []
-        for ko, home, away, hg, ag in h[["kickoff_utc", "home", "away", "home_goals", "away_goals"]].itertuples(index=False):
+        last_season = None
+        cols = ["kickoff_utc", "home", "away", "home_goals", "away_goals"] + (["season"] if "season" in h else [])
+        for row in h[cols].itertuples(index=False):
+            ko, home, away, hg, ag = row[:5]
+            if self.regress and len(row) > 5 and row[5] != last_season:
+                if last_season is not None and self.ratings:
+                    mean = float(np.mean(list(self.ratings.values())))
+                    self.ratings = {t: r + self.regress * (mean - r) for t, r in self.ratings.items()}
+                last_season = row[5]
             rh, ra = self._rating(home), self._rating(away)
             d = rh + self.home_adv - ra
             e = 1 / (1 + 10 ** (-d / 400))

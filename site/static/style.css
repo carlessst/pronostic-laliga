@@ -482,3 +482,18 @@ svg.pitch .cardnum { font: 800 8px var(--body); fill: #1d1d1d; }
 .ovbar span { display: grid; place-items: center; min-width: 0; overflow: hidden; white-space: nowrap; }
 .ovbar .h { background: var(--home); } .ovbar .d { background: var(--draw); } .ovbar .a { background: var(--away); }
 .onzevis .ovlbl + .ovbar { margin-bottom: .5rem; }
+
+/* encerts esperats vs reals */
+.expbars { list-style: none; padding: 0; margin: .8rem 0; display: grid; gap: .55rem; }
+.expbars li { display: grid; grid-template-columns: minmax(12rem, 1.2fr) minmax(10rem, 2fr) minmax(12rem, 1.2fr) 10rem; gap: .8rem; align-items: center; }
+@media (max-width: 760px) { .expbars li { grid-template-columns: 1fr; gap: .2rem; } }
+.ename small { color: var(--ink-soft); font-weight: 400; }
+.ebar { position: relative; height: 18px; background: rgba(0,0,0,.05); border-radius: 9px; }
+.ebar i { position: absolute; top: 0; bottom: 0; }
+.ebar .erange { background: rgba(46,125,79,.22); border-radius: 9px; }
+.ebar .eexp { width: 3px; margin-left: -1.5px; background: var(--ink); }
+.ebar .ereal { width: 14px; height: 14px; top: 2px; margin-left: -7px; border-radius: 50%; border: 2px solid #fff; }
+.ereal.v-dins { background: #2e7d4f; } .ereal.v-sobre { background: #1b5fa8; } .ereal.v-sota { background: #c2453a; }
+.enums { font-size: .88rem; font-variant-numeric: tabular-nums; }
+.everdict { font: 600 .8rem var(--body); padding: .1rem .5rem; border-radius: 99px; justify-self: start; }
+.everdict.v-dins { background: #dff0e3; color: #1f5c39; } .everdict.v-sobre { background: #dbe8f7; color: #154a85; } .everdict.v-sota { background: #f6dcd8; color: #8c2c23; }

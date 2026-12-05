@@ -113,6 +113,7 @@
 <section id="casa">
 <h2>Jugar a casa</h2>
 <p>Jugar a casa ajuda: el públic, no viatjar, conèixer el camp. El model ho mesura amb un sol número per a tota la lliga, un multiplicador sobre els gols del local{% if ex %}, que ara mateix val <b>{{ ex.home_adv | num(2) }}</b>: un equip marca, de mitjana, un {{ ((ex.home_adv - 1) * 100) | round | int }}&nbsp;% més gols a casa que en un camp neutral{% endif %}.</p>
+<p><b>I cada equip, la seva localia?</b> S'ha provat de donar a cada equip el seu propi avantatge de jugar a casa (hi ha camps que semblen més difícils que d'altres). A les proves sobre temporades passades no millora: les diferències de localia entre equips són sobretot casualitat, i el model encerta més amb un sol número per a tothom.</p>
 {% if facts %}
 <p>Ho veiem als resultats reals de les últimes cinc temporades ({{ facts.n }} partits):</p>
 <div class="probs">
@@ -164,6 +165,7 @@
 </div>
 {{ explain.poisson_bars(ex.lam_h, ex.lam_a, ex.home, ex.away) | safe }}
 <p class="legend"><span class="key home"></span>{{ ex.home }} <span class="key away"></span>{{ ex.away }}</p>
+<p class="hint">També s'ha provat la <b>binomial negativa</b>, una distribució que permet que els gols siguin més imprevisibles que en una Poisson. Amb les dades de LaLiga, el paràmetre que ho mesura surt pràcticament infinit: els gols no són més dispersos que una Poisson, i les dues distribucions donen exactament les mateixes prediccions.</p>
 </section>
 
 <section id="taula">
@@ -186,9 +188,13 @@
 {% endif %}
 
 <section id="ajustos">
-<h2>Dos ajustos finals</h2>
+<h2>Els ajustos finals</h2>
 <h3>Els marcadors baixos</h3>
 <p>Poisson suposa que els gols de cada equip són independents. A la realitat, els resultats 0-0 i 1-1 surten una mica més sovint del que diria aquesta suposició (quan un partit va igualat, tots dos equips arrisquen menys). Dixon i Coles van proposar una correcció petita que només toca les quatre caselles 0-0, 1-0, 0-1 i 1-1. La seva intensitat (ρ, «rho») també s'estima amb les dades{% if ex %}: ara mateix val {{ ex.rho | num(3) }}{% if ex.rho | abs < 0.02 %}, és a dir, a la LaLiga recent aquests marcadors gairebé no es desvien del que diu Poisson i la correcció amb prou feines canvia res{% endif %}{% endif %}.</p>
+<h3>Una mica més d'empats</h3>
+<p>Fins i tot amb la correcció anterior, els models de Poisson es queden una mica curts d'empats. Per això, en tota la taula, els marcadors d'empat (0-0, 1-1, 2-2...) es multipliquen per un petit factor{% if status.get('draw_boost') %} (ara, un <b>{{ (status.get('draw_boost') * 100) | round | int }}&nbsp;%</b> més){% endif %} i després la taula es torna a fer sumar 1. El factor no es tria a ull: cada setmana es proven diversos valors sobre les temporades de validació i es queda el que encerta més.</p>
+<h3>Una segona opinió: l'Elo</h3>
+<p>El model principal es refia molt de l'xG (les ocasions), que és el millor indicador del nivell d'un equip. Però l'xG no ho explica tot: hi ha equips que de manera continuada marquen més o encaixen menys del que diuen les seves ocasions. L'<b>Elo</b> és un sistema de puntuació molt més senzill, que només mira <b>els resultats</b>: puja quan l'equip guanya i baixa quan perd. Com que fa servir una informació diferent, barrejar-los encerta més que qualsevol dels dos per separat. La predicció final és {% if status.get('elo_weight', 1) < 1 %}un <b>{{ (status.get('elo_weight') * 100) | round | int }}&nbsp;% del model principal i un {{ ((1 - status.get('elo_weight')) * 100) | round | int }}&nbsp;% de l'Elo</b>{% else %}una barreja dels dos{% endif %}: les tres probabilitats (1, X, 2) es combinen amb aquest pes, i la taula de marcadors s'ajusta perquè hi quadri, de manera que tots els mercats continuen sent coherents. El pes també es tria cada setmana amb les temporades de validació.</p>
 <h3>Els equips acabats d'ascendir</h3>
 <p>D'un equip que acaba de pujar de Segona hi ha pocs partits a Primera, i amb pocs partits un parell de golejades poden donar valors exagerats. Per evitar-ho, el model parteix d'una suposició prudent: un ascendit comença amb la força mitjana dels <b>tres equips més febles</b> de la lliga. A cada partit que juga, els seus resultats pesen més i aquesta suposició inicial pesa menys, fins que desapareix. A les fitxes dels partits, aquests casos surten marcats amb «fiabilitat mitjana» o «baixa».</p>
 </section>

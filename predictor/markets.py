@@ -48,3 +48,37 @@ def derive_markets(grid: np.ndarray, lam_h: float | None = None, lam_a: float | 
     else:
         m["tail_mass"] = float(1 - poisson.cdf(n - 1, m["exp_home"]) * poisson.cdf(n - 1, m["exp_away"]))
     return m
+
+
+def adjust_grid(grid: np.ndarray, draw_boost: float = 0.0, target_1x2: tuple[float, float, float] | None = None) -> np.ndarray:
+    """Corregeix una graella de marcadors i manté la coherència entre mercats.
+
+    1. draw_boost: multiplica els marcadors d'empat per (1 + draw_boost) i renormalitza.
+    2. target_1x2: escala les tres zones (victòria local, empat, victòria visitant) perquè sumin exactament
+       aquestes probabilitats (p. ex. la barreja amb l'Elo). La forma dels marcadors dins de cada zona no canvia,
+       i tots els altres mercats (gols, ambdós marquen...) surten de la graella resultant."""
+    g = np.asarray(grid, dtype=float).copy()
+    n = g.shape[0]
+    i, j = np.meshgrid(np.arange(n), np.arange(n), indexing="ij")
+    zones = (i > j, i == j, i < j)
+    if draw_boost:
+        g[zones[1]] *= 1 + draw_boost
+        g /= g.sum()
+    if target_1x2 is not None:
+        for z, p in zip(zones, target_1x2):
+            s = g[z].sum()
+            if s > 0:
+                g[z] *= p / s
+        g /= g.sum()
+    return g
+
+
+def combine_1x2(p_dc: np.ndarray, p_elo: np.ndarray | None, draw_boost: float, elo_weight: float) -> np.ndarray:
+    """El mateix que adjust_grid però directament sobre probabilitats 1X2 (n × 3): és exacte, perquè l'ajust
+    dels empats i la barreja només depenen dels totals de cada zona."""
+    p = np.asarray(p_dc, dtype=float).copy()
+    p[:, 1] *= 1 + draw_boost
+    p /= p.sum(axis=1, keepdims=True)
+    if p_elo is not None and elo_weight < 1:
+        p = elo_weight * p + (1 - elo_weight) * np.asarray(p_elo, dtype=float)
+    return p

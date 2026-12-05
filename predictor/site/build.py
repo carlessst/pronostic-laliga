@@ -30,7 +30,7 @@ from .team_profile import METRICS, comparison, long_table, profiles
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES, STATIC = ROOT / "site" / "templates", ROOT / "site" / "static"
 
-MODEL_NAMES = {"dixon-coles": "Dixon–Coles (principal)", "dixon-coles-goals": "Dixon–Coles només amb gols", "dixon-coles-plus": "Dixon–Coles + baixes i calendari", "dixon-coles+abs": "Dixon–Coles + baixes", "dixon-coles+cal": "Dixon–Coles + calendari", "dixon-coles+both": "Dixon–Coles + baixes i calendari", "dixon-coles+onze": "Dixon–Coles amb l'onze confirmat", "poisson": "Poisson", "elo": "Elo",
+MODEL_NAMES = {"dixon-coles": "Model principal (Dixon–Coles + Elo)", "dixon-coles-sol": "Dixon–Coles sol", "dixon-coles-goals": "Dixon–Coles només amb gols", "dixon-coles-plus": "Dixon–Coles + baixes i calendari", "dixon-coles+abs": "Dixon–Coles + baixes", "dixon-coles+cal": "Dixon–Coles + calendari", "dixon-coles+both": "Dixon–Coles + baixes i calendari", "dixon-coles+onze": "Dixon–Coles amb l'onze confirmat", "poisson": "Poisson", "elo": "Elo",
                "frequencies": "Freqüències de la lliga", "mercat": "Mercat (quotes sense marge)"}
 PART_NAMES = {"validation": "Validació 2022/23–2023/24", "test": "Test 2024/25–2025/26",
               "current": "Temporada actual (simulada)"}

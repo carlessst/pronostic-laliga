@@ -17,6 +17,8 @@ from .ingest import espn
 from .lineup import lineup_features, xi_missing
 from .markets import derive_markets
 from .models.adjusted import AdjustedDCModel
+from .models.elo import EloModel
+from .predict import combined_grid
 from .predict import MODEL_VERSION, load_versions
 from .quality import Profiles
 
@@ -96,12 +98,18 @@ def run(data_dir: Path, now: pd.Timestamp, fetch=espn.http_get, window_min: int 
                                 xg_weight=status.get("xg_weight", 0.0))
         model.fit(m, now)
         f = model.predict(r.home, r.away, fixture_id=r.fixture_id)
+        elo = None
+        if status.get("elo_weight", 1.0) < 1:
+            elo = EloModel()
+            elo.fit(m, now)
+        grid, parts = combined_grid(f.grid, elo, r.home, r.away, status.get("draw_boost", 0.0), status.get("elo_weight", 1.0))
         doc = {"fixture_id": r.fixture_id, "season": r.season, "home": r.home, "away": r.away,
                "kickoff_utc": r.kickoff_utc.isoformat(), "generated_at": now.isoformat(), "cutoff": now.isoformat(),
                "stage": "onze", "horizon_hours": round((r.kickoff_utc - now).total_seconds() / 3600, 2),
                "model_version": f"{MODEL_VERSION}-onze", "data_version": "onze",
                "lam_home": f.lam_home, "lam_away": f.lam_away, "rho": model.rho,
-               "markets": derive_markets(f.grid, f.lam_home, f.lam_away), "grid": np.round(f.grid, 6).tolist(),
+               "markets": derive_markets(grid, f.lam_home, f.lam_away), "grid": np.round(grid, 6).tolist(),
+               "components": parts,
                "quality": {"tier": "alta", "reasons": ["Calculada amb els onzes inicials confirmats"]},
                "lineups": {r.home: lu[r.home], r.away: lu[r.away]},
                "xi_missing": {"home": {"att": h_att, "def": h_def}, "away": {"att": a_att, "def": a_def}}}
