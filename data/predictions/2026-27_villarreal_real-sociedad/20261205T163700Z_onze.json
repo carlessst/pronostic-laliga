@@ -1,0 +1,601 @@
+{
+ "fixture_id": "2026-27_villarreal_real-sociedad",
+ "season": "2026-27",
+ "home": "Villarreal",
+ "away": "Real Sociedad",
+ "kickoff_utc": "2026-12-05T17:30:00+00:00",
+ "generated_at": "2026-12-05T16:37:00+00:00",
+ "cutoff": "2026-12-05T16:37:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.88,
+ "model_version": "dc-1.8-onze",
+ "data_version": "onze",
+ "lam_home": 1.9411603823260655,
+ "lam_away": 1.1103940907341414,
+ "rho": -0.023927707660536406,
+ "markets": {
+  "p_home": 0.5585178121836571,
+  "p_draw": 0.23494081722964655,
+  "p_away": 0.20654137058669636,
+  "p_1x": 0.7934586294133037,
+  "p_x2": 0.4414821878163429,
+  "p_12": 0.7650591827703535,
+  "btts": 0.5794739092159843,
+  "home_clean_sheet": 0.32886301330705037,
+  "away_clean_sheet": 0.14379405183971086,
+  "exp_home": 1.933994373449634,
+  "exp_away": 1.1081491620559472,
+  "over_0.5": 0.9478690256372545,
+  "under_0.5": 0.0521309743627455,
+  "over_1.5": 0.8105491657355872,
+  "under_1.5": 0.18945083426441278,
+  "over_2.5": 0.5845130041596862,
+  "under_2.5": 0.4154869958403138,
+  "over_3.5": 0.3637764852517729,
+  "under_3.5": 0.6362235147482271,
+  "over_4.5": 0.19179960309117,
+  "under_4.5": 0.80820039690883,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.10941161416235692
+   },
+   {
+    "score": "2-1",
+    "p": 0.09787215528951766
+   },
+   {
+    "score": "1-0",
+    "p": 0.08840069450657696
+   },
+   {
+    "score": "2-0",
+    "p": 0.08814181929301251
+   },
+   {
+    "score": "3-1",
+    "p": 0.06332851679362539
+   }
+  ],
+  "tail_mass": 6.337511695542197e-06
+ },
+ "grid": [
+  [
+   0.052131,
+   0.048919,
+   0.028483,
+   0.010542,
+   0.002927,
+   0.00065,
+   0.00012,
+   1.9e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.088401,
+   0.109412,
+   0.05529,
+   0.020464,
+   0.005681,
+   0.001262,
+   0.000233,
+   3.7e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.088142,
+   0.097872,
+   0.05758,
+   0.019862,
+   0.005514,
+   0.001224,
+   0.000227,
+   3.6e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.057032,
+   0.063329,
+   0.03516,
+   0.01379,
+   0.003568,
+   0.000792,
+   0.000147,
+   2.3e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.027677,
+   0.030733,
+   0.017063,
+   0.006315,
+   0.001858,
+   0.000384,
+   7.1e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.010745,
+   0.011931,
+   0.006624,
+   0.002452,
+   0.000681,
+   0.00016,
+   2.8e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.003476,
+   0.00386,
+   0.002143,
+   0.000793,
+   0.00022,
+   4.9e-05,
+   1e-05,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000964,
+   0.00107,
+   0.000594,
+   0.00022,
+   6.1e-05,
+   1.4e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000234,
+   0.00026,
+   0.000144,
+   5.3e-05,
+   1.5e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   5e-05,
+   5.6e-05,
+   3.1e-05,
+   1.2e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-05,
+   1.1e-05,
+   6e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.5645174145417231,
+   0.22409511499027854,
+   0.21138747046799827
+  ],
+  "elo": [
+   0.586828,
+   0.24542,
+   0.167752
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Villarreal": {
+   "formation": "4-4-2",
+   "players": [
+    {
+     "id": "119620",
+     "name": "Péter Gulácsi",
+     "short": "P. Gulácsi",
+     "number": "25",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "271129",
+     "name": "Logan Costa",
+     "short": "L. Costa",
+     "number": "2",
+     "pos": "CD-L",
+     "starter": true
+    },
+    {
+     "id": "318098",
+     "name": "Santiago Mouriño",
+     "short": "S. Mouriño",
+     "number": "15",
+     "pos": "CD-R",
+     "starter": true
+    },
+    {
+     "id": "271904",
+     "name": "Carlos Romero",
+     "short": "C. Romero",
+     "number": "20",
+     "pos": "LB",
+     "starter": true
+    },
+    {
+     "id": "248276",
+     "name": "Alex Freeman",
+     "short": "A. Freeman",
+     "number": "3",
+     "pos": "RB",
+     "starter": true
+    },
+    {
+     "id": "255889",
+     "name": "Pape Gueye",
+     "short": "P. Gueye",
+     "number": "18",
+     "pos": "CM-L",
+     "starter": true
+    },
+    {
+     "id": "415438",
+     "name": "Carlos Macià",
+     "short": "C. Macià",
+     "number": "16",
+     "pos": "CM-R",
+     "starter": true
+    },
+    {
+     "id": "307390",
+     "name": "Alberto Moleiro",
+     "short": "A. Moleiro",
+     "number": "10",
+     "pos": "LM",
+     "starter": true
+    },
+    {
+     "id": "284769",
+     "name": "Tajon Buchanan",
+     "short": "T. Buchanan",
+     "number": "17",
+     "pos": "RM",
+     "starter": true
+    },
+    {
+     "id": "300002",
+     "name": "Georges Mikautadze",
+     "short": "G. Mikautadze",
+     "number": "9",
+     "pos": "CF-L",
+     "starter": true
+    },
+    {
+     "id": "294039",
+     "name": "Tani Oluwaseyi",
+     "short": "T. Oluwaseyi",
+     "number": "21",
+     "pos": "CF-R",
+     "starter": true
+    },
+    {
+     "id": "289072",
+     "name": "Sergi Cardona",
+     "short": "S. Cardona",
+     "number": "23",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "3101339",
+     "name": "César Bonafé Ceita",
+     "short": "C. Bonafé Ceita",
+     "number": "32",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "368878",
+     "name": "Pau Navarro",
+     "short": "P. Navarro",
+     "number": "6",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "156172",
+     "name": "Gerard Moreno",
+     "short": "G. Moreno",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "343640",
+     "name": "Rubén Gómez",
+     "short": "R. Gómez",
+     "number": "13",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "210397",
+     "name": "Nicolas Pépé",
+     "short": "N. Pépé",
+     "number": "19",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "192133",
+     "name": "Ayoze Pérez",
+     "short": "A. Pérez",
+     "number": "22",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "307648",
+     "name": "Luiz Júnior",
+     "short": "L. Júnior",
+     "number": "1",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "240623",
+     "name": "Santi Comesaña",
+     "short": "S. Comesaña",
+     "number": "14",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "3101325",
+     "name": "Cheikh Ahmad Tidiane Thiam",
+     "short": "C. Thiam",
+     "number": "30",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Real Sociedad": {
+   "formation": "4-4-2",
+   "players": [
+    {
+     "id": "217319",
+     "name": "Álex Remiro",
+     "short": "Á. Remiro",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "265993",
+     "name": "Sergio Gómez",
+     "short": "S. Gómez",
+     "number": "17",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "318063",
+     "name": "Jon Aramburu",
+     "short": "J. Aramburu",
+     "number": "2",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "235693",
+     "name": "Igor Zubeldia",
+     "short": "I. Zubeldia",
+     "number": "5",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "366885",
+     "name": "Jon Martín",
+     "short": "J. Martín",
+     "number": "6",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "297371",
+     "name": "Beñat Turrientes",
+     "short": "B. Turrientes",
+     "number": "8",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "213141",
+     "name": "Gonçalo Guedes",
+     "short": "G. Guedes",
+     "number": "11",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "388601",
+     "name": "Jon Gorrotxategi",
+     "short": "J. Gorrotxategi",
+     "number": "4",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "326900",
+     "name": "Pablo Marín",
+     "short": "P. Marín",
+     "number": "15",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "306263",
+     "name": "Luka Sucic",
+     "short": "L. Sucic",
+     "number": "24",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "229018",
+     "name": "Mikel Oyarzabal",
+     "short": "M. Oyarzabal",
+     "number": "10",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "235072",
+     "name": "Carlos Soler",
+     "short": "C. Soler",
+     "number": "18",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "341367",
+     "name": "Orri Óskarsson",
+     "short": "O. Óskarsson",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "312011",
+     "name": "Unai Marrero",
+     "short": "U. Marrero",
+     "number": "13",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "256587",
+     "name": "Takefusa Kubo",
+     "short": "T. Kubo",
+     "number": "14",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "283891",
+     "name": "Aihen Muñoz",
+     "short": "A. Muñoz",
+     "number": "3",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "406379",
+     "name": "Job Ochieng",
+     "short": "J. Ochieng",
+     "number": "12",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "307487",
+     "name": "Arsen Zakharyan",
+     "short": "A. Zakharyan",
+     "number": "23",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "366886",
+     "name": "Alex Lebarbier",
+     "short": "A. Lebarbier",
+     "number": "28",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "297359",
+     "name": "Jon Pacheco",
+     "short": "J. Pacheco",
+     "number": "16",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "363039",
+     "name": "Héctor Fort",
+     "short": "H. Fort",
+     "number": "22",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "387496",
+     "name": "Daniel Díaz",
+     "short": "D. Díaz",
+     "number": "30",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "355433",
+     "name": "Mamadou Sarr",
+     "short": "M. Sarr",
+     "number": "19",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "xi_missing": {
+  "home": {
+   "att": 0.5060740606328666,
+   "def": 2.2
+  },
+  "away": {
+   "att": 0.5912401779575666,
+   "def": 0.75
+  }
+ }
+}
