@@ -1,0 +1,309 @@
+{
+ "fixture_id": "2026-27_racing-de-santander_deportivo",
+ "season": "2026-27",
+ "home": "Racing de Santander",
+ "away": "Deportivo",
+ "kickoff_utc": "2026-12-05T13:00:00+00:00",
+ "generated_at": "2026-12-05T09:32:00+00:00",
+ "cutoff": "2026-12-05T09:32:00+00:00",
+ "horizon_hours": 3.5,
+ "model_version": "dc-1.6-hl365-xg0.85",
+ "data_version": "3870271e322f502d",
+ "lam_home": 1.6961670774712225,
+ "lam_away": 1.3894865232278149,
+ "rho": -0.026702110144997456,
+ "markets": {
+  "p_home": 0.4453912933389776,
+  "p_draw": 0.24193200889449465,
+  "p_away": 0.3126766977665277,
+  "p_1x": 0.6873233022334723,
+  "p_x2": 0.5546087066610224,
+  "p_12": 0.7580679911055053,
+  "btts": 0.6159875321120853,
+  "home_clean_sheet": 0.2492032973564263,
+  "away_clean_sheet": 0.18338540686991836,
+  "exp_home": 1.696150182530872,
+  "exp_away": 1.3894839635312883,
+  "over_0.5": 0.9514237636615696,
+  "under_0.5": 0.048576236338430445,
+  "over_1.5": 0.8161606051424543,
+  "under_1.5": 0.18383939485754575,
+  "over_2.5": 0.5957226872916649,
+  "under_2.5": 0.4042773127083351,
+  "over_3.5": 0.37194910348542826,
+  "under_3.5": 0.6280508965145717,
+  "over_4.5": 0.19932716233216752,
+  "under_4.5": 0.8006728376678325,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.11058239212709027
+   },
+   {
+    "score": "2-1",
+    "p": 0.09134402813660046
+   },
+   {
+    "score": "1-2",
+    "p": 0.0748282983197462
+   },
+   {
+    "score": "1-0",
+    "p": 0.07463926796452736
+   },
+   {
+    "score": "2-0",
+    "p": 0.06573941280438317
+   }
+  ],
+  "tail_mass": 2.0480254691035427e-06
+ },
+ "grid": [
+  [
+   0.048576,
+   0.060624,
+   0.044116,
+   0.020433,
+   0.007098,
+   0.001972,
+   0.000457,
+   9.1e-05,
+   1.6e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.074639,
+   0.110582,
+   0.074828,
+   0.034658,
+   0.012039,
+   0.003346,
+   0.000775,
+   0.000154,
+   2.7e-05,
+   4e-06,
+   1e-06
+  ],
+  [
+   0.065739,
+   0.091344,
+   0.063461,
+   0.029393,
+   0.01021,
+   0.002837,
+   0.000657,
+   0.00013,
+   2.3e-05,
+   3e-06,
+   0.0
+  ],
+  [
+   0.037168,
+   0.051645,
+   0.03588,
+   0.016618,
+   0.005773,
+   0.001604,
+   0.000372,
+   7.4e-05,
+   1.3e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.015761,
+   0.0219,
+   0.015215,
+   0.007047,
+   0.002448,
+   0.00068,
+   0.000158,
+   3.1e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.005347,
+   0.007429,
+   0.005161,
+   0.002391,
+   0.00083,
+   0.000231,
+   5.3e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.001511,
+   0.0021,
+   0.001459,
+   0.000676,
+   0.000235,
+   6.5e-05,
+   1.5e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000366,
+   0.000509,
+   0.000354,
+   0.000164,
+   5.7e-05,
+   1.6e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   7.8e-05,
+   0.000108,
+   7.5e-05,
+   3.5e-05,
+   1.2e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.5e-05,
+   2e-05,
+   1.4e-05,
+   7e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   3e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "factors": {
+  "mu": 0.21219006548280098,
+  "home_adv": 0.27485576643224985,
+  "rho": -0.026702110144997456,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "attack_home": -0.052931403255345885,
+  "defense_home": 0.32428941087062646,
+  "attack_away": -0.20754520520845135,
+  "defense_away": 0.09425661651787189,
+  "n_home": 14,
+  "n_away": 14
+ },
+ "quality": {
+  "tier": "mitjana",
+  "reasons": [
+   "Racing de Santander: només 14 partits recents a Primera",
+   "Deportivo: només 14 partits recents a Primera",
+   "Sense alineacions ni lesions (no hi ha font gratuïta fiable)"
+  ]
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Racing de Santander",
+     "player": "Álvaro Mantilla",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.048,
+     "starts": 0.91
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Andrés Martín",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.077,
+     "starts": 0.67
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Pablo García",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.107,
+     "starts": 0.27
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Maguette Gueye",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.042,
+     "starts": 0.08
+    }
+   ],
+   "att_abs": 0.2734,
+   "def_abs": 0.9091,
+   "rest_days": 3.7916666666666665,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Deportivo",
+     "player": "Bright Ede",
+     "kind": "lesió",
+     "detail": "Lesión en el bíceps femoral",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.56
+    },
+    {
+     "team": "Deportivo",
+     "player": "Noé Carrillo",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0,
+   "def_abs": 0.5556,
+   "rest_days": 2.7916666666666665,
+   "short_rest": true,
+   "load": 1.0
+  }
+ }
+}

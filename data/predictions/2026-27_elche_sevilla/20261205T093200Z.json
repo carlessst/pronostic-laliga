@@ -1,0 +1,337 @@
+{
+ "fixture_id": "2026-27_elche_sevilla",
+ "season": "2026-27",
+ "home": "Elche",
+ "away": "Sevilla",
+ "kickoff_utc": "2026-12-11T20:00:00+00:00",
+ "generated_at": "2026-12-05T09:32:00+00:00",
+ "cutoff": "2026-12-05T09:32:00+00:00",
+ "horizon_hours": 154.5,
+ "model_version": "dc-1.6-hl365-xg0.85",
+ "data_version": "3870271e322f502d",
+ "lam_home": 1.4404098488983947,
+ "lam_away": 1.191697551128287,
+ "rho": -0.026702110144997456,
+ "markets": {
+  "p_home": 0.42468827653716423,
+  "p_draw": 0.2662351264414984,
+  "p_away": 0.3090765970213374,
+  "p_1x": 0.6909234029786626,
+  "p_x2": 0.5753117234628358,
+  "p_12": 0.7337648735585016,
+  "btts": 0.5346874705065569,
+  "home_clean_sheet": 0.3037052886472207,
+  "away_clean_sheet": 0.23683076230650796,
+  "exp_home": 1.4404062346168138,
+  "exp_away": 1.1916969750044588,
+  "over_0.5": 0.9247764785397145,
+  "under_0.5": 0.07522352146028555,
+  "over_1.5": 0.7420510672405568,
+  "under_1.5": 0.2579489327594432,
+  "over_2.5": 0.4896004038547612,
+  "under_2.5": 0.5103995961452388,
+  "over_3.5": 0.27100046521683985,
+  "under_3.5": 0.7289995347831602,
+  "over_4.5": 0.12715583618327697,
+  "under_4.5": 0.872844163816723,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.12676140707585784
+   },
+   {
+    "score": "1-0",
+    "p": 0.1003072399065153
+   },
+   {
+    "score": "2-1",
+    "p": 0.08891984218601535
+   },
+   {
+    "score": "0-1",
+    "p": 0.08241817139264242
+   },
+   {
+    "score": "0-0",
+    "p": 0.07522352146028552
+   }
+  ],
+  "tail_mass": 4.3097462720798063e-07
+ },
+ "grid": [
+  [
+   0.075224,
+   0.082418,
+   0.051073,
+   0.020288,
+   0.006044,
+   0.001441,
+   0.000286,
+   4.9e-05,
+   7e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.100307,
+   0.126761,
+   0.073566,
+   0.029223,
+   0.008706,
+   0.002075,
+   0.000412,
+   7e-05,
+   1e-05,
+   1e-06,
+   0.0
+  ],
+  [
+   0.074616,
+   0.08892,
+   0.052983,
+   0.021046,
+   0.00627,
+   0.001494,
+   0.000297,
+   5.1e-05,
+   8e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.035826,
+   0.042694,
+   0.025439,
+   0.010105,
+   0.003011,
+   0.000718,
+   0.000143,
+   2.4e-05,
+   4e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.012901,
+   0.015374,
+   0.009161,
+   0.003639,
+   0.001084,
+   0.000258,
+   5.1e-05,
+   9e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.003717,
+   0.004429,
+   0.002639,
+   0.001048,
+   0.000312,
+   7.4e-05,
+   1.5e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000892,
+   0.001063,
+   0.000634,
+   0.000252,
+   7.5e-05,
+   1.8e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000184,
+   0.000219,
+   0.00013,
+   5.2e-05,
+   1.5e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3.3e-05,
+   3.9e-05,
+   2.3e-05,
+   9e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   5e-06,
+   6e-06,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "factors": {
+  "mu": 0.21219006548280098,
+  "home_adv": 0.27485576643224985,
+  "rho": -0.026702110144997456,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "attack_home": -0.10899362660371148,
+  "defense_home": 0.06657020217102783,
+  "attack_away": -0.10338146348107755,
+  "defense_away": -0.01312451492869552,
+  "n_home": 76,
+  "n_away": 152
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Sense alineacions ni lesions (no hi ha font gratuïta fiable)"
+  ]
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Elche",
+     "player": "Thomas Lemar",
+     "kind": "lesió",
+     "detail": "Sobrecarga en el bíceps femoral",
+     "status": "Duda para la jornada 15",
+     "p_play": 0.3,
+     "ga_share": 0.048,
+     "starts": 0.56
+    },
+    {
+     "team": "Elche",
+     "player": "Facundo Buonanotte",
+     "kind": "sanció",
+     "detail": "Sanción disciplinaria (2/3)",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.069,
+     "starts": 0.21
+    },
+    {
+     "team": "Elche",
+     "player": "Rubén Sánchez",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.22
+    },
+    {
+     "team": "Elche",
+     "player": "Adam Boayar",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.023,
+     "starts": 0.0
+    },
+    {
+     "team": "Elche",
+     "player": "Yago Santiago",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1256,
+   "def_abs": 0.2222,
+   "rest_days": 5.291666666666667,
+   "short_rest": false,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Sevilla",
+     "player": "Marcão",
+     "kind": "lesió",
+     "detail": "Lesión en el recto anterior",
+     "status": "Disponible para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.6
+    },
+    {
+     "team": "Sevilla",
+     "player": "Miguel Sierra",
+     "kind": "lesió",
+     "detail": "Luxación acromioclavicular",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.047,
+     "starts": 0.4
+    },
+    {
+     "team": "Sevilla",
+     "player": "José Ángel Carmona",
+     "kind": "lesió",
+     "detail": "Fractura de tibia",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    },
+    {
+     "team": "Sevilla",
+     "player": "Alfonso González",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta julio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.15
+    }
+   ],
+   "att_abs": 0.0465,
+   "def_abs": 0.95,
+   "rest_days": 4.0,
+   "short_rest": true,
+   "load": 1.0
+  }
+ }
+}
