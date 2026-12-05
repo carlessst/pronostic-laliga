@@ -32,3 +32,15 @@ def test_short_team_names_and_unknown_are_reported():
     for short in ("Athletic", "Atlético", "Rayo"):
         from predictor.teams import canonical_team
         assert canonical_team(short)
+
+
+def test_match_links_only_for_our_fixtures():
+    from predictor.ingest.futbolfantasy import match_links
+    html = ('<a href="https://www.futbolfantasy.com/partidos/22596-rayo-levante">x</a>'
+            '<a href="/partidos/22599-villarreal-real-sociedad">y</a>'
+            '<a href="/partidos/24481-europa-rayo">copa</a>'
+            '<a href="/partidos/22980-chelsea-liverpool">premier</a>')
+    wanted = {("Rayo Vallecano", "Levante"): "S_rayo_levante", ("Villarreal", "Real Sociedad"): "S_vil_rso"}
+    assert match_links(html, wanted) == {
+        "S_rayo_levante": "https://www.futbolfantasy.com/partidos/22596-rayo-levante",
+        "S_vil_rso": "https://www.futbolfantasy.com/partidos/22599-villarreal-real-sociedad"}

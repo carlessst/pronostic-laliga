@@ -104,6 +104,14 @@ def pos_label(pos: str) -> str:
     return base + (" (esquerra)" if side == 0 else " (dreta)" if side == 2 else "")
 
 
+def last_year(hist: list[tuple[str, float]], until) -> list[tuple[str, float]]:
+    """Punts de l'Elo dels 365 dies anteriors a `until` (més enrere el gràfic queda massa comprimit)."""
+    until = pd.Timestamp(until)
+    end = until.tz_convert(None) if until.tzinfo else until
+    start = (end - pd.Timedelta(days=365)).date().isoformat()
+    return [(d, v) for d, v in hist if start <= d < end.date().isoformat() or (d == end.date().isoformat())]
+
+
 def load_players(data_dir: Path) -> pd.DataFrame:
     """Convocatòries de lliga d'ESPN: històric de temporades anteriors + temporada actual."""
     frames = [pd.read_csv(p, dtype={"event_id": str, "player": str})
@@ -247,15 +255,15 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
                squads=squads,
                played=r.status == "played", score=card(r)["score"], outcome=card(r)["outcome"],
                form_home=form(m, r.home, r.kickoff_utc), form_away=form(m, r.away, r.kickoff_utc),
-               elo_chart=charts.line_chart({r.home: elo_hist.get(r.home, [])[-40:],
-                                            r.away: elo_hist.get(r.away, [])[-40:]}))
+               elo_chart=charts.line_chart({r.home: last_year(elo_hist.get(r.home, []), r.kickoff_utc),
+                                            r.away: last_year(elo_hist.get(r.away, []), r.kickoff_utc)}))
 
     for row in table:
         t = row["team"]
         tm = m[(m.season == season) & ((m.home == t) | (m.away == t))]
         render("team.html", f"equip/{slugify(t)}.html", team=t, row=row, form=form(m, t, now, 10),
                fixtures=[card(r) for r in tm.itertuples()],
-               elo_chart=charts.line_chart({t: elo_hist.get(t, [])[-76:]}), elo=elo.ratings.get(t))
+               elo_chart=charts.line_chart({t: last_year(elo_hist.get(t, []), now)}), elo=elo.ratings.get(t))
 
     track = track_record(m, pred_dir, now)
     track_onze = track_record(m, pred_dir, now, pick=lineup_prediction)

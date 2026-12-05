@@ -206,6 +206,21 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
             log.warning("Lesionats no disponibles: %s", exc)
             sources["futbolfantasy"] = False
     injuries = json.loads(inj_path.read_text())["rows"] if inj_path.exists() else []
+    # previes de FútbolFantasy (alineació probable) dels partits dels pròxims 10 dies
+    if not offline:
+        try:
+            soon = matches[(matches.status == "scheduled")
+                           & (pd.to_datetime(matches.kickoff_utc, utc=True, format="mixed") > now)
+                           & (pd.to_datetime(matches.kickoff_utc, utc=True, format="mixed") <= now + pd.Timedelta(days=10))]
+            wanted = {(r.home, r.away): r.fixture_id for r in soon.itertuples()}
+            pages = futbolfantasy.fetch_match_pages(wanted, injuries_fetch) if wanted else {}
+            raw = data_dir / "raw" / "futbolfantasy"
+            raw.mkdir(parents=True, exist_ok=True)
+            for fid, html_text in pages.items():
+                (raw / f"{fid}.html").write_text(html_text)
+            log.info("FútbolFantasy: %d previes de %d partits", len(pages), len(wanted))
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Previes de FútbolFantasy no disponibles: %s", exc)
     hist_players = ext / "espn_players.csv.gz"
     players = pd.concat([pd.read_csv(hist_players, dtype={"event_id": str, "player": str}) if hist_players.exists()
                          else pd.DataFrame(), lineups], ignore_index=True)
