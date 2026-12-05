@@ -226,7 +226,9 @@ def squad_rows(team: str, st: dict, roster: list[dict]) -> list[dict]:
         pid = a["id"] if a["id"] in by_id else by_name.get(_norm(str(a["name"])))
         s_ = by_id.get(pid, {}) if pid else {}
         used.add(pid)
-        out.append({**{k: a.get(k) for k in ("name", "number", "age", "height", "weight", "nationality", "birth")},
+        out.append({**{k: a.get(k) for k in ("name", "number", "age", "birth")},
+                    "height": height_cm(a.get("height")),
+                    "nationality": NATIONALITY_CA.get(a.get("nationality") or "", a.get("nationality")),
                     "pos": a.get("pos") or "", "pos_name": POS_ROSTER.get(a.get("pos") or "", a.get("pos_name") or ""),
                     "apps": s_.get("apps", 0), "starts": s_.get("starts", 0), "goals": s_.get("goals", 0),
                     "assists": s_.get("assists", 0), "yellow": s_.get("yellow", 0), "red": s_.get("red", 0), "in_roster": True})
@@ -240,10 +242,48 @@ def squad_rows(team: str, st: dict, roster: list[dict]) -> list[dict]:
     order = {"G": 0, "D": 1, "M": 2, "F": 3}
     for p in out:
         p["number"] = None if p["number"] is None or str(p["number"]) in ("", "nan") else str(p["number"]).removesuffix(".0")
+    for p in out:
+        p.setdefault("weight", None)
     return sorted(out, key=lambda p: (order.get(p["pos"], 4), -(p["apps"] or 0), p["name"]))
 
 
 POS_ROSTER = {"G": "Porter", "D": "Defensa", "M": "Migcampista", "F": "Davanter"}
+NATIONALITY_CA = {
+    "Albania": "Albània", "Algeria": "Algèria", "Angola": "Angola", "Argentina": "Argentina", "Australia": "Austràlia",
+    "Austria": "Àustria", "Belgium": "Bèlgica", "Bolivia": "Bolívia", "Brazil": "Brasil", "Cameroon": "Camerun",
+    "Canada": "Canadà", "Cape Verde Islands": "Cap Verd", "Chile": "Xile", "Colombia": "Colòmbia",
+    "Congo DR": "RD del Congo", "Croatia": "Croàcia", "Czechia": "Txèquia", "Denmark": "Dinamarca",
+    "Dominican Republic": "República Dominicana", "Egypt": "Egipte", "England": "Anglaterra", "Finland": "Finlàndia",
+    "France": "França", "Gabon": "Gabon", "Georgia": "Geòrgia", "Germany": "Alemanya", "Ghana": "Ghana",
+    "Greece": "Grècia", "Guadeloupe": "Guadalupe", "Guinea": "Guinea", "Guinea-Bissau": "Guinea Bissau",
+    "Hungary": "Hongria", "Iceland": "Islàndia", "Indonesia": "Indonèsia", "Israel": "Israel", "Italy": "Itàlia",
+    "Ivory Coast": "Costa d'Ivori", "Japan": "Japó", "Kenya": "Kenya", "Malaysia": "Malàisia", "Mali": "Mali",
+    "Mexico": "Mèxic", "Morocco": "Marroc", "Netherlands": "Països Baixos", "Nigeria": "Nigèria",
+    "North Macedonia": "Macedònia del Nord", "Norway": "Noruega", "Poland": "Polònia", "Portugal": "Portugal",
+    "Republic of Ireland": "Irlanda", "Romania": "Romania", "Russia": "Rússia", "Scotland": "Escòcia",
+    "Senegal": "Senegal", "Serbia": "Sèrbia", "Slovakia": "Eslovàquia", "Slovenia": "Eslovènia",
+    "South Korea": "Corea del Sud", "Spain": "Espanya", "Sweden": "Suècia", "Switzerland": "Suïssa", "Togo": "Togo",
+    "Türkiye": "Turquia", "Turkey": "Turquia", "USA": "Estats Units", "Ukraine": "Ucraïna", "Uruguay": "Uruguai",
+    "Venezuela": "Veneçuela", "Wales": "Gal·les", "Ecuador": "Equador", "Paraguay": "Paraguai", "Peru": "Perú",
+    "Costa Rica": "Costa Rica", "Bosnia-Herzegovina": "Bòsnia i Hercegovina", "Montenegro": "Montenegro",
+    "Northern Ireland": "Irlanda del Nord", "Equatorial Guinea": "Guinea Equatorial", "Tunisia": "Tunísia",
+    "Honduras": "Hondures", "Panama": "Panamà", "Jamaica": "Jamaica", "Burkina Faso": "Burkina Faso",
+    "Andorra": "Andorra", "Lithuania": "Lituània", "Latvia": "Letònia", "Estonia": "Estònia", "Bulgaria": "Bulgària",
+}
+
+
+def height_cm(h) -> str | None:
+    """«6' 5"» o «1.96 m» → «196 cm»."""
+    import re
+    if not h:
+        return None
+    mm = re.match(r"\s*(\d+)'\s*(\d+)", str(h))
+    if mm:
+        return f"{round((int(mm.group(1)) * 12 + int(mm.group(2))) * 2.54)} cm"
+    mm = re.match(r"\s*(\d)[.,](\d{2})\s*m", str(h))
+    if mm:
+        return f"{int(mm.group(1)) * 100 + int(mm.group(2))} cm"
+    return str(h)
 
 
 def compare_onze(track: dict, track_onze: dict) -> dict | None:
