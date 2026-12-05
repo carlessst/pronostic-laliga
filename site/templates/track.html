@@ -38,7 +38,8 @@
 
 <section id="esperat">
   <h2>Quant hauríem d'encertar?</h2>
-  <p>Cada predicció diu, ella mateixa, quina probabilitat té d'encertar: si el favorit tenia un 55&nbsp;%, esperàvem encertar-lo 55 de cada 100 vegades. Sumant-ho per a tots els partits surt el <b>percentatge d'encert que el model espera</b>. Si el real s'hi assembla, vol dir que les probabilitats són honestes. Com que és qüestió d'atzar, una mica amunt o avall és normal; la franja de color marca el marge normal (el 95&nbsp;% de les vegades el real hauria de caure-hi a dins).</p>
+  <p>Cada predicció diu, ella mateixa, quina probabilitat té d'encertar: si el favorit tenia un 55&nbsp;%, esperàvem encertar-lo 55 de cada 100 vegades. Sumant-ho per a tots els partits surt el <b>percentatge d'encert que el model espera</b>. Si el real s'hi assembla, vol dir que les probabilitats són honestes. Com que és qüestió d'atzar, una mica amunt o avall és normal; la franja de color marca el marge normal: si les probabilitats són correctes, el 95&nbsp;% de les vegades el real hi cau a dins.</p>
+  {% if track.n < 30 %}<p class="callout">Encara només hi ha <b>{{ track.n }} {{ 'partit avaluat' if track.n == 1 else 'partits avaluats' }}</b>: amb tan pocs partits, el marge normal és molt ample i la comparació encara no diu gaire. Es farà fiable a partir d'unes quantes jornades.</p>{% endif %}
   <ul class="expbars">
   {% for x in track.markets %}
     <li>

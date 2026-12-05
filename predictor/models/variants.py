@@ -106,3 +106,54 @@ class DrawDC(DixonColesModel):
         g = f.grid.copy()
         g[np.diag_indices_from(g)] *= 1 + self.boost
         return _forecast(g, f.lam_home, f.lam_away)
+
+
+class CovariateDC(DixonColesModel):
+    """Dixon–Coles + covariables de partit: per a cada una, la diferència (local − visitant) de la mitjana recent
+    dels dos equips. λ_local · e^{β·x}, λ_visitant · e^{−β·x}; β s'estima alhora que la força dels equips i una
+    regularització l'empeny cap a 0 (si la covariable no aporta res més que la força, β ≈ 0)."""
+
+    name = "dixon-coles+cov"
+    uses_fixture = True
+
+    def __init__(self, features: pd.DataFrame, cols: list[str], beta_ridge: float = 20.0, **kw):
+        super().__init__(**kw)
+        self.features, self.cols, self.beta_ridge = features, list(cols), beta_ridge
+        self.beta = np.zeros(len(self.cols))
+
+    def _xrow(self, fid):
+        if fid is None or fid not in self.features.index:
+            return np.zeros(len(self.cols))
+        return np.nan_to_num(self.features.loc[fid, self.cols].to_numpy(float))
+
+    def _context_matrix(self, h: pd.DataFrame):
+        X = np.array([self._xrow(f) for f in h.fixture_id]) if len(h) else np.zeros((0, len(self.cols)))
+        return X, -X
+
+    def _set_context_beta(self, b) -> None:
+        self.beta = np.asarray(b, dtype=float) if len(b) else np.zeros(len(self.cols))
+
+    def predict(self, home: str, away: str, fixture_id: str | None = None) -> Forecast:
+        lh, la = self.lambdas(home, away)
+        x = self._xrow(fixture_id) @ self.beta
+        lh, la = lh * np.exp(x), la * np.exp(-x)
+        k = np.arange(11)
+        i, j = np.meshgrid(k, k, indexing="ij")
+        g = np.outer(poisson.pmf(k, lh), poisson.pmf(k, la)) * _tau(i, j, lh, la, self.rho)
+        return _forecast(g, lh, la)
+
+
+def rolling_diff_features(long: pd.DataFrame, cols: list[str], n: int = 10) -> pd.DataFrame:
+    """long: una fila per equip i partit (fixture_id, kickoff, team, venue i les columnes). Per a cada partit,
+    mitjana de cada columna en els `n` partits ANTERIORS de cada equip (cap dada del mateix partit ni del futur),
+    estandarditzada, i diferència local − visitant."""
+    d = long.sort_values("kickoff").copy()
+    for c in cols:
+        d[c + "_r"] = d.groupby("team")[c].transform(lambda s: s.shift(1).rolling(n, min_periods=3).mean())
+        mu, sd = d[c + "_r"].mean(), d[c + "_r"].std() or 1.0
+        d[c + "_r"] = (d[c + "_r"] - mu) / sd
+    h = d[d.venue == "home"].set_index("fixture_id")[[c + "_r" for c in cols]]
+    a = d[d.venue == "away"].set_index("fixture_id")[[c + "_r" for c in cols]]
+    out = (h - a.reindex(h.index)).fillna(0.0)
+    out.columns = cols
+    return out

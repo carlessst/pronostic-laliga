@@ -68,3 +68,14 @@ def test_market_hits(tmp_path):
     assert mk["exact"]["hits"] == 1         # marcador més probable 2-1
     row = t["rows"][0]
     assert row["btts_hit"] is True and row["o25_hit"] is False
+
+
+def test_expected_hits_exact_margin():
+    import numpy as np
+    from predictor.track import _expected
+    # 2 partits amb un 67 % cadascun: 0 encerts passa un 11 % de les vegades -> dins del normal
+    assert _expected(np.array([0.67, 0.67]), 0)["verdict"] == "dins"
+    # 100 partits al 70 %: 50 encerts és massa poc
+    r = _expected(np.full(100, 0.7), 50)
+    assert r["verdict"] == "sota" and abs(r["exp_rate"] - 0.7) < 1e-12 and r["lo_rate"] < 0.7 < r["hi_rate"]
+    assert _expected(np.full(100, 0.7), 71)["verdict"] == "dins"

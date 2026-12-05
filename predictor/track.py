@@ -102,10 +102,18 @@ def _market_summary(rows: list[dict]) -> list[dict]:
 
 
 def _expected(q: np.ndarray, hits: int) -> dict:
-    """Encerts que el model esperava (suma de probabilitats), amb el marge normal per atzar (±2 desviacions)."""
+    """Encerts que el model esperava (suma de probabilitats) i el marge normal per atzar.
+
+    El nombre d'encerts segueix una distribució de Poisson binomial (cada partit amb la seva probabilitat): es
+    calcula exactament, i el marge és el 95 % central. «Per sota/sobre» només si el real cau fora del marge."""
     n = len(q)
+    dist = np.array([1.0])
+    for qi in q:
+        dist = np.convolve(dist, [1 - qi, qi])
+    cdf = np.cumsum(dist)
+    lo = int(np.searchsorted(cdf, 0.025))
+    hi = int(np.searchsorted(cdf, 0.975))
+    p_le, p_ge = float(cdf[hits]), float(1 - (cdf[hits - 1] if hits > 0 else 0.0))
+    verdict = "sota" if p_le < 0.025 else "sobre" if p_ge < 0.025 else "dins"
     exp = float(q.sum())
-    sd = float(np.sqrt((q * (1 - q)).sum()))
-    lo, hi = max(0.0, exp - 2 * sd), min(float(n), exp + 2 * sd)
-    verdict = "dins" if lo <= hits <= hi else ("sobre" if hits > hi else "sota")
     return {"exp_hits": exp, "exp_rate": exp / n, "lo_rate": lo / n, "hi_rate": hi / n, "verdict": verdict}
