@@ -11,9 +11,10 @@
   <div class="presets" role="group" aria-label="Gràfics preparats">
   {% for p in presets %}<button type="button" data-x="{{ p.x }}" data-y="{{ p.y }}"{% if p.diag %} data-diag="1"{% endif %}{% if loop.first %} aria-pressed="true"{% endif %}>{{ p.label }}</button>{% endfor %}
   </div>
+  <p class="hint">Tria dues estadístiques per creuar-les, o deixa l'eix vertical en «Cap» per veure el rànquing d'una sola estadística.</p>
   <div class="axes">
     <label>Eix horitzontal <select id="sx">{% for g in groups %}<optgroup label="{{ g }}">{% for k in metrics if k.group == g %}<option value="{{ k.key }}">{{ k.label }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
-    <label>Eix vertical <select id="sy">{% for g in groups %}<optgroup label="{{ g }}">{% for k in metrics if k.group == g %}<option value="{{ k.key }}">{{ k.label }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
+    <label>Eix vertical <select id="sy"><option value="">— Cap: rànquing d'una sola estadística —</option>{% for g in groups %}<optgroup label="{{ g }}">{% for k in metrics if k.group == g %}<option value="{{ k.key }}">{{ k.label }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
     <button type="button" id="swap" title="Intercanviar eixos">⇄</button>
   </div>
   <figure class="scatterwrap">
@@ -55,7 +56,50 @@
     for (const m of [1, 2, 2.5, 5, 10]) if (raw <= m * mag) return m * mag;
     return 10 * mag;
   }
+  function drawBars(kx) {
+    const mx = byKey[kx];
+    const pts = T.filter(t => t.v[kx] != null);
+    const better = mx.better;
+    pts.sort((a, b) => better < 0 ? a.v[kx] - b.v[kx] : b.v[kx] - a.v[kx]);
+    const rowH = 25, Lb = 200, Rb = 70, Tb = 26, Hb = Tb + pts.length * rowH + 10;
+    svg.setAttribute("viewBox", `0 0 ${W} ${Hb}`);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.appendChild(el("title", {id: "sc-title"}, `Rànquing: ${mx.label}`));
+    const vals = pts.map(t => t.v[kx]);
+    const lo = Math.min(0, ...vals), hi = Math.max(...vals);
+    const X = v => Lb + (v - lo) / ((hi - lo) || 1) * (W - Lb - Rb);
+    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    pts.forEach((t, i) => {
+      const y = Tb + i * rowH;
+      const a = el("a", {href: t.link});
+      a.appendChild(el("title", {}, `${i + 1}a. ${t.team}: ${fmt(t.v[kx], mx.dec)}${mx.suffix}`));
+      a.appendChild(el("text", {x: 4, y: y + 16, class: "rkn"}, `${i + 1}`));
+      const ini = el("text", {x: 38, y: y + 16, class: "ini", "text-anchor": "middle"}, t.short);
+      if (t.crest && !failed.has(t.crest)) {
+        const img = el("image", {href: t.crest, x: 28, y: y + 2, width: 20, height: 20, preserveAspectRatio: "xMidYMid meet"});
+        img.addEventListener("error", () => { failed.add(t.crest); img.remove(); a.appendChild(ini); });
+        a.appendChild(img);
+      } else a.appendChild(ini);
+      a.appendChild(el("text", {x: 54, y: y + 16, class: "bteam"}, t.team));
+      a.appendChild(el("rect", {x: X(Math.min(0, t.v[kx])), y: y + 4, width: Math.max(1, Math.abs(X(t.v[kx]) - X(0))), height: rowH - 8, rx: 3,
+                                class: t.v[kx] >= avg ? (better < 0 ? "bar worse" : "bar better") : (better < 0 ? "bar better" : "bar worse")}));
+      a.appendChild(el("text", {x: X(Math.max(0, t.v[kx])) + 5, y: y + 16, class: "bval"}, fmt(t.v[kx], mx.dec) + mx.suffix));
+      svg.appendChild(a);
+    });
+    svg.appendChild(el("line", {x1: X(avg), x2: X(avg), y1: Tb - 6, y2: Hb - 6, class: "avg"}));
+    svg.appendChild(el("text", {x: X(avg), y: Tb - 10, class: "avglbl", "text-anchor": "middle"}, `mitjana ${fmt(avg, mx.dec)}`));
+    document.getElementById("sc-corr").innerHTML = better === 0
+      ? "Rànquing de més a menys. En aquesta estadística no hi ha «millor» ni «pitjor»."
+      : `Rànquing de millor a pitjor${better < 0 ? " (aquí, menys és millor)" : ""}. En color fosc, els equips que estan per sobre de la mitjana; en clar, els que hi estan per sota.`;
+    document.getElementById("sc-note").textContent = "";
+    document.getElementById("th-x").textContent = mx.label;
+    document.getElementById("th-y").textContent = "Posició";
+    const tb = document.querySelector("#sc-table tbody"); tb.innerHTML = "";
+    pts.forEach((t, i) => { const tr = document.createElement("tr"); tr.innerHTML = `<th scope="row"><a class="tn" href="${t.link}">${t.team}</a></th><td>${fmt(t.v[kx], mx.dec)}${mx.suffix}</td><td>${i + 1}a</td>`; tb.appendChild(tr); });
+  }
   function draw() {
+    if (!sy.value) { drawBars(sx.value); return; }
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const kx = sx.value, ky = sy.value, mx = byKey[kx], my = byKey[ky];
     const pts = T.filter(t => t.v[kx] != null && t.v[ky] != null);
     while (svg.firstChild) svg.removeChild(svg.firstChild);

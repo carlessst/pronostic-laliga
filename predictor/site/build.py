@@ -25,7 +25,7 @@ from ..standings import expected_points, simulate_season
 from . import charts, explain, fmt
 from .schedule_view import team_calendar
 from .history_view import head_to_head, positions_by_match
-from .team_profile import METRICS, comparison, long_table, profiles
+from .team_profile import METRICS, comparison, goal_minutes, long_table, profiles
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES, STATIC = ROOT / "site" / "templates", ROOT / "site" / "static"
@@ -198,6 +198,52 @@ def data_quality(r, pred: dict, squads: dict | None, absences_meta: dict, m: pd.
         n = team_stats[team_stats.fixture_id.astype(str).str.startswith(str(r.season))].fixture_id.nunique()
         items.append(("ok", f"Estadístiques de partit (possessió, passades...) d'ESPN per a {n} partits d'aquesta temporada."))
     return {"tier": tier, "lines": items}
+
+
+def team_stat_rows(prof: dict, team: str) -> list[dict]:
+    """Totes les estadístiques d'un equip: valor, posició a la lliga, mitjana de la lliga i casa/fora."""
+    if team not in prof:
+        return []
+    rows = []
+    for key, label, group, better, dec, suffix in METRICS:
+        v = prof[team]["all"].get(key)
+        if v is None:
+            continue
+        vals = [p["all"].get(key) for p in prof.values() if p["all"].get(key) is not None]
+        rows.append({"key": key, "label": label, "group": group, "better": better, "dec": dec, "suffix": suffix,
+                     "v": v, "avg": float(np.mean(vals)), "rank": prof[team].get("rank", {}).get(key), "n": len(prof),
+                     "home": prof[team]["home"].get(key), "away": prof[team]["away"].get(key)})
+    return rows
+
+
+def squad_rows(team: str, st: dict, roster: list[dict]) -> list[dict]:
+    """Plantilla: jugadors de la llista d'ESPN + els que han jugat aquesta temporada (amb les seves dades de lliga)."""
+    from ..availability import _norm
+    by_id = dict(st)
+    by_name = {_norm(str(v["name"])): k for k, v in st.items()}
+    out, used = [], set()
+    for a in roster:
+        pid = a["id"] if a["id"] in by_id else by_name.get(_norm(str(a["name"])))
+        s_ = by_id.get(pid, {}) if pid else {}
+        used.add(pid)
+        out.append({**{k: a.get(k) for k in ("name", "number", "age", "height", "weight", "nationality", "birth")},
+                    "pos": a.get("pos") or "", "pos_name": POS_ROSTER.get(a.get("pos") or "", a.get("pos_name") or ""),
+                    "apps": s_.get("apps", 0), "starts": s_.get("starts", 0), "goals": s_.get("goals", 0),
+                    "assists": s_.get("assists", 0), "yellow": s_.get("yellow", 0), "red": s_.get("red", 0), "in_roster": True})
+    for pid, s_ in st.items():
+        if pid in used:
+            continue
+        out.append({"name": s_["name"], "number": s_.get("number"), "age": None, "height": None, "weight": None,
+                    "nationality": None, "birth": None, "pos": "", "pos_name": "", "apps": s_["apps"], "starts": s_["starts"],
+                    "goals": s_["goals"], "assists": s_["assists"], "yellow": s_["yellow"], "red": s_["red"],
+                    "in_roster": not roster})
+    order = {"G": 0, "D": 1, "M": 2, "F": 3}
+    for p in out:
+        p["number"] = None if p["number"] is None or str(p["number"]) in ("", "nan") else str(p["number"]).removesuffix(".0")
+    return sorted(out, key=lambda p: (order.get(p["pos"], 4), -(p["apps"] or 0), p["name"]))
+
+
+POS_ROSTER = {"G": "Porter", "D": "Defensa", "M": "Migcampista", "F": "Davanter"}
 
 
 def compare_onze(track: dict, track_onze: dict) -> dict | None:
@@ -409,6 +455,8 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     other_path = data_dir / "external" / "other_competitions.csv"
     other = (pd.read_csv(other_path, dtype=str).fillna("") if other_path.exists() else pd.DataFrame())
     other = other[other.date.astype(str).str.len() > 0] if len(other) else None
+    gpath = data_dir / "processed" / "espn_goals.csv"
+    goals = pd.read_csv(gpath, dtype={"event_id": str}) if gpath.exists() else None
     h2h_path = data_dir / "external" / "h2h_extra.csv"
     h2h_extra = pd.read_csv(h2h_path) if h2h_path.exists() else None
     ts_path = data_dir / "processed" / "espn_team_stats.csv"
@@ -417,6 +465,15 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     prof_cache: dict[tuple, dict] = {}
 
     pos_cache: dict[tuple, dict] = {}
+
+    def match_goal_minutes(r) -> list | None:
+        out = []
+        for t, col in ((r.home, charts.HOME), (r.away, charts.AWAY)):
+            gm = goal_minutes(goals, m[m.season == r.season], t, before=r.kickoff_utc)
+            if not gm:
+                return None
+            out.append({"team": t, "gm": gm, "svg": charts.goal_minutes_chart(gm, col, f"Gols {fmt.de(t)} per franges de 15 minuts")})
+        return out
 
     def trajectory(r) -> str:
         ssn = str(r.season)
@@ -458,7 +515,7 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
             cals = None
         dq = data_quality(r, shown, squads, absences_meta, m, team_stats)
         render("match.html", f"partit/{fid}.html", r=r, versions=versions, pred=shown, official=off, onze=onze,
-               squads=squads, dq=dq, cals=cals, cmp=preview(r), pos_chart=trajectory(r),
+               squads=squads, dq=dq, cals=cals, cmp=preview(r), pos_chart=trajectory(r), gm_charts=match_goal_minutes(r),
                h2h=head_to_head(r.home, r.away, r.kickoff_utc, m, other, extra=h2h_extra),
                played=r.status == "played", score=card(r)["score"], outcome=card(r)["outcome"],
                form_home=form(m, r.home, r.kickoff_utc, probs_for=probs_for),
@@ -467,18 +524,29 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
                                             r.away: last_year(elo_hist.get(r.away, []), r.kickoff_utc)},
                                            label="rating Elo"))
 
-    for row in table:
-        t = row["team"]
-        tm = m[(m.season == season) & ((m.home == t) | (m.away == t))]
-        render("team.html", f"equip/{slugify(t)}.html", team=t, row=row, form=form(m, t, now, 10, probs_for=probs_for),
-               fixtures=[card(r) for r in tm.itertuples()],
-               elo_chart=charts.line_chart({t: last_year(elo_hist.get(t, []), now)}, label="rating Elo"),
-               elo=elo.ratings.get(t))
-
-    # pàgina d'Estadística: totes les mètriques de cada equip per als gràfics de dispersió
     if season not in longs:
         longs[season] = long_table(m, team_stats, season)
     cur = profiles(longs[season], now)
+    rosters = (_json(data_dir / "processed" / "espn_rosters.json") or {}).get("teams", {})
+    from ..probable import season_stats
+    for row in table:
+        t = row["team"]
+        tm = m[(m.season == season) & ((m.home == t) | (m.away == t))]
+        st = season_stats(players, t, now, season_prefix=season)
+        squad = squad_rows(t, st, rosters.get(t, []))
+        scorers = sorted((p for p in squad if p["goals"]), key=lambda p: (-p["goals"], -p["assists"], p["name"]))[:8]
+        assisters = sorted((p for p in squad if p["assists"]), key=lambda p: (-p["assists"], -p["goals"], p["name"]))[:8]
+        gm = goal_minutes(goals, m[m.season == season], t)
+        render("team.html", f"equip/{slugify(t)}.html", team=t, row=row, form=form(m, t, now, 10, probs_for=probs_for),
+               fixtures=[card(r) for r in tm.itertuples()],
+               elo_chart=charts.line_chart({t: last_year(elo_hist.get(t, []), now)}, label="rating Elo"),
+               elo=elo.ratings.get(t), stats=team_stat_rows(cur, t), scorers=scorers, assisters=assisters,
+               gm=gm, gm_chart=charts.goal_minutes_chart(gm, title=f"Gols {fmt.de(t)} per franges de 15 minuts") if gm else None,
+               n_squad=len(squad))
+        render("squad.html", f"equip/{slugify(t)}-plantilla.html", team=t, squad=squad,
+               has_roster=bool(rosters.get(t)), roster_date=(_json(data_dir / "processed" / "espn_rosters.json") or {}).get("fetched_utc"))
+
+    # pàgina d'Estadística: totes les mètriques de cada equip per als gràfics de dispersió
     crests = env.globals["crests"]
     codes = {"FC Barcelona": "FCB", "Real Madrid": "RMA", "Atlético de Madrid": "ATM", "Athletic Club": "ATH",
              "Real Betis": "BET", "Real Sociedad": "RSO", "Rayo Vallecano": "RAY", "Racing de Santander": "RAC",
@@ -501,7 +569,9 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
                {"label": "Finalització vs porteria", "x": "finishing", "y": "prevented"},
                {"label": "Domini: % xuts vs % xG", "x": "shot_share", "y": "xg_share"},
                {"label": "Pressió (PPDA aprox.) vs possessió", "x": "possessionPct", "y": "ppda"},
-               {"label": "Punts vs % de l'xG", "x": "xg_share", "y": "pts"}]
+               {"label": "Punts vs % de l'xG", "x": "xg_share", "y": "pts"},
+               {"label": "Rànquing: xG a favor", "x": "xgf", "y": ""},
+               {"label": "Rànquing: possessió", "x": "possessionPct", "y": ""}]
     render("stats.html", "estadistica.html", metrics=meta, groups=groups, teams=stat_teams, presets=presets,
            n_matches=int(len(longs[season]) // 2) if len(longs[season]) else 0)
 

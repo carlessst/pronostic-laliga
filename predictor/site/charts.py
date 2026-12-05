@@ -353,3 +353,35 @@ def position_chart(series: dict[str, list[tuple[int, int, str]]], n_teams: int =
         out.append(f'<text x="{X(k) + 7:.1f}" y="{Y(p) + 4:.1f}" class="poslbl" fill="{color}">{p}a</text>')
     out.append("</svg>")
     return "".join(out)
+
+
+def goal_minutes_chart(gm: dict, color: str = HOME, title: str = "") -> str:
+    """Columnes per franges de 15 minuts: gols marcats cap amunt i encaixats cap avall."""
+    W, H = 420, 210
+    L, R, T, B = 26, 8, 18, 18
+    mid = T + (H - T - B) / 2
+    top = max(max(gm["scored"]), max(gm["conceded"]), 1)
+    half = (H - T - B) / 2 - 12
+    bw = (W - L - R) / 6
+    lab = escape(title or "Gols per franges de 15 minuts")
+    out = [f'<svg class="gmchart" viewBox="0 0 {W} {H}" role="img" aria-label="{lab}: '
+           + escape(", ".join(f"{b}: {s} marcats i {c} encaixats" for b, s, c in zip(gm["labels"], gm["scored"], gm["conceded"])))
+           + f'"><title>{lab}</title>']
+    out.append(f'<line x1="{L}" x2="{W - R}" y1="{mid:.1f}" y2="{mid:.1f}" class="baseline"/>')
+    out.append(f'<line x1="{L + 3 * bw:.1f}" x2="{L + 3 * bw:.1f}" y1="{T - 4}" y2="{H - B + 2}" class="half"/>')
+    out.append(f'<text x="{L + 1.5 * bw:.1f}" y="{T - 6}" class="axis" text-anchor="middle">1a part</text>'
+               f'<text x="{L + 4.5 * bw:.1f}" y="{T - 6}" class="axis" text-anchor="middle">2a part</text>')
+    for k, (s, c, b) in enumerate(zip(gm["scored"], gm["conceded"], gm["labels"])):
+        x = L + k * bw + bw * 0.18
+        w = bw * 0.64
+        hs, hc = s / top * half, c / top * half
+        out.append(f'<rect x="{x:.1f}" y="{mid - hs:.1f}" width="{w:.1f}" height="{hs:.1f}" fill="{color}" rx="2"><title>{b}: {s} gols marcats</title></rect>')
+        out.append(f'<rect x="{x:.1f}" y="{mid:.1f}" width="{w:.1f}" height="{hc:.1f}" fill="#9aa3ad" rx="2"><title>{b}: {c} gols encaixats</title></rect>')
+        if s:
+            out.append(f'<text x="{x + w / 2:.1f}" y="{mid - hs - 3:.1f}" class="gmn" text-anchor="middle">{s}</text>')
+        if c:
+            out.append(f'<text x="{x + w / 2:.1f}" y="{mid + hc + 10:.1f}" class="gmn" text-anchor="middle">{c}</text>')
+        out.append(f'<text x="{x + w / 2:.1f}" y="{H - 3}" class="axis" text-anchor="middle">{b}</text>')
+    out.append(f'<text x="2" y="{mid - 4:.1f}" class="axis">↑</text><text x="2" y="{mid + 12:.1f}" class="axis">↓</text>')
+    out.append("</svg>")
+    return "".join(out)

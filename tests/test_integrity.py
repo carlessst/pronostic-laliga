@@ -53,3 +53,9 @@ def test_run_checks_writes_report(tmp_path):
     _season().to_csv(tmp_path / "processed" / "matches.csv", index=False)
     rep = run_checks(tmp_path, NOW, "2026-27")
     assert json.loads((tmp_path / "processed" / "integrity.json").read_text())["n_errors"] == rep["n_errors"]
+
+
+def test_warns_when_xg_is_late():
+    m = _season()
+    m.loc[0, ["home_xg", "away_xg", "kickoff_utc"]] = [None, None, "2026-11-20T18:00Z"]
+    assert any("sense xG" in i["msg"] for i in check_matches(m, NOW, "2026-27"))

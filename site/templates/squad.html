@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% from "_macros.html" import crest %}
+{% block title %}Plantilla {{ team | de }} · Pronòstic LaLiga{% endblock %}
+{% block content %}
+<section class="intro">
+  <p><a href="{{ team | slug }}.html">← {{ team }}</a></p>
+  <h1 class="tn">{{ crest(team, 48) }}Plantilla {{ team | de }}</h1>
+  <p class="lede">{{ squad | length }} jugadors, amb les seves dades bàsiques i el que porten a la lliga aquesta temporada.</p>
+</section>
+<section>
+  <div class="tablewrap">
+  <table class="standings squadfull">
+    <thead><tr><th scope="col"><abbr title="Dorsal">#</abbr></th><th scope="col">Jugador</th><th scope="col">Posició</th><th scope="col">Edat</th><th scope="col">Nacionalitat</th><th scope="col">Alçada</th><th scope="col"><abbr title="Partits jugats (de titular)">PJ</abbr></th><th scope="col"><abbr title="Gols">⚽</abbr></th><th scope="col"><abbr title="Assistències">👟</abbr></th><th scope="col"><abbr title="Targetes grogues">🟨</abbr></th><th scope="col"><abbr title="Targetes vermelles">🟥</abbr></th></tr></thead>
+    <tbody>
+    {% for p in squad %}
+      <tr class="{{ '' if p.in_roster else 'gone' }}">
+        <td class="dorsal">{{ p.number or '–' }}</td>
+        <th scope="row">{{ p.name }}{% if not p.in_roster %} <span class="tag" title="Ha jugat aquesta temporada però ja no surt a la plantilla actual">ja no hi és</span>{% endif %}</th>
+        <td>{{ p.pos_name or '–' }}</td>
+        <td>{{ p.age or '–' }}</td>
+        <td>{{ p.nationality or '–' }}</td>
+        <td>{{ p.height or '–' }}</td>
+        <td>{{ p.apps }}{% if p.apps %} <span class="muted">({{ p.starts }})</span>{% endif %}</td>
+        <td>{% if p.goals %}<b>{{ p.goals }}</b>{% else %}<span class="zero">0</span>{% endif %}</td>
+        <td>{% if p.assists %}<b>{{ p.assists }}</b>{% else %}<span class="zero">0</span>{% endif %}</td>
+        <td>{% if p.yellow %}{{ p.yellow }}{% else %}<span class="zero">0</span>{% endif %}</td>
+        <td>{% if p.red %}{{ p.red }}{% else %}<span class="zero">0</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="hint">{% if has_roster %}Plantilla, edat, nacionalitat i alçada d'ESPN (actualitzada el {{ roster_date | dt }}).{% else %}Encara no s'ha pogut obtenir la plantilla oficial d'ESPN: es mostren els jugadors que han jugat aquesta temporada.{% endif %} Partits, gols, assistències i targetes: només lliga d'aquesta temporada.</p>
+</section>
+{% endblock %}

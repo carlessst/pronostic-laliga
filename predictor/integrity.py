@@ -50,6 +50,11 @@ def check_matches(m: pd.DataFrame, now: pd.Timestamp, current: str) -> list[dict
     if ((x.home_xg < 0) | (x.home_xg > 8) | (x.away_xg < 0) | (x.away_xg > 8)).any():
         out.append(_issue("avís", "xG", "valors d'xG fora de rang"))
     cur = m[(m.season == current) & played]
+    kc = pd.to_datetime(cur.kickoff_utc, utc=True, format="mixed")
+    late = cur[(kc < now - pd.Timedelta(days=6)) & cur.home_xg.isna()]
+    if len(cur) >= 20 and cur.home_xg.notna().mean() > 0.5 and len(late):
+        out.append(_issue("avís", "xG", f"{len(late)} partits de fa més de 6 dies encara sense xG ni estadístiques de "
+                                        f"Football-Data (p. ex. {late.fixture_id.iloc[0]}): normalment triga 2-4 dies"))
     if len(cur) >= 20:
         cov = float(cur.home_xg.notna().mean())
         if cov < 0.8:

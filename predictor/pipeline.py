@@ -198,9 +198,16 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
         if lineups_path.exists():  # estadístiques d'equip de cada partit (possessió, passades, entrades...)
             try:
                 ev = pd.read_csv(lineups_path, dtype={"event_id": str}, usecols=["event_id", "fixture_id", "date"])
-                espn.update_team_stats(processed / "espn_team_stats.csv", ev, espn_fetch)
+                espn.update_team_stats(processed / "espn_team_stats.csv", ev, espn_fetch,
+                                       goals_cache=processed / "espn_goals.csv", results=matches)
             except Exception as exc:  # noqa: BLE001
                 log.warning("Estadístiques d'equip no disponibles: %s", exc)
+        ids_path = processed / "espn_team_ids.json"
+        if ids_path.exists():  # plantilles (edat, nacionalitat...), com a molt un cop per setmana
+            try:
+                espn.update_rosters(processed / "espn_rosters.json", json.loads(ids_path.read_text()), now, espn_fetch)
+            except Exception as exc:  # noqa: BLE001
+                log.warning("Plantilles no disponibles: %s", exc)
     other = espn.other_matches(pd.read_csv(other_path, dtype=str).fillna("")) if other_path.exists() else None
     lineups = (pd.read_csv(lineups_path, dtype={"event_id": str, "player": str}) if lineups_path.exists()
                else pd.DataFrame())

@@ -85,3 +85,33 @@ def test_team_stats_from_summary_and_cache(tmp_path):
     assert got[("Celta", "possessionPct")] == 35.8 and ("FC Barcelona", "rara") not in got
     update_team_stats(tmp_path / "ts.csv", ev, fetch)
     assert len(calls) == 1  # ja és a la memòria cau
+
+
+def _kev(team, clock, text="Goal!", typ="goal"):
+    return {"scoringPlay": True, "team": {"displayName": team}, "clock": {"displayValue": clock},
+            "text": text, "type": {"type": typ, "text": typ}, "participants": [{"athlete": {"id": "9"}}]}
+
+
+def test_goal_minutes_and_stoppage_time():
+    from predictor.ingest.espn import parse_goal_events
+    data = {"keyEvents": [_kev("Barcelona", "12'"), _kev("Barcelona", "45'+2'"), _kev("Celta Vigo", "90'+4'"),
+                          {"scoringPlay": False, "clock": {"displayValue": "50'"}}]}
+    g = parse_goal_events(data, "FC Barcelona", "Celta", 2, 1)
+    assert [(x["team"], x["minute"], x["extra"]) for x in g] == [("FC Barcelona", 12, 0), ("FC Barcelona", 45, 2), ("Celta", 90, 4)]
+
+
+def test_own_goal_team_fixed_or_dropped():
+    from predictor.ingest.espn import parse_goal_events
+    # ESPN posa l'autogol a l'equip del jugador que el fa; el resultat diu que suma per a l'altre
+    data = {"keyEvents": [_kev("Barcelona", "30'"), _kev("Barcelona", "60'", "Own Goal by X", "own-goal")]}
+    g = parse_goal_events(data, "FC Barcelona", "Celta", 1, 1)
+    assert sorted(x["team"] for x in g) == ["Celta", "FC Barcelona"] and any(x["own_goal"] for x in g)
+    assert parse_goal_events(data, "FC Barcelona", "Celta", 3, 0) is None  # no quadra de cap manera
+
+
+def test_parse_roster_flat_and_grouped():
+    from predictor.ingest.espn import parse_roster
+    a = {"id": 1, "displayName": "Pedri", "jersey": "8", "position": {"abbreviation": "M", "displayName": "Midfielder"},
+         "age": 24, "displayHeight": "1.74 m", "citizenship": "Spain", "dateOfBirth": "2002-11-25T08:00Z"}
+    assert parse_roster({"athletes": [a]})[0]["birth"] == "2002-11-25"
+    assert parse_roster({"athletes": [{"position": "x", "items": [a]}]})[0]["name"] == "Pedri"

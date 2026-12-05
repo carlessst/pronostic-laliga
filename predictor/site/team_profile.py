@@ -170,3 +170,45 @@ def comparison(prof: dict, home: str, away: str) -> list[dict]:
                      "hw": h / top, "aw": a / top, "n": n,
                      "edge": 0 if better == 0 or h == a else (1 if (h > a) == (better > 0) else -1)})
     return rows
+
+
+BUCKETS = ["1-15", "16-30", "31-45+", "46-60", "61-75", "76-90+"]
+
+
+def bucket(minute: int) -> int:
+    """Franja de 15 minuts; el temps afegit compta en la franja on acaba la part (45+2 → 31-45, 90+4 → 76-90)."""
+    if minute <= 15:
+        return 0
+    if minute <= 30:
+        return 1
+    if minute <= 45:
+        return 2
+    if minute <= 60:
+        return 3
+    if minute <= 75:
+        return 4
+    return 5
+
+
+def goal_minutes(goals: pd.DataFrame, fixtures: pd.DataFrame, team: str, before=None) -> dict | None:
+    """Gols marcats i encaixats per franges de 15 minuts en els partits de lliga de `fixtures` (abans de `before`).
+    goals: fixture_id, team (qui el suma), minute. Només compten els partits on tenim tots els gols."""
+    if goals is None or not len(goals):
+        return None
+    f = fixtures[((fixtures.home == team) | (fixtures.away == team)) & (fixtures.status == "played")]
+    if before is not None:
+        f = f[pd.to_datetime(f.kickoff_utc, utc=True) < pd.Timestamp(before)]
+    g = goals[goals.fixture_id.isin(f.fixture_id)]
+    covered = set(g.fixture_id)
+    if not covered:
+        return None
+    real = g[g.team.astype(str).str.len() > 0].dropna(subset=["minute"])
+    scored, conceded = [0] * 6, [0] * 6
+    for r in real.itertuples():
+        b = bucket(int(r.minute))
+        if r.team == team:
+            scored[b] += 1
+        else:
+            conceded[b] += 1
+    return {"scored": scored, "conceded": conceded, "n": len(covered), "labels": BUCKETS,
+            "total_scored": sum(scored), "total_conceded": sum(conceded)}

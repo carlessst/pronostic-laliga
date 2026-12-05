@@ -176,6 +176,15 @@
       </div>
     {% endfor %}
     </div>
+    {% if gm_charts %}
+    <h3>Quan marquen i quan encaixen</h3>
+    <div class="grid2 gmpair">
+    {% for g in gm_charts %}
+      <div><p class="tn gmt">{{ crest(g.team, 18) }}<b>{{ g.team }}</b> <span class="muted">{{ g.gm.total_scored }} marcats i {{ g.gm.total_conceded }} encaixats en {{ g.gm.n }} partits</span></p>{{ g.svg | safe }}</div>
+    {% endfor %}
+    </div>
+    <p class="hint">Gols de lliga d'aquesta temporada per franges de 15 minuts: cap amunt, els marcats; cap avall, en gris, els encaixats. El temps afegit compta en l'última franja de cada part.</p>
+    {% endif %}
     <p class="hint">La barra més intensa marca qui surt millor en aquella estadística; en les neutres (possessió, passades, entrades...) no hi ha «millor» i totes dues barres tenen la mateixa intensitat, i el rànquing va de més a menys. Gols, xG, xuts, faltes, córners i targetes de <a href="https://www.football-data.co.uk/">Football-Data</a>; possessió, passades, entrades, intercepcions, rebutjades, centrades, fores de joc i aturades d'ESPN. <b>Atenció: el Tilt d'aquesta web és una aproximació pròpia.</b> El field tilt de veritat (el que fan servir els analistes) compta els tocs o les passades a l'últim terç del camp, i aquesta dada no és a cap font gratuïta. Aquí es fa servir la part dels xuts i córners del partit que són de l'equip, que hi està relacionada però no és el mateix. Més estadístiques i gràfics a <a href="../estadistica.html">Estadística</a>.</p>
   </section>
   {% endif %}

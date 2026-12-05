@@ -5,7 +5,57 @@
 <section class="intro">
   <h1 class="tn">{{ crest(team, 56) }}{{ team }}</h1>
   <p class="lede">{{ row.pts }} punts en {{ row.pj }} partits ({{ row.g }} victòries, {{ row.e }} empats, {{ row.p }} derrotes). Gols {{ row.gf }} a favor i {{ row.gc }} en contra. Rating Elo {{ elo | num(0) }}.</p>
+  <p><a class="btnlink" href="{{ team | slug }}-plantilla.html">Plantilla completa ({{ n_squad }} jugadors) →</a></p>
 </section>
+
+<section class="grid2">
+  <div>
+    <h2>Màxims golejadors</h2>
+    {% if scorers %}<ol class="toplist">{% for p in scorers %}<li><span class="tnum">{{ p.number or '' }}</span><span class="tname">{{ p.name }}</span><span class="tval"><b>{{ p.goals }}</b> ⚽</span><span class="tsub">{{ p.apps }} partits</span></li>{% endfor %}</ol>
+    {% else %}<p>Encara no hi ha gols registrats.</p>{% endif %}
+  </div>
+  <div>
+    <h2>Màxims assistents</h2>
+    {% if assisters %}<ol class="toplist">{% for p in assisters %}<li><span class="tnum">{{ p.number or '' }}</span><span class="tname">{{ p.name }}</span><span class="tval"><b>{{ p.assists }}</b> 👟</span><span class="tsub">{{ p.apps }} partits</span></li>{% endfor %}</ol>
+    {% else %}<p>Encara no hi ha assistències registrades.</p>{% endif %}
+  </div>
+</section>
+<p class="hint">Només partits de lliga d'aquesta temporada. Dades d'ESPN.</p>
+
+{% if gm %}
+<section>
+  <h2>Quan marca i quan encaixa</h2>
+  <div class="gmwrap">{{ gm_chart | safe }}</div>
+  <p class="hint">Gols de lliga d'aquesta temporada per franges de 15 minuts ({{ gm.n }} partits): cap amunt, els marcats ({{ gm.total_scored }}); cap avall, en gris, els encaixats ({{ gm.total_conceded }}). El temps afegit compta en l'última franja de cada part.</p>
+</section>
+{% endif %}
+
+{% if stats %}
+<section>
+  <h2>Estadístiques de la temporada</h2>
+  <p>Mitjanes per partit de lliga. La posició és entre els {{ stats[0].n }} equips (verd, de les millors; vermell, de les pitjors; gris, estadístiques on no hi ha «millor»).</p>
+  {% set groups = [] %}{% for x in stats %}{% if x.group not in groups %}{% set _ = groups.append(x.group) %}{% endif %}{% endfor %}
+  <div class="tstats">
+  {% for g in groups %}
+    <div class="cmpblock">
+    <h3 class="cmpgroup"><span>{{ g }}</span></h3>
+    <table class="statst">
+      <thead><tr><th scope="col">Estadística</th><th scope="col">Valor</th><th scope="col">Posició</th><th scope="col">Mitjana lliga</th><th scope="col">A casa</th><th scope="col">A fora</th></tr></thead>
+      <tbody>
+      {% for x in stats if x.group == g %}
+        <tr><th scope="row">{{ x.label }}</th><td><b>{{ x.v | num(x.dec) }}{{ x.suffix }}</b></td>
+          <td>{% if x.rank %}<span class="rk" style="background: {{ charts.prob_color(1 - (x.rank - 1) / ([x.n - 1, 1] | max), True) if x.better else '#e6e8ea' }}; color: {{ charts.prob_color(1 - (x.rank - 1) / ([x.n - 1, 1] | max)) if x.better else '#5b6570' }}">{{ x.rank }}a</span>{% endif %}</td>
+          <td class="muted">{{ x.avg | num(x.dec) }}{{ x.suffix }}</td>
+          <td>{% if x.home is not none %}{{ x.home | num(x.dec) }}{% else %}–{% endif %}</td><td>{% if x.away is not none %}{{ x.away | num(x.dec) }}{% else %}–{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  {% endfor %}
+  </div>
+  <p class="hint">El Tilt i el PPDA són aproximacions pròpies (vegeu <a href="../estadistica.html">Estadística</a>). Gràfics comparant tots els equips a <a href="../estadistica.html">Estadística</a>.</p>
+</section>
+{% endif %}
 <section>
   <h2>Forma recent</h2>
   {{ formlist(form, root) }}

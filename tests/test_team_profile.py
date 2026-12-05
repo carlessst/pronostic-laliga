@@ -56,3 +56,15 @@ def test_derived_metrics():
     assert abs(a["finishing"] - (3 - 5) / 3) < 1e-9  # 3 gols amb 5 d'xG en 3 partits
     assert abs(a["ppda"] - 300 / 20) < 1e-9  # passades del B / (entrades + intercepcions + faltes de l'A)
     assert abs(a["xg_per_shot"] - 5 / 37) < 1e-9
+
+
+def test_goal_minutes_buckets_and_coverage():
+    from predictor.site.team_profile import bucket, goal_minutes
+    assert [bucket(x) for x in (1, 15, 16, 45, 46, 75, 90, 95)] == [0, 0, 1, 2, 3, 4, 5, 5]
+    m = _m()
+    g = pd.DataFrame([dict(fixture_id="S_a_b", team="A", minute=10), dict(fixture_id="S_a_b", team="A", minute=45),
+                      dict(fixture_id="S_b_a", team="B", minute=80), dict(fixture_id="S_b_a", team="A", minute=88),
+                      dict(fixture_id="S_a_c", team="C", minute=60)])
+    r = goal_minutes(g, m, "A")
+    assert r["n"] == 3 and r["scored"] == [1, 0, 1, 0, 0, 1] and r["conceded"] == [0, 0, 0, 1, 0, 1]
+    assert goal_minutes(g, m, "A", before=pd.Timestamp("2026-09-05", tz="UTC"))["n"] == 1

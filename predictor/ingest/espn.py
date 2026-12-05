@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import time
 import urllib.request
 from pathlib import Path
@@ -172,6 +173,8 @@ def update_laliga_lineups(cache: Path, season: str, now: pd.Timestamp, fetch: Fe
     y = int(season[:4])
     months = [m for m in _months(f"{y}-08", now) if m <= f"{y + 1}06"]
     rows = []
+    ids_path = cache.parent / "espn_team_ids.json"
+    team_ids = json.loads(ids_path.read_text()) if ids_path.exists() else {}
     for month in months:
         try:
             evs = _events(fetch(f"esp.1/scoreboard?dates={month}"))
@@ -179,6 +182,9 @@ def update_laliga_lineups(cache: Path, season: str, now: pd.Timestamp, fetch: Fe
             log.warning("ESPN LaLiga %s: %s", month, exc)
             break
         for e in evs:
+            for nm, tid in ((e["home"], e.get("home_id")), (e["away"], e.get("away_id"))):
+                if _canon(nm) and tid:
+                    team_ids[_canon(nm)] = str(tid)
             if not e["completed"] or e["event_id"] in have:
                 continue
             h, a = _canon(e["home"]), _canon(e["away"])
@@ -190,11 +196,59 @@ def update_laliga_lineups(cache: Path, season: str, now: pd.Timestamp, fetch: Fe
                 log.warning("ESPN partit %s: %s", e["event_id"], exc)
                 continue
             rows += lineup_rows(e, season, h, a, squad, cards)
+    if team_ids:
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        ids_path.write_text(json.dumps(team_ids, ensure_ascii=False, indent=1, sort_keys=True))
     if rows:
         df = pd.concat([df, pd.DataFrame(rows)], ignore_index=True)
         cache.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(cache, index=False)
     return df
+
+
+_CLOCK = re.compile(r"(\d+)'?\s*(?:\+\s*(\d+))?")
+
+
+def parse_goal_events(data: dict, home: str, away: str, home_goals: int | None = None,
+                      away_goals: int | None = None) -> list[dict] | None:
+    """Gols d'un partit amb el minut: equip que el suma, minut, temps afegit, autogol i penal.
+
+    ESPN no sempre deixa clar a quin equip s'atribueix un autogol: si els gols per equip no quadren amb el
+    resultat, es proven els autogols a l'altre equip; si tampoc quadren, es torna None (millor sense dada que
+    amb una dada falsa)."""
+    goals = []
+    for k in data.get("keyEvents", []):
+        if not k.get("scoringPlay"):
+            continue
+        text = (k.get("text") or "").lower()
+        typ = (k.get("type", {}).get("text") or k.get("type", {}).get("type") or "").lower()
+        own = "own goal" in text or "own-goal" in typ or "own goal" in typ
+        pen = "penalty" in text or "penalty" in typ
+        team = _canon(k.get("team", {}).get("displayName", ""))
+        clock = (k.get("clock") or {}).get("displayValue") or ""
+        mm = _CLOCK.search(str(clock))
+        if mm:
+            minute, extra = int(mm.group(1)), int(mm.group(2) or 0)
+        else:
+            sec = (k.get("clock") or {}).get("value")
+            if sec is None:
+                continue
+            minute, extra = int(np.ceil(float(sec) / 60)), 0
+        parts = k.get("participants", [])
+        goals.append({"team": team, "minute": minute, "extra": extra, "own_goal": own, "penalty": pen,
+                      "player": str(parts[0].get("athlete", {}).get("id")) if parts else ""})
+    if home_goals is None or away_goals is None:
+        return goals
+
+    def counts(gs):
+        return sum(g["team"] == home for g in gs), sum(g["team"] == away for g in gs)
+
+    if counts(goals) == (home_goals, away_goals):
+        return goals
+    swapped = [dict(g, team=(away if g["team"] == home else home)) if g["own_goal"] else g for g in goals]
+    if counts(swapped) == (home_goals, away_goals):
+        return swapped
+    return None
 
 
 def parse_team_stats(data: dict) -> list[dict]:
@@ -214,7 +268,8 @@ def parse_team_stats(data: dict) -> list[dict]:
     return out
 
 
-def update_team_stats(cache: Path, events: pd.DataFrame, fetch: Fetch = http_get, limit: int = 400) -> pd.DataFrame:
+def update_team_stats(cache: Path, events: pd.DataFrame, fetch: Fetch = http_get, limit: int = 400,
+                      goals_cache: Path | None = None, results: pd.DataFrame | None = None) -> pd.DataFrame:
     """Estadístiques d'equip de cada partit jugat (una petició per partit que encara no tinguem).
 
     `events` té event_id, fixture_id i date (les convocatòries ja descarregades)."""
@@ -222,15 +277,35 @@ def update_team_stats(cache: Path, events: pd.DataFrame, fetch: Fetch = http_get
     cols = ["event_id", "fixture_id", "date", "team", "stat", "value"]
     df = pd.read_csv(cache, dtype={"event_id": str}) if cache.exists() else pd.DataFrame(columns=cols)
     have = set(df.event_id.astype(str))
+    gcols = ["event_id", "fixture_id", "team", "minute", "extra", "own_goal", "penalty", "player"]
+    gdf = None
+    if goals_cache is not None:
+        goals_cache = Path(goals_cache)
+        gdf = pd.read_csv(goals_cache, dtype={"event_id": str, "player": str}) if goals_cache.exists() else pd.DataFrame(columns=gcols)
+        have &= set(gdf.event_id.astype(str))  # també cal tornar-lo a demanar si en falten els gols
+    res = results.set_index("fixture_id") if results is not None else None
     todo = events.drop_duplicates("event_id")
     todo = todo[~todo.event_id.astype(str).isin(have)].head(limit)
-    rows = []
+    rows, grows = [], []
     for e in todo.itertuples():
         try:
-            stats = parse_team_stats(fetch(f"esp.1/summary?event={e.event_id}"))
+            data = fetch(f"esp.1/summary?event={e.event_id}")
+            stats = parse_team_stats(data)
         except Exception as exc:  # noqa: BLE001
             log.warning("ESPN estadístiques %s: %s", e.event_id, exc)
             continue
+        if gdf is not None and res is not None and e.fixture_id in res.index:
+            r = res.loc[e.fixture_id]
+            if pd.notna(r.home_goals):
+                gl = parse_goal_events(data, r.home, r.away, int(r.home_goals), int(r.away_goals))
+                if gl is None:  # no quadra amb el resultat: es marca perquè no es torni a demanar
+                    grows.append({"event_id": str(e.event_id), "fixture_id": e.fixture_id, "team": "", "minute": np.nan})
+                else:
+                    grows += [{"event_id": str(e.event_id), "fixture_id": e.fixture_id, **g} for g in gl]
+                    if not gl:  # 0-0: també es marca
+                        grows.append({"event_id": str(e.event_id), "fixture_id": e.fixture_id, "team": "", "minute": np.nan})
+        if str(e.event_id) in set(df.event_id.astype(str)):
+            continue  # les estadístiques ja hi eren
         rows += [{"event_id": str(e.event_id), "fixture_id": e.fixture_id, "date": e.date, **r} for r in stats]
         if not stats:  # partit sense estadístiques: es marca perquè no es torni a demanar
             rows.append({"event_id": str(e.event_id), "fixture_id": e.fixture_id, "date": e.date, "team": "", "stat": "", "value": np.nan})
@@ -238,4 +313,51 @@ def update_team_stats(cache: Path, events: pd.DataFrame, fetch: Fetch = http_get
         df = pd.concat([df, pd.DataFrame(rows, columns=cols)], ignore_index=True)
         cache.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(cache, index=False)
+    if gdf is not None and grows:
+        gdf = pd.concat([gdf, pd.DataFrame(grows, columns=gcols)], ignore_index=True)
+        goals_cache.parent.mkdir(parents=True, exist_ok=True)
+        gdf.to_csv(goals_cache, index=False)
     return df
+
+
+def parse_roster(data: dict) -> list[dict]:
+    """Plantilla d'un equip (llista d'ESPN): nom, dorsal, posició, edat, alçada, pes i nacionalitat.
+    Accepta la llista plana (futbol) i la llista agrupada per posicions ({"items": [...]})."""
+    raw = data.get("athletes", [])
+    flat = []
+    for a in raw:
+        flat += a["items"] if isinstance(a, dict) and "items" in a else [a]
+    out = []
+    for a in flat:
+        if not isinstance(a, dict) or not a.get("displayName"):
+            continue
+        pos = a.get("position") or {}
+        flag = a.get("flag") or {}
+        out.append({"id": str(a.get("id")), "name": a.get("displayName"), "short": a.get("shortName"),
+                    "number": a.get("jersey"), "pos": pos.get("abbreviation"), "pos_name": pos.get("displayName"),
+                    "age": a.get("age"), "height": a.get("displayHeight"), "weight": a.get("displayWeight"),
+                    "nationality": a.get("citizenship") or flag.get("alt"), "birth": (a.get("dateOfBirth") or "")[:10]})
+    return out
+
+
+def update_rosters(path: Path, team_ids: dict[str, str], now: pd.Timestamp, fetch: Fetch = http_get,
+                   max_age_days: int = 7) -> dict:
+    """Plantilles de tots els equips (una petició per equip, com a molt un cop per setmana)."""
+    path = Path(path)
+    cur = json.loads(path.read_text()) if path.exists() else {}
+    fetched = pd.Timestamp(cur.get("fetched_utc")) if cur.get("fetched_utc") else None
+    if fetched is not None and now - fetched < pd.Timedelta(days=max_age_days) and set(team_ids) <= set(cur.get("teams", {})):
+        return cur
+    teams = dict(cur.get("teams", {}))
+    for team, tid in team_ids.items():
+        try:
+            players = parse_roster(fetch(f"esp.1/teams/{tid}/roster"))
+        except Exception as exc:  # noqa: BLE001
+            log.warning("ESPN plantilla %s: %s", team, exc)
+            continue
+        if players:
+            teams[team] = players
+    out = {"fetched_utc": now.isoformat(), "teams": teams}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    return out
