@@ -46,11 +46,13 @@ class Profiles:
         n = w["fixture_id"].nunique()
         team_ga = max(float(w["ga"].sum()), 1.0)
         agg = w.groupby("key").agg(ga=("ga", "sum"), starts=("status", lambda s: (s == "start").sum()))
-        return {k: (float(r.ga) / team_ga, float(r.starts) / n, self.pos.get((team, k), "") in DEF_POS)
+        last5 = set(w.drop_duplicates("fixture_id").sort_values("date").fixture_id.tail(5))
+        recent = set(w[w.fixture_id.isin(last5)]["key"])
+        return {k: (float(r.ga) / team_ga, float(r.starts) / n, self.pos.get((team, k), "") in DEF_POS, k in recent)
                 for k, r in agg.iterrows()}
 
 
-def lookup(name: str, prof: dict) -> tuple[float, float, bool] | None:
+def lookup(name: str, prof: dict) -> tuple | None:
     n = _norm(name)
     if n in prof:
         return prof[n]
@@ -64,7 +66,7 @@ def team_absence(prof: dict, absent: list[tuple[str, float]]) -> tuple[float, fl
     detail = []
     for name, miss in absent:
         q = lookup(name, prof)
-        share, starts, is_def = q if q else (0.0, 0.0, False)
+        share, starts, is_def = q[:3] if q else (0.0, 0.0, False)
         att += share * miss
         if is_def:
             dfn += starts * miss

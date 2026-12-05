@@ -19,3 +19,16 @@ def test_parse_injuries_and_suspensions():
     assert rows[1]["p_play"] == 0.6
     assert rows[2]["team"] == "Elche" and rows[2]["kind"] == "sanció" and rows[2]["detail"] == "Sanción disciplinaria (2/3)"
     assert len(rows) == 3  # l'equip desconegut s'ignora
+
+
+def test_short_team_names_and_unknown_are_reported():
+    page = ('<section class="mod lesionados"><header><span class="v3-widget-header__label"><a>Racing</a></span></header>'
+            '<div class="elemento lesionado"><a class="jugador">Íñigo Vicente</a></div></section>'
+            '<section class="mod lesionados"><header><span class="v3-widget-header__label"><a>Equip Nou</a></span></header>'
+            '<div class="elemento lesionado"><a class="jugador">X</a></div></section>')
+    unknown = []
+    rows = parse(page, "lesionado", unknown)
+    assert rows[0]["team"] == "Racing de Santander" and unknown == ["Equip Nou"]
+    for short in ("Athletic", "Atlético", "Rayo"):
+        from predictor.teams import canonical_team
+        assert canonical_team(short)

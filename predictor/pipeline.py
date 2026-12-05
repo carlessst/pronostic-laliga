@@ -186,7 +186,9 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
     inj_path = processed / "injuries.json"
     if not offline:
         try:
-            rows = futbolfantasy.fetch_absences(injuries_fetch)
+            unknown: list[str] = []
+            rows = futbolfantasy.fetch_absences(injuries_fetch, unknown)
+            errors += [f"FútbolFantasy: equip desconegut «{u}»" for u in sorted(set(unknown))]
             inj_path.write_text(json.dumps({"fetched_utc": now.isoformat(), "rows": rows}, ensure_ascii=False, indent=1))
             snap = pd.DataFrame(rows).assign(date=now.isoformat())
             hist_path = processed / "injuries_history.csv"
@@ -200,6 +202,7 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
                          else pd.DataFrame(), lineups], ignore_index=True)
     features, absent_names = context_features(matches, players, injuries, other, ext, now)
     features.to_csv(processed / "context.csv", index_label="fixture_id")
+    (processed / "errors.json").write_text(json.dumps(errors, ensure_ascii=False, indent=1))
 
     report_path = data_dir / "reports" / "backtest.json"
     if backtest is True or (backtest is None and _needs_backtest(report_path, now)):

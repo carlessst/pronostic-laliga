@@ -52,8 +52,14 @@ class PoissonModel:
         w = np.exp(-np.log(2) * age / self.half_life_days)
         w = w / w.mean()
 
+        Xh, Xa = self._context_matrix(h)  # variables de context (None si no n'hi ha): s'estimen alhora
+        nb = 0 if Xh is None else Xh.shape[1]
+        if nb == 0:
+            Xh = Xa = np.zeros((len(h), 0))
+        kb = float(getattr(self, "beta_ridge", 0.0))
+
         def unpack(x):
-            return x[0], x[1], x[2:2 + n], x[2 + n:]
+            return x[0], x[1], x[2:2 + n], x[2 + n:2 + 2 * n]
 
         counts = pd.concat([h.home, h.away]).value_counts()
         n_team = np.array([int(counts.get(t, 0)) for t in teams])
@@ -64,20 +70,22 @@ class PoissonModel:
 
         def f(x):
             mu, ha, att, de = unpack(x)
-            lh = mu + ha + att[hi] + de[ai]
-            la = mu + att[ai] + de[hi]
+            b = x[2 + 2 * n:]
+            lh = mu + ha + att[hi] + de[ai] + Xh @ b
+            la = mu + att[ai] + de[hi] + Xa @ b
             eh, ea = np.exp(lh), np.exp(la)
             ll = (w * (hg * lh - eh + ag * la - ea)).sum()
-            pen = (k * ((att - pa) ** 2 + (de - pdf) ** 2)).sum()
+            pen = (k * ((att - pa) ** 2 + (de - pdf) ** 2)).sum() + kb * (b ** 2).sum()
             rh, ra = w * (hg - eh), w * (ag - ea)
             g = np.zeros_like(x)
             g[0] = rh.sum() + ra.sum()
             g[1] = rh.sum()
             g[2:2 + n] = np.bincount(hi, rh, n) + np.bincount(ai, ra, n) - 2 * k * (att - pa)
-            g[2 + n:] = np.bincount(ai, rh, n) + np.bincount(hi, ra, n) - 2 * k * (de - pdf)
+            g[2 + n:2 + 2 * n] = np.bincount(ai, rh, n) + np.bincount(hi, ra, n) - 2 * k * (de - pdf)
+            g[2 + 2 * n:] = Xh.T @ rh + Xa.T @ ra - 2 * kb * b
             return -(ll - pen), -g
 
-        x0 = np.zeros(2 + 2 * n); x0[0], x0[1] = 0.1, 0.25
+        x0 = np.zeros(2 + 2 * n + nb); x0[0], x0[1] = 0.1, 0.25
         res = minimize(f, x0, jac=True, method="L-BFGS-B")
         if new.any() and (~new).sum() >= 3:
             # 2a passada: els equips nous s'acosten a la força d'un equip de la part baixa
@@ -90,12 +98,14 @@ class PoissonModel:
             k[new] = self.ridge + self.newcomer_ridge * (1 - n_team[new] / threshold)
             res = minimize(f, res.x, jac=True, method="L-BFGS-B")
         mu, ha, att, de = unpack(res.x)
+        self._set_context_beta(res.x[2 + 2 * n:])
         self.mu, self.home_adv = float(mu), float(ha)
         self.attack = dict(zip(teams, map(float, att)))
         self.defense = dict(zip(teams, map(float, de)))
         self.n_matches = dict(zip(teams, map(int, n_team)))
         if self.use_rho:
-            lh = np.exp(mu + ha + att[hi] + de[ai]); la = np.exp(mu + att[ai] + de[hi])
+            bb = res.x[2 + 2 * n:]
+            lh = np.exp(mu + ha + att[hi] + de[ai] + Xh @ bb); la = np.exp(mu + att[ai] + de[hi] + Xa @ bb)
             hgi, agi = goals_h.astype(int), goals_a.astype(int)
 
             low = (hgi <= 1) & (agi <= 1)
@@ -108,6 +118,12 @@ class PoissonModel:
                 return -(w_l * np.log(np.clip(t, 1e-10, None))).sum()
 
             self.rho = float(minimize_scalar(nll_rho_fast, bounds=(-0.3, 0.3), method="bounded").x)
+
+    def _context_matrix(self, h: pd.DataFrame):
+        return None, None
+
+    def _set_context_beta(self, b) -> None:
+        pass
 
     def team_params(self, team: str) -> tuple[float, float]:
         if team in self.attack:

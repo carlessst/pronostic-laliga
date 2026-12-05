@@ -24,7 +24,7 @@ def _txt(rx: str, s: str) -> str | None:
     return html.unescape(re.sub(r"\s+", " ", m.group(1))).strip() if m else None
 
 
-def parse(page: str, kind: str) -> list[dict]:
+def parse(page: str, kind: str, unknown: list[str] | None = None) -> list[dict]:
     out = []
     for sec in page.split('<section class="mod ')[1:]:
         team_name = _txt(r'v3-widget-header__label"><a[^>]*>([^<]+)</a>', sec)
@@ -33,6 +33,8 @@ def parse(page: str, kind: str) -> list[dict]:
         try:
             team = canonical_team(team_name)
         except UnknownTeamError:
+            if unknown is not None:
+                unknown.append(team_name)
             continue
         for el in sec.split('class="elemento ')[1:]:
             if not el.startswith(kind):
@@ -48,8 +50,9 @@ def parse(page: str, kind: str) -> list[dict]:
     return out
 
 
-def fetch_absences(fetch=http_text) -> list[dict]:
+def fetch_absences(fetch=http_text, unknown: list[str] | None = None) -> list[dict]:
+    """`unknown` recull els noms d'equip que no s'han pogut identificar (perquè no es perdin en silenci)."""
     rows = []
     for kind, url in URLS.items():
-        rows += parse(fetch(url), kind)
+        rows += parse(fetch(url), kind, unknown)
     return rows
