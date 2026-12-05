@@ -22,10 +22,13 @@ class PoissonModel:
     use_rho = False
 
     def __init__(self, half_life_days: float = 365, window_days: int = 4 * 365, ridge: float = 2.0,
-                 newcomer_ridge: float = 40.0, new_team_matches: int = 60, xg_weight: float = 0.0):
+                 newcomer_ridge: float = 40.0, new_team_matches: int = 60, xg_weight: float = 0.0,
+                 shot_weight: float = 0.0, xg_fill: bool = True):
         self.half_life_days, self.window_days, self.ridge = half_life_days, window_days, ridge
         self.newcomer_ridge, self.new_team_matches = newcomer_ridge, new_team_matches
         self.xg_weight = xg_weight
+        self.shot_weight = shot_weight  # pes de l'«xG aproximat» a partir dels xuts (xuts a porteria i fora)
+        self.xg_fill = xg_fill  # si falta l'xG d'un partit, fer servir l'xG aproximat
         self.promoted_prior = (-0.2, 0.2)
         self.mu, self.home_adv, self.rho = 0.1, 0.25, 0.0
         self.attack: dict[str, float] = {}
@@ -42,12 +45,33 @@ class PoissonModel:
         hi, ai = h.home.map(idx).to_numpy(), h.away.map(idx).to_numpy()
         hg, ag = h.home_goals.to_numpy(float), h.away_goals.to_numpy(float)
         goals_h, goals_a = hg.copy(), ag.copy()
+        proxy_h = proxy_a = None
+        if (self.shot_weight > 0 or self.xg_fill) and "home_sot" in h and "home_shots" in h:
+            # xG aproximat: gols ≈ a·(xuts a porteria) + b·(xuts fora), ajustat amb l'historial disponible
+            sh = np.r_[h.home_shots.to_numpy(float), h.away_shots.to_numpy(float)]
+            st = np.r_[h.home_sot.to_numpy(float), h.away_sot.to_numpy(float)]
+            gl = np.r_[goals_h, goals_a]
+            ok = np.isfinite(sh) & np.isfinite(st)
+            if ok.sum() > 100:
+                X = np.c_[st[ok], np.clip(sh[ok] - st[ok], 0, None)]
+                coef, *_ = np.linalg.lstsq(X, gl[ok], rcond=None)
+                def prox(s_, t_):
+                    return np.where(np.isfinite(s_) & np.isfinite(t_), coef[0] * t_ + coef[1] * np.clip(s_ - t_, 0, None), np.nan)
+                proxy_h = prox(h.home_shots.to_numpy(float), h.home_sot.to_numpy(float))
+                proxy_a = prox(h.away_shots.to_numpy(float), h.away_sot.to_numpy(float))
         if self.xg_weight > 0 and "home_xg" in h and "away_xg" in h:
             # objectiu = barreja de gols reals i xG (quan n'hi ha); la versemblança de Poisson admet valors no enters
             hx, ax = h.home_xg.to_numpy(float), h.away_xg.to_numpy(float)
+            if self.xg_fill and proxy_h is not None:
+                hx = np.where(np.isfinite(hx), hx, proxy_h)
+                ax = np.where(np.isfinite(ax), ax, proxy_a)
             w = self.xg_weight
             hg = np.where(np.isfinite(hx), (1 - w) * hg + w * hx, hg)
             ag = np.where(np.isfinite(ax), (1 - w) * ag + w * ax, ag)
+        if self.shot_weight > 0 and proxy_h is not None:
+            v = self.shot_weight
+            hg = np.where(np.isfinite(proxy_h), (1 - v) * hg + v * proxy_h, hg)
+            ag = np.where(np.isfinite(proxy_a), (1 - v) * ag + v * proxy_a, ag)
         age = (as_of - h.kickoff_utc).dt.total_seconds().to_numpy() / 86400
         w = np.exp(-np.log(2) * age / self.half_life_days)
         w = w / w.mean()

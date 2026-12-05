@@ -16,6 +16,7 @@
 {% for f in items %}<li>
   <span class="fres f-{{ f.res }}" title="{{ {'V': 'Victòria', 'E': 'Empat', 'D': 'Derrota'}[f.res] }}">{{ f.res }}</span>
   <span class="fscore">{{ f.score }}</span>
+  {% if f.pred %}<span class="fpred" title="La nostra predicció: victòria {{ f.pred[0] | pct(0) }}, empat {{ f.pred[1] | pct(0) }}, derrota {{ f.pred[2] | pct(0) }}">{% for lab, v in [('V', f.pred[0]), ('E', f.pred[1]), ('D', f.pred[2])] %}<span class="{{ 'hit' if lab == f.res else '' }}{{ ' best' if v == f.pred | max else '' }}">{{ (v * 100) | round | int }}</span>{% endfor %}</span>{% else %}<span class="fpred none">–</span>{% endif %}
   {{ venue(f.home) }}
   <a class="frival tn" href="{{ root }}equip/{{ f.rival | slug }}.html">{{ crest(f.rival, 16) }}{{ f.rival }}</a>
   <time class="fdate" datetime="{{ f.kickoff.date() }}">{{ f.kickoff | ddmm }}</time>

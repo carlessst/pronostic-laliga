@@ -24,7 +24,7 @@ from ..track import track_record
 from ..standings import expected_points, simulate_season
 from . import charts, explain, fmt
 from .schedule_view import team_calendar
-from .team_profile import comparison, long_table, profiles
+from .team_profile import METRICS, comparison, long_table, profiles
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES, STATIC = ROOT / "site" / "templates", ROOT / "site" / "static"
@@ -76,14 +76,17 @@ def standings(m: pd.DataFrame, season: str, now: pd.Timestamp) -> list[dict]:
     return sorted(rows, key=lambda r: (-r["pts"], -r["dg"], -r["gf"], r["team"]))
 
 
-def form(m: pd.DataFrame, team: str, now: pd.Timestamp, n: int = 5) -> list[dict]:
+def form(m: pd.DataFrame, team: str, now: pd.Timestamp, n: int = 5, probs_for=None) -> list[dict]:
     p = m[(m.status == "played") & (m.kickoff_utc < now) & ((m.home == team) | (m.away == team))].tail(n)
     out = []
     for r in p.itertuples():
         home = r.home == team
         f, c = (int(r.home_goals), int(r.away_goals)) if home else (int(r.away_goals), int(r.home_goals))
+        p = probs_for(r.fixture_id) if probs_for else None
+        # predicció des del punt de vista de l'equip: victòria, empat, derrota
+        pred = None if p is None else ((p[0], p[1], p[2]) if home else (p[2], p[1], p[0]))
         out.append({"res": "V" if f > c else "E" if f == c else "D", "score": f"{f}-{c}",
-                    "rival": r.away if home else r.home, "home": home, "kickoff": r.kickoff_utc})
+                    "rival": r.away if home else r.home, "home": home, "kickoff": r.kickoff_utc, "pred": pred})
     return out
 
 
@@ -256,17 +259,9 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
 
     elo = EloModel()
     elo.fit(m, now)
-    # Força 0-100: punts (en %) que trauria contra un equip mitjà de la LaLiga actual en camp neutral
-    season_now = current_season(m, now)
-    cur_teams = set(m[m.season == season_now].home) | set(m[m.season == season_now].away)
-    elo_ref = float(np.mean([elo.ratings[t] for t in cur_teams if t in elo.ratings])) if elo.ratings else 1500.0
-
-    def force(r: float) -> float:
-        return 100.0 / (1.0 + 10 ** (-(r - elo_ref) / 400.0))
-
     elo_hist: dict[str, list[tuple[str, float]]] = defaultdict(list)
     for ko, team, rating in elo.history_ratings:
-        elo_hist[team].append((str(ko.date()), force(rating)))
+        elo_hist[team].append((str(ko.date()), rating))
 
     import hashlib
     css_v = hashlib.md5((STATIC / "style.css").read_bytes()).hexdigest()[:8]  # força el navegador a baixar el CSS nou
@@ -308,7 +303,24 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     table = standings(m, season, now)
     for row in table:
         row["elo"] = elo.ratings.get(row["team"])
-        row["force"] = force(row["elo"]) if row["elo"] is not None else None
+
+    bt_path = data_dir / "reports" / "backtest_predictions.csv"
+    bt = {}
+    if bt_path.exists():
+        b = pd.read_csv(bt_path)
+        b = b[b.model == "dixon-coles"]
+        bt = {r.fixture_id: (r.p_home, r.p_draw, r.p_away) for r in b.itertuples()}
+    kick = dict(zip(m.fixture_id, m.kickoff_utc))
+
+    def probs_for(fid):
+        off = official_prediction(fid, kick[fid], pred_dir) if fid in fixtures_with_preds else None
+        if off and pd.Timestamp(off["generated_at"]) < kick[fid]:
+            mk = off["markets"]
+            return mk["p_home"], mk["p_draw"], mk["p_away"]
+        return bt.get(fid)
+
+    from functools import lru_cache
+    probs_for = lru_cache(maxsize=None)(probs_for)
 
     players = load_players(data_dir)
     absences = (_json(data_dir / "processed" / "injuries.json") or {}).get("rows", [])
@@ -351,18 +363,44 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
         render("match.html", f"partit/{fid}.html", r=r, versions=versions, pred=shown, official=off, onze=onze,
                squads=squads, cals=cals, cmp=preview(r),
                played=r.status == "played", score=card(r)["score"], outcome=card(r)["outcome"],
-               form_home=form(m, r.home, r.kickoff_utc), form_away=form(m, r.away, r.kickoff_utc),
+               form_home=form(m, r.home, r.kickoff_utc, probs_for=probs_for),
+               form_away=form(m, r.away, r.kickoff_utc, probs_for=probs_for),
                elo_chart=charts.line_chart({r.home: last_year(elo_hist.get(r.home, []), r.kickoff_utc),
                                             r.away: last_year(elo_hist.get(r.away, []), r.kickoff_utc)},
-                                           label="força (0-100)", decimals=1))
+                                           label="rating Elo"))
 
     for row in table:
         t = row["team"]
         tm = m[(m.season == season) & ((m.home == t) | (m.away == t))]
-        render("team.html", f"equip/{slugify(t)}.html", team=t, row=row, form=form(m, t, now, 10),
+        render("team.html", f"equip/{slugify(t)}.html", team=t, row=row, form=form(m, t, now, 10, probs_for=probs_for),
                fixtures=[card(r) for r in tm.itertuples()],
-               elo_chart=charts.line_chart({t: last_year(elo_hist.get(t, []), now)}, label="força (0-100)", decimals=1),
-               elo=elo.ratings.get(t), force=force(elo.ratings[t]) if t in elo.ratings else None)
+               elo_chart=charts.line_chart({t: last_year(elo_hist.get(t, []), now)}, label="rating Elo"),
+               elo=elo.ratings.get(t))
+
+    # pàgina d'Estadística: totes les mètriques de cada equip per als gràfics de dispersió
+    if season not in longs:
+        longs[season] = long_table(m, team_stats, season)
+    cur = profiles(longs[season], now)
+    crests = env.globals["crests"]
+    codes = {"FC Barcelona": "FCB", "Real Madrid": "RMA", "Atlético de Madrid": "ATM", "Athletic Club": "ATH",
+             "Real Betis": "BET", "Real Sociedad": "RSO", "Rayo Vallecano": "RAY", "Racing de Santander": "RAC",
+             "Málaga": "MAL", "Deportivo": "DEP", "Celta": "CEL", "Alavés": "ALA"}
+    stat_teams = [{"team": t, "short": codes.get(t, t[:3].upper()), "crest": crests.get(t),
+                   "link": f"equip/{slugify(t)}.html", "v": {k: p["all"].get(k) for k, *_ in METRICS}}
+                  for t, p in sorted(cur.items())]
+    meta = [{"key": k, "label": lab, "group": grp, "better": b, "dec": d, "suffix": suf} for k, lab, grp, b, d, suf in METRICS]
+    groups = list(dict.fromkeys(x["group"] for x in meta))
+    presets = [{"label": "Atac i defensa (xG)", "x": "xgf", "y": "xga"},
+               {"label": "Gols vs xG a favor", "x": "xgf", "y": "gf", "diag": True},
+               {"label": "Gols encaixats vs xG en contra", "x": "xga", "y": "ga", "diag": True},
+               {"label": "Punts vs diferència d'xG", "x": "xgd", "y": "pts"},
+               {"label": "Possessió vs Tilt", "x": "possessionPct", "y": "tilt"},
+               {"label": "Xuts fets vs rebuts", "x": "shots", "y": "shots_a"},
+               {"label": "Punteria: xuts vs % a porteria", "x": "shots", "y": "shot_acc"},
+               {"label": "Passades vs encert", "x": "totalPasses", "y": "passPct"},
+               {"label": "Joc dur: faltes vs grogues", "x": "fouls", "y": "yellow"}]
+    render("stats.html", "estadistica.html", metrics=meta, groups=groups, teams=stat_teams, presets=presets,
+           n_matches=int(len(longs[season]) // 2) if len(longs[season]) else 0)
 
     track = track_record(m, pred_dir, now)
     track_onze = track_record(m, pred_dir, now, pick=lineup_prediction)
@@ -395,21 +433,6 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
         facts = {"n": int(len(recent5)), "p_home": float((y == 0).mean()), "p_draw": float((y == 1).mean()),
                  "p_away": float((y == 2).mean()), "goals": float((recent5.home_goals + recent5.away_goals).mean()),
                  "home_goals": float(recent5.home_goals.mean()), "away_goals": float(recent5.away_goals.mean())}
-    bt_path = data_dir / "reports" / "backtest_predictions.csv"
-    bt = {}
-    if bt_path.exists():
-        b = pd.read_csv(bt_path)
-        b = b[b.model == "dixon-coles"]
-        bt = {r.fixture_id: (r.p_home, r.p_draw, r.p_away) for r in b.itertuples()}
-    kick = dict(zip(m.fixture_id, m.kickoff_utc))
-
-    def probs_for(fid):
-        off = official_prediction(fid, kick[fid], pred_dir) if fid in fixtures_with_preds else None
-        if off and pd.Timestamp(off["generated_at"]) < kick[fid]:
-            mk = off["markets"]
-            return mk["p_home"], mk["p_draw"], mk["p_away"]
-        return bt.get(fid)
-
     xtable = expected_points(m, season, now, probs_for)
     projection = simulate_season(m, dc, season, now, n=10000) if dc.attack else []
     n = len(table)

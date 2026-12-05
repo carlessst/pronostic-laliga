@@ -9,6 +9,7 @@ import pandas as pd
 # clau, etiqueta, grup, millor (+1 més és millor, -1 menys és millor, 0 neutre), decimals, sufix
 METRICS = [
     ("pts", "Punts per partit", "Resultats", 1, 2, ""),
+    ("xgd", "Diferència d'xG (a favor − en contra)", "Resultats", 1, 2, ""),
     ("gf", "Gols marcats", "Atac", 1, 2, ""),
     ("xgf", "Gols esperats (xG) a favor", "Atac", 1, 2, ""),
     ("shots", "Xuts", "Atac", 1, 1, ""),
@@ -16,6 +17,7 @@ METRICS = [
     ("shot_acc", "Xuts a porteria (%)", "Atac", 1, 0, " %"),
     ("conv", "Gols per cada 10 xuts", "Atac", 1, 1, ""),
     ("corners", "Córners a favor", "Atac", 1, 1, ""),
+    ("corners_a", "Córners en contra", "Defensa", -1, 1, ""),
     ("ht_gf", "Gols a la primera part", "Atac", 1, 2, ""),
     ("ga", "Gols encaixats", "Defensa", -1, 2, ""),
     ("xga", "Gols esperats (xG) en contra", "Defensa", -1, 2, ""),
@@ -23,6 +25,7 @@ METRICS = [
     ("sot_a", "Xuts a porteria rebuts", "Defensa", -1, 1, ""),
     ("cs", "Porteria a zero (%)", "Defensa", 1, 0, " %"),
     ("saves", "Aturades del porter", "Defensa", 0, 1, ""),
+    ("tilt", "Tilt: domini territorial (%)", "Joc", 1, 1, " %"),
     ("possessionPct", "Possessió (%)", "Joc", 0, 1, " %"),
     ("totalPasses", "Passades", "Joc", 0, 0, ""),
     ("passPct", "Encert en la passada (%)", "Joc", 1, 0, " %"),
@@ -43,6 +46,16 @@ ESPN_STATS = ["possessionPct", "totalPasses", "passPct", "totalLongBalls", "tota
               "interceptions", "totalClearance", "offsides", "saves"]
 
 
+def _tilt(sh, co, sh_o, co_o) -> float:
+    """Tilt aproximat: part de les accions d'atac (xuts + córners) del partit que són de l'equip, en %.
+    El field tilt «de veritat» fa servir tocs o passades a l'últim terç, que les fonts gratuïtes no tenen."""
+    vals = [sh, co, sh_o, co_o]
+    if any(v is None or v != v for v in vals):
+        return np.nan
+    tot = sh + co + sh_o + co_o
+    return float(100 * (sh + co) / tot) if tot else 50.0
+
+
 def long_table(m: pd.DataFrame, espn: pd.DataFrame | None, season: str) -> pd.DataFrame:
     """Una fila per equip i partit jugat de la temporada, amb totes les mètriques."""
     s = m[(m.season == season) & (m.status == "played")]
@@ -55,6 +68,8 @@ def long_table(m: pd.DataFrame, espn: pd.DataFrame | None, season: str) -> pd.Da
                          "venue": side, "gf": gf, "ga": ga, "pts": 3.0 if gf > ga else 1.0 if gf == ga else 0.0,
                          "xgf": g("xg", side), "xga": g("xg", opp), "shots": g("shots", side), "shots_a": g("shots", opp),
                          "sot": g("sot", side), "sot_a": g("sot", opp), "corners": g("corners", side),
+                         "corners_a": g("corners", opp), "tilt": _tilt(g("shots", side), g("corners", side),
+                                                                      g("shots", opp), g("corners", opp)),
                          "fouls": g("fouls", side), "yellow": g("yellow", side), "red": g("red", side),
                          "ht_gf": g("ht_goals", side), "cs": 100.0 * (ga == 0), "btts": 100.0 * (gf > 0 and ga > 0),
                          "over25": 100.0 * (gf + ga > 2.5)})
@@ -75,10 +90,11 @@ def long_table(m: pd.DataFrame, espn: pd.DataFrame | None, season: str) -> pd.Da
 
 def _aggregate(g: pd.DataFrame) -> dict:
     out = {k: (float(g[k].mean()) if k in g and g[k].notna().any() else None) for k, *_ in METRICS
-           if k not in ("shot_acc", "conv")}
+           if k not in ("shot_acc", "conv", "xgd")}
     sh, st, gl = g["shots"].sum(), g["sot"].sum(), g["gf"].sum()
     out["shot_acc"] = float(100 * st / sh) if g["shots"].notna().any() and sh else None
     out["conv"] = float(10 * gl / sh) if g["shots"].notna().any() and sh else None
+    out["xgd"] = (out["xgf"] - out["xga"]) if out.get("xgf") is not None and out.get("xga") is not None else None
     out["n"] = int(len(g))
     return out
 

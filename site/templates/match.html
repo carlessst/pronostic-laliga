@@ -161,7 +161,7 @@
       </div>
     {% endfor %}
     </div>
-    <p class="hint">La barra més intensa marca qui surt millor en aquella estadística; en les neutres (possessió, passades, entrades...) no hi ha «millor» i totes dues barres tenen la mateixa intensitat, i el rànquing va de més a menys. Gols, xG, xuts, faltes, córners i targetes de <a href="https://www.football-data.co.uk/">Football-Data</a>; possessió, passades, entrades, intercepcions, rebutjades, centrades, fores de joc i aturades d'ESPN.</p>
+    <p class="hint">La barra més intensa marca qui surt millor en aquella estadística; en les neutres (possessió, passades, entrades...) no hi ha «millor» i totes dues barres tenen la mateixa intensitat, i el rànquing va de més a menys. Gols, xG, xuts, faltes, córners i targetes de <a href="https://www.football-data.co.uk/">Football-Data</a>; possessió, passades, entrades, intercepcions, rebutjades, centrades, fores de joc i aturades d'ESPN. El <b>Tilt</b> aproxima el domini territorial: la part de les accions d'atac del partit (xuts i córners) que són de l'equip. Més estadístiques i gràfics a <a href="../estadistica.html">Estadística</a>.</p>
   </section>
   {% endif %}
 
@@ -170,13 +170,13 @@
       <h2>Forma recent</h2>
       <h3>{{ r.home }}</h3>{{ formlist(form_home, root) }}
       <h3>{{ r.away }}</h3>{{ formlist(form_away, root) }}
-      <p class="hint">V victòria, E empat, D derrota. Últims cinc partits de lliga abans d'aquest, del més antic al més recent. La caseta vol dir que va jugar a casa; l'avió, a fora. El resultat sempre es llegeix amb els gols de l'equip primer.</p>
+      <p class="hint">V victòria, E empat, D derrota. Últims cinc partits de lliga abans d'aquest, del més antic al més recent. Els tres números són la nostra predicció per a aquell partit (% de victòria, empat i derrota de l'equip), amb <b>el que va passar en negreta</b>: fons verd si era el resultat que vèiem més probable, taronja si no. La caseta vol dir que va jugar a casa; l'avió, a fora. El resultat sempre es llegeix amb els gols de l'equip primer.</p>
     </div>
     <div>
-      <h2>Evolució de la força (últim any)</h2>
+      <h2>Evolució del rating Elo (últim any)</h2>
       <p class="legend"><span class="key home"></span>{{ r.home }} <span class="key away"></span>{{ r.away }}</p>
       {{ elo_chart | safe }}
-      <p class="hint"><b>Força 0–100</b>: el rendiment que l'equip trauria, de mitjana, contra un rival mitjà de la LaLiga actual en camp neutral, comptant la victòria com 1 i l'empat com ½. 50 és un equip mitjà; 80 vol dir que contra un rival mitjà trauria l'equivalent a guanyar 8 partits de cada 10. Es calcula a partir del rating Elo, que puja quan l'equip guanya i baixa quan perd (més si el rival era més fort del que s'esperava). Cada punt del gràfic és un partit de lliga.</p>
+      <p class="hint">El rating Elo puja quan l'equip guanya i baixa quan perd, i es mou més si el rival era més fort del que s'esperava. 100 punts de diferència equivalen a guanyar uns 64 de cada 100 punts en joc entre els dos equips (comptant l'empat com mig). Cada punt del gràfic és un partit de lliga.</p>
     </div>
   </section>
 

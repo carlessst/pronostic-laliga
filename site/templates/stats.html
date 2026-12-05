@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Estadística · Pronòstic LaLiga{% endblock %}
+{% block content %}
+<section class="intro">
+  <h1>Estadística {{ season | replace('-', '/') }}</h1>
+  <p class="lede">On és cada equip en cada estadística. Cada gràfic en creua dues: un equip a la dreta és alt en la de l'eix horitzontal, i un equip a dalt, en la del vertical. Les línies discontínues són la mitjana de la lliga.</p>
+</section>
+
+<section class="statexp">
+  <div class="presets" role="group" aria-label="Gràfics preparats">
+  {% for p in presets %}<button type="button" data-x="{{ p.x }}" data-y="{{ p.y }}"{% if p.diag %} data-diag="1"{% endif %}{% if loop.first %} aria-pressed="true"{% endif %}>{{ p.label }}</button>{% endfor %}
+  </div>
+  <div class="axes">
+    <label>Eix horitzontal <select id="sx">{% for g in groups %}<optgroup label="{{ g }}">{% for k in metrics if k.group == g %}<option value="{{ k.key }}">{{ k.label }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
+    <label>Eix vertical <select id="sy">{% for g in groups %}<optgroup label="{{ g }}">{% for k in metrics if k.group == g %}<option value="{{ k.key }}">{{ k.label }}</option>{% endfor %}</optgroup>{% endfor %}</select></label>
+    <button type="button" id="swap" title="Intercanviar eixos">⇄</button>
+  </div>
+  <figure class="scatterwrap">
+    <svg id="scatter" viewBox="0 0 720 520" role="img" aria-labelledby="sc-title"><title id="sc-title">Gràfic de dispersió</title></svg>
+    <figcaption id="sc-note" class="hint"></figcaption>
+  </figure>
+  <details class="stattable"><summary>Veure els valors en una taula</summary>
+  <div class="tablewrap">
+  <table class="standings statstable" id="sc-table">
+    <thead><tr><th scope="col">Equip</th><th scope="col" id="th-x"></th><th scope="col" id="th-y"></th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+  </details>
+  <p class="hint">Mitjanes per partit de lliga d'aquesta temporada ({{ n_matches }} partits jugats). Quan en una estadística és millor tenir-ne poc (gols encaixats, xuts rebuts, faltes...), l'eix es gira perquè <b>a dalt i a la dreta sigui sempre millor</b>; s'indica amb «(girat)». El <b>Tilt</b> és una aproximació del domini territorial: la part de les accions d'atac del partit (xuts i córners) que són de l'equip. El tilt «oficial» es calcula amb tocs o passades a l'últim terç, que les fonts gratuïtes no publiquen. Fonts: Football-Data, ESPN i Understat.</p>
+</section>
+
+<script>
+(function () {
+  const M = {{ metrics | tojson }};
+  const T = {{ teams | tojson }};
+  const byKey = Object.fromEntries(M.map(m => [m.key, m]));
+  const svg = document.getElementById("scatter");
+  const sx = document.getElementById("sx"), sy = document.getElementById("sy");
+  const NS = "http://www.w3.org/2000/svg";
+  const W = 720, H = 520, L = 64, R = 20, TOP = 20, B = 56;
+  let diag = false;
+  const fmt = (v, d) => v == null ? "–" : v.toFixed(d).replace(".", ",");
+  function el(tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function nice(lo, hi) {
+    const raw = (hi - lo) / 5, mag = Math.pow(10, Math.floor(Math.log10(raw || 1)));
+    for (const m of [1, 2, 2.5, 5, 10]) if (raw <= m * mag) return m * mag;
+    return 10 * mag;
+  }
+  function draw() {
+    const kx = sx.value, ky = sy.value, mx = byKey[kx], my = byKey[ky];
+    const pts = T.filter(t => t.v[kx] != null && t.v[ky] != null);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.appendChild(el("title", {id: "sc-title"}, `${my.label} (vertical) segons ${mx.label} (horitzontal)`));
+    if (!pts.length) return;
+    const xs = pts.map(t => t.v[kx]), ys = pts.map(t => t.v[ky]);
+    let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    if (diag) { x0 = y0 = Math.min(x0, y0); x1 = y1 = Math.max(x1, y1); }
+    const px = (x1 - x0) * 0.08 || 1, py = (y1 - y0) * 0.08 || 1;
+    x0 -= px; x1 += px; y0 -= py; y1 += py;
+    const flipX = mx.better < 0, flipY = my.better < 0;
+    const X = v => flipX ? W - R - (v - x0) / (x1 - x0) * (W - L - R) : L + (v - x0) / (x1 - x0) * (W - L - R);
+    const Y = v => flipY ? TOP + (v - y0) / (y1 - y0) * (H - TOP - B) : H - B - (v - y0) / (y1 - y0) * (H - TOP - B);
+    const g = el("g", {class: "grid"});
+    let s = nice(x0, x1);
+    for (let v = Math.ceil(x0 / s) * s; v <= x1; v += s) {
+      g.appendChild(el("line", {x1: X(v), x2: X(v), y1: TOP, y2: H - B}));
+      svg.appendChild(el("text", {x: X(v), y: H - B + 16, class: "axis", "text-anchor": "middle"}, fmt(v, s < 1 ? 1 : 0)));
+    }
+    s = nice(y0, y1);
+    for (let v = Math.ceil(y0 / s) * s; v <= y1; v += s) {
+      g.appendChild(el("line", {x1: L, x2: W - R, y1: Y(v), y2: Y(v)}));
+      svg.appendChild(el("text", {x: L - 8, y: Y(v) + 4, class: "axis", "text-anchor": "end"}, fmt(v, s < 1 ? 1 : 0)));
+    }
+    svg.insertBefore(g, svg.firstChild.nextSibling);
+    svg.appendChild(el("text", {x: (L + W - R) / 2, y: H - 14, class: "albl", "text-anchor": "middle"}, mx.label + (flipX ? " (girat)" : "") + " →"));
+    svg.appendChild(el("text", {x: 16, y: (TOP + H - B) / 2, class: "albl", "text-anchor": "middle", transform: `rotate(-90 16 ${(TOP + H - B) / 2})`}, my.label + (flipY ? " (girat)" : "") + " →"));
+    if (diag) {
+      const a = Math.max(x0, y0), b = Math.min(x1, y1);
+      svg.appendChild(el("line", {x1: X(a), y1: Y(a), x2: X(b), y2: Y(b), class: "diag"}));
+    }
+    const ax = xs.reduce((a, b) => a + b, 0) / xs.length, ay = ys.reduce((a, b) => a + b, 0) / ys.length;
+    svg.appendChild(el("line", {x1: X(ax), x2: X(ax), y1: TOP, y2: H - B, class: "avg"}));
+    svg.appendChild(el("line", {x1: L, x2: W - R, y1: Y(ay), y2: Y(ay), class: "avg"}));
+    svg.appendChild(el("text", {x: X(ax) + 4, y: TOP + 10, class: "avglbl"}, `mitjana ${fmt(ax, mx.dec)}`));
+    svg.appendChild(el("text", {x: W - R - 4, y: Y(ay) - 5, class: "avglbl", "text-anchor": "end"}, `mitjana ${fmt(ay, my.dec)}`));
+    for (const t of pts) {
+      const cx = X(t.v[kx]), cy = Y(t.v[ky]);
+      const a = el("a", {href: t.link});
+      a.appendChild(el("title", {}, `${t.team}: ${mx.label} ${fmt(t.v[kx], mx.dec)}${mx.suffix}, ${my.label} ${fmt(t.v[ky], my.dec)}${my.suffix}`));
+      a.appendChild(el("circle", {cx, cy, r: 15, class: "dotbg"}));
+      const ini = el("text", {x: cx, y: cy + 4, class: "ini", "text-anchor": "middle"}, t.short);
+      if (t.crest) {
+        const img = el("image", {href: t.crest, x: cx - 12, y: cy - 12, width: 24, height: 24, preserveAspectRatio: "xMidYMid meet"});
+        img.addEventListener("error", () => { img.remove(); a.appendChild(ini); });  // si l'escut no carrega, inicials
+        a.appendChild(img);
+      } else {
+        a.appendChild(ini);
+      }
+      svg.appendChild(a);
+    }
+    const note = document.getElementById("sc-note");
+    note.textContent = diag ? "La línia diagonal marca on els dos valors són iguals: per sobre, l'equip té més del que «tocaria» (per exemple, marca més gols dels que diu l'xG); per sota, menys." : "";
+    document.getElementById("th-x").textContent = mx.label;
+    document.getElementById("th-y").textContent = my.label;
+    const tb = document.querySelector("#sc-table tbody");
+    tb.innerHTML = "";
+    [...pts].sort((a, b) => (b.v[ky] - a.v[ky]) * (my.better < 0 ? -1 : 1)).forEach(t => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<th scope="row"><a class="tn" href="${t.link}">${t.team}</a></th><td>${fmt(t.v[kx], mx.dec)}${mx.suffix}</td><td>${fmt(t.v[ky], my.dec)}${my.suffix}</td>`;
+      tb.appendChild(tr);
+    });
+  }
+  function choose(x, y, d) {
+    sx.value = x; sy.value = y; diag = !!d;
+    draw();
+  }
+  document.querySelectorAll(".presets button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll(".presets button").forEach(o => o.setAttribute("aria-pressed", o === b ? "true" : "false"));
+    choose(b.dataset.x, b.dataset.y, b.dataset.diag);
+  }));
+  const unpress = () => { diag = false; document.querySelectorAll(".presets button").forEach(o => o.setAttribute("aria-pressed", "false")); draw(); };
+  sx.addEventListener("change", unpress); sy.addEventListener("change", unpress);
+  document.getElementById("swap").addEventListener("click", () => { const t = sx.value; sx.value = sy.value; sy.value = t; draw(); });
+  const first = document.querySelector(".presets button");
+  choose(first.dataset.x, first.dataset.y, first.dataset.diag);
+})();
+</script>
+{% endblock %}
