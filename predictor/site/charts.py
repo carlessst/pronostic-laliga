@@ -214,6 +214,12 @@ def _side(pos: str) -> int:
     return 1
 
 
+def prob_color(p: float, light: bool = False) -> str:
+    """Escala de color per a una probabilitat: vermell (0 %) → taronja → groc → verd (100 %)."""
+    h = max(0.0, min(1.0, p)) * 125
+    return f"hsl({h:.0f}, 70%, {88 if light else 42}%)"
+
+
 def _player_svg(p: dict, x: float, y: float, color: str, crowded: bool, tight: bool) -> str:
     """Un jugador al camp: cercle amb el dorsal, nom, ⚽ gols i 👟 assistències, % de titular i dubte."""
     name = escape(_short(str(p.get("short") or p.get("name") or ""), crowded))
@@ -228,12 +234,20 @@ def _player_svg(p: dict, x: float, y: float, color: str, crowded: bool, tight: b
         tip += escape(f" · {st.get('apps', 0)} partits, {st.get('goals', 0)} gols, {st.get('assists', 0)} assistències")
     if p.get("doubt"):
         tip += escape(f" · dubte: {p['doubt']}")
+    if p.get("card_risk"):
+        tip += escape(f" · {st.get('yellow')} grogues: a una de la sanció")
+    if p.get("p_start") is not None:
+        tip += escape(f" · {round(p['p_start'] * 100)} % de ser titular")
     return (f'<g><title>{tip}</title>'
                f'<circle cx="{x:.0f}" cy="{y:.0f}" r="14" fill="{color}" stroke="#fff" stroke-width="2"/>'
                f'<text x="{x:.0f}" y="{y + 5:.0f}" class="num" text-anchor="middle">{escape(str(p.get("number") or ""))}</text>'
                + (f'<circle cx="{x + 12:.0f}" cy="{y - 11:.0f}" r="5" fill="#e0a800" stroke="#fff" stroke-width="1.5"/>'
                   if p.get("doubt") else "")
-               + (f'<text x="{x - 15:.0f}" y="{y - 10:.0f}" class="pprob{" low" if p["p_start"] < 0.7 else ""}" text-anchor="end">{round(p["p_start"] * 100)}%</text>'
+               + (f'<g class="cardrisk"><rect x="{x + 9:.0f}" y="{y - 19:.0f}" width="8" height="11" rx="1.5" fill="#ffd400" stroke="#1d1d1d" stroke-width="1"/>'
+                  f'<text x="{x + 13:.0f}" y="{y - 10.5:.0f}" text-anchor="middle" class="cardnum">!</text></g>'
+                  if p.get("card_risk") else "")
+               + (f'<rect x="{x - 37:.0f}" y="{y - 20:.0f}" width="24" height="12" rx="6" fill="{prob_color(p["p_start"])}"/>'
+                  f'<text x="{x - 25:.0f}" y="{y - 11:.0f}" class="pprob" text-anchor="middle">{round(p["p_start"] * 100)}%</text>'
                   if p.get("p_start") is not None else "")
                + f'<text x="{x:.0f}" y="{y + 29:.0f}" class="pname{' tight' if tight else ''}" text-anchor="middle">{name}</text>'
                + (f'<text x="{x:.0f}" y="{y + 41:.0f}" class="pstat" text-anchor="middle">{" ".join(ga)}</text>'
@@ -285,5 +299,5 @@ def pitch(home: str, home_lu: dict, away: str, away_lu: dict, title: str = "Onze
     fh, fa = home_lu.get("formation") or "", away_lu.get("formation") or ""
     fh, fa = (f" ({fh})" if fh else ""), (f" ({fa})" if fa else "")
     label = f"{title}: {home}{fh} a baix i {away}{fa} a dalt"
-    return (f'<svg class="pitch" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(label)}"><title>{escape(label)}</title>'
+    return (f'<svg class="pitch" style="width:100%;max-width:340px;height:auto" viewBox="0 0 {W} {H}" role="img" aria-label="{escape(label)}"><title>{escape(label)}</title>'
             f'{"".join(body)}</svg>')

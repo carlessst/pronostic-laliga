@@ -36,7 +36,7 @@ def test_other_competitions_cached_by_month(tmp_path):
     assert list(rows.home) == ["FC Barcelona"] and list(rows.competition) == ["Champions League"]
     n = len(calls)
     update_other_competitions(cache, pd.Timestamp("2026-11-15", tz="UTC"), fetch, start="2026-09")
-    assert len(calls) - n == 2 * 5  # només es tornen a demanar els dos últims mesos
+    assert len(calls) - n == 3 * 5  # només es tornen a demanar el mes anterior, l'actual i el vinent
 
 
 def test_laliga_results_from_espn():

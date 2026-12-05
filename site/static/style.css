@@ -319,7 +319,7 @@ td.pos.z-ucl, td.pos.z-uel, td.pos.z-uecl, td.pos.z-rel { border-radius: 4px; }
 
 /* alineacions (compacte) */
 .squadlede { margin: .2rem 0 .8rem; max-width: 70ch; }
-.squadgrid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.squadgrid { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
 @media (max-width: 760px) { .squadgrid { grid-template-columns: 1fr; } .squadgrid svg.pitch { max-width: 340px; margin: 0 auto; } }
 svg.pitch .pstat { font: 600 11px var(--body); fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.45); stroke-width: 3px; }
 svg.pitch .pprob { font: 700 9px var(--body); fill: #d8f5d0; paint-order: stroke; stroke: rgba(0,0,0,.5); stroke-width: 3px; }
@@ -346,3 +346,39 @@ svg.pitch .pname.tight { font-size: 9.5px; }
 .squadlists h3 .muted, .benches h3 .muted { margin-left: .35em; font-size: .8em; font-weight: 600; }
 
 .linechart .axis { font-size: 13px; }
+
+/* calendari de tres setmanes */
+.cals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+@media (max-width: 760px) { .cals { grid-template-columns: 1fr; } }
+.cal h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 .4rem; font-size: 1.05rem; }
+.cal.home h3 { border-left: 4px solid var(--home); padding-left: .4rem; }
+.cal.away h3 { border-left: 4px solid var(--away); padding-left: .4rem; }
+.lvl { font: 600 .72rem var(--body); padding: .1rem .45rem; border-radius: 99px; color: #fff; }
+.lvl-descansat { background: #2e7d4f; } .lvl-normal { background: #7a9a3a; }
+.lvl-exigent { background: #d08a1a; } .lvl-molt-exigent { background: #c2453a; }
+table.calgrid { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 3px; }
+table.calgrid th { font: 600 .72rem var(--body); color: var(--ink-soft); text-align: center; padding: 0 0 .1rem; }
+table.calgrid td { vertical-align: top; height: 4.1rem; padding: 2px; border-radius: 5px; background: rgba(0,0,0,.035); }
+table.calgrid td.empty { background: rgba(0,0,0,.02); }
+table.calgrid td.today { box-shadow: inset 0 0 0 2px var(--ink); }
+.dnum { display: block; font: 600 .68rem var(--body); color: var(--ink-soft); line-height: 1.1; }
+.dnum small { font-size: .9em; font-weight: 400; }
+.gm { display: flex; flex-direction: column; align-items: center; gap: 1px; margin-top: 2px; padding: 2px 1px 1px; border-radius: 4px; }
+.gm .gtop { display: flex; align-items: center; gap: 1px; }
+.gm .venue-e { font-size: .72rem; line-height: 1; }
+.gm .gcomp { font: 600 .58rem var(--body); line-height: 1.1; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gm.r-1 { background: #f6c5bd; } .gm.r-2 { background: #fbdcaa; } .gm.r-3 { background: #e7efb5; } .gm.r-4 { background: #c6e8cf; } .gm.r-none { background: #e4e7ea; }
+.gm.this { outline: 2.5px solid var(--ink); outline-offset: -1px; }
+.calstats { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: .15rem .8rem; font-size: .84rem; }
+.calverdict { margin: 1rem 0 .4rem; font-size: 1.02rem; }
+.restlegend { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1rem; padding: 0; margin: .4rem 0; font-size: .82rem; }
+.restlegend li { display: flex; align-items: center; gap: .35rem; }
+.restlegend .gm { width: 1.1rem; height: .9rem; margin: 0; display: inline-block; }
+
+/* percentatges de titularitat en escala de colors i risc de sanció */
+svg.pitch .pprob { font: 700 8.5px var(--body); fill: #fff; }
+svg.pitch .cardnum { font: 800 8px var(--body); fill: #1d1d1d; }
+.ppill { display: inline-block; min-width: 2.6rem; text-align: center; padding: 0 .35rem; border-radius: 99px; font-weight: 700; font-size: .78rem; }
+.ppill.sm { min-width: 0; font-size: .7rem; padding: 0 .3rem; }
+.tag.cardtag { display: inline-block; font-size: .7rem; font-weight: 700; padding: 0 .3rem; border-radius: 3px; background: #ffd400; color: #1d1d1d; }
+.cardrisk-n { background: #ffd400; padding: 0 .3rem; border-radius: 3px; }

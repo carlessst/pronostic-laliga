@@ -66,8 +66,8 @@ def update_other_competitions(cache: Path, now: pd.Timestamp, fetch: Fetch = htt
     cols = ["month", "competition", "date", "home", "away"]
     df = pd.read_csv(cache, dtype=str).fillna("") if cache.exists() else pd.DataFrame(columns=cols)
     have = set(df.month)
-    months = _months(start, now)
-    todo = [m for m in months if m not in have] + [m for m in months[-2:] if m in have]
+    months = _months(start, now + pd.Timedelta(days=31))  # també el mes vinent: calendari de les pròximes setmanes
+    todo = [m for m in months if m not in have] + [m for m in months[-3:] if m in have]
     for month in todo:
         rows = []
         try:

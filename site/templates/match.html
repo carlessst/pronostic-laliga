@@ -59,23 +59,23 @@
           {% for p in lu.players if p.starter %}{% set st = p.st or {} %}
             <tr>
               <td class="dorsal">{{ p.number or '–' }}</td>
-              <th scope="row">{% if p.pos_code %}<abbr class="poscode" title="{{ p.pos_ca }}">{{ p.pos_code }}</abbr>{% endif %}{{ p.name }}{% if p.doubt %} <span class="tag doubt" title="{{ p.doubt }}">dubte</span>{% endif %}</th>
-              {% if probcol %}<td class="{{ 'low' if p.p_start is not none and p.p_start < 0.7 else '' }}">{{ (p.p_start * 100) | round | int ~ '%' if p.p_start is not none else '–' }}</td>{% endif %}
+              <th scope="row">{% if p.pos_code %}<abbr class="poscode" title="{{ p.pos_ca }}">{{ p.pos_code }}</abbr>{% endif %}{{ p.name }}{% if p.doubt %} <span class="tag doubt" title="{{ p.doubt }}">dubte</span>{% endif %}{% if p.card_risk %} <span class="tag cardtag" title="{{ p.st.yellow }} grogues: amb una més, un partit de sanció">a 1 groga</span>{% endif %}</th>
+              {% if probcol %}<td>{% if p.p_start is not none %}<span class="ppill" style="background: {{ charts.prob_color(p.p_start, True) }}; color: {{ charts.prob_color(p.p_start) }}">{{ (p.p_start * 100) | round | int }}%</span>{% else %}–{% endif %}</td>{% endif %}
               <td>{% if st %}{{ st.apps }} <span class="muted">({{ st.starts }})</span>{% else %}–{% endif %}</td>
               <td>{% if st.goals %}<b>{{ st.goals }}</b>{% elif st %}<span class="zero">0</span>{% else %}–{% endif %}</td>
               <td>{% if st.assists %}<b>{{ st.assists }}</b>{% elif st %}<span class="zero">0</span>{% else %}–{% endif %}</td>
-              <td>{% if st.yellow %}{{ st.yellow }}{% elif st %}<span class="zero">0</span>{% else %}–{% endif %}</td>
+              <td>{% if st.yellow %}{% if p.card_risk %}<b class="cardrisk-n">{{ st.yellow }}</b>{% else %}{{ st.yellow }}{% endif %}{% elif st %}<span class="zero">0</span>{% else %}–{% endif %}</td>
             </tr>
           {% endfor %}
           </tbody>
         </table>
         {% set bench = lu.players | rejectattr('starter') | list %}
-        {% if bench %}<p class="bench">{{ 'Suplents' if k != 'probable' else 'Alternatives' }}: {% for p in bench %}{{ p.short or p.name }}{% if p.number %} ({{ p.number }}){% endif %}{% if p.p_start is not none %} {{ (p.p_start * 100) | round | int }}%{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+        {% if bench %}<p class="bench">{{ 'Suplents' if k != 'probable' else 'Alternatives' }}: {% for p in bench %}{{ p.short or p.name }}{% if p.number %} ({{ p.number }}){% endif %}{% if p.p_start is not none %} <span class="ppill sm" style="background: {{ charts.prob_color(p.p_start, True) }}; color: {{ charts.prob_color(p.p_start) }}">{{ (p.p_start * 100) | round | int }}%</span>{% endif %}{% if p.card_risk %} <span class="tag cardtag">a 1 groga</span>{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
         </div>
       {% endfor %}
       </div>
     </div>
-    <p class="hint">⚽ gols i 👟 assistències de lliga aquesta temporada{% if k != 'real' %} fins ara{% else %} abans del partit{% endif %}; PJ, partits jugats (entre parèntesis, de titular); 🟨 grogues. Al camp, el número és el dorsal{% if k == 'probable' and squads.source == 'futbolfantasy' %}, el percentatge és la probabilitat de ser titular{% endif %}{% if k == 'probable' %}, i el punt groc marca els dubtes{% endif %}. Passa el ratolí per sobre de la posició per veure-la sencera. Estadístiques d'ESPN.</p>
+    <p class="hint">⚽ gols i 👟 assistències de lliga aquesta temporada{% if k != 'real' %} fins ara{% else %} abans del partit{% endif %}; PJ, partits jugats (entre parèntesis, de titular); 🟨 grogues. Al camp, el número és el dorsal{% if k == 'probable' and squads.source == 'futbolfantasy' %}, el percentatge és la probabilitat de ser titular{% endif %}{% if k == 'probable' %}, el punt groc marca els dubtes{% endif %} i la targeta groga amb «!» marca qui està a una groga de la sanció (a LaLiga, cada 5 grogues és un partit de sanció). Passa el ratolí per sobre de la posició per veure-la sencera. Estadístiques d'ESPN.</p>
   </section>
   {% endif %}
 
@@ -146,7 +146,7 @@
 
   {% if pred.context %}{% set cx = pred.context %}
   <section>
-    <h2>Baixes i calendari</h2>
+    <h2>Baixes</h2>
     <div class="grid2 ctx">
     {% for side, team in (('home', r.home), ('away', r.away)) %}{% set c = cx[side] %}
       <div>
@@ -160,11 +160,62 @@
         </ul>
         {% if c.att_abs or c.def_abs %}<p class="hint">{% if c.att_abs %}Les baixes sumen el {{ c.att_abs | pct(0) }} dels gols i assistències de l'equip{% endif %}{% if c.att_abs and c.def_abs %} i {% endif %}{% if c.def_abs %}{{ c.def_abs | num(1) }} defenses titulars{% endif %}.</p>{% endif %}
         {% else %}<p>Cap lesionat ni sancionat.</p>{% endif %}
-        <p>{% if c.rest_days < 60 %}{{ c.rest_days | round | int }} dies de descans des de l'últim partit{% if c.short_rest %} (descans curt){% endif %}{% if c.load > 0 %}, i {{ (c.load + 2) | int }} partits en les dues últimes setmanes{% endif %}.{% else %}Primer partit després d'una aturada llarga.{% endif %}</p>
       </div>
     {% endfor %}
     </div>
-    <p class="hint">Lesionats i sancionats segons <a href="https://www.futbolfantasy.com/laliga/lesionados">FútbolFantasy</a>. «Titular habitual» vol dir titular en almenys 3 dels últims 10 partits. {% if cx.applied %}El model ajusta els gols esperats amb aquests factors.{% else %}De moment el model <b>no</b> aplica aquests factors a les probabilitats: a les proves sobre temporades passades no han millorat les prediccions (vegeu <a href="../com-funciona.html#context">Com funciona</a>).{% endif %}</p>
+    <p class="hint">Lesionats i sancionats segons <a href="https://www.futbolfantasy.com/laliga/lesionados">FútbolFantasy</a>. «Titular habitual» vol dir titular en almenys 3 dels últims 10 partits. {% if cx.applied %}El model ajusta els gols esperats amb les baixes i el calendari.{% else %}De moment el model <b>no</b> aplica les baixes ni el calendari a les probabilitats: a les proves sobre temporades passades no han millorat les prediccions (vegeu <a href="../com-funciona.html#context">Com funciona</a>).{% endif %}</p>
+  </section>
+  {% endif %}
+
+  {% if cals %}
+  <section class="calsec" id="calendari">
+    <h2>Calendari</h2>
+    <p class="squadlede">Tres setmanes de cada equip, de dilluns a diumenge: l'anterior, la del partit i la següent, amb totes les competicions. El color de cada partit indica els dies de descans que l'equip havia tingut abans.</p>
+    <div class="cals">
+    {% for c in cals %}
+      <div class="cal {{ 'home' if loop.first else 'away' }}">
+        <h3 class="tn">{{ crest(c.team, 20) }}{{ c.team }} <span class="lvl lvl-{{ c.level | replace(' ', '-') }}">Calendari {{ c.level }}</span></h3>
+        <table class="calgrid">
+          <thead><tr>{% for d in ['dl', 'dt', 'dc', 'dj', 'dv', 'ds', 'dg'] %}<th scope="col">{{ d }}</th>{% endfor %}</tr></thead>
+          <tbody>
+          {% for w in c.weeks %}
+            <tr>
+            {% for d in w %}
+              <td class="{{ 'today' if d.is_match_day else '' }}{{ ' empty' if not d.games else '' }}">
+                <span class="dnum">{{ d.date.day }}{% if d.date.day == 1 or d.date == c.weeks[0][0].date %} <small>{{ ['gen', 'feb', 'març', 'abr', 'maig', 'juny', 'jul', 'ag', 'set', 'oct', 'nov', 'des'][d.date.month - 1] }}</small>{% endif %}</span>
+                {% for g in d.games %}
+                <span class="gm {{ g.rest_class }}{{ ' this' if g.this else '' }}" title="{{ g.comp }}: {{ 'a casa' if g.home else 'a fora' }} contra {{ g.opp }}{% if g.score %}, {{ g.score }}{% endif %}{% if g.rest_before is not none %} · {{ g.rest_before }} dies de descans abans{% endif %}">
+                  <span class="gtop">{{ crest(g.opp, 18) }}<span class="venue-e" aria-label="{{ 'a casa' if g.home else 'a fora' }}">{{ '🏠' if g.home else '✈️' }}</span></span>
+                  <span class="gcomp">{{ g.score or g.comp_short }}</span>
+                </span>
+                {% endfor %}
+              </td>
+            {% endfor %}
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        <ul class="calstats">
+          <li><b>{{ c.n_games }}</b> partits en 3 setmanes{% if c.other_comps %} (amb {{ c.other_comps | join(', ') }}){% endif %}</li>
+          <li><b>{% if c.rest_before is none %}–{% else %}{{ c.rest_before }}{% endif %}</b> dies de descans abans d'aquest partit</li>
+          <li><b>{% if c.rest_after is none %}–{% else %}{{ c.rest_after }}{% endif %}</b> dies fins al partit següent</li>
+          <li><b>{{ c.games_14_before }}</b> partits en els 14 dies anteriors</li>
+        </ul>
+      </div>
+    {% endfor %}
+    </div>
+    {% set a, b = cals[0], cals[1] %}
+    {% if a.rest_before is not none and b.rest_before is not none and a.rest_before != b.rest_before %}
+    {% set more = a if a.rest_before > b.rest_before else b %}{% set diff = (a.rest_before - b.rest_before) | abs %}
+    <p class="calverdict"><b>{{ more.team }}</b> arriba amb <b>{{ diff }} {{ 'dia' if diff == 1 else 'dies' }} més de descans</b>{% if a.games_14_before != b.games_14_before %}, i {{ (a if a.games_14_before > b.games_14_before else b).team }} ha jugat més partits les dues últimes setmanes ({{ [a.games_14_before, b.games_14_before] | max }} contra {{ [a.games_14_before, b.games_14_before] | min }}){% endif %}.</p>
+    {% elif a.rest_before is not none and b.rest_before is not none %}
+    <p class="calverdict">Tots dos equips arriben amb els mateixos dies de descans ({{ a.rest_before }}).</p>
+    {% endif %}
+    <ul class="restlegend" aria-label="Escala de colors: dies de descans abans de cada partit">
+      <li><span class="gm r-1"></span>3 dies o menys</li><li><span class="gm r-2"></span>4 dies</li><li><span class="gm r-3"></span>5–6 dies</li><li><span class="gm r-4"></span>7 dies o més</li>
+      <li><span class="gm this"></span>aquest partit</li>
+    </ul>
+    <p class="hint">🏠 a casa, ✈️ a fora. En els partits jugats surt el resultat (els gols de l'equip primer); en els pendents, la competició. Un calendari és <b>exigent</b> si l'equip arriba amb 3 dies de descans o menys, o ha jugat 3 partits o més en dues setmanes, o en té 6 o més en aquestes tres setmanes. Partits de lliga, Copa, Supercopa i competicions europees segons ESPN. {% if pred.context and not pred.context.applied %}De moment el model no fa servir el calendari per calcular les probabilitats: a les proves sobre temporades passades no ha millorat les prediccions.{% endif %}</p>
   </section>
   {% endif %}
 

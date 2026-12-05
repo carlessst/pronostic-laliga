@@ -23,6 +23,7 @@ from ..crests import load_crests
 from ..track import track_record
 from ..standings import expected_points, simulate_season
 from . import charts, explain, fmt
+from .schedule_view import team_calendar
 
 ROOT = Path(__file__).resolve().parents[2]
 TEMPLATES, STATIC = ROOT / "site" / "templates", ROOT / "site" / "static"
@@ -228,6 +229,8 @@ def match_squads(r, onze: dict | None, players: pd.DataFrame, absences: list[dic
             if p.get("pos_code_ff"):
                 p["pos_ca"] = FF_POS[p["pos_code_ff"]]
             p.setdefault("p_start", None)
+            y = (p["st"] or {}).get("yellow", 0)
+            p["card_risk"] = bool(y) and y % 5 == 4  # a LaLiga, 5 grogues = 1 partit de sanció (cicles de 5)
             d = doubts.get((t, _norm(str(p.get("name") or "")))) if kind == "probable" else None
             p["doubt"] = d["status"] if d else None
     return {"kind": kind, "lineups": lineups, "changes": changes, "source": source,
@@ -256,7 +259,9 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     for ko, team, rating in elo.history_ratings:
         elo_hist[team].append((str(ko.date()), rating))
 
-    common = dict(now=now, season=season, status=status,
+    import hashlib
+    css_v = hashlib.md5((STATIC / "style.css").read_bytes()).hexdigest()[:8]  # força el navegador a baixar el CSS nou
+    common = dict(now=now, season=season, status=status, css_v=css_v,
                   updated=status.get("last_success_utc") or now.isoformat())
 
     def render(name: str, path: str, **ctx) -> None:
@@ -298,6 +303,9 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     players = load_players(data_dir)
     absences = (_json(data_dir / "processed" / "injuries.json") or {}).get("rows", [])
     ff_lineups = _json(data_dir / "processed" / "ff_lineups.json") or {}
+    other_path = data_dir / "external" / "other_competitions.csv"
+    other = (pd.read_csv(other_path, dtype=str).fillna("") if other_path.exists() else pd.DataFrame())
+    other = other[other.date.astype(str).str.len() > 0] if len(other) else None
     for fid, r in match_rows.items():
         all_versions = load_versions(fid, pred_dir)
         versions = [v for v in all_versions if v.get("stage") != "onze"] or all_versions
@@ -311,8 +319,13 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
         except Exception as exc:  # noqa: BLE001 — una alineació mal formada no ha de tombar la web
             log.warning("Alineacions %s: %s", fid, exc)
             squads = None
+        try:
+            cals = [team_calendar(t, r.kickoff_utc, fid, m, other) for t in (r.home, r.away)]
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Calendari %s: %s", fid, exc)
+            cals = None
         render("match.html", f"partit/{fid}.html", r=r, versions=versions, pred=shown, official=off, onze=onze,
-               squads=squads,
+               squads=squads, cals=cals,
                played=r.status == "played", score=card(r)["score"], outcome=card(r)["outcome"],
                form_home=form(m, r.home, r.kickoff_utc), form_away=form(m, r.away, r.kickoff_utc),
                elo_chart=charts.line_chart({r.home: last_year(elo_hist.get(r.home, []), r.kickoff_utc),
