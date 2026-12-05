@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% from "_macros.html" import crest %}
 {% block title %}Classificació · Pronòstic LaLiga{% endblock %}
+{% macro zone(team) %}{% set z = zones.get(team, '') %}<span class="zone z-{{ z }}" {% if z %}title="Ara a {{ {'ucl': 'places de Champions', 'uel': 'plaça d\'Europa League', 'uecl': 'plaça de Conference League', 'rel': 'descens'}[z] }}"{% endif %} aria-hidden="true"></span>{% endmacro %}
 {% block content %}
 <section class="intro">
   <h1>Classificació {{ season | replace('-', '/') }}</h1>
@@ -22,7 +23,7 @@
   <tbody>
   {% for t in table %}
     <tr>
-      <td>{{ loop.index }}</td>
+      <td class="pos z-{{ zones[t.team] }}">{{ loop.index }}</td>
       <th scope="row"><a class="tn" href="equip/{{ t.team | slug }}.html">{{ crest(t.team) }}{{ t.team }}</a></th>
       <td>{{ t.pj }}</td><td>{{ t.g }}</td><td>{{ t.e }}</td><td>{{ t.p }}</td><td>{{ t.gf }}</td><td>{{ t.gc }}</td>
       <td>{{ '%+d' % t.dg }}</td><td class="pts">{{ t.pts }}</td><td>{{ t.elo | num(0) }}</td>
@@ -31,6 +32,13 @@
   </tbody>
 </table>
 </div>
+<ul class="zones-legend">
+  <li><span class="zone z-ucl"></span>Champions League (1r–4t)</li>
+  <li><span class="zone z-uel"></span>Europa League (5è)</li>
+  <li><span class="zone z-uecl"></span>Conference League (6è)</li>
+  <li><span class="zone z-rel"></span>Descens (últims 3)</li>
+</ul>
+<p class="hint">A les altres dues taules, el color al costat de cada equip indica on és ara a la classificació real, encara que en aquella taula surti en una altra posició. Les places europees poden canviar segons qui guanyi la Copa del Rei.</p>
 </section>
 
 <section id="esperada">
@@ -43,7 +51,7 @@
   {% for t in xtable %}
     <tr>
       <td>{{ loop.index }}</td>
-      <th scope="row"><a class="tn" href="equip/{{ t.team | slug }}.html">{{ crest(t.team) }}{{ t.team }}</a></th>
+      <th scope="row"><a class="tn" href="equip/{{ t.team | slug }}.html">{{ zone(t.team) }}{{ crest(t.team) }}{{ t.team }}</a></th>
       <td>{{ t.pj }}</td><td class="pts">{{ t.xpts | num(1) }}</td><td>{{ t.pts }}</td>
       <td class="{{ 'up' if t.diff > 1.5 else 'down' if t.diff < -1.5 else '' }}">{{ ('+' if t.diff > 0 else '') ~ (t.diff | num(1)) }}</td>
       <td>{% if t.n_xg %}{{ t.xg_for | num(1) }}{% else %}–{% endif %}</td><td>{% if t.n_xg %}{{ t.xg_against | num(1) }}{% else %}–{% endif %}</td>
@@ -65,7 +73,7 @@
   <tbody>
   {% for t in projection %}
     <tr>
-      <th scope="row"><a class="tn" href="equip/{{ t.team | slug }}.html">{{ crest(t.team) }}{{ t.team }}</a></th>
+      <th scope="row"><a class="tn" href="equip/{{ t.team | slug }}.html">{{ zone(t.team) }}{{ crest(t.team) }}{{ t.team }}</a></th>
       <td>{{ t.points_now | num(0) }}</td>
       <td><span class="pts">{{ t.mean_points | num(0) }}</span> <span class="muted">({{ t.p10 | num(0) }}–{{ t.p90 | num(0) }})</span></td>
       <td>{{ t.p_first | prob }}</td><td>{{ t.p_champions | prob }}</td><td>{{ t.p_europe | prob }}</td><td class="{{ 'down' if t.p_relegation > 0.25 else '' }}">{{ t.p_relegation | prob }}</td>

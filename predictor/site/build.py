@@ -119,7 +119,12 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     match_rows = {r.fixture_id: r for r in m.itertuples() if r.fixture_id in fixtures_with_preds}
 
     def card(r) -> dict:
-        off = official_prediction(r.fixture_id, r.kickoff_utc, pred_dir)
+        # partits pendents: la versió més recent (amb l'onze si ja n'hi ha); jugats: l'oficial, la que s'avalua
+        if r.status != "played":
+            regular = [v for v in load_versions(r.fixture_id, pred_dir) if v.get("stage") != "onze"]
+            off = lineup_prediction(r.fixture_id, r.kickoff_utc, pred_dir) or (regular[-1] if regular else None)
+        else:
+            off = official_prediction(r.fixture_id, r.kickoff_utc, pred_dir)
         return {"fid": r.fixture_id, "home": r.home, "away": r.away, "kickoff": r.kickoff_utc,
                 "played": r.status == "played", "pred": off,
                 "score": f"{int(r.home_goals)}-{int(r.away_goals)}" if r.status == "played" else None,
@@ -209,8 +214,12 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
 
     xtable = expected_points(m, season, now, probs_for)
     projection = simulate_season(m, dc, season, now, n=10000) if dc.attack else []
+    n = len(table)
+    zones = {}
+    for i, row in enumerate(table, start=1):
+        zones[row["team"]] = "ucl" if i <= 4 else "uel" if i == 5 else "uecl" if i == 6 else "rel" if i > n - 3 else ""
     render("standings.html", "classificacio.html", table=table, xtable=xtable, projection=projection,
-           n_teams=len(table))
+           n_teams=n, zones=zones)
 
     effects = None
     if len(features_df := (pd.read_csv(data_dir / "processed" / "context.csv", index_col="fixture_id")

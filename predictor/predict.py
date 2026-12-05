@@ -12,7 +12,7 @@ from .markets import derive_markets
 from .models.adjusted import EFFECTS, AdjustedDCModel
 from .models.dixon_coles import DixonColesModel
 
-MODEL_VERSION = "dc-1.5"  # 1.2: xG; 1.3: context; 1.4: baixes per qualitat; 1.5: efectes estimats alhora que la força dels equips
+MODEL_VERSION = "dc-1.6"  # 1.2: xG; 1.3: context; 1.4: baixes per qualitat; 1.5: efectes estimats alhora que la força dels equips
 DEFAULT_DIR = Path("data/predictions")
 
 

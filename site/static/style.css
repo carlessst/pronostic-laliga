@@ -285,3 +285,13 @@ svg.pitch .pname { font: 600 11px var(--body); fill: #fff; paint-order: stroke; 
 .mk.ok { color: var(--home); } .mk.ko { color: #c2453a; }
 table.compare { max-width: 620px; }
 .stage { margin: 1rem 0 -.5rem; color: var(--ink-soft); font-size: .95rem; }
+
+/* zones de la classificació */
+td.pos { font-weight: 700; text-align: center !important; color: #fff; }
+td.pos.z- { color: var(--ink); }
+.z-ucl { background: #1b3a8a; } .z-uel { background: #e07b17; } .z-uecl { background: #2e9e4f; } .z-rel { background: #c2453a; }
+td.pos.z-ucl, td.pos.z-uel, td.pos.z-uecl, td.pos.z-rel { border-radius: 4px; }
+.zone { display: inline-block; width: .55rem; height: 1.3rem; border-radius: 2px; margin-right: .45rem; vertical-align: middle; }
+.zone.z- { background: transparent; }
+.zones-legend { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin: .8rem 0 .3rem; font-size: .95rem; }
+.zones-legend .zone { height: .9rem; width: .9rem; }

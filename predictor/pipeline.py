@@ -127,8 +127,17 @@ def context_features(matches: pd.DataFrame, players: pd.DataFrame, injuries: lis
     absences = pd.DataFrame(columns=["fixture_id", "side", "att_abs", "def_abs", "detail"])
     if len(players):
         prof = Profiles(players)
-        relevant = matches[matches.season.isin(set(known.season)) | matches.fixture_id.isin(up_ids)]
-        absences = quality_absences(relevant, prof, absent_for)
+        # els partits ja jugats no canvien: es guarden en memòria cau i només es calculen els nous
+        cache_path = ext.parent / "processed" / "absences_cache_v2.csv"
+        cache = pd.read_csv(cache_path) if cache_path.exists() else pd.DataFrame(columns=["fixture_id", "side", "att_abs", "def_abs", "done"])
+        done = set(cache.fixture_id)
+        hist = matches[matches.season.isin(set(known.season)) & ~matches.fixture_id.isin(up_ids) & ~matches.fixture_id.isin(done)]
+        new_hist = quality_absences(hist, prof, absent_for) if len(hist) else absences
+        marker = pd.DataFrame({"fixture_id": list(hist.fixture_id), "side": "none", "att_abs": 0.0, "def_abs": 0.0})
+        cache = pd.concat([cache, new_hist.drop(columns=["detail"]), marker], ignore_index=True).drop(columns=["done"], errors="ignore")
+        cache.to_csv(cache_path, index=False)
+        live = quality_absences(matches[matches.fixture_id.isin(up_ids)], prof, absent_for)
+        absences = pd.concat([cache[cache.side != "none"].assign(detail=None), live], ignore_index=True)
     features = build_features(matches, absences, other)
     names = {}
     by_fix = {(r.fixture_id, r.side): r.detail for r in absences.itertuples()}

@@ -30,8 +30,12 @@ class Profiles:
         self.by_team = {t: g.sort_values("date") for t, g in p.groupby("team")}
         self.dates = {t: np.sort(g.drop_duplicates("fixture_id")["date"].to_numpy()) for t, g in self.by_team.items()}
 
-    def at(self, team: str, when: pd.Timestamp) -> dict[str, tuple[float, float, bool]]:
-        """nom normalitzat -> (part de G+A de l'equip, fracció de titularitats, és defensa) abans de `when`."""
+    def at(self, team: str, when: pd.Timestamp, lookback: int = 60) -> dict[str, tuple[float, float, bool, bool]]:
+        """nom normalitzat -> (part de G+A, fracció de titularitats, és defensa, és a l'equip ara) abans de `when`.
+
+        La importància de cada jugador es calcula amb els seus últims `window` partits DISPONIBLE (convocat),
+        no amb els últims partits de l'equip: així un jugador que fa deu jornades que està lesionat continua
+        comptant com el titular que era abans de lesionar-se."""
         g = self.by_team.get(team)
         if g is None:
             return {}
@@ -41,15 +45,19 @@ class Profiles:
         prev = ds[ds < np.datetime64(when)]
         if not len(prev):
             return {}
-        start = pd.Timestamp(prev[max(0, len(prev) - self.window)])
+        start = pd.Timestamp(prev[max(0, len(prev) - lookback)])
         w = g[(g["date"] >= start) & (g["date"] < when)]
-        n = w["fixture_id"].nunique()
-        team_ga = max(float(w["ga"].sum()), 1.0)
-        agg = w.groupby("key").agg(ga=("ga", "sum"), starts=("status", lambda s: (s == "start").sum()))
-        last5 = set(w.drop_duplicates("fixture_id").sort_values("date").fixture_id.tail(5))
-        recent = set(w[w.fixture_id.isin(last5)]["key"])
-        return {k: (float(r.ga) / team_ga, float(r.starts) / n, self.pos.get((team, k), "") in DEF_POS, k in recent)
-                for k, r in agg.iterrows()}
+        team_ga = w.groupby("fixture_id")["ga"].sum()
+        last5 = set(pd.Series(prev[-5:]).map(pd.Timestamp))
+        recent = set(w[w["date"].isin(last5)]["key"])
+        out = {}
+        for k, pg in w.groupby("key", sort=False):
+            mine = pg.drop_duplicates("fixture_id").tail(self.window)  # últims partits en què estava convocat
+            fids = mine["fixture_id"]
+            ga_team = max(float(team_ga.reindex(fids).sum()), 1.0)
+            out[k] = (float(mine["ga"].sum()) / ga_team, float((mine["status"] == "start").mean()),
+                      self.pos.get((team, k), "") in DEF_POS, k in recent)
+        return out
 
 
 def lookup(name: str, prof: dict) -> tuple | None:

@@ -25,7 +25,7 @@ log = logging.getLogger("predictor.onze")
 
 def xi_history(data_dir: Path, players: pd.DataFrame, prof: Profiles) -> pd.DataFrame:
     """Qualitat fora de l'onze de tots els partits jugats (es calcula una vegada i es va ampliant)."""
-    path = data_dir / "processed" / "xi_history.csv"
+    path = data_dir / "processed" / "xi_history_v2.csv"
     old = pd.read_csv(path, index_col=0) if path.exists() else pd.DataFrame()
     todo = set(players.fixture_id) - set(old.index)
     if todo:

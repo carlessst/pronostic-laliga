@@ -3,7 +3,7 @@
 {% block content %}
 <section class="intro">
   <h1>Pròxims partits de LaLiga</h1>
-  <p class="lede">Probabilitats de victòria local, empat i victòria visitant per als partits dels pròxims set dies. La predicció que compta és la calculada 24 hores abans del partit.</p>
+  <p class="lede">Probabilitats de victòria local, empat i victòria visitant per als partits dels pròxims set dies. Es mostra sempre la versió més recent (la mateixa que a la fitxa del partit); per comptar encerts es fa servir la calculada 24 hores abans.</p>
 </section>
 
 {% if days %}
@@ -19,7 +19,7 @@
         {% if c.pred %}
           {{ probs(c.pred.markets, c.home, c.away) }}
           <span class="xg">Gols esperats {{ c.pred.markets.exp_home | num(1) }}–{{ c.pred.markets.exp_away | num(1) }}</span>
-          {% if c.pred.quality.tier != 'alta' %}<span class="q q-{{ c.pred.quality.tier }}">Fiabilitat {{ c.pred.quality.tier }}</span>{% endif %}
+          {% if c.pred.stage == 'onze' %}<span class="q">Amb l'onze confirmat</span>{% elif c.pred.quality.tier != 'alta' %}<span class="q q-{{ c.pred.quality.tier }}">Fiabilitat {{ c.pred.quality.tier }}</span>{% endif %}
         {% else %}
           <span class="nopred">Encara sense predicció: es calcula quan falten 7 dies o menys.</span>
         {% endif %}
@@ -41,7 +41,7 @@
   {% if recent %}
   <table class="results">
     <caption class="sr">Últims resultats de la temporada {{ season }} amb la probabilitat que el model donava al resultat final</caption>
-    <thead><tr><th scope="col">Data</th><th scope="col">Partit</th><th scope="col">Resultat</th><th scope="col">Probabilitat prevista del resultat</th></tr></thead>
+    <thead><tr><th scope="col">Data</th><th scope="col">Partit</th><th scope="col">Resultat</th><th scope="col">Probabilitat oficial del resultat (24 h abans)</th></tr></thead>
     <tbody>
     {% for c in recent %}
     <tr>
