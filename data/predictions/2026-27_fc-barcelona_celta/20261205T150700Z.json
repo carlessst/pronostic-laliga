@@ -1,0 +1,335 @@
+{
+ "fixture_id": "2026-27_fc-barcelona_celta",
+ "season": "2026-27",
+ "home": "FC Barcelona",
+ "away": "Celta",
+ "kickoff_utc": "2026-12-05T20:00:00+00:00",
+ "generated_at": "2026-12-05T15:07:00+00:00",
+ "cutoff": "2026-12-05T15:07:00+00:00",
+ "horizon_hours": 4.9,
+ "model_version": "dc-1.7-hl365-xg0.85",
+ "data_version": "3d2defa31dd63a99",
+ "lam_home": 2.6499687344388545,
+ "lam_away": 0.8957808016095482,
+ "rho": -0.026673358646174435,
+ "markets": {
+  "p_home": 0.7449149838376311,
+  "p_draw": 0.15409977996731103,
+  "p_away": 0.10098523619505786,
+  "p_1x": 0.8990147638049422,
+  "p_x2": 0.2550850161623689,
+  "p_12": 0.8459002200326889,
+  "btts": 0.5517273049273425,
+  "home_clean_sheet": 0.408288683036039,
+  "away_clean_sheet": 0.0706606449285971,
+  "exp_home": 2.649087558127204,
+  "exp_away": 0.8957807680803194,
+  "over_0.5": 0.9693233671080212,
+  "under_0.5": 0.03067663289197875,
+  "over_1.5": 0.8706820823139355,
+  "under_1.5": 0.1293179176860645,
+  "over_2.5": 0.6874997565984415,
+  "under_2.5": 0.31250024340155846,
+  "over_3.5": 0.47315253765476994,
+  "under_3.5": 0.52684746234523,
+  "over_4.5": 0.2831471496240726,
+  "under_4.5": 0.7168528503759274,
+  "top_scores": [
+   {
+    "score": "2-0",
+    "p": 0.10129696734360957
+   },
+   {
+    "score": "2-1",
+    "p": 0.0907398786076748
+   },
+   {
+    "score": "3-0",
+    "p": 0.08947793211801301
+   },
+   {
+    "score": "3-1",
+    "p": 0.08015261375903843
+   },
+   {
+    "score": "1-0",
+    "p": 0.07462475215877169
+   }
+  ],
+  "tail_mass": 0.0001022226224987044
+ },
+ "grid": [
+  [
+   0.030677,
+   0.024017,
+   0.011575,
+   0.003456,
+   0.000774,
+   0.000139,
+   2.1e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.074625,
+   0.07031,
+   0.030673,
+   0.009159,
+   0.002051,
+   0.000367,
+   5.5e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.101297,
+   0.09074,
+   0.040642,
+   0.012135,
+   0.002718,
+   0.000487,
+   7.3e-05,
+   9e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.089478,
+   0.080153,
+   0.0359,
+   0.010719,
+   0.002401,
+   0.00043,
+   6.4e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.059278,
+   0.0531,
+   0.023783,
+   0.007102,
+   0.00159,
+   0.000285,
+   4.3e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.031417,
+   0.028143,
+   0.012605,
+   0.003764,
+   0.000843,
+   0.000151,
+   2.3e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.013876,
+   0.01243,
+   0.005567,
+   0.001662,
+   0.000372,
+   6.7e-05,
+   1e-05,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.005253,
+   0.004705,
+   0.002108,
+   0.000629,
+   0.000141,
+   2.5e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.00174,
+   0.001559,
+   0.000698,
+   0.000208,
+   4.7e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000512,
+   0.000459,
+   0.000206,
+   6.1e-05,
+   1.4e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000136,
+   0.000122,
+   5.4e-05,
+   1.6e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "factors": {
+  "mu": 0.2979060784303168,
+  "home_adv": 0.2637792311627295,
+  "rho": -0.026673358646174435,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "attack_home": 0.5464143639377622,
+  "defense_home": -0.3000359321771337,
+  "attack_away": -0.10792968325066749,
+  "defense_away": -0.13355183192723902,
+  "n_home": 153,
+  "n_away": 152
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "FC Barcelona",
+     "player": "Lamine Yamal",
+     "kind": "lesió",
+     "detail": "Lesión en el bíceps femoral",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.227,
+     "starts": 0.95
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Frenkie de Jong",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.0,
+     "ga_share": 0.043,
+     "starts": 0.5
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Marc Bernal",
+     "kind": "lesió",
+     "detail": "Sobrecarga en la cadera",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.019,
+     "starts": 0.45
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Xavi Espart",
+     "kind": "lesió",
+     "detail": "Lesión de tobillo",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.03,
+     "starts": 0.4
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Andreas Christensen",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.009,
+     "starts": 0.2
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Roony Bardghji",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta marzo",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.2
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Hamza Abdelkarim",
+     "kind": "lesió",
+     "detail": "Lesión muscular en el muslo",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.3278,
+   "def_abs": 0.6,
+   "rest_days": 2.9791666666666665,
+   "short_rest": true,
+   "load": 2.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Celta",
+     "player": "Miguel Román",
+     "kind": "lesió",
+     "detail": "Sometido a artroscopia en la rodilla",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.067,
+     "starts": 0.85
+    },
+    {
+     "team": "Celta",
+     "player": "Hugo González",
+     "kind": "lesió",
+     "detail": "Elongación en el recto anterior",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.143,
+     "starts": 0.4
+    }
+   ],
+   "att_abs": 0.2095,
+   "def_abs": 0.0,
+   "rest_days": 3.0,
+   "short_rest": true,
+   "load": 2.0
+  }
+ }
+}
