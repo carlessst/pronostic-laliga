@@ -6,6 +6,24 @@
   <p class="lede">Probabilitats de victòria local, empat i victòria visitant per als partits dels pròxims set dies. Es mostra sempre la versió més recent (la mateixa que a la fitxa del partit); per comptar encerts es fa servir la calculada 24 hores abans.</p>
 </section>
 
+{% if live %}
+<section class="day live">
+  <h2>En joc o esperant resultat</h2>
+  <ul class="matches">
+  {% for c in live %}
+    <li class="match">
+      <a class="mlink" {% if c.link %}href="partit/{{ c.fid }}.html"{% endif %}>
+        <span class="time">{{ c.kickoff | hour }}</span>
+        <span class="teams"><span>{{ crest(c.home) }}{{ c.home }}</span><span>{{ crest(c.away) }}{{ c.away }}</span></span>
+        {% if c.pred %}{{ probs(c.pred.markets, c.home, c.away) }}{% endif %}
+        <span class="q">{% if (now - c.kickoff).total_seconds() < 7200 %}Partit en joc{% else %}Resultat pendent: s'afegirà a la pròxima actualització{% endif %}</span>
+      </a>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 {% if days %}
 {% for d, cards in days.items() %}
 <section class="day">

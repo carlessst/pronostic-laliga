@@ -371,10 +371,13 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     days: dict[str, list] = defaultdict(list)
     for r in upcoming.itertuples():
         days[fmt.day(r.kickoff_utc)].append(card(r))
+    # partits començats que encara no tenen resultat (en joc o pendents de l'actualització)
+    live = [card(r) for r in m[(m.status == "scheduled") & (m.kickoff_utc <= now)
+                               & (m.kickoff_utc > now - pd.Timedelta(days=4))].itertuples()]
     recent = [card(r) for r in m[(m.status == "played") & (m.kickoff_utc < now) & (m.season == season)]
               .tail(10).iloc[::-1].itertuples()]
     later = m[(m.status == "scheduled") & (m.kickoff_utc > now + pd.Timedelta(days=7))].head(1)
-    render("index.html", "index.html", days=dict(days), recent=recent,
+    render("index.html", "index.html", days=dict(days), recent=recent, live=live,
            next_after=later.kickoff_utc.iloc[0] if len(later) else None)
 
     table = standings(m, season, now)

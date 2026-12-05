@@ -43,13 +43,22 @@ jobs:
           import csv, datetime as dt, json
           now = dt.datetime.now(dt.timezone.utc)
           soon = []
+          ended = []  # partits que ja haurien d'haver acabat i encara no tenen resultat
+          try:
+              last_ok = dt.datetime.fromisoformat(json.load(open("status.json"))["last_success_utc"])
+          except Exception:
+              last_ok = now - dt.timedelta(days=1)
           try:
               for r in csv.DictReader(open("matches.csv")):
                   if r["status"] != "scheduled":
                       continue
-                  ko = dt.datetime.fromisoformat(r["kickoff_utc"].replace("Z", "+00:00"))
+                  ko = dt.datetime.fromisoformat(r["kickoff_utc"].replace(" ", "T").replace("Z", "+00:00"))
+                  if ko.tzinfo is None:
+                      ko = ko.replace(tzinfo=dt.timezone.utc)
                   if now < ko <= now + dt.timedelta(minutes=75):
                       soon.append(r["fixture_id"])
+                  if now - dt.timedelta(hours=8) < ko <= now - dt.timedelta(minutes=115) and last_ok < ko + dt.timedelta(minutes=115):
+                      ended.append(r["fixture_id"])
           except Exception:
               pass
           stale = True
@@ -60,6 +69,8 @@ jobs:
               dead = now - last > dt.timedelta(hours=14)
           except Exception:
               pass
+          if ended and not dead:
+              stale = True  # cal l'actualització completa per tenir el resultat
           print(" ".join(soon) + "|" + ("dead" if dead else "stale" if stale else "fresh"))
           PY
             )
