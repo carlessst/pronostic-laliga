@@ -51,7 +51,12 @@ def _parse(df: pd.DataFrame, season: str, with_score: bool) -> tuple[pd.DataFram
         ag = _num(r.get("FTAG")) if with_score else np.nan
         extra = dict(home_shots=_num(r.get("HS")), away_shots=_num(r.get("AS")),
                      home_xg=_num(r.get("HxG")), away_xg=_num(r.get("AxG")),
-                     home_sot=_num(r.get("HST")), away_sot=_num(r.get("AST")), **_odds(r))
+                     home_sot=_num(r.get("HST")), away_sot=_num(r.get("AST")),
+                     home_ht_goals=_num(r.get("HTHG")), away_ht_goals=_num(r.get("HTAG")),
+                     home_fouls=_num(r.get("HF")), away_fouls=_num(r.get("AF")),
+                     home_corners=_num(r.get("HC")), away_corners=_num(r.get("AC")),
+                     home_yellow=_num(r.get("HY")), away_yellow=_num(r.get("AY")),
+                     home_red=_num(r.get("HR")), away_red=_num(r.get("AR")), **_odds(r))
         played = np.isfinite(hg) and np.isfinite(ag)
         rows.append(make_row(season, kickoff, *teams, hg if played else None, ag if played else None,
                              source="football-data", **extra))

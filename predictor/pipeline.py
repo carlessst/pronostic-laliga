@@ -188,6 +188,12 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
     if not offline:
         espn.update_other_competitions(other_path, now, espn_fetch)
         espn.update_laliga_lineups(lineups_path, season_of(now), now, espn_fetch)
+        if lineups_path.exists():  # estadístiques d'equip de cada partit (possessió, passades, entrades...)
+            try:
+                ev = pd.read_csv(lineups_path, dtype={"event_id": str}, usecols=["event_id", "fixture_id", "date"])
+                espn.update_team_stats(processed / "espn_team_stats.csv", ev, espn_fetch)
+            except Exception as exc:  # noqa: BLE001
+                log.warning("Estadístiques d'equip no disponibles: %s", exc)
     other = espn.other_matches(pd.read_csv(other_path, dtype=str).fillna("")) if other_path.exists() else None
     lineups = (pd.read_csv(lineups_path, dtype={"event_id": str, "player": str}) if lineups_path.exists()
                else pd.DataFrame())
@@ -223,6 +229,12 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
                 if lu:
                     ff[fid] = {"fetched_utc": now.isoformat(), **lu}
             ff_path.write_text(json.dumps(ff, ensure_ascii=False, indent=1))
+            # arxiu: l'última alineació probable de cada partit abans de jugar-se (per comprovar més endavant
+            # si l'alineació probable millora el model); una entrada per partit, no s'esborra mai
+            arch_path = processed / "ff_archive.json"
+            arch = json.loads(arch_path.read_text()) if arch_path.exists() else {}
+            arch.update(ff)
+            arch_path.write_text(json.dumps(arch, ensure_ascii=False, separators=(",", ":")))
             log.info("FútbolFantasy: %d previes, %d amb onze probable", len(pages), len(ff))
         except Exception as exc:  # noqa: BLE001
             log.warning("Previes de FútbolFantasy no disponibles: %s", exc)

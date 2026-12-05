@@ -10,6 +10,7 @@ import urllib.request
 from pathlib import Path
 from typing import Callable
 
+import numpy as np
 import pandas as pd
 
 from ..schema import make_fixture_id
@@ -187,6 +188,50 @@ def update_laliga_lineups(cache: Path, season: str, now: pd.Timestamp, fetch: Fe
             rows += lineup_rows(e, season, h, a, squad, cards)
     if rows:
         df = pd.concat([df, pd.DataFrame(rows)], ignore_index=True)
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        df.to_csv(cache, index=False)
+    return df
+
+
+def parse_team_stats(data: dict) -> list[dict]:
+    """Estadístiques d'equip del resum d'un partit (possessió, xuts, passades, entrades...): equip, nom, valor."""
+    out = []
+    for t in (data.get("boxscore") or {}).get("teams", []):
+        team = _canon((t.get("team") or {}).get("displayName", ""))
+        if not team:
+            continue
+        for st in t.get("statistics", []):
+            raw = str(st.get("displayValue", st.get("value", ""))).replace("%", "").replace(",", ".").strip()
+            try:
+                val = float(raw)
+            except ValueError:
+                continue
+            out.append({"team": team, "stat": st.get("name") or st.get("label"), "value": val})
+    return out
+
+
+def update_team_stats(cache: Path, events: pd.DataFrame, fetch: Fetch = http_get, limit: int = 400) -> pd.DataFrame:
+    """Estadístiques d'equip de cada partit jugat (una petició per partit que encara no tinguem).
+
+    `events` té event_id, fixture_id i date (les convocatòries ja descarregades)."""
+    cache = Path(cache)
+    cols = ["event_id", "fixture_id", "date", "team", "stat", "value"]
+    df = pd.read_csv(cache, dtype={"event_id": str}) if cache.exists() else pd.DataFrame(columns=cols)
+    have = set(df.event_id.astype(str))
+    todo = events.drop_duplicates("event_id")
+    todo = todo[~todo.event_id.astype(str).isin(have)].head(limit)
+    rows = []
+    for e in todo.itertuples():
+        try:
+            stats = parse_team_stats(fetch(f"esp.1/summary?event={e.event_id}"))
+        except Exception as exc:  # noqa: BLE001
+            log.warning("ESPN estadístiques %s: %s", e.event_id, exc)
+            continue
+        rows += [{"event_id": str(e.event_id), "fixture_id": e.fixture_id, "date": e.date, **r} for r in stats]
+        if not stats:  # partit sense estadístiques: es marca perquè no es torni a demanar
+            rows.append({"event_id": str(e.event_id), "fixture_id": e.fixture_id, "date": e.date, "team": "", "stat": "", "value": np.nan})
+    if rows:
+        df = pd.concat([df, pd.DataFrame(rows, columns=cols)], ignore_index=True)
         cache.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(cache, index=False)
     return df

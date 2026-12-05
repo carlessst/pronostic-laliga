@@ -63,3 +63,25 @@ def test_parse_summary_keeps_number_formation_and_subs():
     squad, _ = parse_summary(data)
     assert squad[0]["number"] == "10" and squad[0]["short"] == "L. Yamal" and squad[0]["formation"] == "4-3-3"
     assert squad[0]["subbed_in"] is False and squad[1]["subbed_in"] is True
+
+
+def test_team_stats_from_summary_and_cache(tmp_path):
+    from predictor.ingest.espn import update_team_stats
+    summary = {"boxscore": {"teams": [
+        {"team": {"displayName": "Barcelona"}, "statistics": [
+            {"name": "possessionPct", "displayValue": "64.2"}, {"name": "totalShots", "displayValue": "18"},
+            {"name": "passPct", "displayValue": "89%"}, {"name": "rara", "displayValue": "n/a"}]},
+        {"team": {"displayName": "Celta Vigo"}, "statistics": [{"name": "possessionPct", "displayValue": "35.8"}]}]}}
+    calls = []
+
+    def fetch(path):
+        calls.append(path)
+        return summary
+
+    ev = pd.DataFrame([{"event_id": "1", "fixture_id": "S_b_c", "date": "2026-12-05T15:00Z"}])
+    df = update_team_stats(tmp_path / "ts.csv", ev, fetch)
+    got = {(r.team, r.stat): r.value for r in df.itertuples()}
+    assert got[("FC Barcelona", "possessionPct")] == 64.2 and got[("FC Barcelona", "passPct")] == 89.0
+    assert got[("Celta", "possessionPct")] == 35.8 and ("FC Barcelona", "rara") not in got
+    update_team_stats(tmp_path / "ts.csv", ev, fetch)
+    assert len(calls) == 1  # ja és a la memòria cau

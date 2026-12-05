@@ -22,7 +22,8 @@ def merge_sources(frames: list[pd.DataFrame]) -> tuple[pd.DataFrame, list[str]]:
     df = df.sort_values(["fixture_id", "_played", "_src"])
     errors: list[str] = []
     stats = ["home_shots", "away_shots", "home_sot", "away_sot", "odds_home", "odds_draw", "odds_away",
-             "home_xg", "away_xg", "round"]
+             "home_xg", "away_xg", "round", "home_ht_goals", "away_ht_goals", "home_fouls", "away_fouls",
+             "home_corners", "away_corners", "home_yellow", "away_yellow", "home_red", "away_red"]
     filled = df.groupby("fixture_id", sort=False)[stats].transform("first")
     df[stats] = df[stats].fillna(filled)
     out = df.drop_duplicates("fixture_id", keep="first")
