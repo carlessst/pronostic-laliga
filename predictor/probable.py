@@ -128,3 +128,26 @@ def probable_xi(df: pd.DataFrame, team: str, before: pd.Timestamp, absent: list[
                         "n_recent": len(recent)})
     return {"formation": formation, "players": players, "changes": changes,
             "based_on": str(last["_d"].iloc[0].date()), "probable": True}
+
+
+def match_player(name: str, slug: str | None, cands: dict[str, str]) -> str | None:
+    """Troba el jugador d'ESPN (nom normalitzat -> id) que correspon a un nom curt de FútbolFantasy.
+
+    Prova, per ordre: el nom tal qual, el nom complet de l'enllaç («isi-palazon»), i finalment
+    la semblança de lletres amb cada nom de la plantilla (per a «Brugui» / «Roger Brugué»).
+    """
+    import difflib
+    for q in (name, (slug or "").replace("-", " ")):
+        if q and (pid := lookup(q, cands)) is not None:
+            return pid
+    best, score = None, 0.0
+    qs = [_norm(name)] + ([_norm(slug.replace("-", " "))] if slug else [])
+    for n, pid in cands.items():
+        toks = n.split()
+        for q in qs:
+            r = max(difflib.SequenceMatcher(None, q, n).ratio(),
+                    max((difflib.SequenceMatcher(None, q, t).ratio() for t in toks), default=0.0),
+                    max((difflib.SequenceMatcher(None, qt, t).ratio() for qt in q.split() for t in toks if len(qt) > 3 and len(t) > 3), default=0.0))
+            if r > score:
+                best, score = pid, r
+    return best if score >= 0.8 else None

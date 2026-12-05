@@ -43,45 +43,39 @@
   {% if squads %}{% set k = squads.kind %}
   <section class="squads" id="alineacions">
     <h2>{{ {'probable': 'Alineació probable', 'onze': 'Onzes confirmats', 'real': 'Alineacions del partit'}[k] }}</h2>
-    {% if k == 'probable' %}
-    <p>Encara no s'han publicat els onzes oficials (surten uns 60 minuts abans del partit). Mentrestant, aquesta és <b>l'alineació que calculem nosaltres</b>: l'onze que cada equip va fer servir al seu darrer partit de lliga, traient-ne els lesionats i sancionats i posant-hi el jugador disponible de la mateixa línia que més ha jugat últimament. És una estimació: l'entrenador pot sorprendre.</p>
-    {% elif k == 'onze' %}
-    <p>Onzes oficials publicats abans del partit. Les xifres de cada jugador són les seves dades de lliga d'aquesta temporada fins aquest partit.</p>
-    {% else %}
-    <p>Els onzes que van jugar d'inici. Les xifres de cada jugador són les de lliga d'aquesta temporada abans d'aquest partit.</p>
-    {% endif %}
-    <div class="pitchwrap">
+    <p class="squadlede">{% if k == 'probable' %}{% if squads.source == 'futbolfantasy' %}Onze probable segons <b>FútbolFantasy</b>, amb la probabilitat que cada jugador surti de titular.{% else %}Onze probable <b>calculat per nosaltres</b> (el darrer onze de lliga, sense els lesionats i sancionats).{% endif %} Quan surti l'onze oficial, uns 60 minuts abans, el substituirà.{% elif k == 'onze' %}Onzes oficials publicats abans del partit.{% else %}Els onzes que van jugar d'inici.{% endif %}</p>
+    <div class="squadgrid">
       {{ charts.pitch(r.home, squads.lineups[r.home], r.away, squads.lineups[r.away], {'probable': 'Alineació probable', 'onze': 'Onzes confirmats', 'real': 'Onzes inicials'}[k]) | safe }}
       <div class="squadlists">
-      {% for team in (r.home, r.away) %}{% set lu = squads.lineups[team] %}
-        <h3 class="tn">{{ crest(team) }}{{ team }}{% if lu.formation %} <span class="muted">({{ lu.formation }})</span>{% endif %}</h3>
+      {% for team in (r.home, r.away) %}{% set lu = squads.lineups[team] %}{% set probcol = lu.players | selectattr('p_start', 'ne', none) | list | length > 0 %}
+        <div class="squadteam {{ 'home' if loop.first else 'away' }}">
+        <h3 class="tn">{{ crest(team, 18) }}{{ team }}{% if lu.formation %} <span class="muted">{{ lu.formation }}</span>{% endif %}</h3>
         {% if k == 'probable' and squads.changes[team] %}
-        <ul class="xichanges">{% for c in squads.changes[team] %}<li>{% if c.why == 'rotació' %}Torna a entrar <b>{{ c['in'] }}</b>, habitual de titular, en lloc de {{ c.out }}{% else %}Entra <b>{{ c['in'] }}</b> per {{ c.out }}, que és baixa{% endif %}</li>{% endfor %}</ul>
+        <p class="xichanges">{% for c in squads.changes[team] %}{% if c.why == 'rotació' %}↺ <b>{{ c['in'] }}</b> per {{ c.out }} (rotació){% else %}↑ <b>{{ c['in'] }}</b> per {{ c.out }} (baixa){% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</p>
         {% endif %}
-        <div class="tablewrap">
         <table class="squad">
-          <thead><tr><th scope="col"><abbr title="Dorsal">#</abbr></th><th scope="col">Jugador</th><th scope="col">Posició</th><th scope="col"><abbr title="Partits jugats a la lliga (titular + entrant de la banqueta)">PJ</abbr></th><th scope="col"><abbr title="Partits de titular">Tit.</abbr></th><th scope="col"><abbr title="Gols">G</abbr></th><th scope="col"><abbr title="Assistències">A</abbr></th><th scope="col"><abbr title="Targetes grogues">TG</abbr></th></tr></thead>
+          <thead><tr><th scope="col"><abbr title="Dorsal">#</abbr></th><th scope="col">Jugador</th>{% if probcol %}<th scope="col"><abbr title="Probabilitat de ser titular (FútbolFantasy)">Tit.%</abbr></th>{% endif %}<th scope="col"><abbr title="Partits jugats a la lliga (entre parèntesis, de titular)">PJ</abbr></th><th scope="col"><abbr title="Gols a la lliga">⚽</abbr></th><th scope="col"><abbr title="Assistències a la lliga">👟</abbr></th><th scope="col"><abbr title="Targetes grogues">🟨</abbr></th></tr></thead>
           <tbody>
           {% for p in lu.players if p.starter %}{% set st = p.st or {} %}
             <tr>
               <td class="dorsal">{{ p.number or '–' }}</td>
-              <th scope="row">{{ p.name }}{% if p.doubt %} <span class="tag doubt" title="{{ p.doubt }}">dubte</span>{% endif %}</th>
-              <td class="muted">{{ p.pos_ca or '–' }}</td>
-              <td>{{ st.apps if st else '–' }}</td><td>{{ st.starts if st else '–' }}</td>
-              <td>{% if st.goals %}<b>{{ st.goals }}</b>{% else %}{{ 0 if st else '–' }}{% endif %}</td>
-              <td>{% if st.assists %}<b>{{ st.assists }}</b>{% else %}{{ 0 if st else '–' }}{% endif %}</td>
-              <td>{{ st.yellow if st else '–' }}</td>
+              <th scope="row">{% if p.pos_code %}<abbr class="poscode" title="{{ p.pos_ca }}">{{ p.pos_code }}</abbr>{% endif %}{{ p.name }}{% if p.doubt %} <span class="tag doubt" title="{{ p.doubt }}">dubte</span>{% endif %}</th>
+              {% if probcol %}<td class="{{ 'low' if p.p_start is not none and p.p_start < 0.7 else '' }}">{{ (p.p_start * 100) | round | int ~ '%' if p.p_start is not none else '–' }}</td>{% endif %}
+              <td>{% if st %}{{ st.apps }} <span class="muted">({{ st.starts }})</span>{% else %}–{% endif %}</td>
+              <td>{% if st.goals %}<b>{{ st.goals }}</b>{% elif st %}<span class="zero">0</span>{% else %}–{% endif %}</td>
+              <td>{% if st.assists %}<b>{{ st.assists }}</b>{% elif st %}<span class="zero">0</span>{% else %}–{% endif %}</td>
+              <td>{% if st.yellow %}{{ st.yellow }}{% elif st %}<span class="zero">0</span>{% else %}–{% endif %}</td>
             </tr>
           {% endfor %}
           </tbody>
         </table>
-        </div>
         {% set bench = lu.players | rejectattr('starter') | list %}
-        {% if bench %}<p class="hint">Suplents: {% for p in bench %}{{ p.short or p.name }}{% if p.number %} ({{ p.number }}){% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+        {% if bench %}<p class="bench">{{ 'Suplents' if k != 'probable' else 'Alternatives' }}: {% for p in bench %}{{ p.short or p.name }}{% if p.number %} ({{ p.number }}){% endif %}{% if p.p_start is not none %} {{ (p.p_start * 100) | round | int }}%{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+        </div>
       {% endfor %}
       </div>
     </div>
-    <p class="hint">PJ: partits de lliga jugats aquesta temporada (de titular o entrant des de la banqueta). Tit.: partits de titular. G i A: gols i assistències a la lliga. Al camp, el número és el dorsal, i a sota del nom hi ha els gols (G) i les assistències (A) de la temporada. {% if k == 'probable' %}Un punt groc al dorsal vol dir que el jugador és dubte. {% endif %}Dades d'ESPN.</p>
+    <p class="hint">⚽ gols i 👟 assistències de lliga aquesta temporada{% if k != 'real' %} fins ara{% else %} abans del partit{% endif %}; PJ, partits jugats (entre parèntesis, de titular); 🟨 grogues. Al camp, el número és el dorsal{% if k == 'probable' and squads.source == 'futbolfantasy' %}, el percentatge és la probabilitat de ser titular{% endif %}{% if k == 'probable' %}, i el punt groc marca els dubtes{% endif %}. Passa el ratolí per sobre de la posició per veure-la sencera. Estadístiques d'ESPN.</p>
   </section>
   {% endif %}
 

@@ -93,3 +93,84 @@ def fetch_match_pages(wanted: dict[tuple[str, str], str], fetch=http_text, pause
         except Exception:  # noqa: BLE001 - si una previa falla, la resta continua
             continue
     return pages
+
+
+_WRAP = re.compile(r'<div\s+class="jugador_(\d+)\s+(campo|portero)\b[^"]*camiseta-wrapper"([^>]*)>')
+_REGION = re.compile(r'class="[^"]*\bcampo-wrapper\b([^"]*)"')
+
+
+def _pct(v: str | None) -> float | None:
+    if not v:
+        return None
+    m = re.match(r"\s*(\d+(?:[.,]\d+)?)\s*(%|px)?", v)
+    return float(m.group(1).replace(",", ".")) if m else None
+
+
+def parse_lineup(page: str) -> dict | None:
+    """Onze probable de la previa d'un partit de FútbolFantasy.
+
+    Torna {"home": {...}, "away": {...}} amb, per a cada equip, la llista de jugadors:
+    nom, identificador i enllaç de FútbolFantasy, probabilitat de ser titular (0-1), si és de l'onze
+    i, per als titulars, la posició al camp (x d'esquerra a dreta i y de l'atac a la porteria, en %).
+    """
+    regions = []  # (posició, costat): camp local, camp visitant, suplents local, suplents visitant
+    supl = 0
+    for m in _REGION.finditer(page):
+        cls = m.group(1)
+        if "suplentes" in cls:
+            regions.append((m.start(), ("home", "away")[min(supl, 1)], False))
+            supl += 1
+        elif re.search(r"\blocal\b", cls):
+            regions.append((m.start(), "home", True))
+        elif re.search(r"\bvisitante\b", cls):
+            regions.append((m.start(), "away", True))
+    if not regions:
+        return None
+    wraps = list(_WRAP.finditer(page))
+    out = {"home": [], "away": []}
+    seen = set()
+    for k, m in enumerate(wraps):
+        reg = [r for r in regions if r[0] < m.start()]
+        if not reg:
+            continue
+        _, side, pitch = reg[-1]
+        attrs = m.group(3)
+        end = wraps[k + 1].start() if k + 1 < len(wraps) else m.end() + 60000
+        blk = page[m.end():end]
+        name = _txt(r'truncate-name[^"]*">\s*([^<]+?)\s*<', blk)
+        if not name or (side, m.group(1)) in seen:
+            continue
+        seen.add((side, m.group(1)))
+        once = _txt(r'data-onceFF="([^"]*)"', attrs) or ""
+        slug = _txt(r'href="https://www\.futbolfantasy\.com/jugadores/([^/"]+)', blk)
+        prob = _pct(_txt(r'data-probabilidad="([^"]*)"', blk))
+        starter = pitch and once == "titular"
+        out[side].append({"ff_id": m.group(1), "name": name, "slug": slug,
+                          "p_start": prob / 100 if prob is not None else None, "starter": starter,
+                          "x": _pct(_txt(r'data-onceFF-x="([^"]*)"', attrs)) if starter else None,
+                          "y": _pct(_txt(r'data-onceFF-y="([^"]*)"', attrs)) if starter else None,
+                          "gk": m.group(2) == "portero"})
+    ok = all(sum(p["starter"] for p in out[s]) == 11 for s in ("home", "away"))
+    return out if ok else None
+
+
+def line_of(x: float, y: float, gk: bool = False) -> str:
+    """Codi de posició a partir de la posició al camp de FútbolFantasy."""
+    if gk or y >= 80:
+        return "POR"
+    if y >= 58:
+        return "LE" if x <= 20 else "LD" if x >= 80 else "DFC"
+    if y >= 40:
+        return "ME" if x <= 15 else "MD" if x >= 85 else "MC"
+    if y >= 25:
+        return "EE" if x <= 25 else "ED" if x >= 75 else "MP"
+    return "DEL"
+
+
+def formation_of(players: list[dict]) -> str | None:
+    """Formació (4-2-3-1...) a partir de les alçades dels titulars."""
+    ys = [p["y"] for p in players if p["starter"] and p.get("y") is not None and not p.get("gk") and p["y"] < 80]
+    if len(ys) != 10:
+        return None
+    bands = [sum(58 <= y < 80 for y in ys), sum(40 <= y < 58 for y in ys), sum(25 <= y < 40 for y in ys), sum(y < 25 for y in ys)]
+    return "-".join(str(b) for b in bands if b)

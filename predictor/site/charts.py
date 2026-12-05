@@ -88,14 +88,14 @@ def calibration_plot(bins: list[dict]) -> str:
 _MES_CURT = ["gen", "feb", "març", "abr", "maig", "juny", "jul", "ag", "set", "oct", "nov", "des"]
 
 
-def line_chart(series: dict[str, list[tuple[str, float]]], height: int = 190) -> str:
+def line_chart(series: dict[str, list[tuple[str, float]]], height: int = 260) -> str:
     """Una o més sèries (etiqueta -> [(data ISO, valor)]) sobre un eix de temps real.
 
     La primera sèrie va en color local i la segona en visitant. L'eix X mostra els mesos
     (i l'any quan canvia), i cada partit és un punt amb la data i el rating al passar-hi.
     """
-    W, H = 640, height
-    L, R, T, B = 44, 10, 10, 30  # marges: esquerra (valors), dreta, dalt, baix (dates)
+    W, H = 470, height
+    L, R, T, B = 40, 8, 10, 28  # marges: esquerra (valors), dreta, dalt, baix (dates)
     pts_all = [(pd.Timestamp(d), v) for s in series.values() for d, v in s]
     if not pts_all:
         return ""
@@ -128,7 +128,7 @@ def line_chart(series: dict[str, list[tuple[str, float]]], height: int = 190) ->
     # eix X: inici de cada mes, espaiat perquè no s'encavalquin les etiquetes
     months = pd.date_range(t0.normalize().replace(day=1), t1, freq="MS")
     months = [mo for mo in months if mo >= t0.normalize() - pd.Timedelta(days=1)] or [t0]
-    every = max(1, int(np.ceil(len(months) / 8)))
+    every = max(1, int(np.ceil(len(months) / 6)))
     prev_year = None
     for k, mo in enumerate(months):
         x = X(mo)
@@ -149,7 +149,7 @@ def line_chart(series: dict[str, list[tuple[str, float]]], height: int = 190) ->
         out.append(f'<path d="{d}" class="line" stroke="{color}"><title>{escape(name)}</title></path>')
         for x, y, dt, v in pts:
             t = pd.Timestamp(dt)
-            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="{color}" class="dot">'
+            out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3" fill="{color}" class="dot">'
                        f'<title>{escape(name)} · {t.day}/{t.month}/{t.year}: {v:.0f}</title></circle>')
         x, y = pts[-1][:2]
         out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{color}"/>')
@@ -214,12 +214,50 @@ def _side(pos: str) -> int:
     return 1
 
 
+def _player_svg(p: dict, x: float, y: float, color: str, crowded: bool, tight: bool) -> str:
+    """Un jugador al camp: cercle amb el dorsal, nom, ⚽ gols i 👟 assistències, % de titular i dubte."""
+    name = escape(_short(str(p.get("short") or p.get("name") or ""), crowded))
+    st = p.get("st") or {}
+    ga = []
+    if st.get("goals"):
+        ga.append(f'⚽{st["goals"]}')
+    if st.get("assists"):
+        ga.append(f'👟{st["assists"]}')
+    tip = escape(str(p.get("name")))
+    if st:
+        tip += escape(f" · {st.get('apps', 0)} partits, {st.get('goals', 0)} gols, {st.get('assists', 0)} assistències")
+    if p.get("doubt"):
+        tip += escape(f" · dubte: {p['doubt']}")
+    return (f'<g><title>{tip}</title>'
+               f'<circle cx="{x:.0f}" cy="{y:.0f}" r="14" fill="{color}" stroke="#fff" stroke-width="2"/>'
+               f'<text x="{x:.0f}" y="{y + 5:.0f}" class="num" text-anchor="middle">{escape(str(p.get("number") or ""))}</text>'
+               + (f'<circle cx="{x + 12:.0f}" cy="{y - 11:.0f}" r="5" fill="#e0a800" stroke="#fff" stroke-width="1.5"/>'
+                  if p.get("doubt") else "")
+               + (f'<text x="{x - 15:.0f}" y="{y - 10:.0f}" class="pprob{" low" if p["p_start"] < 0.7 else ""}" text-anchor="end">{round(p["p_start"] * 100)}%</text>'
+                  if p.get("p_start") is not None else "")
+               + f'<text x="{x:.0f}" y="{y + 29:.0f}" class="pname{' tight' if tight else ''}" text-anchor="middle">{name}</text>'
+               + (f'<text x="{x:.0f}" y="{y + 41:.0f}" class="pstat" text-anchor="middle">{" ".join(ga)}</text>'
+                  if ga else "")
+               + '</g>')
+
+
 def pitch(home: str, home_lu: dict, away: str, away_lu: dict, title: str = "Onzes inicials") -> str:
     """Camp amb els dos onzes: el local a baix, el visitant a dalt. Dorsal dins el cercle i nom a sota."""
-    W, H = 360, 640
+    W, H = 360, 700
 
     def place(lu, bottom: bool, color: str):
         starters = [p for p in lu.get("players", []) if p.get("starter")]
+        out = []
+        if starters and all(p.get("xy") for p in starters):
+            # posicions de FútbolFantasy: x d'esquerra a dreta i y de l'atac (0) a la porteria (100)
+            for p in starters:
+                fx, fy = p["xy"]
+                x = 22 + fx / 100 * (W - 44)
+                y = H / 2 + 30 + (max(fy, 12) - 12) / 78 * (H / 2 - 66)
+                if not bottom:
+                    x, y = W - x, H - y
+                out.append(_player_svg(p, x, y, color, crowded=True, tight=False))
+            return out
         lines: dict[int, list] = {}
         for p in starters:
             lines.setdefault(_line(p.get("pos", "")), []).append(p)
@@ -234,27 +272,7 @@ def pitch(home: str, home_lu: dict, away: str, away_lu: dict, title: str = "Onze
                 x = W * (i + 1) / (len(ps) + 1)
                 if not bottom:
                     x = W - x  # el visitant ataca cap avall: la seva esquerra és a la dreta
-                name = escape(_short(str(p.get("short") or p.get("name") or ""), crowded))
-                st = p.get("st") or {}
-                ga = []
-                if st.get("goals"):
-                    ga.append(f'{st["goals"]} G')
-                if st.get("assists"):
-                    ga.append(f'{st["assists"]} A')
-                tip = escape(str(p.get("name")))
-                if st:
-                    tip += escape(f" · {st.get('apps', 0)} partits, {st.get('goals', 0)} gols, {st.get('assists', 0)} assistències")
-                if p.get("doubt"):
-                    tip += escape(f" · dubte: {p['doubt']}")
-                out.append(f'<g><title>{tip}</title>'
-                           f'<circle cx="{x:.0f}" cy="{y:.0f}" r="14" fill="{color}" stroke="#fff" stroke-width="2"/>'
-                           f'<text x="{x:.0f}" y="{y + 5:.0f}" class="num" text-anchor="middle">{escape(str(p.get("number") or ""))}</text>'
-                           + (f'<circle cx="{x + 12:.0f}" cy="{y - 11:.0f}" r="5" fill="#e0a800" stroke="#fff" stroke-width="1.5"/>'
-                              if p.get("doubt") else "")
-                           + f'<text x="{x:.0f}" y="{y + 29:.0f}" class="pname{' tight' if len(ps) >= 5 else ''}" text-anchor="middle">{name}</text>'
-                           + (f'<text x="{x:.0f}" y="{y + 41:.0f}" class="pstat" text-anchor="middle">{" · ".join(ga)}</text>'
-                              if ga else "")
-                           + '</g>')
+                out.append(_player_svg(p, x, y, color, crowded, len(ps) >= 5))
         return out
 
     body = [f'<rect x="0" y="0" width="{W}" height="{H}" rx="8" fill="#2f7d4f"/>',

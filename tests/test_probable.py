@@ -70,3 +70,15 @@ def test_season_stats_counts_apps_goals():
 
 def test_no_history_returns_none():
     assert probable_xi(_history(), "Altre", pd.Timestamp("2026-10-01", tz="UTC"), absent=[]) is None
+
+
+def test_match_ff_short_names_to_espn():
+    from predictor.probable import match_player
+    cands = {"roger brugue": "1", "isi palazon": "2", "andrei ratiu": "3", "jorge de frutos": "4", "unai lopez": "5",
+             "alvaro garcia": "6"}
+    assert match_player("Brugui", "roger-brugue", cands) == "1"
+    assert match_player("Isi", "isi-palazon", cands) == "2"
+    assert match_player("Ratiu", "andrei-florin", cands) == "3"
+    assert match_player("De Frutos", "jorge-de-frutos", cands) == "4"
+    assert match_player("Álvaro García", "alvaro-garcia", cands) == "6"
+    assert match_player("Desconegut", "desconegut-total", cands) is None

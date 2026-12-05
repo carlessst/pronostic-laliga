@@ -44,3 +44,41 @@ def test_match_links_only_for_our_fixtures():
     assert match_links(html, wanted) == {
         "S_rayo_levante": "https://www.futbolfantasy.com/partidos/22596-rayo-levante",
         "S_vil_rso": "https://www.futbolfantasy.com/partidos/22599-villarreal-real-sociedad"}
+
+
+def _ff_player(pid, cls, once, x, y, name, slug, prob):
+    pos = f' data-onceFF="{once}" data-onceFF-x="{x}" data-onceFF-y="{y}"' if once else ' data-onceFF="suplente"'
+    return (f'<div class="jugador_{pid} {cls} camiseta-wrapper" style=""{pos} >'
+            f'<a data-probabilidad="{prob}%" href="#"></a>'
+            f'<a class="juggador pos-0" href="https://www.futbolfantasy.com/jugadores/{slug}/laliga-26-27">'
+            f'<span class="truncate-name mx-auto">{name}</span></a></div>')
+
+
+def _ff_page():
+    out = []
+    for n, side in enumerate(("local", "visitante")):
+        out.append(f'<div class="relative multi-views campo-wrapper zoom-fix {side} liga ">')
+        for k in range(10):
+            out.append(_ff_player(f"{n}0{k}", "campo", "titular", f"{10 + 8 * k}%", f"{20 + 5 * k}%", f"Jug {side} {k}", f"jug-{side}-{k}", 80))
+        out.append(_ff_player(f"{n}99", "portero", "titular", "50%", "87%", f"Porter {side}", f"porter-{side}", 95))
+    for n, side in enumerate(("local", "visitante")):
+        out.append('<div class="relative campo-wrapper multi-views suplentes w-100 liga ">')
+        out.append(_ff_player(f"{n}77", "campo supl-44", None, "", "", f"Suplent {side}", f"suplent-{side}", 30))
+    return "".join(out)
+
+
+def test_parse_ff_probable_lineup():
+    from predictor.ingest.futbolfantasy import parse_lineup, line_of
+    lu = parse_lineup(_ff_page())
+    home = lu["home"]
+    assert sum(p["starter"] for p in home) == 11 and len(home) == 12
+    gk = [p for p in home if p["gk"]][0]
+    assert gk["name"] == "Porter local" and gk["p_start"] == 0.95 and gk["y"] == 87
+    sub = [p for p in lu["away"] if not p["starter"]][0]
+    assert sub["name"] == "Suplent visitante" and sub["p_start"] == 0.3 and sub["x"] is None
+    assert line_of(11, 66) == "LE" and line_of(50, 70) == "DFC" and line_of(50, 18) == "DEL" and line_of(50, 87, True) == "POR"
+
+
+def test_parse_ff_without_lineup_returns_none():
+    from predictor.ingest.futbolfantasy import parse_lineup
+    assert parse_lineup("<html>previa sense onzes</html>") is None

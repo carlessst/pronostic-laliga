@@ -133,7 +133,7 @@ tr.official td, tr.main th, tr.main td { background: #fdf6dc; }
 .key { display: inline-block; width: 1.2rem; height: 4px; vertical-align: middle; margin: 0 .35rem 0 .8rem; border-radius: 2px; }
 .key:first-child { margin-left: 0; }
 .key.home { background: var(--home); } .key.away { background: var(--away); } .key.draw { background: var(--draw); }
-.linechart { width: 100%; max-width: 560px; height: auto; }
+.linechart { width: 100%; max-width: 620px; height: auto; }
 .linechart .line, .calib .line { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
 .linechart .grid { stroke: var(--line); }
 .linechart .axis, .calib .axis { font: 12px var(--body); fill: var(--ink-soft); }
@@ -317,18 +317,32 @@ td.pos.z-ucl, td.pos.z-uel, td.pos.z-uecl, td.pos.z-rel { border-radius: 4px; }
 .linechart .dot { opacity: .85; }
 .linechart .dot:hover { opacity: 1; r: 4.5; }
 
-/* alineacions */
-svg.pitch .pstat { font: 600 9.5px var(--body); fill: #ffe9a8; paint-order: stroke; stroke: rgba(0,0,0,.45); stroke-width: 3px; }
-.squadlists h3 { margin-top: 0; }
-.squadlists h3 + .xichanges, .squadlists h3 + .tablewrap { margin-top: .3rem; }
-.squadlists .tablewrap + .hint + h3, .squadlists .tablewrap + h3 { margin-top: 1.6rem; }
-table.squad { width: 100%; border-collapse: collapse; font-size: .9rem; }
-table.squad th, table.squad td { padding: .28rem .4rem; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
-table.squad th[scope="row"], table.squad td.muted, table.squad thead th:nth-child(2), table.squad thead th:nth-child(3) { text-align: left; }
-table.squad th[scope="row"] { font-weight: 600; }
-table.squad td.dorsal { text-align: center; font-family: var(--display); font-weight: 700; color: var(--ink-soft); width: 2rem; }
-table.squad td.muted { font-size: .82rem; }
-.tag.doubt { display: inline-block; font-size: .72rem; font-weight: 600; padding: 0 .35rem; border-radius: 3px; background: #fff1c2; color: #7a5a00; }
-.xichanges { margin: .2rem 0 .5rem; padding-left: 1.1rem; font-size: .9rem; }
+/* alineacions (compacte) */
+.squadlede { margin: .2rem 0 .8rem; max-width: 70ch; }
+.squadgrid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+@media (max-width: 760px) { .squadgrid { grid-template-columns: 1fr; } .squadgrid svg.pitch { max-width: 340px; margin: 0 auto; } }
+svg.pitch .pstat { font: 600 11px var(--body); fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.45); stroke-width: 3px; }
+svg.pitch .pprob { font: 700 9px var(--body); fill: #d8f5d0; paint-order: stroke; stroke: rgba(0,0,0,.5); stroke-width: 3px; }
+svg.pitch .pprob.low { fill: #ffd27a; }
+.squadteam + .squadteam { margin-top: 1rem; }
+.squadteam h3 { margin: 0 0 .25rem; font-size: 1.05rem; display: flex; align-items: center; gap: .35rem; }
+.squadteam h3 .muted { font-size: .8em; font-weight: 600; }
+.squadteam.home h3 { border-left: 4px solid var(--home); padding-left: .4rem; }
+.squadteam.away h3 { border-left: 4px solid var(--away); padding-left: .4rem; }
+.xichanges { margin: 0 0 .3rem; font-size: .82rem; color: var(--ink-soft); }
+table.squad { width: 100%; border-collapse: collapse; font-size: .84rem; }
+table.squad th, table.squad td { padding: .16rem .35rem; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.squad thead th { font-weight: 600; color: var(--ink-soft); font-size: .8rem; }
+table.squad th[scope="row"], table.squad thead th:nth-child(2) { text-align: left; }
+table.squad th[scope="row"] { font-weight: 600; white-space: normal; }
+table.squad td.dorsal { text-align: center; font-family: var(--display); font-weight: 700; color: var(--ink-soft); width: 1.8rem; }
+table.squad .poscode { display: inline-block; min-width: 2.2rem; margin-right: .35rem; font-size: .7rem; font-weight: 700; color: var(--ink-soft); text-decoration: none; letter-spacing: .02em; }
+table.squad .zero { color: var(--ink-soft); opacity: .45; }
+table.squad td.low { color: #b06a00; font-weight: 600; }
+table.squad abbr { text-decoration: none; }
+.squadteam .bench { margin: .25rem 0 0; font-size: .78rem; color: var(--ink-soft); line-height: 1.35; }
+.tag.doubt { display: inline-block; font-size: .7rem; font-weight: 600; padding: 0 .3rem; border-radius: 3px; background: #fff1c2; color: #7a5a00; }
 svg.pitch .pname.tight { font-size: 9.5px; }
 .squadlists h3 .muted, .benches h3 .muted { margin-left: .35em; font-size: .8em; font-weight: 600; }
+
+.linechart .axis { font-size: 13px; }

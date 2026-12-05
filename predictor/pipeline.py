@@ -214,11 +214,16 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
                            & (pd.to_datetime(matches.kickoff_utc, utc=True, format="mixed") <= now + pd.Timedelta(days=10))]
             wanted = {(r.home, r.away): r.fixture_id for r in soon.itertuples()}
             pages = futbolfantasy.fetch_match_pages(wanted, injuries_fetch) if wanted else {}
-            raw = data_dir / "raw" / "futbolfantasy"
-            raw.mkdir(parents=True, exist_ok=True)
+            ff_path = processed / "ff_lineups.json"
+            ff = json.loads(ff_path.read_text()) if ff_path.exists() else {}
+            upcoming = set(wanted.values())
+            ff = {k: v for k, v in ff.items() if k in upcoming}  # només partits que encara no s'han jugat
             for fid, html_text in pages.items():
-                (raw / f"{fid}.html").write_text(html_text)
-            log.info("FútbolFantasy: %d previes de %d partits", len(pages), len(wanted))
+                lu = futbolfantasy.parse_lineup(html_text)
+                if lu:
+                    ff[fid] = {"fetched_utc": now.isoformat(), **lu}
+            ff_path.write_text(json.dumps(ff, ensure_ascii=False, indent=1))
+            log.info("FútbolFantasy: %d previes, %d amb onze probable", len(pages), len(ff))
         except Exception as exc:  # noqa: BLE001
             log.warning("Previes de FútbolFantasy no disponibles: %s", exc)
     hist_players = ext / "espn_players.csv.gz"
