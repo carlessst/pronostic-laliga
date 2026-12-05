@@ -329,6 +329,8 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     other_path = data_dir / "external" / "other_competitions.csv"
     other = (pd.read_csv(other_path, dtype=str).fillna("") if other_path.exists() else pd.DataFrame())
     other = other[other.date.astype(str).str.len() > 0] if len(other) else None
+    h2h_path = data_dir / "external" / "h2h_extra.csv"
+    h2h_extra = pd.read_csv(h2h_path) if h2h_path.exists() else None
     ts_path = data_dir / "processed" / "espn_team_stats.csv"
     team_stats = pd.read_csv(ts_path) if ts_path.exists() else None
     longs: dict[str, pd.DataFrame] = {}
@@ -376,7 +378,7 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
             cals = None
         render("match.html", f"partit/{fid}.html", r=r, versions=versions, pred=shown, official=off, onze=onze,
                squads=squads, cals=cals, cmp=preview(r), pos_chart=trajectory(r),
-               h2h=head_to_head(r.home, r.away, r.kickoff_utc, m, other),
+               h2h=head_to_head(r.home, r.away, r.kickoff_utc, m, other, extra=h2h_extra),
                played=r.status == "played", score=card(r)["score"], outcome=card(r)["outcome"],
                form_home=form(m, r.home, r.kickoff_utc, probs_for=probs_for),
                form_away=form(m, r.away, r.kickoff_utc, probs_for=probs_for),

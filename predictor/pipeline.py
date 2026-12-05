@@ -173,6 +173,13 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
     if not len(matches):
         raise RuntimeError("No hi ha cap partit disponible: comprova les fonts de dades.")
     matches.to_csv(processed / "matches.csv", index=False)
+    if not offline:  # històric ampli (Primera des del 1993, Segona des del 1996) només per al cara a cara
+        try:
+            from .ingest import h2h_history
+            h2h_history.update(data_dir / "raw" / "football-data" / "h2h", data_dir / "external" / "h2h_extra.csv",
+                               int(season_of(now)[:4]), downloader, first_model_year=int(first_season[:4]))
+        except Exception as exc:  # noqa: BLE001
+            log.warning("Històric per al cara a cara no disponible: %s", exc)
     (processed / "errors.json").write_text(json.dumps(errors, ensure_ascii=False, indent=1))
 
     season_teams = matches[matches.season == season_of(now)]

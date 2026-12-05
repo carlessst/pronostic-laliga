@@ -169,19 +169,34 @@
   <section class="grid2 h2hsec" id="cara-a-cara">
     <div>
       <h2>Cara a cara</h2>
-      {% if h2h.games %}
-      <p class="h2hsum"><span class="tn">{{ crest(r.home, 20) }}<b>{{ h2h.wins_a }}</b></span> victòries {{ r.home | de }} · <b>{{ h2h.draws }}</b> {{ 'empat' if h2h.draws == 1 else 'empats' }} · <span class="tn"><b>{{ h2h.wins_b }}</b>{{ crest(r.away, 20) }}</span> {{ r.away | de }} <span class="muted">({{ h2h.goals_a }}–{{ h2h.goals_b }} en gols)</span></p>
-      <ol class="h2hlist">
-      {% for g in h2h.games %}
-        <li>
-          <time datetime="{{ g.local_date.date() }}">{{ g.local_date.day }}/{{ g.local_date.month }}/{{ g.local_date.year }}</time>
-          <span class="h2hcomp">{{ g.comp }}</span>
-          <span class="h2hm"><span class="{{ 'w' if (g.hg > g.ag) else '' }}">{{ g.home }}</span> <b>{{ g.hg }}-{{ g.ag }}</b> <span class="{{ 'w' if (g.ag > g.hg) else '' }}">{{ g.away }}</span></span>
-          <span class="fres f-{{ g.res_a }}" title="{{ {'V': 'Victòria', 'E': 'Empat', 'D': 'Derrota'}[g.res_a] }} {{ r.home | de }}">{{ g.res_a }}</span>
-        </li>
-      {% endfor %}
-      </ol>
-      <p class="hint">Últims {{ h2h.games | length }} partits entre tots dos, de qualsevol competició (lliga des del 2005; Copa, Supercopa i Europa des del 2015), del més recent al més antic. La lletra és el resultat per {{ r.home }}. En les eliminatòries, el resultat inclou la pròrroga però no els penals.</p>
+      {% if h2h.all.n %}
+      <div class="tabs" data-tabs>
+        <div role="tablist" aria-label="Competicions del cara a cara">
+          <button type="button" role="tab" data-tab="all" aria-selected="true">Totes les competicions ({{ h2h.all.n }})</button>
+          <button type="button" role="tab" data-tab="liga" aria-selected="false">Només LaLiga ({{ h2h.liga.n }})</button>
+        </div>
+        {% for key in ('all', 'liga') %}{% set hh = h2h[key] %}
+        <div data-panel="{{ key }}"{% if key != 'all' %} hidden{% endif %}>
+        {% if hh.n %}
+          <p class="h2hsum"><span class="tn">{{ crest(r.home, 20) }}<b>{{ hh.wins_a }}</b></span> victòries {{ r.home | de }} · <b>{{ hh.draws }}</b> {{ 'empat' if hh.draws == 1 else 'empats' }} · <span class="tn"><b>{{ hh.wins_b }}</b>{{ crest(r.away, 20) }}</span> {{ r.away | de }}</p>
+          <p class="hint">Els {{ hh.n }} {{ 'partit conegut' if hh.n == 1 else 'partits coneguts' }} des del {{ hh.since }} ({{ hh.goals_a }}–{{ hh.goals_b }} en gols). Els {{ hh.games | length }} més recents:</p>
+          <ol class="h2hlist">
+          {% for g in hh.games %}
+            <li>
+              <time datetime="{{ g.local_date.date() }}">{{ g.local_date.day }}/{{ g.local_date.month }}/{{ g.local_date.year }}</time>
+              <span class="h2hcomp">{{ g.comp }}</span>
+              <span class="h2hm"><span class="{{ 'w' if (g.hg > g.ag) else '' }}">{{ g.home }}</span> <b>{{ g.hg }}-{{ g.ag }}</b> <span class="{{ 'w' if (g.ag > g.hg) else '' }}">{{ g.away }}</span></span>
+              <span class="fres f-{{ g.res_a }}" title="{{ {'V': 'Victòria', 'E': 'Empat', 'D': 'Derrota'}[g.res_a] }} {{ r.home | de }}">{{ g.res_a }}</span>
+            </li>
+          {% endfor %}
+          </ol>
+        {% else %}
+          <p>Mai no s'han enfrontat a LaLiga (que tinguem registrat).</p>
+        {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      <p class="hint">Fonts: LaLiga des del 1993-94, Segona des del 1996-97, Copa, Supercopa i competicions europees des del 2015. La lletra és el resultat per {{ r.home }}. En les eliminatòries, el resultat inclou la pròrroga però no els penals.</p>
       {% else %}
       <p>No tenim cap partit anterior entre aquests dos equips.</p>
       {% endif %}

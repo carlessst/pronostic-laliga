@@ -32,5 +32,17 @@
   {% for name, ok in (status.get('sources') or {}).items() %}{% if not ok %} <strong>{{ source_names.get(name, name) }} no ha respost a l'última actualització</strong>; es mostren les darreres dades disponibles.{% endif %}{% endfor %}</p>
   <p>Probabilitats estimades, no certeses. Projecte personal sense relació amb LaLiga ni amb cap club. Fonts a <a href="{{ root }}metodologia.html">Metodologia</a>.</p>
 </footer>
+<script>
+// pestanyes: <div data-tabs> amb botons [role=tab][data-tab] i panells [data-panel]
+document.querySelectorAll("[data-tabs]").forEach(function (box) {
+  var tabs = box.querySelectorAll(":scope > [role=tablist] [role=tab]");
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () {
+      tabs.forEach(function (o) { o.setAttribute("aria-selected", o === t ? "true" : "false"); });
+      box.querySelectorAll(":scope > [data-panel]").forEach(function (p) { p.hidden = p.dataset.panel !== t.dataset.tab; });
+    });
+  });
+});
+</script>
 </body>
 </html>

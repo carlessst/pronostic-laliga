@@ -453,3 +453,9 @@ svg.pitch .cardnum { font: 800 8px var(--body); fill: #1d1d1d; }
 .poschart .poslbl { font: 700 13px var(--body); }
 .approx { display: inline-block; font-size: .68rem; font-weight: 700; padding: 0 .3rem; border-radius: 3px; background: #fff1c2; color: #7a5a00; }
 .callout { max-width: 70ch; background: #fff6d6; border-left: 4px solid #e0a800; padding: .6rem .8rem; border-radius: 4px; font-size: .92rem; }
+
+/* pestanyes */
+[role=tablist] { display: flex; flex-wrap: wrap; gap: .3rem; margin: .3rem 0 .6rem; }
+[role=tab] { font: 600 .84rem var(--body); padding: .3rem .75rem; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+[role=tab][aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+[role=tab]:focus-visible { outline: 2px solid var(--home); outline-offset: 2px; }

@@ -37,3 +37,13 @@ def test_positions_after_each_match():
     # 8/9: B guanya a A -> B 6 punts 1r, A 3 punts 2n
     assert p["B"][1] == (2, 1, "2026-09-08") and p["A"][1] == (2, 2, "2026-09-08")
     assert len(p["C"]) == 1  # el partit del 15/9 no s'ha jugat
+
+
+def test_head_to_head_with_older_seasons_and_second_division():
+    extra = pd.DataFrame([dict(date="1999-09-12", competition="Segona", home="A", away="B", home_goals=2, away_goals=1),
+                          dict(date="2001-03-04", competition="LaLiga", home="B", away="A", home_goals=0, away_goals=0),
+                          dict(date="2025-01-10", competition="LaLiga", home="A", away="B", home_goals=2, away_goals=0)])
+    h = head_to_head("A", "B", pd.Timestamp("2026-12-01", tz="UTC"), _league(), _other(), extra=extra)
+    assert h["all"]["n"] == 6 and h["all"]["since"] == 1999  # el duplicat de LaLiga 2025 no es compta dues vegades
+    assert h["liga"]["n"] == 4 and all(g["comp"] == "LaLiga" for g in h["liga"]["games"])
+    assert (h["all"]["wins_a"], h["all"]["draws"], h["all"]["wins_b"]) == (2, 2, 2)
