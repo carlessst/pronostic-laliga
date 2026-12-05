@@ -20,6 +20,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -44,6 +47,20 @@ jobs:
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
+      - name: Avís si les dades tenen problemes (s'obre o es tanca sol)
+        if: always()
+        run: |
+          gh label create alerta --color d93f0b --description "Avís automàtic de la web" --force >/dev/null 2>&1 || true
+          title="⚠ Pronòstic LaLiga: cal revisar les dades"
+          num=$(gh issue list --state open --label alerta --search "in:title revisar les dades" --json number --jq '.[0].number // empty')
+          if [ "${{ job.status }}" != "success" ]; then
+            body="L'actualització automàtica ha fallat: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            if [ -z "$num" ]; then gh issue create --title "$title" --label alerta --body "$body"; else gh issue comment "$num" --body "$body"; fi
+          elif python -m predictor.integrity > /dev/null; then
+            [ -n "$num" ] && gh issue close "$num" --comment "Resolt: l'última comprovació ha sortit bé." || true
+          else
+            if [ -z "$num" ]; then gh issue create --title "$title" --label alerta --body-file integrity_report.md; else gh issue edit "$num" --body-file integrity_report.md; fi
+          fi
 
   deploy:
     needs: update

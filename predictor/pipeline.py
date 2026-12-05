@@ -270,6 +270,9 @@ def run(data_dir: Path, site_dir: Path, now: pd.Timestamp, first_season: str = F
     status = {"last_success_utc": now.isoformat(), "sources": sources, "n_matches": int(len(matches)),
               "n_errors": len(errors), "new_predictions": len(written), "half_life_days": half_life, "xg_weight": xg_weight, "use_context": use_context,
               "crests_missing": crests_missing}
+    from .integrity import run_checks
+    integ = run_checks(data_dir, now, season_of(now))
+    status["integrity"] = {"errors": integ["n_errors"], "warnings": integ["n_warnings"]}
     (processed / "status.json").write_text(json.dumps(status, indent=1))
     build_site(data_dir, site_dir, now)
     log.info("Fet: %d partits, %d prediccions noves, %d avisos", len(matches), len(written), len(errors))

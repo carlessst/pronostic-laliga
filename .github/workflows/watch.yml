@@ -14,6 +14,7 @@ on:
 permissions:
   actions: write
   contents: read
+  issues: write
 
 concurrency:
   group: watch
@@ -31,6 +32,7 @@ jobs:
         run: |
           start=$(date +%s)
           dispatched=""
+          alerted=""
           while [ $(( $(date +%s) - start )) -lt 19800 ]; do
             # calendari actual (sense clonar tot el repositori)
             curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
@@ -51,12 +53,14 @@ jobs:
           except Exception:
               pass
           stale = True
+          dead = False
           try:
               last = dt.datetime.fromisoformat(json.load(open("status.json"))["last_success_utc"])
               stale = now - last > dt.timedelta(hours=6)
+              dead = now - last > dt.timedelta(hours=14)
           except Exception:
               pass
-          print(" ".join(soon) + "|" + ("stale" if stale else "fresh"))
+          print(" ".join(soon) + "|" + ("dead" if dead else "stale" if stale else "fresh"))
           PY
             )
             soon="${out%%|*}"; fresh="${out##*|}"
@@ -64,7 +68,16 @@ jobs:
               echo "$(date -u +%H:%M) partits aviat: $soon -> Onze confirmat"
               gh workflow run onze.yml --repo "$REPO" --ref main || true
             fi
-            if [ "$fresh" = "stale" ] && [ "$dispatched" != "$(date -u +%Y%m%d%H)" ]; then
+            if [ "$fresh" = "dead" ] && [ -z "$alerted" ]; then
+              # més de 14 hores sense cap actualització completa: alguna cosa no va
+              gh label create alerta --repo "$REPO" --color d93f0b --force >/dev/null 2>&1 || true
+              if [ -z "$(gh issue list --repo "$REPO" --state open --label alerta --json number --jq '.[0].number // empty')" ]; then
+                gh issue create --repo "$REPO" --label alerta --title "⚠ Pronòstic LaLiga: cal revisar les dades" \
+                  --body "Fa més de 14 hores que la web no s'actualitza: cal mirar les execucions a GitHub Actions." || true
+              fi
+              alerted=1
+            fi
+            if [ "$fresh" != "fresh" ] && [ "$dispatched" != "$(date -u +%Y%m%d%H)" ]; then
               echo "$(date -u +%H:%M) dades de fa més de 6 h -> pipeline"
               gh workflow run pipeline.yml --repo "$REPO" --ref main || true
               dispatched="$(date -u +%Y%m%d%H)"
@@ -73,4 +86,10 @@ jobs:
           done
       - name: Continuar la cadena
         if: always()
-        run: gh workflow run watch.yml --repo "$REPO" --ref main
+        run: |
+          # es torna a llançar ell mateix (amb reintents, per si GitHub falla en aquell moment)
+          for i in 1 2 3 4 5; do
+            gh workflow run watch.yml --repo "$REPO" --ref main && exit 0
+            sleep 60
+          done
+          exit 1
