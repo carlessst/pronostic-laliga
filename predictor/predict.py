@@ -27,7 +27,6 @@ def quality(n_home: int, n_away: int, home: str, away: str) -> dict:
     reasons = [f"{t}: només {n} partits recents a Primera" for t, n in ((home, n_home), (away, n_away)) if n < 20]
     low = min(n_home, n_away)
     tier = "alta" if low >= 20 else "mitjana" if low >= 5 else "baixa"
-    reasons.append("Sense alineacions ni lesions (no hi ha font gratuïta fiable)")
     return {"tier": tier, "reasons": reasons}
 
 

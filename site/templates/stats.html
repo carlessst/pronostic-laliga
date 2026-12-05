@@ -6,7 +6,7 @@
   <p class="lede">On és cada equip en cada estadística. Cada gràfic en creua dues: un equip a la dreta és alt en la de l'eix horitzontal, i un equip a dalt, en la del vertical. Les línies discontínues són la mitjana de la lliga.</p>
 </section>
 
-<p class="callout">⚠ <b>El Tilt d'aquesta pàgina és una aproximació pròpia, no el field tilt oficial.</b> El field tilt es calcula amb els tocs o les passades a l'últim terç del camp, una dada que no publica cap font gratuïta. Aquí es calcula amb la part dels xuts i córners de cada partit que són de l'equip: s'hi assembla (tots dos mesuren qui juga més a prop de la porteria rival), però els valors no es poden comparar amb els d'altres webs.</p>
+<p class="callout">⚠ <b>El Tilt d'aquesta pàgina és una aproximació pròpia, no el field tilt oficial.</b> El field tilt es calcula amb els tocs o les passades a l'últim terç del camp, una dada que no publica cap font gratuïta. Aquí es calcula amb la part dels xuts i córners de cada partit que són de l'equip: s'hi assembla (tots dos mesuren qui juga més a prop de la porteria rival), però els valors no es poden comparar amb els d'altres webs. <b>El PPDA també és aproximat</b>: l'oficial només compta les passades i les accions defensives a la meitat del camp rival; aquí es fan servir les de tot el camp (passades del rival / entrades, intercepcions i faltes de l'equip).</p>
 <section class="statexp">
   <div class="presets" role="group" aria-label="Gràfics preparats">
   {% for p in presets %}<button type="button" data-x="{{ p.x }}" data-y="{{ p.y }}"{% if p.diag %} data-diag="1"{% endif %}{% if loop.first %} aria-pressed="true"{% endif %}>{{ p.label }}</button>{% endfor %}
@@ -18,6 +18,7 @@
   </div>
   <figure class="scatterwrap">
     <svg id="scatter" viewBox="0 0 720 520" role="img" aria-labelledby="sc-title"><title id="sc-title">Gràfic de dispersió</title></svg>
+    <p id="sc-corr" class="corr"></p>
     <figcaption id="sc-note" class="hint"></figcaption>
   </figure>
   <details class="stattable"><summary>Veure els valors en una taula</summary>
@@ -28,7 +29,7 @@
   </table>
   </div>
   </details>
-  <p class="hint">Mitjanes per partit de lliga d'aquesta temporada ({{ n_matches }} partits jugats). Quan en una estadística és millor tenir-ne poc (gols encaixats, xuts rebuts, faltes...), l'eix es gira perquè <b>a dalt i a la dreta sigui sempre millor</b>; s'indica amb «(girat)». Fonts: Football-Data, ESPN i Understat.</p>
+  <p class="hint">Mitjanes per partit de lliga d'aquesta temporada ({{ n_matches }} partits jugats). La <b>correlació</b> (r) va de −1 a 1: com més a prop d'1 o de −1, més clarament van lligades les dues estadístiques; a prop de 0, no hi ha relació. Que dues coses vagin lligades no vol dir que l'una causi l'altra. Quan en una estadística és millor tenir-ne poc (gols encaixats, xuts rebuts, faltes...), l'eix es gira perquè <b>a dalt i a la dreta sigui sempre millor</b>; s'indica amb «(girat)». Fonts: Football-Data, ESPN i Understat.</p>
 </section>
 
 <script>
@@ -41,6 +42,7 @@
   const NS = "http://www.w3.org/2000/svg";
   const W = 720, H = 520, L = 64, R = 20, TOP = 20, B = 56;
   let diag = false;
+  const failed = new Set();  // escuts que no s'han pogut carregar
   const fmt = (v, d) => v == null ? "–" : v.toFixed(d).replace(".", ",");
   function el(tag, attrs, text) {
     const e = document.createElementNS(NS, tag);
@@ -86,6 +88,21 @@
       svg.appendChild(el("line", {x1: X(a), y1: Y(a), x2: X(b), y2: Y(b), class: "diag"}));
     }
     const ax = xs.reduce((a, b) => a + b, 0) / xs.length, ay = ys.reduce((a, b) => a + b, 0) / ys.length;
+    // correlació de Pearson; la recta (mínims quadrats) només si és significativa (p < 0,05)
+    let sxy = 0, sxx = 0, syy = 0;
+    xs.forEach((x, i) => { sxy += (x - ax) * (ys[i] - ay); sxx += (x - ax) ** 2; syy += (ys[i] - ay) ** 2; });
+    const r = sxx && syy ? sxy / Math.sqrt(sxx * syy) : 0, n = xs.length;
+    const rcrit = n > 3 ? 2.1 / Math.sqrt(n - 2 + 2.1 * 2.1) : 1;
+    const corrEl = document.getElementById("sc-corr");
+    if (Math.abs(r) >= rcrit && !diag) {
+      const slope = sxy / sxx, icp = ay - slope * ax;
+      const lx0 = Math.min(...xs), lx1 = Math.max(...xs);
+      svg.appendChild(el("line", {x1: X(lx0), y1: Y(icp + slope * lx0), x2: X(lx1), y2: Y(icp + slope * lx1), class: "trend"}));
+    }
+    const strength = Math.abs(r) >= 0.7 ? "forta" : Math.abs(r) >= 0.5 ? "moderada" : Math.abs(r) >= rcrit ? "feble" : null;
+    corrEl.innerHTML = strength
+      ? `<b>Correlació ${strength}${r > 0 ? " positiva" : " negativa"}</b> (r = ${fmt(r, 2)}): ${r > 0 ? "els equips amb més" : "els equips amb menys"} «${mx.label}» solen tenir més «${my.label}». La línia contínua és la tendència.`
+      : `<b>Sense relació clara</b> (r = ${fmt(r, 2)}): amb ${n} equips, cal |r| ≥ ${fmt(rcrit, 2)} perquè la relació no pugui ser casualitat, i per això no es dibuixa cap línia de tendència.`;
     svg.appendChild(el("line", {x1: X(ax), x2: X(ax), y1: TOP, y2: H - B, class: "avg"}));
     svg.appendChild(el("line", {x1: L, x2: W - R, y1: Y(ay), y2: Y(ay), class: "avg"}));
     svg.appendChild(el("text", {x: X(ax) + 4, y: TOP + 10, class: "avglbl"}, `mitjana ${fmt(ax, mx.dec)}`));
@@ -96,9 +113,9 @@
       a.appendChild(el("title", {}, `${t.team}: ${mx.label} ${fmt(t.v[kx], mx.dec)}${mx.suffix}, ${my.label} ${fmt(t.v[ky], my.dec)}${my.suffix}`));
       a.appendChild(el("circle", {cx, cy, r: 15, class: "dotbg"}));
       const ini = el("text", {x: cx, y: cy + 4, class: "ini", "text-anchor": "middle"}, t.short);
-      if (t.crest) {
+      if (t.crest && !failed.has(t.crest)) {
         const img = el("image", {href: t.crest, x: cx - 12, y: cy - 12, width: 24, height: 24, preserveAspectRatio: "xMidYMid meet"});
-        img.addEventListener("error", () => { img.remove(); a.appendChild(ini); });  // si l'escut no carrega, inicials
+        img.addEventListener("error", () => { failed.add(t.crest); img.remove(); a.appendChild(ini); });  // si l'escut no carrega, inicials
         a.appendChild(img);
       } else {
         a.appendChild(ini);

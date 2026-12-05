@@ -42,3 +42,17 @@ def test_comparison_rows():
     assert rows["gf"]["edge"] == 1 and rows["ga"]["edge"] in (1, -1, 0)
     assert rows["possessionPct"]["edge"] == 0  # mètrica neutra
     assert comparison(p, "A", "Z") == []
+
+
+def test_derived_metrics():
+    m = _m().assign(home_xg=[1.5, 0.5, 2.0, None], away_xg=[0.5, 1.5, 1.0, None])
+    e = pd.DataFrame([dict(fixture_id="S_a_b", team=t, stat=s, value=v) for t, s, v in [
+        ("A", "totalPasses", 500), ("B", "totalPasses", 300), ("A", "totalTackles", 10), ("A", "interceptions", 5),
+        ("A", "foulsCommitted", 5), ("B", "totalTackles", 20), ("B", "interceptions", 10), ("B", "foulsCommitted", 10)]])
+    p = profiles(long_table(m, e, "S"), pd.Timestamp("2026-10-01", tz="UTC"))
+    a = p["A"]["all"]
+    # A: xG a favor 1,5 + 1,5 + 2,0 = 5; en contra 0,5 + 0,5 + 1,0 = 2
+    assert abs(a["xg_share"] - 100 * 5 / 7) < 1e-9
+    assert abs(a["finishing"] - (3 - 5) / 3) < 1e-9  # 3 gols amb 5 d'xG en 3 partits
+    assert abs(a["ppda"] - 300 / 20) < 1e-9  # passades del B / (entrades + intercepcions + faltes de l'A)
+    assert abs(a["xg_per_shot"] - 5 / 37) < 1e-9

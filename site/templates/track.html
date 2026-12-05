@@ -76,12 +76,55 @@
   </table>
   </div>
 </section>
-{% if track_onze and track_onze.n %}
-<section>
-  <h2>Amb l'onze confirmat</h2>
-  <p>Partits on també es va calcular la predicció quan es van publicar els onzes (uns 60 minuts abans): <b>{{ track_onze.n }}</b> partits, <b>{{ track_onze.hits }}</b> encerts del favorit ({{ track_onze.hit_rate | pct }}), sorpresa {{ track_onze.metrics.log_loss | num(3) }}.</p>
+<section id="onze">
+  <h2>Amb l'onze confirmat: encerta més?</h2>
+  <p>Quan es publiquen els onzes (uns 60 minuts abans del partit), la web torna a calcular la predicció tenint en compte quins jugadors habituals es queden fora. Aquí es comparen les dues prediccions <b>sobre els mateixos partits</b>.</p>
+  {% if onze_cmp %}{% set o = onze_cmp.official %}{% set z = onze_cmp.onze %}
+  <div class="tablewrap">
+  <table class="perf compare">
+    <caption>{{ onze_cmp.n }} {{ 'partit' if onze_cmp.n == 1 else 'partits' }} amb totes dues prediccions</caption>
+    <thead><tr><th scope="col"></th><th scope="col">Oficial (24 h abans)</th><th scope="col">Amb l'onze</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Encerts del favorit</th><td>{{ o.hits }} de {{ onze_cmp.n }}</td><td>{{ z.hits }} de {{ onze_cmp.n }}</td></tr>
+      <tr><th scope="row">Probabilitat mitjana que es donava al que va passar</th><td class="{{ 'win' if o.p_result > z.p_result else '' }}">{{ o.p_result | pct }}</td><td class="{{ 'win' if z.p_result > o.p_result else '' }}">{{ z.p_result | pct }}</td></tr>
+      <tr><th scope="row">Sorpresa (log loss, com més baix millor)</th><td class="{{ 'win' if o.log_loss < z.log_loss else '' }}">{{ o.log_loss | num(3) }}</td><td class="{{ 'win' if z.log_loss < o.log_loss else '' }}">{{ z.log_loss | num(3) }}</td></tr>
+      <tr><th scope="row">Brier (com més baix millor)</th><td>{{ o.brier | num(3) }}</td><td>{{ z.brier | num(3) }}</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>En <b>{{ onze_cmp.better }} de {{ onze_cmp.n }}</b> partits la versió amb l'onze donava més probabilitat al resultat que va passar.</p>
+  <div class="tablewrap">
+  <table class="standings">
+    <thead><tr><th scope="col">Partit</th><th scope="col">Resultat</th><th scope="col">Oficial</th><th scope="col">Amb l'onze</th></tr></thead>
+    <tbody>
+    {% for x in onze_cmp.rows %}
+      <tr><th scope="row"><a href="partit/{{ x.fid }}.html">{{ x.home }} – {{ x.away }}</a></th><td>{{ x.score }}</td>
+        <td>{{ x.p_off | pct(0) }} al {{ x.result }}</td>
+        <td class="{{ 'up' if x.p_onze > x.p_off + 0.005 else 'down' if x.p_onze < x.p_off - 0.005 else '' }}">{{ x.p_onze | pct(0) }} al {{ x.result }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% if onze_cmp.n < 30 %}<p class="hint">Amb només {{ onze_cmp.n }} {{ 'partit' if onze_cmp.n == 1 else 'partits' }} la comparació encara és poc fiable: amb menys d'un centenar de partits, la diferència pot ser pura casualitat.</p>{% endif %}
+  {% else %}
+  <p>Encara no hi ha cap partit jugat amb totes dues prediccions.</p>
+  {% endif %}
+  {% if onze_bt.test['dixon-coles+onze'] %}
+  <h3>I a les temporades passades?</h3>
+  <p>Amb els onzes reals de temporades anteriors es pot fer la mateixa prova sobre molts més partits (sorpresa mitjana, com més baixa millor):</p>
+  <div class="tablewrap">
+  <table class="perf">
+    <thead><tr><th scope="col"></th><th scope="col">Validació (2022-24)</th><th scope="col">Test (2024-26)</th><th scope="col">Aquesta temporada</th></tr></thead>
+    <tbody>
+    {% for key, lab in (('dixon-coles', 'Sense l\'onze'), ('dixon-coles+onze', 'Amb l\'onze')) %}
+      <tr><th scope="row">{{ lab }}</th>{% for part in ('validation', 'test', 'current') %}{% set v = onze_bt[part][key] %}<td>{% if v %}{{ v.log_loss | num(4) }} <span class="muted">({{ v.n }})</span>{% else %}–{% endif %}</td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  <p class="hint">Fins ara, saber l'onze no millora de manera consistent la predicció. Una explicació possible: els titulars importants juguen gairebé sempre, i quan algun falta, sovint ja se sabia el dia abans per les lesions i sancions. Per això la predicció oficial continua sent la de 24 hores abans.</p>
+  {% endif %}
 </section>
-{% endif %}
 {% else %}
 <section class="empty">
   <h2>Encara no hi ha cap partit avaluat</h2>

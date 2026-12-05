@@ -103,20 +103,55 @@
   <dt>Dixon–Coles + baixes / + calendari / + baixes i calendari</dt><dd>El model principal més l'efecte dels lesionats i sancionats (ponderats per la importància de cada jugador), del descans entre partits, o de tots dos. Es proven per separat i, si algun millora la validació, s'aplica sol a la predicció oficial.</dd>
   <dt>Dixon–Coles amb l'onze confirmat</dt><dd>La versió que es calcula uns 60 minuts abans del partit, quan se sap l'onze inicial: té en compte quina part dels gols i assistències habituals de l'equip es queda fora de l'onze (per lesió, sanció o rotació). No substitueix l'oficial; es mostra a part.</dd>
   <dt>Dixon–Coles només amb gols</dt><dd>El model principal sense fer servir l'xG: serveix per veure quant aporta l'xG.</dd>
-  <dt>Mercat</dt><dd>Les probabilitats que es dedueixen de les quotes de les cases d'apostes, un cop treta la comissió. Tenen informació que nosaltres no tenim (alineacions, lesions…), així que són el llistó a batre.</dd>
+  <dt>Mercat</dt><dd>Les probabilitats que es dedueixen de les quotes de les cases d'apostes, un cop treta la comissió. Tenen més informació que nosaltres (i equips sencers analitzant-la), així que són el llistó a batre.</dd>
 </dl>
 {{ explain.model_bars(backtest.summary, model_names) | safe }}
 {% set dc = backtest.summary.get('dixon-coles', {}).get('test') %}
 {% set mk = backtest.summary.get('mercat', {}).get('test') %}
 {% if dc %}
 <div class="callout">
-  <p><b>Com es llegeix:</b> a les temporades de test, el model principal té una sorpresa de <b>{{ dc.log_loss | num(3) }}</b>, clarament per sota de l'1,099 de qui no sap res. Dit d'una altra manera, dona de mitjana un <b>{{ exp(-dc.log_loss) | pct }}</b> al resultat que acaba passant, en comptes del 33,3&nbsp;% d'endevinar a l'atzar.{% if mk %} Les cases d'apostes arriben a un {{ exp(-mk.log_loss) | pct }}: és normal que estiguin per davant, perquè coneixen les alineacions i lesions.{% endif %}</p>
+  <p><b>Com es llegeix:</b> a les temporades de test, el model principal té una sorpresa de <b>{{ dc.log_loss | num(3) }}</b>, clarament per sota de l'1,099 de qui no sap res. Dit d'una altra manera, dona de mitjana un <b>{{ exp(-dc.log_loss) | pct }}</b> al resultat que acaba passant, en comptes del 33,3&nbsp;% d'endevinar a l'atzar.{% if mk %} Les cases d'apostes arriben a un {{ exp(-mk.log_loss) | pct }}: és normal que estiguin per davant, perquè tenen més informació i la fan servir millor.{% endif %}</p>
   <p>El favorit del model guanya el <b>{{ dc.accuracy | pct }}</b> dels partits. Pot semblar poc, però al futbol hi ha molts empats i sorpreses: fins i tot les cases d'apostes{% if mk %} encerten el {{ mk.accuracy | pct }}{% else %} rarament passen del 55&nbsp;%{% endif %}.</p>
 </div>
 {% endif %}
 {% else %}
 <p>El backtest encara no s'ha executat.</p>
 {% endif %}
+
+<h3>I amb l'onze confirmat?</h3>
+<p>Uns 60 minuts abans de cada partit, quan surten les alineacions, es calcula una segona predicció. Amb els onzes reals de temporades passades es pot comprovar si encerta més (sorpresa mitjana, com més baixa millor):</p>
+{% if onze_bt.test['dixon-coles+onze'] %}
+<div class="tablewrap">
+<table class="perf">
+  <thead><tr><th scope="col"></th><th scope="col">Validació (2022-24)</th><th scope="col">Test (2024-26)</th><th scope="col">Aquesta temporada</th></tr></thead>
+  <tbody>
+  {% for key, lab in (('dixon-coles', '24 hores abans (oficial)'), ('dixon-coles+onze', "Amb l'onze confirmat")) %}
+    <tr><th scope="row">{{ lab }}</th>{% for part in ('validation', 'test', 'current') %}{% set v = onze_bt[part][key] %}<td>{% if v %}{{ v.log_loss | num(4) }}{% else %}–{% endif %}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endif %}
+<p>La diferència és mínima i no va sempre a favor de l'onze: per això la predicció oficial continua sent la de 24 hores abans. {% if onze_cmp %}En directe, de moment hi ha {{ onze_cmp.n }} {{ 'partit' if onze_cmp.n == 1 else 'partits' }} amb totes dues prediccions: l'oficial dona de mitjana un {{ onze_cmp.official.p_result | pct }} al resultat que passa i la de l'onze un {{ onze_cmp.onze.p_result | pct }}. {% endif %}El detall partit a partit és a <a href="encerts.html#onze">Encerts</a>.</p>
+
+<h3>Què s'ha provat i què ha funcionat</h3>
+<p>Cada idea nova es prova sobre les temporades passades abans d'entrar al model. Si no el fa més encertat, es queda fora de les probabilitats (encara que es mostri a la web com a informació):</p>
+<div class="tablewrap">
+<table class="perf tried">
+  <thead><tr><th scope="col">Idea</th><th scope="col">Resultat de la prova</th><th scope="col">S'aplica?</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Barrejar gols amb xG</th><td>Millora clarament (per això el model en fa servir un {{ ((backtest.best_xg_weight or 0) * 100) | round | int if backtest else 85 }}&nbsp;%)</td><td class="up">Sí</td></tr>
+    <tr><th scope="row">Omplir l'xG que falta amb un xG aproximat a partir dels xuts</th><td>Millora una mica al test i a la temporada actual (versió dc-1.7)</td><td class="up">Sí</td></tr>
+    <tr><th scope="row">Donar pes als xuts a més de l'xG</th><td>Empitjora: l'xG ja recull el que diuen els xuts</td><td class="down">No</td></tr>
+    <tr><th scope="row">Lesionats i sancionats (pes segons la importància de cada jugador)</th><td>Sense millora consistent</td><td>No (es mostren a la fitxa)</td></tr>
+    <tr><th scope="row">Calendari: descans i partits acumulats</th><td>Sense millora consistent</td><td>No (es mostra a la fitxa)</td></tr>
+    <tr><th scope="row">Onze confirmat (gols i assistències que queden fora)</th><td>Una mica millor a validació, igual a test i una mica pitjor aquesta temporada</td><td>No (versió a part)</td></tr>
+    <tr><th scope="row">Onze confirmat (com d'habituals són els titulars)</th><td>Sense millora</td><td>No</td></tr>
+    <tr><th scope="row">Alineació probable</th><td>Encara no es pot provar: es guarden des del desembre del 2026</td><td>No (es mostra a la fitxa)</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="hint">Cada setmana es tornen a provar automàticament les baixes i el calendari: si algun dia milloren la validació, el model els comença a fer servir sol.</p>
 
 <h3>Més enllà del resultat</h3>
 <p>Totes les probabilitats (marquen tots dos, més o menys gols, doble oportunitat, marcador exacte) surten de la mateixa taula de marcadors, i també es comproven partit a partit amb les prediccions publicades a la pestanya <a href="encerts.html">Encerts</a>.</p>

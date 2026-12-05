@@ -12,7 +12,7 @@
   --signal: #e8b930;
   --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
   --body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
-  --measure: 68ch;
+  --measure: none; /* el text ocupa tota l'amplada disponible */
 }
 
 * { box-sizing: border-box; }
@@ -40,7 +40,7 @@ p { max-width: var(--measure); }
 .top {
   background: var(--ink); color: #fff;
   display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 2rem;
-  padding: .9rem max(1rem, calc((100vw - 980px) / 2));
+  padding: .9rem max(1rem, calc((100vw - 1320px) / 2));
 }
 .brand { font-family: var(--display); font-weight: 700; font-size: 1.6rem; color: #fff; text-decoration: none; }
 .brand span { color: var(--signal); }
@@ -49,7 +49,7 @@ p { max-width: var(--measure); }
 .top nav a:hover { color: #fff; }
 .top nav a[aria-current="page"] { color: #fff; border-bottom-color: var(--signal); }
 
-main { max-width: 980px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+main { max-width: 1320px; margin: 0 auto; padding: 2rem 1rem 3rem; }
 .intro { margin-bottom: 1.5rem; }
 
 /* llista de partits */
@@ -146,7 +146,7 @@ tr.official td, tr.main th, tr.main td { background: #fdf6dc; }
 .prose li { max-width: var(--measure); }
 .reasons { padding-left: 1.2rem; }
 
-.foot { border-top: 2px solid var(--ink); max-width: 980px; margin: 0 auto; padding: 1rem 1rem 3rem; color: var(--ink-soft); font-size: .92rem; }
+.foot { border-top: 2px solid var(--ink); max-width: 1320px; margin: 0 auto; padding: 1rem 1rem 3rem; color: var(--ink-soft); font-size: .92rem; }
 
 @media (max-width: 720px) {
   .top nav { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
@@ -229,12 +229,12 @@ svg.heat2 { max-width: 300px; margin: 0; }
 .fterm.home b { color: #3fd0ab; } .fterm.away b { color: #b89af0; }
 .fterm.result b { font-size: 2.4rem; }
 .op { font-family: var(--display); font-size: 1.6rem; color: #8f99a4; }
-.duel { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; max-width: 760px; }
+.duel { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
 .card { background: var(--panel); border-radius: 8px; padding: .9rem 1.1rem; }
 .card h3 { margin-top: 0; }
 .card p { margin: .3rem 0; }
 table.narrow { max-width: 560px; }
-.cols { columns: 2; column-gap: 2rem; max-width: 760px; }
+.cols { columns: 2; column-gap: 2rem; }
 .cols li { break-inside: avoid; }
 .glossary { max-width: var(--measure); }
 .glossary dt { font-weight: 600; margin-top: .9rem; }
@@ -318,7 +318,7 @@ td.pos.z-ucl, td.pos.z-uel, td.pos.z-uecl, td.pos.z-rel { border-radius: 4px; }
 .linechart .dot:hover { opacity: 1; r: 4.5; }
 
 /* alineacions (compacte) */
-.squadlede { margin: .2rem 0 .8rem; max-width: 70ch; }
+.squadlede { margin: .2rem 0 .8rem; }
 .squadgrid { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
 @media (max-width: 760px) { .squadgrid { grid-template-columns: 1fr; } .squadgrid svg.pitch { max-width: 340px; margin: 0 auto; } }
 svg.pitch .pstat { font: 600 11px var(--body); fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.45); stroke-width: 3px; }
@@ -452,10 +452,33 @@ svg.pitch .cardnum { font: 800 8px var(--body); fill: #1d1d1d; }
 .poschart .axis { font: 13px var(--body); fill: var(--ink-soft); }
 .poschart .poslbl { font: 700 13px var(--body); }
 .approx { display: inline-block; font-size: .68rem; font-weight: 700; padding: 0 .3rem; border-radius: 3px; background: #fff1c2; color: #7a5a00; }
-.callout { max-width: 70ch; background: #fff6d6; border-left: 4px solid #e0a800; padding: .6rem .8rem; border-radius: 4px; font-size: .92rem; }
+.callout { background: #fff6d6; border-left: 4px solid #e0a800; padding: .6rem .8rem; border-radius: 4px; font-size: .92rem; }
 
 /* pestanyes */
 [role=tablist] { display: flex; flex-wrap: wrap; gap: .3rem; margin: .3rem 0 .6rem; }
 [role=tab] { font: 600 .84rem var(--body); padding: .3rem .75rem; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
 [role=tab][aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
 [role=tab]:focus-visible { outline: 2px solid var(--home); outline-offset: 2px; }
+#scatter .trend { stroke: var(--ink); stroke-width: 2; opacity: .55; }
+.corr { margin: .5rem 0 .2rem; font-size: .95rem; }
+.minform { display: inline-flex; gap: 2px; }
+.minform i { font-style: normal; width: 1.2rem; height: 1.2rem; display: grid; place-items: center; border-radius: 3px; color: #fff; font: 700 .7rem var(--display); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* onze confirmat: abans i després */
+.onzegrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.5rem; align-items: start; }
+@media (max-width: 760px) { .onzegrid { grid-template-columns: 1fr; } }
+.onzevis { background: var(--panel, rgba(0,0,0,.03)); border-radius: 8px; padding: .8rem 1rem; }
+.ovlbl { margin: .3rem 0 .2rem; font-size: .85rem; color: var(--ink-soft); }
+.ovdelta { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; text-align: center; }
+.ovdelta li { display: flex; flex-direction: column; font-size: .8rem; color: var(--ink-soft); }
+.ovdelta b { font: 700 1.15rem var(--display); color: var(--ink); }
+.ovdelta b.up { color: #2e7d4f; } .ovdelta b.down { color: #c2453a; }
+.dq { list-style: none; padding: 0; }
+.dq li { display: flex; gap: .5rem; padding: .2rem 0; }
+.dq li span { width: 1.3rem; height: 1.3rem; flex: none; display: grid; place-items: center; border-radius: 99px; font-weight: 700; font-size: .8rem; color: #fff; }
+.dq-ok span { background: #2e7d4f; } .dq-info span { background: #4a6fa5; } .dq-warn span { background: #d08a1a; }
+.ovbar { display: flex; height: 30px; border-radius: 6px; overflow: hidden; font: 700 .85rem var(--display); color: #fff; }
+.ovbar span { display: grid; place-items: center; min-width: 0; overflow: hidden; white-space: nowrap; }
+.ovbar .h { background: var(--home); } .ovbar .d { background: var(--draw); } .ovbar .a { background: var(--away); }
+.onzevis .ovlbl + .ovbar { margin-bottom: .5rem; }

@@ -106,7 +106,8 @@
   </div>
 </div>
 <p>L'xG varia menys per sort que els gols, i per això prediu millor el futur. Però no ho és tot: els bons rematadors i porters fan que els gols reals s'allunyin de l'xG de manera constant. Per això el model fa servir <b>una barreja</b>: per a cada partit compta {% if xg_weight %}un {{ ((1 - xg_weight) * 100) | round | int }}&nbsp;% els gols reals i un {{ (xg_weight * 100) | round | int }}&nbsp;% l'xG{% else %}només els gols reals, perquè a les proves l'xG no ha millorat les prediccions{% endif %}. La proporció no l'hem triada a ull: s'ha escollit provant-ne diverses sobre temporades passades (vegeu <a href="rendiment.html">Rendiment</a>).</p>
-<p class="hint">L'xG ve d'Understat (2014/15–2024/25) i de Football-Data.co.uk (des del 2026/27). Per als partits sense xG, només es fan servir els gols.</p>
+<p><b>I quan no hi ha xG?</b> Per a la temporada 2025/26 gairebé no en tenim (Understat no la cobreix i Football-Data encara no en publicava). En aquests partits el model fa servir un <b>xG aproximat</b> calculat amb els xuts. Amb tot l'historial, el model aprèn quant val de mitjana cada tipus de xut: un xut a porteria acaba en gol al voltant d'<b>una de cada tres vegades</b> (val uns 0,33 gols), i els xuts fora gairebé no sumen res. L'xG aproximat d'un equip és, per tant, aproximadament un terç dels seus xuts a porteria. No és tan bo com l'xG de veritat, que mira des d'on i com es xuta, però és molt millor que fer servir només els gols: a les proves sobre temporades passades, omplir aquests forats ha millorat lleugerament les prediccions (versió dc-1.7 del model).</p>
+<p class="hint">L'xG ve d'Understat (2014/15–2024/25) i de Football-Data.co.uk (des del 2026/27). També s'ha provat de donar pes als xuts a més de l'xG en tots els partits, i fer-ho empitjora les prediccions: l'xG ja recull el que diuen els xuts, i millor.</p>
 </section>
 
 <section id="casa">
@@ -196,13 +197,14 @@
 <h2>Baixes i calendari</h2>
 <p>No és el mateix el Barça amb Lamine Yamal que sense. El model ho intenta tenir en compte de manera automàtica, sense que ningú hagi d'apuntar res a mà:</p>
 <ul>
-  <li><b>Qui és important en atac:</b> quina part dels gols i assistències del seu equip en els últims 20 partits ha fet el jugador. Si Lamine Yamal participa en un 30&nbsp;% dels gols del Barça, que falti treu molt més que un lateral suplent que no n'ha fet cap.</li>
-  <li><b>Qui és important en defensa:</b> per als porters i defenses, en quants dels últims 20 partits han estat titulars.</li>
+  <li><b>Qui és important en atac:</b> quina part dels gols i assistències del seu equip ha fet el jugador en <b>els seus últims 20 partits amb l'equip</b>. Es compten els partits en què ell hi era, és a dir, els d'abans de lesionar-se: així un titular que porta un mes lesionat no perd importància pel sol fet de no jugar. Si Lamine Yamal participa en un 30&nbsp;% dels gols del Barça, que falti treu molt més que un lateral suplent que no n'ha fet cap.</li>
+  <li><b>Qui és important en defensa:</b> per als porters i defenses, en quants dels seus últims 20 partits amb l'equip han estat titulars.</li>
   <li><b>Qui falta:</b> la llista de lesionats i sancionats de <a href="https://www.futbolfantasy.com/laliga/lesionados">FútbolFantasy</a>, que s'actualitza amb els parts mèdics i inclou la probabilitat que cada jugador jugui. Cada baixa compta multiplicada per la probabilitat que no jugui. Per aprendre l'efecte sobre el passat es fan servir els lesionats i sancionats de cada jornada des del 2015/16 (Transfermarkt).</li>
   <li><b>Cansament:</b> els dies de descans des de l'últim partit de qualsevol competició (Lliga, Champions, Europa League, Conference, Copa i Supercopa) i quants partits s'han jugat en les dues últimes setmanes.</li>
 </ul>
 <p>Després, amb deu temporades d'històric, el model mesura quant afecten de veritat aquests factors als gols. {% if effects %}Ara mateix: si falten jugadors que sumen el 25&nbsp;% dels gols i assistències d'un equip, els seus gols esperats canvien un {{ ((exp(effects.own_att_abs * 0.25) - 1) * 100) | num(1) }}&nbsp;%; si al rival li falta un defensa titular fix, l'equip marca un {{ ((exp(effects.opp_def_abs) - 1) * 100) | num(1) }}&nbsp;% més; i jugar amb només 4 dies de descans o menys canvia els gols esperats un {{ ((exp(effects.own_short) - 1) * 100) | num(1) }}&nbsp;%.{% endif %}</p>
-<p><b>L'onze confirmat.</b> Uns 60 minuts abans de cada partit, quan es publiquen les alineacions, es torna a calcular la predicció sabent exactament qui juga d'inici: si es queden fora jugadors que sumen el 25&nbsp;% dels gols i assistències habituals de l'equip, els seus gols esperats baixen al voltant d'un 4&nbsp;%. A les proves amb 4.171 partits des del 2015, aquesta versió ha predit millor que la de 24 hores abans a les temporades de test i a l'actual.</p>
+<p><b>L'onze confirmat.</b> Uns 60 minuts abans de cada partit, quan es publiquen les alineacions, es torna a calcular la predicció sabent exactament qui juga d'inici, i es mostra al costat de l'oficial a la fitxa del partit. Però, a les proves sobre temporades passades amb els onzes reals, saber l'onze <b>no ha millorat de manera consistent</b> la predicció: una mica millor a validació, igual a test i una mica pitjor a la temporada actual. S'ha provat de dues maneres: comptant quina part dels gols i assistències habituals queda fora de l'onze, i mesurant com d'«habituals» són els onze titulars. Cap de les dues millora. Per això la predicció oficial continua sent la de 24 hores abans, i la comparació en directe de totes dues es pot seguir a <a href="encerts.html#onze">Encerts</a>.</p>
+<p><b>L'alineació probable.</b> Abans que surti l'onze, la fitxa mostra l'alineació probable de FútbolFantasy, amb la probabilitat de cada jugador de ser titular. Si saber l'onze real no millora la predicció, una alineació probable (que pot fallar) encara menys, i per això només es mostra com a informació. Des d'ara es guarda l'alineació probable de cada partit, per poder-ho comprovar directament d'aquí a una temporada.</p>
 <div class="callout">
   <p><b>S'aplica a les prediccions?</b> {% if use_context %}Sí{% if use_context == 'abs' %}, les baixes{% elif use_context == 'cal' %}, el calendari{% else %}, les baixes i el calendari{% endif %}: a les proves sobre temporades passades han millorat les prediccions.{% else %}De moment <b>no</b>. A les proves sobre temporades passades, afegir-los no ha millorat les prediccions: els efectes són petits (un o dos gols de cada cent per baixa) i la força de cada equip ja reflecteix en bona part les baixes llargues. Les baixes i el descans es mostren igualment a cada fitxa de partit, i cada setmana es torna a comprovar: si algun dia milloren les prediccions, el model els començarà a fer servir sol.{% endif %}</p>
 </div>
@@ -211,18 +213,16 @@
 
 <section id="limits">
 <h2>Què no sap el model</h2>
-<p>El model només veu resultats. Per tant, <b>no té en compte</b>:</p>
+<p>Per calcular les probabilitats, el model fa servir els <b>resultats</b>, l'<b>xG</b> (o l'xG aproximat amb els xuts), l'avantatge de jugar a casa i la data de cada partit. Moltes altres coses es <b>mostren a la web però no canvien la predicció</b>, perquè a les proves no l'han millorada: les baixes, el calendari, l'onze i les estadístiques de joc (possessió, passades...). I hi ha coses que <b>no sap gens</b>:</p>
 <ul class="cols">
-  <li>Lesions noves que encara no s'han vist en una convocatòria</li>
-  <li>Qui substitueix el jugador que falta</li>
   <li>Canvis d'entrenador recents</li>
   <li>Fitxatges fins que no juguen</li>
-  <li>Tirs, possessió o pressió (més enllà de l'xG)</li>
   <li>Motivació: descens, títol, derbi</li>
   <li>Clima, horari o estat del camp</li>
   <li>Quotes de les cases d'apostes</li>
+  <li>Notes o forma individual dels jugadors</li>
 </ul>
-<p>Si el millor jugador d'un equip es lesiona el dia abans, la predicció no ho sabrà. Les cases d'apostes sí que tenen aquesta informació, i per això, com es veu a <a href="rendiment.html">Rendiment</a>, encara prediuen una mica millor. Les baixes que el model detecta arriben amb un partit de retard, i les rotacions es poden confondre amb baixes.</p>
+<p>Les cases d'apostes sí que fan servir tota aquesta informació (i més), i per això, com es veu a <a href="rendiment.html">Rendiment</a>, encara prediuen una mica millor.</p>
 </section>
 
 <section id="glossari">
@@ -238,6 +238,10 @@
   <dt>Màxima versemblança</dt><dd>Mètode per triar els valors d'un model: els que fan més probables les dades observades.</dd>
   <dt>Favorit</dt><dd>El resultat (1, X o 2) amb la probabilitat més alta.</dd>
   <dt>Predicció oficial</dt><dd>L'última calculada com a mínim 24 hores abans del partit. És la que es fa servir per comptar encerts.</dd>
+  <dt>Predicció amb l'onze</dt><dd>La que es torna a calcular uns 60 minuts abans, quan es publiquen les alineacions. Es compara amb l'oficial a Encerts.</dd>
+  <dt>xG aproximat</dt><dd>Estimació de l'xG d'un partit a partir dels xuts a porteria i fora, per als partits sense xG real.</dd>
+  <dt>xPts</dt><dd>Punts que mereixia un equip segons l'xG dels partits que ha jugat (vegeu Classificació).</dd>
+  <dt>Correlació (r)</dt><dd>Mesura de −1 a 1 de com van lligades dues estadístiques. A prop de 0, no hi ha relació. No vol dir que l'una causi l'altra.</dd>
 </dl>
 </section>
 </article>

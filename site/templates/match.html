@@ -23,6 +23,19 @@
     <h2>Amb l'onze confirmat</h2>
     <p>Recalculada {{ (onze.horizon_hours * 60) | round | int }} minuts abans del partit, quan es van publicar els onzes inicials{% if onze.xi_missing.home.att > 0.05 or onze.xi_missing.away.att > 0.05 %}: fora de l'onze hi ha jugadors que sumen el {{ onze.xi_missing.home.att | pct(0) }} dels gols i assistències habituals {{ r.home | de }} i el {{ onze.xi_missing.away.att | pct(0) }} {{ r.away | de }}{% endif %}.</p>
     {% set o = onze.markets %}{% set b = (official or pred).markets %}
+    <div class="onzegrid">
+    <div class="onzevis" aria-label="Predicció abans i després de conèixer l'onze">
+      <p class="ovlbl">24 hores abans (oficial)</p>
+      <div class="ovbar" role="img" aria-label="Victòria {{ r.home | de }} {{ b.p_home | pct(0) }}, empat {{ b.p_draw | pct(0) }}, victòria {{ r.away | de }} {{ b.p_away | pct(0) }}"><span class="h" style="flex-basis: {{ (b.p_home * 100) | round(1) }}%">{{ b.p_home | pct(0) }}</span><span class="d" style="flex-basis: {{ (b.p_draw * 100) | round(1) }}%">{{ b.p_draw | pct(0) }}</span><span class="a" style="flex-basis: {{ (b.p_away * 100) | round(1) }}%">{{ b.p_away | pct(0) }}</span></div>
+      <p class="ovlbl"><b>Amb l'onze confirmat</b></p>
+      <div class="ovbar" role="img" aria-label="Victòria {{ r.home | de }} {{ o.p_home | pct(0) }}, empat {{ o.p_draw | pct(0) }}, victòria {{ r.away | de }} {{ o.p_away | pct(0) }}"><span class="h" style="flex-basis: {{ (o.p_home * 100) | round(1) }}%">{{ o.p_home | pct(0) }}</span><span class="d" style="flex-basis: {{ (o.p_draw * 100) | round(1) }}%">{{ o.p_draw | pct(0) }}</span><span class="a" style="flex-basis: {{ (o.p_away * 100) | round(1) }}%">{{ o.p_away | pct(0) }}</span></div>
+      <ul class="ovdelta">
+      {% for key, lab in (('p_home', r.home), ('p_draw', 'Empat'), ('p_away', r.away)) %}{% set d = ((o[key] - b[key]) * 1000) | round / 10 %}
+        <li><span>{{ lab }}</span><b class="{{ 'up' if d >= 0.5 else 'down' if d <= -0.5 else '' }}">{% if d > 0 %}▲ +{{ d | num(1) }}{% elif d < 0 %}▼ {{ d | num(1) }}{% else %}= 0{% endif %}</b></li>
+      {% endfor %}
+      </ul>
+    </div>
+    <div>
     <div class="tablewrap">
     <table class="perf compare">
       <caption>Com canvia la predicció en saber l'onze</caption>
@@ -36,7 +49,9 @@
       </tbody>
     </table>
     </div>
-    <p class="hint">La predicció oficial (la que compta per als encerts principals) continua sent la de 24 hores abans. Les dues es comparen a la pestanya <a href="../encerts.html">Encerts</a>.</p>
+    </div>
+    </div>
+    <p class="hint">Els canvis són en punts percentuals. La predicció oficial (la que compta per als encerts principals) continua sent la de 24 hores abans. Les dues es comparen a la pestanya <a href="../encerts.html">Encerts</a>.</p>
   </section>
   {% endif %}
 
@@ -300,8 +315,9 @@
   {% endif %}
 
   <section>
-    <h2>Fiabilitat de les dades: {{ pred.quality.tier }}</h2>
-    <ul class="reasons">{% for x in pred.quality.reasons %}<li>{{ x }}</li>{% endfor %}</ul>
+    <h2>Fiabilitat de les dades: {{ dq.tier }}</h2>
+    <ul class="dq">{% for kind, x in dq.lines %}<li class="dq-{{ kind }}"><span aria-hidden="true">{{ {'ok': '✓', 'info': 'ℹ', 'warn': '!'}[kind] }}</span>{{ x }}</li>{% endfor %}</ul>
+    <p class="hint">«Alta» vol dir que tots dos equips tenen almenys 20 partits recents a Primera; «mitjana», que algun en té entre 5 i 19 (per exemple, un equip acabat d'ascendir); «baixa», menys de 5. Amb menys partits, la força de l'equip s'estima amb més incertesa.</p>
   </section>
 
   <section>

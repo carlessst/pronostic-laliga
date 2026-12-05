@@ -17,20 +17,35 @@
 
 <section id="real">
 <h2>Classificació real</h2>
+<div class="tabs" data-tabs>
+<div role="tablist" aria-label="Tipus de classificació">
+  <button type="button" role="tab" data-tab="all" aria-selected="true">General</button>
+  <button type="button" role="tab" data-tab="home" aria-selected="false">Només a casa</button>
+  <button type="button" role="tab" data-tab="away" aria-selected="false">Només a fora</button>
+  <button type="button" role="tab" data-tab="last5" aria-selected="false">Últims 5 partits</button>
+</div>
+{% for key in ('all', 'home', 'away', 'last5') %}
+<div data-panel="{{ key }}"{% if key != 'all' %} hidden{% endif %}>
 <div class="tablewrap">
 <table class="standings">
-  <thead><tr><th scope="col">Pos.</th><th scope="col">Equip</th><th scope="col">PJ</th><th scope="col">G</th><th scope="col">E</th><th scope="col">P</th><th scope="col">GF</th><th scope="col">GC</th><th scope="col">DG</th><th scope="col">Punts</th><th scope="col">Elo</th></tr></thead>
+  <caption class="sr-only">{{ {'all': 'Classificació general', 'home': 'Classificació només amb els partits a casa', 'away': 'Classificació només amb els partits a fora', 'last5': 'Classificació dels últims 5 partits de cada equip'}[key] }}</caption>
+  <thead><tr><th scope="col">Pos.</th><th scope="col">Equip</th><th scope="col">PJ</th><th scope="col">G</th><th scope="col">E</th><th scope="col">P</th><th scope="col">GF</th><th scope="col">GC</th><th scope="col">DG</th><th scope="col">Punts</th>{% if key == 'last5' %}<th scope="col">Ratxa</th>{% else %}<th scope="col">Elo</th>{% endif %}</tr></thead>
   <tbody>
-  {% for t in table %}
+  {% for t in tables[key] %}
     <tr>
-      <td class="pos z-{{ zones[t.team] }}">{{ loop.index }}</td>
-      <th scope="row"><a class="tn" href="equip/{{ t.team | slug }}.html">{{ crest(t.team) }}{{ t.team }}</a></th>
+      {% if key == 'all' %}<td class="pos z-{{ zones[t.team] }}">{{ loop.index }}</td>{% else %}<td class="xpos">{{ loop.index }}{% set d = real_pos[t.team] - loop.index %}{% if d %}<span class="pdelta {{ 'up' if d > 0 else 'down' }}" title="A la general és {{ real_pos[t.team] }}a">{{ '▲' if d > 0 else '▼' }}{{ d | abs }}</span>{% endif %}</td>{% endif %}
+      <th scope="row"><a class="tn" href="equip/{{ t.team | slug }}.html">{% if key != 'all' %}{{ zone(t.team) }}{% endif %}{{ crest(t.team) }}{{ t.team }}</a></th>
       <td>{{ t.pj }}</td><td>{{ t.g }}</td><td>{{ t.e }}</td><td>{{ t.p }}</td><td>{{ t.gf }}</td><td>{{ t.gc }}</td>
-      <td>{{ '%+d' % t.dg }}</td><td class="pts">{{ t.pts }}</td><td>{{ t.elo | num(0) }}</td>
+      <td>{{ '%+d' % t.dg }}</td><td class="pts">{{ t.pts }}</td>
+      {% if key == 'last5' %}<td><span class="minform">{% for f in t.form %}<i class="f-{{ f }}" title="{{ {'V': 'Victòria', 'E': 'Empat', 'D': 'Derrota'}[f] }}">{{ f }}</i>{% endfor %}</span></td>{% else %}<td>{{ t.elo | num(0) }}</td>{% endif %}
     </tr>
   {% endfor %}
   </tbody>
 </table>
+</div>
+{% if key != 'all' %}<p class="hint">{{ {'home': 'Només els partits que cada equip ha jugat a casa.', 'away': 'Només els partits que cada equip ha jugat a fora.', 'last5': "Només els 5 últims partits de lliga de cada equip (la ratxa va del més antic al més recent)."}[key] }} El numeret compara amb la posició a la classificació general, i la marca de color al costat de l'escut és la zona on és ara a la general.</p>{% endif %}
+</div>
+{% endfor %}
 </div>
 <ul class="zones-legend">
   <li><span class="zone z-ucl"></span>Champions League (1r–4t)</li>

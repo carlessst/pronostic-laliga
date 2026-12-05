@@ -59,14 +59,27 @@ def current_season(m: pd.DataFrame, now: pd.Timestamp) -> str:
     return str((past if len(past) else m).season.iloc[-1])
 
 
-def standings(m: pd.DataFrame, season: str, now: pd.Timestamp) -> list[dict]:
+def standings(m: pd.DataFrame, season: str, now: pd.Timestamp, venue: str = "all", last: int | None = None) -> list[dict]:
+    """Classificació. venue: "all", "home" (només partits a casa) o "away" (només a fora);
+    last: només els últims N partits de cada equip."""
     s = m[(m.season == season)]
     teams = sorted(set(s.home) | set(s.away))
-    tab = {t: dict(team=t, pj=0, g=0, e=0, p=0, gf=0, gc=0, pts=0) for t in teams}
-    for r in s[(s.status == "played") & (s.kickoff_utc < now)].itertuples():
+    tab = {t: dict(team=t, pj=0, g=0, e=0, p=0, gf=0, gc=0, pts=0, form=[]) for t in teams}
+    played = s[(s.status == "played") & (s.kickoff_utc < now)].sort_values("kickoff_utc")
+    if last:
+        keep = set()
+        for t in teams:
+            mine = played[(played.home == t) | (played.away == t)].tail(last)
+            keep |= {(fid, t) for fid in mine.fixture_id}
+    for r in played.itertuples():
         hg, ag = int(r.home_goals), int(r.away_goals)
-        for t, f, c in ((r.home, hg, ag), (r.away, ag, hg)):
+        for t, f, c, side in ((r.home, hg, ag, "home"), (r.away, ag, hg, "away")):
+            if venue != "all" and side != venue:
+                continue
+            if last and (r.fixture_id, t) not in keep:
+                continue
             row = tab[t]
+            row["form"].append("V" if f > c else "E" if f == c else "D")
             row["pj"] += 1; row["gf"] += f; row["gc"] += c
             k = "g" if f > c else "e" if f == c else "p"
             row[k] += 1
@@ -143,6 +156,69 @@ def pos_code(pos: str) -> str:
     if ln == 4:
         return {0: "EE", 2: "ED"}.get(side, "MP")
     return "DEL"
+
+
+def data_quality(r, pred: dict, squads: dict | None, absences_meta: dict, m: pd.DataFrame, team_stats) -> dict:
+    """Fiabilitat de les dades d'un partit, amb el que hi ha ara (no el que hi havia quan es va fer la predicció)."""
+    q = pred.get("quality") or {}
+    tier = q.get("tier", "–")
+    items = []
+    for x in q.get("reasons", []):
+        if "Sense alineacions" in x:
+            continue  # obsolet: ara hi ha lesions, sancions i alineacions
+        items.append(("warn", x))
+    if not any(k == "warn" for k, _ in items):
+        items.append(("ok", "Tots dos equips tenen prou partits recents a Primera (20 o més) per estimar-ne bé la força."))
+    ko = pd.Timestamp(r.kickoff_utc)
+    win = m[(m.status == "played") & (m.kickoff_utc < ko) & (m.kickoff_utc >= ko - pd.Timedelta(days=1460))]
+    for t in (r.home, r.away):
+        g = win[(win.home == t) | (win.away == t)]
+        if len(g):
+            share = float(g.home_xg.notna().mean())
+            kind = "ok" if share >= 0.9 else "info"
+            items.append((kind, f"{t}: xG real en el {share:.0%} dels seus partits que fa servir el model"
+                               + ("" if share >= 0.999 else "; a la resta, xG aproximat a partir dels xuts") + "."))
+    fetched = absences_meta.get("fetched_utc")
+    if fetched:
+        n_abs = {t: sum(1 for a in absences_meta.get("rows", []) if a["team"] == t) for t in (r.home, r.away)}
+        items.append(("ok", f"Lesionats i sancionats de FútbolFantasy, actualitzats el {fmt.datetime_ca(pd.Timestamp(fetched))}: "
+                            f"{n_abs[r.home]} a {r.home} i {n_abs[r.away]} a {r.away}."))
+    else:
+        items.append(("warn", "No s'han pogut obtenir els lesionats i sancionats."))
+    kind = (squads or {}).get("kind")
+    src = (squads or {}).get("source")
+    if kind == "onze":
+        items.append(("ok", "Onzes oficials confirmats (ESPN) i predicció recalculada amb ells."))
+    elif kind == "probable":
+        items.append(("info", "Alineació probable de FútbolFantasy, amb la probabilitat de cada jugador de ser titular." if src == "futbolfantasy"
+                      else "Alineació probable calculada per nosaltres (FútbolFantasy encara no l'ha publicada)."))
+    elif kind == "real":
+        items.append(("ok", "Onzes que van jugar, d'ESPN."))
+    if team_stats is not None and len(team_stats):
+        n = team_stats[team_stats.fixture_id.astype(str).str.startswith(str(r.season))].fixture_id.nunique()
+        items.append(("ok", f"Estadístiques de partit (possessió, passades...) d'ESPN per a {n} partits d'aquesta temporada."))
+    return {"tier": tier, "lines": items}
+
+
+def compare_onze(track: dict, track_onze: dict) -> dict | None:
+    """Mateixos partits, dues prediccions: l'oficial (24 h abans) i la de l'onze confirmat (uns 60 min abans)."""
+    from ..evaluate import all_metrics
+    off = {r["fid"]: r for r in track.get("rows", [])}
+    pairs = [(off[r["fid"]], r) for r in track_onze.get("rows", []) if r["fid"] in off]
+    if not pairs:
+        return None
+    y = np.array([["1", "X", "2"].index(o["result"]) for o, _ in pairs])
+    res = {}
+    for key, idx in (("official", 0), ("onze", 1)):
+        P = np.array([pr[idx]["p"] for pr in pairs])
+        res[key] = {**all_metrics(P, y), "hits": int(sum(pr[idx]["hit"] for pr in pairs)),
+                    "p_result": float(np.mean([pr[idx]["p_result"] for pr in pairs]))}
+    res["n"] = len(pairs)
+    res["rows"] = [{"fid": o["fid"], "home": o["home"], "away": o["away"], "score": o["score"], "result": o["result"],
+                    "p_off": o["p_result"], "p_onze": z["p_result"], "fav_off": o["fav"], "fav_onze": z["fav"],
+                    "hit_off": o["hit"], "hit_onze": z["hit"]} for o, z in pairs][::-1]
+    res["better"] = sum(r["p_onze"] > r["p_off"] for r in res["rows"])
+    return res
 
 
 def load_players(data_dir: Path) -> pd.DataFrame:
@@ -324,7 +400,8 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     probs_for = lru_cache(maxsize=None)(probs_for)
 
     players = load_players(data_dir)
-    absences = (_json(data_dir / "processed" / "injuries.json") or {}).get("rows", [])
+    absences_meta = _json(data_dir / "processed" / "injuries.json") or {}
+    absences = absences_meta.get("rows", [])
     ff_lineups = _json(data_dir / "processed" / "ff_lineups.json") or {}
     other_path = data_dir / "external" / "other_competitions.csv"
     other = (pd.read_csv(other_path, dtype=str).fillna("") if other_path.exists() else pd.DataFrame())
@@ -376,8 +453,9 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
         except Exception as exc:  # noqa: BLE001
             log.warning("Calendari %s: %s", fid, exc)
             cals = None
+        dq = data_quality(r, shown, squads, absences_meta, m, team_stats)
         render("match.html", f"partit/{fid}.html", r=r, versions=versions, pred=shown, official=off, onze=onze,
-               squads=squads, cals=cals, cmp=preview(r), pos_chart=trajectory(r),
+               squads=squads, dq=dq, cals=cals, cmp=preview(r), pos_chart=trajectory(r),
                h2h=head_to_head(r.home, r.away, r.kickoff_utc, m, other, extra=h2h_extra),
                played=r.status == "played", score=card(r)["score"], outcome=card(r)["outcome"],
                form_home=form(m, r.home, r.kickoff_utc, probs_for=probs_for),
@@ -415,13 +493,21 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
                {"label": "Xuts fets vs rebuts", "x": "shots", "y": "shots_a"},
                {"label": "Punteria: xuts vs % a porteria", "x": "shots", "y": "shot_acc"},
                {"label": "Passades vs encert", "x": "totalPasses", "y": "passPct"},
-               {"label": "Joc dur: faltes vs grogues", "x": "fouls", "y": "yellow"}]
+               {"label": "Joc dur: faltes vs grogues", "x": "fouls", "y": "yellow"},
+               {"label": "Qualitat d'ocasions (xG per xut)", "x": "xg_per_shot", "y": "xga_per_shot"},
+               {"label": "Finalització vs porteria", "x": "finishing", "y": "prevented"},
+               {"label": "Domini: % xuts vs % xG", "x": "shot_share", "y": "xg_share"},
+               {"label": "Pressió (PPDA aprox.) vs possessió", "x": "possessionPct", "y": "ppda"},
+               {"label": "Punts vs % de l'xG", "x": "xg_share", "y": "pts"}]
     render("stats.html", "estadistica.html", metrics=meta, groups=groups, teams=stat_teams, presets=presets,
            n_matches=int(len(longs[season]) // 2) if len(longs[season]) else 0)
 
     track = track_record(m, pred_dir, now)
     track_onze = track_record(m, pred_dir, now, pick=lineup_prediction)
-    render("track.html", "encerts.html", track=track, track_onze=track_onze)
+    onze_cmp = compare_onze(track, track_onze)
+    onze_bt = {part: {k: (backtest or {}).get("summary", {}).get(k, {}).get(part) for k in ("dixon-coles", "dixon-coles+onze")}
+               for part in ("validation", "test", "current")}
+    render("track.html", "encerts.html", track=track, track_onze=track_onze, onze_cmp=onze_cmp, onze_bt=onze_bt)
 
     dc = DixonColesModel(half_life_days=status.get("half_life_days", 365), xg_weight=status.get("xg_weight", 0.0))
     dc.fit(m, now)
@@ -456,7 +542,12 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
     zones = {}
     for i, row in enumerate(table, start=1):
         zones[row["team"]] = "ucl" if i <= 4 else "uel" if i == 5 else "uecl" if i == 6 else "rel" if i > n - 3 else ""
-    render("standings.html", "classificacio.html", table=table, xtable=xtable, projection=projection,
+    tables = {"all": table, "home": standings(m, season, now, venue="home"),
+              "away": standings(m, season, now, venue="away"), "last5": standings(m, season, now, last=5)}
+    for tb in tables.values():
+        for row in tb:
+            row["elo"] = elo.ratings.get(row["team"])
+    render("standings.html", "classificacio.html", table=table, tables=tables, xtable=xtable, projection=projection,
            n_teams=n, zones=zones, real_pos={row["team"]: i for i, row in enumerate(table, start=1)})
 
     effects = None
@@ -471,6 +562,6 @@ def build_site(data_dir: Path, out_dir: Path, now: pd.Timestamp) -> None:
            use_context=status.get("use_context", False),
            half_life=status.get("half_life_days", 365), xg_weight=status.get("xg_weight", 0.0))
 
-    render("performance.html", "rendiment.html", backtest=backtest, live=track["metrics"],
+    render("performance.html", "rendiment.html", backtest=backtest, live=track["metrics"], onze_cmp=onze_cmp, onze_bt=onze_bt,
            calib=charts.calibration_plot(backtest["calibration_dixon_coles_test"]) if backtest and backtest.get("calibration_dixon_coles_test") else None)
     render("methodology.html", "metodologia.html")

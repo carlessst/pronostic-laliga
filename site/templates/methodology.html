@@ -3,17 +3,18 @@
 {% block content %}
 <article class="prose method">
 <h1>Metodologia: d'on surt cada número</h1>
-<p class="lede">Aquesta pàgina explica el camí que fan les dades des que es juga un partit fins que apareix una predicció a la web, quan es calcula cada cosa i quines regles es fan servir perquè tot sigui comprovable. Com funciona el model per dins és a <a href="com-funciona.html">Com funciona</a>.</p>
+<p class="lede">Aquesta pàgina explica el camí que fan les dades des que es juga un partit fins que apareix una predicció a la web, quan es calcula cada cosa i quines regles es fan servir perquè tot sigui comprovable. Com funciona el model per dins és a <a href="com-funciona.html">Com funciona</a>; com encerta, a <a href="rendiment.html">Rendiment</a>.</p>
 
 <section>
 <h2>El recorregut de les dades</h2>
-<p>Tot el procés és automàtic i gratuït. Cada sis hores, un ordinador de GitHub executa aquests passos en ordre:</p>
+<p>Tot el procés és automàtic i gratuït, i funciona en ordinadors de GitHub. Un <b>vigilant</b> es manté despert tot el dia: cada 10 minuts mira si algun partit comença aviat i, cada 6 hores, llança l'actualització completa. (Les tasques programades de GitHub no són fiables, i per això es fa així.) L'actualització completa segueix aquests passos:</p>
 <ol class="flow">
-  <li><b>Descarregar</b><span>Resultats, calendari i quotes de LaLiga des del 2005/06.</span></li>
-  <li><b>Netejar</b><span>Unificar noms d'equip («Ath Madrid» = «Atlético de Madrid»), convertir hores i comprovar dades.</span></li>
-  <li><b>Ajustar el model</b><span>Calcular l'atac i la defensa de cada equip amb tots els resultats fins ara.</span></li>
+  <li><b>Descarregar</b><span>Resultats i estadístiques de LaLiga (des del 2005/06), xG, resultats en directe, alineacions, estadístiques de cada partit, Copa i Europa, lesionats i sancionats i alineacions probables.</span></li>
+  <li><b>Netejar</b><span>Unificar noms d'equip («Ath Madrid» = «Atlético de Madrid» = «Atlético»), convertir hores i comprovar que les fonts coincideixen.</span></li>
+  <li><b>Preparar el context</b><span>Baixes de cada equip i el pes de cada baixa, calendari (dies de descans i partits acumulats) i perfil estadístic de cada equip.</span></li>
+  <li><b>Ajustar el model</b><span>Calcular l'atac i la defensa de cada equip barrejant gols i xG.</span></li>
   <li><b>Predir</b><span>Calcular els partits dels pròxims set dies i guardar cada predicció amb data i hora.</span></li>
-  <li><b>Avaluar</b><span>Comparar les prediccions dels partits ja jugats amb el resultat.</span></li>
+  <li><b>Avaluar</b><span>Comparar les prediccions dels partits jugats amb el resultat i, un cop per setmana, tornar a provar el model sobre les temporades passades.</span></li>
   <li><b>Publicar</b><span>Generar aquesta web i posar-la en línia.</span></li>
 </ol>
 </section>
@@ -23,25 +24,29 @@
 <p>Cada partit passa per aquestes etapes. L'important és que una predicció <b>mai es modifica després de publicar-se</b>: si hi ha dades noves, se'n crea una versió nova i l'antiga es conserva.</p>
 <ol class="timeline">
   <li><b>7 dies abans</b><span>Primera predicció. A partir d'aquí apareix a la pàgina de Partits.</span></li>
-  <li><b>Cada 6 hores</b><span>Si s'ha jugat algun partit (i per tant ha canviat la força d'algun equip), es calcula una versió nova. Totes queden a l'historial de versions de la fitxa del partit.</span></li>
+  <li><b>Cada 6 hores</b><span>Si hi ha dades noves (resultats, xG, baixes), es calcula una versió nova. Totes queden a l'historial de versions de la fitxa del partit.</span></li>
   <li class="milestone"><b>24 hores abans</b><span>L'última versió calculada fins aquí és la <b>predicció oficial</b>. És la que compta per a Encerts.</span></li>
-  <li><b>Fins que surt l'onze</b><span>La fitxa mostra una <b>alineació probable</b>: la de FútbolFantasy (amb la probabilitat de cada jugador de ser titular) quan l'han publicada, normalment uns dies abans del partit. Si encara no hi és, la calculem nosaltres: l'onze del darrer partit de lliga de cada equip, traient-ne els lesionats i sancionats i posant-hi el jugador disponible de la mateixa línia que més ha jugat últimament. Serveix per orientar-se; no canvia la predicció.</span></li>
-  <li><b>Uns 60 minuts abans</b><span>Quan es publiquen els onzes inicials, es calcula una versió «amb l'onze confirmat»: té en compte quins jugadors habituals es queden fora (lesions, sancions o rotacions). Es mostra a la fitxa del partit amb el camp i les alineacions, i es compta a part a Encerts.</span></li>
-  <li><b>Inici del partit</b><span>Ja no es calcula res més per a aquest partit.</span></li>
-  <li><b>Després del partit</b><span>S'incorpora el resultat, s'avalua la predicció oficial i el resultat passa a formar part de la força dels equips per als partits següents.</span></li>
+  <li><b>Fins que surt l'onze</b><span>La fitxa mostra una <b>alineació probable</b>: la de FútbolFantasy, amb la probabilitat de cada jugador de ser titular, quan l'han publicada (normalment uns dies abans). Si encara no hi és, la calculem nosaltres: l'onze del darrer partit de lliga, sense els lesionats i sancionats i amb el jugador disponible de la mateixa línia que més ha jugat últimament. Serveix per orientar-se; no canvia la predicció.</span></li>
+  <li><b>Uns 60 minuts abans</b><span>Quan es publiquen els onzes inicials, el vigilant ho detecta i es calcula una versió «amb l'onze confirmat», que té en compte quins jugadors habituals es queden fora. Es mostra a la fitxa amb el camp i les alineacions, i es compara amb l'oficial a Encerts.</span></li>
+  <li><b>Inici del partit</b><span>Ja no es calcula res més per a aquest partit. Durant el partit i just després, el resultat surt d'ESPN.</span></li>
+  <li><b>Després del partit</b><span>S'avalua la predicció oficial, i el resultat (i l'xG quan es publica, uns dies després) passa a formar part de la força dels equips per als partits següents.</span></li>
 </ol>
 <p>Per què 24 hores? Perquè és un moment concret i igual per a tots els partits. Així no es pot «triar» la versió que va encertar després de veure el resultat.</p>
 </section>
 
 <section>
 <h2>Les fonts de dades</h2>
+<p>Totes són gratuïtes i públiques, i es fan servir amb el permís dels seus fitxers robots.txt, amb una identificació honesta del projecte i poques peticions.</p>
 <div class="tablewrap">
 <table class="sources">
   <thead><tr><th scope="col">Font</th><th scope="col">Què aporta</th><th scope="col">Per a què es fa servir</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><a href="https://www.football-data.co.uk/">Football-Data.co.uk</a></th><td>Resultats des del 2005/06, tirs, xG (des del 2026/27) i quotes de diverses cases d'apostes. També el calendari de la pròxima jornada.</td><td>Font principal del model. Les quotes només es fan servir per comparar a Rendiment, mai per calcular les prediccions.</td></tr>
-    <tr><th scope="row"><a href="https://understat.com/">Understat</a></th><td>xG de cada partit de LaLiga del 2014/15 al 2024/25 (arxiu públic publicat a GitHub per worldfootballR).</td><td>Calcular l'atac i la defensa de cada equip barrejant gols i xG.</td></tr>
-    <tr><th scope="row"><a href="https://github.com/openfootball/football.json">openfootball</a></th><td>Calendari i resultats en un format obert (domini públic).</td><td>Reserva si Football-Data falla, i calendari de jornades més llunyanes.</td></tr>
+    <tr><th scope="row"><a href="https://www.football-data.co.uk/">Football-Data.co.uk</a></th><td>Resultats des del 2005/06; xuts, xuts a porteria, córners, faltes, targetes i gols a la mitja part; xG (des del 2026/27); quotes de les cases d'apostes; calendari de la pròxima jornada. També Primera del 1993 al 2005 i Segona des del 1996.</td><td>Font principal del model. Les quotes només es fan servir per comparar a Rendiment, mai per calcular les prediccions. Les temporades antigues i les de Segona, només per al cara a cara.</td></tr>
+    <tr><th scope="row"><a href="https://understat.com/">Understat</a></th><td>xG de cada partit de LaLiga del 2014/15 al 2024/25 (arxiu públic publicat a GitHub per worldfootballR).</td><td>Calcular l'atac i la defensa de cada equip barrejant gols i xG. Per a la temporada 2025/26 gairebé no hi ha xG: s'aproxima amb els xuts (vegeu <a href="com-funciona.html#xg">Com funciona</a>).</td></tr>
+    <tr><th scope="row"><a href="https://www.espn.com/soccer/">ESPN</a> (dades públiques)</th><td>Resultats al moment; onzes amb dorsal i posició; gols, assistències i targetes de cada jugador; estadístiques de cada partit (possessió, passades, entrades...); calendari i resultats de Copa, Supercopa i competicions europees des del 2015.</td><td>Resultats ràpids, onze confirmat, estadístiques de jugadors i equips, calendari de totes les competicions i cara a cara.</td></tr>
+    <tr><th scope="row"><a href="https://www.futbolfantasy.com/">FútbolFantasy</a></th><td>Lesionats i sancionats de cada equip amb la probabilitat de jugar; alineacions probables amb el percentatge de titularitat de cada jugador.</td><td>Baixes de cada partit i alineació probable de la fitxa. Una petició per partit cada sis hores.</td></tr>
+    <tr><th scope="row"><a href="https://github.com/openfootball/football.json">openfootball</a></th><td>Calendari i resultats en un format obert (domini públic).</td><td>Reserva si Football-Data falla, i número de jornada.</td></tr>
+    <tr><th scope="row"><a href="https://github.com/withqwerty/availability-data">availability-data</a></th><td>Històric de baixes de temporades passades (a partir de Transfermarkt).</td><td>Provar sobre el passat si tenir en compte les baixes millora el model.</td></tr>
     <tr><th scope="row"><a href="https://en.wikipedia.org/">Wikipedia</a></th><td>Imatge de l'escut de la fitxa de cada club.</td><td>Només decoració. S'enllaça la imatge, no se'n fa còpia. Els escuts són marques dels seus clubs.</td></tr>
   </tbody>
 </table>
@@ -52,9 +57,11 @@
 <section>
 <h2>Regles que garanteixen que tot és comprovable</h2>
 <ul class="rules">
-  <li><b>Sense informació del futur.</b> Cada predicció i cada prova del backtest només fa servir partits jugats abans del moment del càlcul.</li>
+  <li><b>Sense informació del futur.</b> Cada predicció i cada prova sobre el passat només fa servir dades d'abans del moment del càlcul: partits, xG, alineacions i baixes.</li>
   <li><b>Sense esborrar errors.</b> Totes les prediccions es guarden en fitxers que no es modifiquen, i l'historial complet és públic al <a href="https://github.com/carlessst/pronostic-laliga">repositori del projecte</a>, amb la data de cada canvi.</li>
-  <li><b>Sense retocar a mà.</b> Cap probabilitat s'ajusta manualment. Si el model canvia, canvia la versió (que surt a cada predicció) i es torna a avaluar sobre el passat.</li>
+  <li><b>Sense retocar a mà.</b> Cap probabilitat ni cap baixa s'ajusta manualment. Si el model canvia, canvia la versió (que surt a cada predicció) i es torna a avaluar sobre el passat.</li>
+  <li><b>Només el que millora entra al model.</b> Cada idea nova (baixes, calendari, alineacions, xuts...) es prova primer sobre temporades passades. Si no fa la predicció més encertada, es mostra com a informació però no canvia les probabilitats.</li>
+  <li><b>Les aproximacions es diuen.</b> Quan una estadística no es pot calcular exactament amb dades gratuïtes (Tilt, PPDA, xG d'una temporada sense dades), es fa una aproximació i s'indica clarament on surt.</li>
   <li><b>Sense prometre encerts.</b> Es mostren probabilitats, no certeses, i es publica tant el que s'encerta com el que es falla.</li>
   <li><b>Coherència.</b> Totes les probabilitats d'un partit surten de la mateixa taula de marcadors: no es pot donar un 60&nbsp;% de victòria local i alhora un 50&nbsp;% d'empat.</li>
 </ul>
@@ -65,7 +72,13 @@
 <dl class="glossary">
   <dt>Resultat (1X2)</dt><dd>Al final del temps reglamentari, incloent-hi el temps afegit. No compten pròrrogues ni penals.</dd>
   <dt>Partits ajornats</dt><dd>Mantenen la mateixa identitat; la predicció antiga es conserva i se'n fa una de nova per a la data nova.</dd>
-  <dt>Fiabilitat de les dades</dt><dd>Alta si els dos equips tenen almenys 20 partits recents a Primera; mitjana si algun en té entre 5 i 19; baixa si en té menys de 5. No és una probabilitat d'encert, sinó un avís sobre la quantitat d'informació disponible.</dd>
+  <dt>Fiabilitat de les dades</dt><dd>Alta si els dos equips tenen almenys 20 partits recents a Primera; mitjana si algun en té entre 5 i 19; baixa si en té menys de 5. No és una probabilitat d'encert, sinó un avís sobre la quantitat d'informació disponible. A cada fitxa s'hi detalla també d'on surten l'xG, les baixes i les alineacions d'aquell partit.</dd>
+  <dt>xPts (punts esperats segons l'xG)</dt><dd>Els punts que un equip hauria tret de mitjana amb les ocasions (xG) que va tenir en cada partit jugat. Es calcula suposant que els gols de cada equip segueixen una distribució de Poisson amb mitjana el seu xG.</dd>
+  <dt>Punts esperats (segons la predicció)</dt><dd>Els punts que el model esperava abans de cada partit: 3 × probabilitat de victòria + probabilitat d'empat.</dd>
+  <dt>Tilt (aproximat)</dt><dd>Part de les accions d'atac d'un partit (xuts i córners) que són de l'equip. El field tilt oficial fa servir els tocs o les passades a l'últim terç, que cap font gratuïta publica.</dd>
+  <dt>PPDA (aproximat)</dt><dd>Passades del rival per cada acció defensiva de l'equip (entrades, intercepcions i faltes): com més baix, més pressiona. L'oficial només compta la meitat del camp rival; aquí es compta tot el camp.</dd>
+  <dt>A una groga de la sanció</dt><dd>A LaLiga, cada 5 grogues comporten un partit de sanció. Es marca el jugador que en porta 4, 9, 14... segons el recompte d'ESPN.</dd>
+  <dt>Calendari exigent</dt><dd>L'equip arriba amb 3 dies de descans o menys, o ha jugat 3 partits o més en les dues últimes setmanes, o en té 6 o més en les tres setmanes que es mostren.</dd>
   <dt>Hora</dt><dd>Totes les hores es mostren en hora de Madrid.</dd>
 </dl>
 </section>
@@ -73,8 +86,12 @@
 <section>
 <h2>Limitacions conegudes</h2>
 <ul>
-  <li>No hi ha alineacions, lesions ni sancions: no existeix cap font gratuïta amb històric fiable.</li>
-  <li>Només LaLiga: no es tenen en compte la Copa ni les competicions europees, ni el cansament que provoquen.</li>
+  <li><b>Sense notes de jugadors.</b> Les valoracions de cada jugador per partit (tipus SofaScore) no tenen cap font gratuïta que es pugui fer servir.</li>
+  <li><b>Algunes estadístiques són aproximades</b>: el Tilt, el PPDA i l'xG de la temporada 2025/26 (calculat amb els xuts).</li>
+  <li><b>Les estadístiques avançades d'equip</b> (possessió, passades, entrades...) només són d'aquesta temporada, i per això encara no es poden provar dins del model.</li>
+  <li><b>Les baixes, el calendari i les alineacions es mostren però no canvien la predicció</b>: a les proves sobre temporades passades no han fet el model més encertat. Es tornen a provar cada setmana.</li>
+  <li><b>Només es fan prediccions de LaLiga.</b> La Copa, la Supercopa i les competicions europees es fan servir per al calendari i el cara a cara, no es pronostiquen.</li>
+  <li><b>Els resultats d'eliminatòries</b> inclouen la pròrroga però no els penals.</li>
 </ul>
 </section>
 

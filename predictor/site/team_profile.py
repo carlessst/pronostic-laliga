@@ -38,12 +38,24 @@ METRICS = [
     ("fouls", "Faltes comeses", "Disciplina", -1, 1, ""),
     ("yellow", "Targetes grogues", "Disciplina", -1, 2, ""),
     ("red", "Targetes vermelles", "Disciplina", -1, 2, ""),
+    ("xg_per_shot", "xG per xut a favor (qualitat de les ocasions)", "Derivades", 1, 3, ""),
+    ("xga_per_shot", "xG per xut rebut (qualitat de les ocasions rivals)", "Derivades", -1, 3, ""),
+    ("finishing", "Gols per sobre de l'xG (finalització)", "Derivades", 1, 2, ""),
+    ("prevented", "Gols evitats respecte a l'xG en contra", "Derivades", 1, 2, ""),
+    ("save_pct", "Aturades (% dels xuts a porteria rebuts)", "Derivades", 1, 0, " %"),
+    ("shot_share", "% dels xuts del partit", "Derivades", 1, 1, " %"),
+    ("xg_share", "% de l'xG del partit", "Derivades", 1, 1, " %"),
+    ("ppda", "PPDA APROXIMAT (passades rivals per acció defensiva)", "Derivades", -1, 1, ""),
+    ("shots_per_goal", "Xuts per gol", "Derivades", -1, 1, ""),
+    ("fouls_per_card", "Faltes per targeta groga", "Derivades", 0, 1, ""),
     ("btts", "Partits on marquen tots dos (%)", "Tendències", 0, 0, " %"),
     ("over25", "Partits amb més de 2,5 gols (%)", "Tendències", 0, 0, " %"),
 ]
 PCT_FROM_FRACTION = {"passPct"}  # ESPN dona aquests en fracció (0,83)
 ESPN_STATS = ["possessionPct", "totalPasses", "passPct", "totalLongBalls", "totalCrosses", "totalTackles",
-              "interceptions", "totalClearance", "offsides", "saves"]
+              "interceptions", "totalClearance", "offsides", "saves", "foulsCommitted"]
+DERIVED = {"shot_acc", "conv", "xgd", "xg_per_shot", "xga_per_shot", "finishing", "prevented", "save_pct",
+           "shot_share", "xg_share", "ppda", "shots_per_goal", "fouls_per_card"}
 
 
 def _tilt(sh, co, sh_o, co_o) -> float:
@@ -82,19 +94,44 @@ def long_table(m: pd.DataFrame, espn: pd.DataFrame | None, season: str) -> pd.Da
         for c in PCT_FROM_FRACTION & set(wide.columns):
             wide[c] = wide[c] * 100 if wide[c].max() <= 1.5 else wide[c]
         df = df.merge(wide, on=["fixture_id", "team"], how="left")
-    for c in ESPN_STATS:
+    for c in ESPN_STATS + ["totalTackles", "interceptions", "foulsCommitted"]:
         if c not in df:
             df[c] = np.nan
+    opp = df[["fixture_id", "team", "totalPasses"]].rename(columns={"team": "opp_team", "totalPasses": "opp_passes"})
+    df = df.merge(opp, on="fixture_id", how="left")
+    df = df[df.team != df.opp_team].drop(columns="opp_team").drop_duplicates(["fixture_id", "team"])
     return df
 
 
 def _aggregate(g: pd.DataFrame) -> dict:
     out = {k: (float(g[k].mean()) if k in g and g[k].notna().any() else None) for k, *_ in METRICS
-           if k not in ("shot_acc", "conv", "xgd")}
+           if k not in DERIVED}
     sh, st, gl = g["shots"].sum(), g["sot"].sum(), g["gf"].sum()
     out["shot_acc"] = float(100 * st / sh) if g["shots"].notna().any() and sh else None
     out["conv"] = float(10 * gl / sh) if g["shots"].notna().any() and sh else None
     out["xgd"] = (out["xgf"] - out["xga"]) if out.get("xgf") is not None and out.get("xga") is not None else None
+
+    def ratio(num, den, k=1.0, cols=None):
+        """Quocient de sumes, només amb els partits que tenen totes dues dades."""
+        cols = cols or []
+        sub = g.dropna(subset=cols) if cols else g
+        if not len(sub):
+            return None
+        n_, d_ = num(sub), den(sub)
+        return float(k * n_ / d_) if d_ else None
+
+    out["xg_per_shot"] = ratio(lambda x: x.xgf.sum(), lambda x: x.shots.sum(), cols=["xgf", "shots"])
+    out["xga_per_shot"] = ratio(lambda x: x.xga.sum(), lambda x: x.shots_a.sum(), cols=["xga", "shots_a"])
+    xg_rows = g.dropna(subset=["xgf", "xga"])
+    out["finishing"] = float((xg_rows.gf - xg_rows.xgf).mean()) if len(xg_rows) else None
+    out["prevented"] = float((xg_rows.xga - xg_rows.ga).mean()) if len(xg_rows) else None
+    out["save_pct"] = ratio(lambda x: x.saves.sum(), lambda x: x.sot_a.sum(), 100, cols=["saves", "sot_a"])
+    out["shot_share"] = ratio(lambda x: x.shots.sum(), lambda x: (x.shots + x.shots_a).sum(), 100, cols=["shots", "shots_a"])
+    out["xg_share"] = ratio(lambda x: x.xgf.sum(), lambda x: (x.xgf + x.xga).sum(), 100, cols=["xgf", "xga"])
+    out["ppda"] = ratio(lambda x: x.opp_passes.sum(), lambda x: (x.totalTackles + x.interceptions + x.foulsCommitted).sum(),
+                        cols=["opp_passes", "totalTackles", "interceptions", "foulsCommitted"]) if "opp_passes" in g else None
+    out["shots_per_goal"] = ratio(lambda x: x.shots.sum(), lambda x: x.gf.sum(), cols=["shots"])
+    out["fouls_per_card"] = ratio(lambda x: x.fouls.sum(), lambda x: x.yellow.sum(), cols=["fouls", "yellow"])
     out["n"] = int(len(g))
     return out
 
