@@ -1,0 +1,327 @@
+{
+ "fixture_id": "2026-27_osasuna_elche",
+ "season": "2026-27",
+ "home": "Osasuna",
+ "away": "Elche",
+ "kickoff_utc": "2026-12-06T13:00:00+00:00",
+ "generated_at": "2026-12-05T08:49:00+00:00",
+ "cutoff": "2026-12-05T08:49:00+00:00",
+ "horizon_hours": 28.2,
+ "model_version": "dc-1.5-hl365-xg0.85",
+ "data_version": "dc7a05e5817b6e0e",
+ "lam_home": 1.569499744501216,
+ "lam_away": 1.116401003871827,
+ "rho": -0.02670211015120557,
+ "markets": {
+  "p_home": 0.4749274889566103,
+  "p_draw": 0.2576652701276427,
+  "p_away": 0.26740724091574686,
+  "p_1x": 0.7325927590842529,
+  "p_x2": 0.5250725110433896,
+  "p_12": 0.7423347298723572,
+  "btts": 0.5357431778227566,
+  "home_clean_sheet": 0.327456199928647,
+  "away_clean_sheet": 0.20814946160847064,
+  "exp_home": 1.5694915789407005,
+  "exp_away": 1.116400700892786,
+  "over_0.5": 0.9286511606401255,
+  "under_0.5": 0.07134883935987446,
+  "over_1.5": 0.7519586329152151,
+  "under_1.5": 0.24804136708478486,
+  "over_2.5": 0.5029149710281312,
+  "under_2.5": 0.4970850289718688,
+  "over_3.5": 0.2828012377542978,
+  "under_3.5": 0.7171987622457022,
+  "over_4.5": 0.13500032752245456,
+  "under_4.5": 0.8649996724775455,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.12261805749519525
+   },
+   {
+    "score": "1-0",
+    "p": 0.10378783081835827
+   },
+   {
+    "score": "2-1",
+    "p": 0.09372193161344618
+   },
+   {
+    "score": "2-0",
+    "p": 0.08395006031740035
+   },
+   {
+    "score": "0-1",
+    "p": 0.07290469690655248
+   }
+  ],
+  "tail_mass": 8.829458469916673e-07
+ },
+ "grid": [
+  [
+   0.071349,
+   0.072905,
+   0.042476,
+   0.015807,
+   0.004412,
+   0.000985,
+   0.000183,
+   2.9e-05,
+   4e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.103788,
+   0.122618,
+   0.066665,
+   0.024808,
+   0.006924,
+   0.001546,
+   0.000288,
+   4.6e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.08395,
+   0.093722,
+   0.052316,
+   0.019468,
+   0.005434,
+   0.001213,
+   0.000226,
+   3.6e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.04392,
+   0.049032,
+   0.02737,
+   0.010185,
+   0.002843,
+   0.000635,
+   0.000118,
+   1.9e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.017233,
+   0.019239,
+   0.010739,
+   0.003996,
+   0.001115,
+   0.000249,
+   4.6e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.005409,
+   0.006039,
+   0.003371,
+   0.001254,
+   0.00035,
+   7.8e-05,
+   1.5e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001415,
+   0.00158,
+   0.000882,
+   0.000328,
+   9.2e-05,
+   2e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000317,
+   0.000354,
+   0.000198,
+   7.4e-05,
+   2.1e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   6.2e-05,
+   6.9e-05,
+   3.9e-05,
+   1.4e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.1e-05,
+   1.2e-05,
+   7e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "factors": {
+  "mu": 0.2121900651600062,
+  "home_adv": 0.2748557664696555,
+  "rho": -0.02670211015120557,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "attack_home": -0.10285909959680574,
+  "defense_home": 0.006913683266742044,
+  "attack_away": -0.10899362654269121,
+  "defense_away": 0.06657020247707914,
+  "n_home": 152,
+  "n_away": 76
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Sense alineacions ni lesions (no hi ha font gratuïta fiable)"
+  ]
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Osasuna",
+     "player": "Abel Bretones",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Duda para la jornada 15",
+     "p_play": 0.1,
+     "ga_share": 0.062,
+     "starts": 0.6
+    },
+    {
+     "team": "Osasuna",
+     "player": "Aitor Fernández",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    },
+    {
+     "team": "Osasuna",
+     "player": "Rockson Yeboah",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Duda para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.1
+    }
+   ],
+   "att_abs": 0.0563,
+   "def_abs": 0.99,
+   "rest_days": 2.7083333333333335,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Elche",
+     "player": "Thomas Lemar",
+     "kind": "lesió",
+     "detail": "Sobrecarga en el bíceps femoral",
+     "status": "Duda para la jornada 15",
+     "p_play": 0.3,
+     "ga_share": 0.024,
+     "starts": 0.25
+    },
+    {
+     "team": "Elche",
+     "player": "Facundo Buonanotte",
+     "kind": "sanció",
+     "detail": "Sanción disciplinaria (2/3)",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.049,
+     "starts": 0.15
+    },
+    {
+     "team": "Elche",
+     "player": "Rubén Sánchez",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.1
+    },
+    {
+     "team": "Elche",
+     "player": "Yago Santiago",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    },
+    {
+     "team": "Elche",
+     "player": "Adam Boayar",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0659,
+   "def_abs": 0.1,
+   "rest_days": 4.708333333333333,
+   "short_rest": false,
+   "load": 1.0
+  }
+ }
+}

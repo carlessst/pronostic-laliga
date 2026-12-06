@@ -1,0 +1,327 @@
+{
+ "fixture_id": "2026-27_athletic-club_real-madrid",
+ "season": "2026-27",
+ "home": "Athletic Club",
+ "away": "Real Madrid",
+ "kickoff_utc": "2026-12-06T15:15:00+00:00",
+ "generated_at": "2026-12-05T08:49:00+00:00",
+ "cutoff": "2026-12-05T08:49:00+00:00",
+ "horizon_hours": 30.4,
+ "model_version": "dc-1.5-hl365-xg0.85",
+ "data_version": "dc7a05e5817b6e0e",
+ "lam_home": 1.1974852198798427,
+ "lam_away": 1.7387629010583812,
+ "rho": -0.02670211015120557,
+ "markets": {
+  "p_home": 0.26012153216443146,
+  "p_draw": 0.24215607344898796,
+  "p_away": 0.49772239438658067,
+  "p_1x": 0.5022776056134194,
+  "p_x2": 0.7398784678355687,
+  "p_12": 0.7578439265510122,
+  "btts": 0.578324144915629,
+  "home_clean_sheet": 0.1757380676251633,
+  "away_clean_sheet": 0.3019526207272234,
+  "exp_home": 1.1974846157259889,
+  "exp_away": 1.7387416320700728,
+  "over_0.5": 0.9439851667319843,
+  "under_0.5": 0.05601483326801571,
+  "over_1.5": 0.7940749489175016,
+  "under_1.5": 0.20592505108249837,
+  "over_2.5": 0.5623751833075575,
+  "under_2.5": 0.43762481669244246,
+  "over_3.5": 0.3384867510893082,
+  "under_3.5": 0.6615132489106919,
+  "over_4.5": 0.1741387539891483,
+  "under_4.5": 0.8258612460108516,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.11343827969037248
+   },
+   {
+    "score": "1-2",
+    "p": 0.09605623205374324
+   },
+   {
+    "score": "0-1",
+    "p": 0.08931644263031929
+   },
+   {
+    "score": "0-2",
+    "p": 0.08021496253906302
+   },
+   {
+    "score": "2-1",
+    "p": 0.06615388336827863
+   }
+  ],
+  "tail_mass": 2.3173903951345665e-06
+ },
+ "grid": [
+  [
+   0.056015,
+   0.089316,
+   0.080215,
+   0.046492,
+   0.020209,
+   0.007028,
+   0.002037,
+   0.000506,
+   0.00011,
+   2.1e-05,
+   4e-06
+  ],
+  [
+   0.060594,
+   0.113438,
+   0.096056,
+   0.055673,
+   0.024201,
+   0.008416,
+   0.002439,
+   0.000606,
+   0.000132,
+   2.5e-05,
+   4e-06
+  ],
+  [
+   0.038047,
+   0.066154,
+   0.057513,
+   0.033334,
+   0.01449,
+   0.005039,
+   0.00146,
+   0.000363,
+   7.9e-05,
+   1.5e-05,
+   3e-06
+  ],
+  [
+   0.015187,
+   0.026406,
+   0.022957,
+   0.013306,
+   0.005784,
+   0.002011,
+   0.000583,
+   0.000145,
+   3.1e-05,
+   6e-06,
+   1e-06
+  ],
+  [
+   0.004546,
+   0.007905,
+   0.006873,
+   0.003983,
+   0.001732,
+   0.000602,
+   0.000174,
+   4.3e-05,
+   9e-06,
+   2e-06,
+   0.0
+  ],
+  [
+   0.001089,
+   0.001893,
+   0.001646,
+   0.000954,
+   0.000415,
+   0.000144,
+   4.2e-05,
+   1e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000217,
+   0.000378,
+   0.000329,
+   0.00019,
+   8.3e-05,
+   2.9e-05,
+   8e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3.7e-05,
+   6.5e-05,
+   5.6e-05,
+   3.3e-05,
+   1.4e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   6e-06,
+   1e-05,
+   8e-06,
+   5e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   1e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "factors": {
+  "mu": 0.2121900651600062,
+  "home_adv": 0.2748557664696555,
+  "rho": -0.02670211015120557,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "attack_home": 0.03891952181521824,
+  "defense_home": -0.1170703699031604,
+  "attack_away": 0.45805418870277936,
+  "defense_away": -0.34574164569841404,
+  "n_home": 151,
+  "n_away": 153
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Sense alineacions ni lesions (no hi ha font gratuïta fiable)"
+  ]
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Athletic Club",
+     "player": "Gorka Guruzeta",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta mayo",
+     "p_play": 0.0,
+     "ga_share": 0.102,
+     "starts": 0.4
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Dani Vivian",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.3
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Maroan Sannadi",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.15
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Unai Egiluz",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta enero 2027",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.102,
+   "def_abs": 0.3,
+   "rest_days": 4.802083333333333,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Real Madrid",
+     "player": "Ibrahima Konaté",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.65
+    },
+    {
+     "team": "Real Madrid",
+     "player": "Raúl Asencio",
+     "kind": "lesió",
+     "detail": "Operado de la tibia",
+     "status": "Baja hasta diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.15
+    },
+    {
+     "team": "Real Madrid",
+     "player": "Endrick",
+     "kind": "lesió",
+     "detail": "Lesión en el abductor",
+     "status": "Baja hasta principios de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.05
+    },
+    {
+     "team": "Real Madrid",
+     "player": "Rodrygo Goes",
+     "kind": "lesió",
+     "detail": "Rotura de ligamento cruzado y menisco",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0,
+   "def_abs": 0.8,
+   "rest_days": 3.8854166666666665,
+   "short_rest": true,
+   "load": 1.0
+  }
+ }
+}

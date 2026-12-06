@@ -1,0 +1,331 @@
+{
+ "fixture_id": "2026-27_rayo-vallecano_athletic-club",
+ "season": "2026-27",
+ "home": "Rayo Vallecano",
+ "away": "Athletic Club",
+ "kickoff_utc": "2026-12-09T19:00:00+00:00",
+ "generated_at": "2026-12-05T20:09:00+00:00",
+ "cutoff": "2026-12-05T20:09:00+00:00",
+ "horizon_hours": 94.8,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "a58cd408617332e2",
+ "lam_home": 1.3345173469249836,
+ "lam_away": 1.2844136668685062,
+ "rho": -0.02666598679938187,
+ "markets": {
+  "p_home": 0.37270455139693753,
+  "p_draw": 0.28185555624317254,
+  "p_away": 0.3454398923598896,
+  "p_1x": 0.6545601076401101,
+  "p_x2": 0.6272954486030622,
+  "p_12": 0.7181444437568272,
+  "btts": 0.539201086944338,
+  "home_clean_sheet": 0.2780520783551269,
+  "away_clean_sheet": 0.2624931203501725,
+  "exp_home": 1.332453559141111,
+  "exp_away": 1.276104483149639,
+  "over_0.5": 0.9202537143503622,
+  "under_0.5": 0.07974628564963782,
+  "over_1.5": 0.7392089907468594,
+  "under_1.5": 0.2607910092531406,
+  "over_2.5": 0.482125600792558,
+  "under_2.5": 0.5178743992074419,
+  "over_3.5": 0.26767080671536236,
+  "under_3.5": 0.7323291932846376,
+  "over_4.5": 0.12385242946592699,
+  "under_4.5": 0.876147570534073,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.13420187571809195
+   },
+   {
+    "score": "1-0",
+    "p": 0.09285475909998424
+   },
+   {
+    "score": "0-1",
+    "p": 0.08818996450351844
+   },
+   {
+    "score": "2-1",
+    "p": 0.08240217358883793
+   },
+   {
+    "score": "0-0",
+    "p": 0.07974628564963768
+   }
+  ],
+  "tail_mass": 2.989835754529935e-07
+ },
+ "grid": [
+  [
+   0.079746,
+   0.08819,
+   0.058726,
+   0.025143,
+   0.008073,
+   0.002074,
+   0.000444,
+   8.1e-05,
+   1.3e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.092855,
+   0.134202,
+   0.078371,
+   0.033554,
+   0.010774,
+   0.002768,
+   0.000592,
+   0.000109,
+   1.7e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.064155,
+   0.082402,
+   0.056014,
+   0.022389,
+   0.007189,
+   0.001847,
+   0.000395,
+   7.3e-05,
+   1.2e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.028539,
+   0.036656,
+   0.023541,
+   0.010668,
+   0.003198,
+   0.000822,
+   0.000176,
+   3.2e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.009521,
+   0.012229,
+   0.007854,
+   0.003363,
+   0.001143,
+   0.000274,
+   5.9e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.002541,
+   0.003264,
+   0.002096,
+   0.000897,
+   0.000288,
+   7.8e-05,
+   1.6e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000565,
+   0.000726,
+   0.000466,
+   0.0002,
+   6.4e-05,
+   1.6e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000108,
+   0.000138,
+   8.9e-05,
+   3.8e-05,
+   1.2e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.8e-05,
+   2.3e-05,
+   1.5e-05,
+   6e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3e-06,
+   3e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.3770181343232905,
+   0.26936376411696333,
+   0.3536181015597462
+  ],
+  "elo": [
+   0.404678,
+   0.298408,
+   0.296914
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.2957427945422373,
+  "home_adv": 0.26559623338272703,
+  "rho": -0.02666598679938187,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.07275519326521446,
+  "defense_home": -0.09106283684563282,
+  "attack_away": 0.04562236614374482,
+  "defense_away": -0.20001414606202164,
+  "n_home": 152,
+  "n_away": 151
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Rayo Vallecano",
+     "player": "Augusto Batalla",
+     "kind": "lesió",
+     "detail": "Fractura de tibia",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.85
+    },
+    {
+     "team": "Rayo Vallecano",
+     "player": "Mujaid Sadick",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.3,
+     "ga_share": 0.0,
+     "starts": 0.7
+    },
+    {
+     "team": "Rayo Vallecano",
+     "player": "Luiz Felipe",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta agosto",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.3
+    }
+   ],
+   "att_abs": 0.0,
+   "def_abs": 1.64,
+   "rest_days": 4.15625,
+   "short_rest": false,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Athletic Club",
+     "player": "Gorka Guruzeta",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta mayo",
+     "p_play": 0.0,
+     "ga_share": 0.186,
+     "starts": 0.7
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Dani Vivian",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.022,
+     "starts": 0.75
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Maroan Sannadi",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.15
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Unai Egiluz",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta enero 2027",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.2083,
+   "def_abs": 0.75,
+   "rest_days": 3.15625,
+   "short_rest": true,
+   "load": 1.0
+  }
+ }
+}

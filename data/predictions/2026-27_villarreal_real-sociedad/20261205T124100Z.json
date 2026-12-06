@@ -1,0 +1,325 @@
+{
+ "fixture_id": "2026-27_villarreal_real-sociedad",
+ "season": "2026-27",
+ "home": "Villarreal",
+ "away": "Real Sociedad",
+ "kickoff_utc": "2026-12-05T17:30:00+00:00",
+ "generated_at": "2026-12-05T12:41:00+00:00",
+ "cutoff": "2026-12-05T12:41:00+00:00",
+ "horizon_hours": 4.8,
+ "model_version": "dc-1.7-hl365-xg0.85",
+ "data_version": "cd0797e44c6fee5b",
+ "lam_home": 1.9754568537631478,
+ "lam_away": 1.1310421031242683,
+ "rho": -0.02678336493796026,
+ "markets": {
+  "p_home": 0.5669498407197882,
+  "p_draw": 0.221966359883687,
+  "p_away": 0.21108379939652508,
+  "p_1x": 0.7889162006034751,
+  "p_x2": 0.43305015928021207,
+  "p_12": 0.7780336401163133,
+  "btts": 0.5860403658087816,
+  "home_clean_sheet": 0.32269680895097147,
+  "away_clean_sheet": 0.13869896164160025,
+  "exp_home": 1.975388517187596,
+  "exp_away": 1.131041758537872,
+  "over_0.5": 0.9525638635986469,
+  "under_0.5": 0.047436136401353135,
+  "over_1.5": 0.81888092509312,
+  "under_1.5": 0.18111907490687995,
+  "over_2.5": 0.6002390249133377,
+  "under_2.5": 0.3997609750866623,
+  "over_3.5": 0.3766089204980303,
+  "under_3.5": 0.6233910795019697,
+  "over_4.5": 0.2029322489743364,
+  "under_4.5": 0.7970677510256636,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.10268169405225415
+   },
+   {
+    "score": "2-1",
+    "p": 0.09877607253784843
+   },
+   {
+    "score": "2-0",
+    "p": 0.08733191475808026
+   },
+   {
+    "score": "1-0",
+    "p": 0.08573850549946185
+   },
+   {
+    "score": "3-1",
+    "p": 0.06504262316089951
+   }
+  ],
+  "tail_mass": 7.450242035633714e-06
+ },
+ "grid": [
+  [
+   0.047436,
+   0.047944,
+   0.028628,
+   0.010793,
+   0.003052,
+   0.00069,
+   0.00013,
+   2.1e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.085739,
+   0.102682,
+   0.056554,
+   0.021322,
+   0.006029,
+   0.001364,
+   0.000257,
+   4.2e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.087332,
+   0.098776,
+   0.05586,
+   0.02106,
+   0.005955,
+   0.001347,
+   0.000254,
+   4.1e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.057507,
+   0.065043,
+   0.036783,
+   0.013868,
+   0.003921,
+   0.000887,
+   0.000167,
+   2.7e-05,
+   4e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.028401,
+   0.032122,
+   0.018166,
+   0.006849,
+   0.001937,
+   0.000438,
+   8.3e-05,
+   1.3e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.011221,
+   0.012691,
+   0.007177,
+   0.002706,
+   0.000765,
+   0.000173,
+   3.3e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.003694,
+   0.004178,
+   0.002363,
+   0.000891,
+   0.000252,
+   5.7e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001043,
+   0.001179,
+   0.000667,
+   0.000251,
+   7.1e-05,
+   1.6e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000257,
+   0.000291,
+   0.000165,
+   6.2e-05,
+   1.8e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   5.7e-05,
+   6.4e-05,
+   3.6e-05,
+   1.4e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.1e-05,
+   1.3e-05,
+   7e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "factors": {
+  "mu": 0.29902581202592227,
+  "home_adv": 0.2655194399457828,
+  "rho": -0.02678336493796026,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "attack_home": 0.142175893694569,
+  "defense_home": -0.14994047737226995,
+  "attack_away": -0.0259459117543172,
+  "defense_away": -0.025921455702068375,
+  "n_home": 152,
+  "n_away": 153
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Villarreal",
+     "player": "Renato Veiga",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.016,
+     "starts": 0.9
+    },
+    {
+     "team": "Villarreal",
+     "player": "Juan Foyth",
+     "kind": "lesió",
+     "detail": "Molestias musculares",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.8
+    },
+    {
+     "team": "Villarreal",
+     "player": "Ilias Akhomach",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.034,
+     "starts": 0.35
+    },
+    {
+     "team": "Villarreal",
+     "player": "Nathan-Dylan Saliba",
+     "kind": "lesió",
+     "detail": "Operado del tobillo",
+     "status": "baja hasta finales de febrero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.38
+    },
+    {
+     "team": "Villarreal",
+     "player": "Alassane Diatta",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0503,
+   "def_abs": 1.7,
+   "rest_days": 2.8958333333333335,
+   "short_rest": true,
+   "load": 2.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Real Sociedad",
+     "player": "Ander Barrenetxea",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja hasta mayo",
+     "p_play": 0.0,
+     "ga_share": 0.111,
+     "starts": 0.75
+    },
+    {
+     "team": "Real Sociedad",
+     "player": "Yangel Herrera",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.02,
+     "starts": 0.45
+    },
+    {
+     "team": "Real Sociedad",
+     "player": "Álvaro Odriozola",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.019,
+     "starts": 0.1
+    }
+   ],
+   "att_abs": 0.1496,
+   "def_abs": 0.1,
+   "rest_days": 2.9791666666666665,
+   "short_rest": true,
+   "load": 2.0
+  }
+ }
+}

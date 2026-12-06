@@ -1,0 +1,351 @@
+{
+ "fixture_id": "2026-27_elche_sevilla",
+ "season": "2026-27",
+ "home": "Elche",
+ "away": "Sevilla",
+ "kickoff_utc": "2026-12-11T20:00:00+00:00",
+ "generated_at": "2026-12-05T20:09:00+00:00",
+ "cutoff": "2026-12-05T20:09:00+00:00",
+ "horizon_hours": 143.8,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "a58cd408617332e2",
+ "lam_home": 1.2980551151817719,
+ "lam_away": 1.1523664523648323,
+ "rho": -0.02666598679938187,
+ "markets": {
+  "p_home": 0.3883861875059378,
+  "p_draw": 0.29160661218515876,
+  "p_away": 0.32000720030890345,
+  "p_1x": 0.6799927996910966,
+  "p_x2": 0.6116138124940622,
+  "p_12": 0.7083933878148412,
+  "btts": 0.5038052861530067,
+  "home_clean_sheet": 0.3158662416099876,
+  "away_clean_sheet": 0.27400154072483646,
+  "exp_home": 1.2911937721279854,
+  "exp_away": 1.148655211020321,
+  "over_0.5": 0.9063269315121693,
+  "under_0.5": 0.09367306848783075,
+  "over_1.5": 0.7053483642574422,
+  "under_1.5": 0.2946516357425578,
+  "over_2.5": 0.4393010067570906,
+  "under_2.5": 0.5606989932429094,
+  "over_3.5": 0.23140437481200726,
+  "under_3.5": 0.7685956251879927,
+  "over_4.5": 0.10108160411515751,
+  "under_4.5": 0.8989183958848425,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.13833788353657905
+   },
+   {
+    "score": "1-0",
+    "p": 0.10660809912762245
+   },
+   {
+    "score": "0-1",
+    "p": 0.09437046812710459
+   },
+   {
+    "score": "0-0",
+    "p": 0.09367306848783075
+   },
+   {
+    "score": "2-1",
+    "p": 0.08226189682774564
+   }
+  ],
+  "tail_mass": 1.7670008989334463e-07
+ },
+ "grid": [
+  [
+   0.093673,
+   0.09437,
+   0.056324,
+   0.021635,
+   0.006233,
+   0.001437,
+   0.000276,
+   4.5e-05,
+   7e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.106608,
+   0.138338,
+   0.073112,
+   0.028084,
+   0.008091,
+   0.001865,
+   0.000358,
+   5.9e-05,
+   8e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.071385,
+   0.082262,
+   0.050389,
+   0.018227,
+   0.005251,
+   0.00121,
+   0.000232,
+   3.8e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.030887,
+   0.035593,
+   0.020508,
+   0.008375,
+   0.002272,
+   0.000524,
+   0.000101,
+   1.7e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.010023,
+   0.011551,
+   0.006655,
+   0.002556,
+   0.000783,
+   0.00017,
+   3.3e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.002602,
+   0.002999,
+   0.001728,
+   0.000664,
+   0.000191,
+   4.7e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000563,
+   0.000649,
+   0.000374,
+   0.000144,
+   4.1e-05,
+   1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000104,
+   0.00012,
+   6.9e-05,
+   2.7e-05,
+   8e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.7e-05,
+   2e-05,
+   1.1e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   3e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.3953733981089987,
+   0.2792316648650434,
+   0.32539493702595795
+  ],
+  "elo": [
+   0.379412,
+   0.301073,
+   0.319514
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.2957427945422373,
+  "home_adv": 0.26559623338272703,
+  "rho": -0.02666598679938187,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.19511505075121469,
+  "defense_home": 0.018382170879130057,
+  "attack_away": -0.17230735271992853,
+  "defense_away": -0.10535689817408164,
+  "n_home": 76,
+  "n_away": 152
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Elche",
+     "player": "Thomas Lemar",
+     "kind": "lesió",
+     "detail": "Sobrecarga en el bíceps femoral",
+     "status": "Duda para la jornada 15",
+     "p_play": 0.3,
+     "ga_share": 0.048,
+     "starts": 0.56
+    },
+    {
+     "team": "Elche",
+     "player": "Facundo Buonanotte",
+     "kind": "sanció",
+     "detail": "Sanción disciplinaria (2/3)",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.069,
+     "starts": 0.21
+    },
+    {
+     "team": "Elche",
+     "player": "Rubén Sánchez",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.22
+    },
+    {
+     "team": "Elche",
+     "player": "Adam Boayar",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.023,
+     "starts": 0.0
+    },
+    {
+     "team": "Elche",
+     "player": "Yago Santiago",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1256,
+   "def_abs": 0.2222,
+   "rest_days": 5.291666666666667,
+   "short_rest": false,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Sevilla",
+     "player": "Marcão",
+     "kind": "lesió",
+     "detail": "Lesión en el recto anterior",
+     "status": "Disponible para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.6
+    },
+    {
+     "team": "Sevilla",
+     "player": "Miguel Sierra",
+     "kind": "lesió",
+     "detail": "Luxación acromioclavicular",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.047,
+     "starts": 0.4
+    },
+    {
+     "team": "Sevilla",
+     "player": "José Ángel Carmona",
+     "kind": "lesió",
+     "detail": "Fractura de tibia",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    },
+    {
+     "team": "Sevilla",
+     "player": "Alfonso González",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta julio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.15
+    }
+   ],
+   "att_abs": 0.0465,
+   "def_abs": 0.95,
+   "rest_days": 4.0,
+   "short_rest": true,
+   "load": 1.0
+  }
+ }
+}

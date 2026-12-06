@@ -1,0 +1,333 @@
+{
+ "fixture_id": "2026-27_real-betis_racing-de-santander",
+ "season": "2026-27",
+ "home": "Real Betis",
+ "away": "Racing de Santander",
+ "kickoff_utc": "2026-12-12T20:00:00+00:00",
+ "generated_at": "2026-12-05T20:09:00+00:00",
+ "cutoff": "2026-12-05T20:09:00+00:00",
+ "horizon_hours": 167.8,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "a58cd408617332e2",
+ "lam_home": 2.4931644777821247,
+ "lam_away": 1.1509102736927896,
+ "rho": -0.02666598679938187,
+ "markets": {
+  "p_home": 0.6591920987010426,
+  "p_draw": 0.18863931137176224,
+  "p_away": 0.15216858992719504,
+  "p_1x": 0.8478314100728048,
+  "p_x2": 0.34080790129895727,
+  "p_12": 0.8113606886282376,
+  "btts": 0.63133058890862,
+  "home_clean_sheet": 0.31547395666308103,
+  "away_clean_sheet": 0.08275737396843702,
+  "exp_home": 2.4850724236985684,
+  "exp_away": 1.150194904071217,
+  "over_0.5": 0.9704380804598617,
+  "under_0.5": 0.029561919540138315,
+  "over_1.5": 0.8803340507368632,
+  "under_1.5": 0.11966594926313678,
+  "over_2.5": 0.7019174011244105,
+  "under_2.5": 0.2980825988755895,
+  "over_3.5": 0.4935136984093337,
+  "under_3.5": 0.5064863015906663,
+  "over_4.5": 0.3000898454987397,
+  "under_4.5": 0.6999101545012603,
+  "top_scores": [
+   {
+    "score": "2-1",
+    "p": 0.09278442846406366
+   },
+   {
+    "score": "1-1",
+    "p": 0.08089727068260621
+   },
+   {
+    "score": "2-0",
+    "p": 0.08061829891078934
+   },
+   {
+    "score": "3-1",
+    "p": 0.07710894704597342
+   },
+   {
+    "score": "3-0",
+    "p": 0.06699822636786712
+   }
+  ],
+  "tail_mass": 6.0208452647092514e-05
+ },
+ "grid": [
+  [
+   0.029562,
+   0.027417,
+   0.016901,
+   0.006484,
+   0.001866,
+   0.000429,
+   8.2e-05,
+   1.4e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.062687,
+   0.080897,
+   0.042137,
+   0.016165,
+   0.004651,
+   0.001071,
+   0.000205,
+   3.4e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.080618,
+   0.092784,
+   0.056525,
+   0.020151,
+   0.005798,
+   0.001335,
+   0.000256,
+   4.2e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.066998,
+   0.077109,
+   0.044373,
+   0.018021,
+   0.004819,
+   0.001109,
+   0.000213,
+   3.5e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.041759,
+   0.048061,
+   0.027657,
+   0.01061,
+   0.003232,
+   0.000691,
+   0.000133,
+   2.2e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.020823,
+   0.023965,
+   0.013791,
+   0.005291,
+   0.001522,
+   0.000371,
+   6.6e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.008652,
+   0.009958,
+   0.00573,
+   0.002198,
+   0.000633,
+   0.000146,
+   3e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.003082,
+   0.003547,
+   0.002041,
+   0.000783,
+   0.000225,
+   5.2e-05,
+   1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.00096,
+   0.001105,
+   0.000636,
+   0.000244,
+   7e-05,
+   1.6e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000266,
+   0.000306,
+   0.000176,
+   6.8e-05,
+   1.9e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   6.6e-05,
+   7.6e-05,
+   4.4e-05,
+   1.7e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.6644691482686386,
+   0.17961578350342353,
+   0.15591506822793813
+  ],
+  "elo": [
+   0.693536,
+   0.193894,
+   0.112571
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.2957427945422373,
+  "home_adv": 0.26559623338272703,
+  "rho": -0.02666598679938187,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": 0.040770076558742464,
+  "defense_home": -0.03912822765566949,
+  "attack_away": -0.11606139527427935,
+  "defense_away": 0.31144367372662024,
+  "n_home": 152,
+  "n_away": 15
+ },
+ "quality": {
+  "tier": "mitjana",
+  "reasons": [
+   "Racing de Santander: només 15 partits recents a Primera"
+  ]
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Real Betis",
+     "player": "Giovani Lo Celso",
+     "kind": "lesió",
+     "detail": "Lesión de rodilla",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.05,
+     "starts": 0.35
+    }
+   ],
+   "att_abs": 0.05,
+   "def_abs": 0.0,
+   "rest_days": 3.09375,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Racing de Santander",
+     "player": "Álvaro Mantilla",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.048,
+     "starts": 0.91
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Pablo Ramón",
+     "kind": "lesió",
+     "detail": "Molestias en los isquiotibiales",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.028,
+     "starts": 0.8
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Pablo Ramón",
+     "kind": "sanció",
+     "detail": "Acumulación de tarjetas",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.028,
+     "starts": 0.8
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Andrés Martín",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.077,
+     "starts": 0.67
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Pablo García",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.107,
+     "starts": 0.27
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Maguette Gueye",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.042,
+     "starts": 0.08
+    }
+   ],
+   "att_abs": 0.3289,
+   "def_abs": 2.5091,
+   "rest_days": 7.291666666666667,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}

@@ -1,0 +1,335 @@
+{
+ "fixture_id": "2026-27_osasuna_elche",
+ "season": "2026-27",
+ "home": "Osasuna",
+ "away": "Elche",
+ "kickoff_utc": "2026-12-06T13:00:00+00:00",
+ "generated_at": "2026-12-05T13:22:00+00:00",
+ "cutoff": "2026-12-05T13:22:00+00:00",
+ "horizon_hours": 23.6,
+ "model_version": "dc-1.7-hl365-xg0.85",
+ "data_version": "bcb986da4b587fe3",
+ "lam_home": 1.5521253717351808,
+ "lam_away": 1.0683119946091482,
+ "rho": -0.02678336495387676,
+ "markets": {
+  "p_home": 0.4817694761056149,
+  "p_draw": 0.2601581971823897,
+  "p_away": 0.25807232671199537,
+  "p_1x": 0.7419276732880046,
+  "p_x2": 0.5182305238943851,
+  "p_12": 0.7398418028176103,
+  "btts": 0.5206173956924907,
+  "home_clean_sheet": 0.3435880133089901,
+  "away_clean_sheet": 0.21179750933033473,
+  "exp_home": 1.5521180206307013,
+  "exp_away": 1.068311798745373,
+  "over_0.5": 0.9239970816681846,
+  "under_0.5": 0.07600291833181538,
+  "over_1.5": 0.7397686759079362,
+  "under_1.5": 0.26023132409206384,
+  "over_2.5": 0.4866885281993925,
+  "under_2.5": 0.5133114718006075,
+  "over_3.5": 0.268451241498666,
+  "under_3.5": 0.731548758501334,
+  "over_4.5": 0.1254819562986199,
+  "under_4.5": 0.8745180437013801,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.12389751035198007
+   },
+   {
+    "score": "1-0",
+    "p": 0.10971801518558326
+   },
+   {
+    "score": "2-1",
+    "p": 0.0936441297530998
+   },
+   {
+    "score": "2-0",
+    "p": 0.08765616245595029
+   },
+   {
+    "score": "0-0",
+    "p": 0.07600291833181545
+   }
+  ],
+  "tail_mass": 7.858471201549477e-07
+ },
+ "grid": [
+  [
+   0.076003,
+   0.07451,
+   0.041526,
+   0.014788,
+   0.003949,
+   0.000844,
+   0.00015,
+   2.3e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.109718,
+   0.123898,
+   0.064454,
+   0.022952,
+   0.00613,
+   0.00131,
+   0.000233,
+   3.6e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.087656,
+   0.093644,
+   0.050021,
+   0.017813,
+   0.004757,
+   0.001016,
+   0.000181,
+   2.8e-05,
+   4e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.045351,
+   0.048449,
+   0.025879,
+   0.009216,
+   0.002461,
+   0.000526,
+   9.4e-05,
+   1.4e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.017598,
+   0.0188,
+   0.010042,
+   0.003576,
+   0.000955,
+   0.000204,
+   3.6e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.005463,
+   0.005836,
+   0.003117,
+   0.00111,
+   0.000296,
+   6.3e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001413,
+   0.00151,
+   0.000806,
+   0.000287,
+   7.7e-05,
+   1.6e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000313,
+   0.000335,
+   0.000179,
+   6.4e-05,
+   1.7e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   6.1e-05,
+   6.5e-05,
+   3.5e-05,
+   1.2e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-05,
+   1.1e-05,
+   6e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "factors": {
+  "mu": 0.29902580979093696,
+  "home_adv": 0.26551944136626643,
+  "rho": -0.02678336495387676,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "attack_home": -0.1427088083085005,
+  "defense_home": -0.036261533386274296,
+  "attack_away": -0.19668444874441007,
+  "defense_away": 0.017788756406938694,
+  "n_home": 152,
+  "n_away": 76
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Osasuna",
+     "player": "Moi Gómez",
+     "kind": "lesió",
+     "detail": "Molestias musculares",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.088,
+     "starts": 0.6
+    },
+    {
+     "team": "Osasuna",
+     "player": "Abel Bretones",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.1,
+     "ga_share": 0.069,
+     "starts": 0.6
+    },
+    {
+     "team": "Osasuna",
+     "player": "Aitor Fernández",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    },
+    {
+     "team": "Osasuna",
+     "player": "Rockson Yeboah",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.2
+    }
+   ],
+   "att_abs": 0.1503,
+   "def_abs": 1.09,
+   "rest_days": 2.7083333333333335,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Elche",
+     "player": "Thomas Lemar",
+     "kind": "lesió",
+     "detail": "Sobrecarga en el bíceps femoral",
+     "status": "Duda para la jornada 15",
+     "p_play": 0.3,
+     "ga_share": 0.048,
+     "starts": 0.56
+    },
+    {
+     "team": "Elche",
+     "player": "Facundo Buonanotte",
+     "kind": "sanció",
+     "detail": "Sanción disciplinaria (2/3)",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.069,
+     "starts": 0.21
+    },
+    {
+     "team": "Elche",
+     "player": "Rubén Sánchez",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.22
+    },
+    {
+     "team": "Elche",
+     "player": "Adam Boayar",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.023,
+     "starts": 0.0
+    },
+    {
+     "team": "Elche",
+     "player": "Yago Santiago",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1256,
+   "def_abs": 0.2222,
+   "rest_days": 4.708333333333333,
+   "short_rest": false,
+   "load": 1.0
+  }
+ }
+}

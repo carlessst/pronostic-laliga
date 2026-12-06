@@ -1,0 +1,351 @@
+{
+ "fixture_id": "2026-27_osasuna_elche",
+ "season": "2026-27",
+ "home": "Osasuna",
+ "away": "Elche",
+ "kickoff_utc": "2026-12-06T13:00:00+00:00",
+ "generated_at": "2026-12-05T20:09:00+00:00",
+ "cutoff": "2026-12-05T20:09:00+00:00",
+ "horizon_hours": 16.9,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "a58cd408617332e2",
+ "lam_home": 1.5508697991417415,
+ "lam_away": 1.0673741264286052,
+ "rho": -0.02666598679938187,
+ "markets": {
+  "p_home": 0.47527579577273366,
+  "p_draw": 0.27199133796351993,
+  "p_away": 0.25273286626374647,
+  "p_1x": 0.7472671337362535,
+  "p_x2": 0.5247242042272664,
+  "p_12": 0.7280086620364801,
+  "btts": 0.5231087298993673,
+  "home_clean_sheet": 0.3437789417845346,
+  "away_clean_sheet": 0.21269386479323335,
+  "exp_home": 1.544027304875568,
+  "exp_away": 1.0640964185632895,
+  "over_0.5": 0.9204184635228647,
+  "under_0.5": 0.07958153647713528,
+  "over_1.5": 0.7389063684396453,
+  "under_1.5": 0.2610936315603547,
+  "over_2.5": 0.4821473177786133,
+  "under_2.5": 0.5178526822213867,
+  "over_3.5": 0.2674610452234522,
+  "under_3.5": 0.7325389547765477,
+  "over_4.5": 0.1238372681244073,
+  "under_4.5": 0.8761627318755927,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.1295310951449019
+   },
+   {
+    "score": "1-0",
+    "p": 0.10842484205592116
+   },
+   {
+    "score": "2-1",
+    "p": 0.09237007191730971
+   },
+   {
+    "score": "2-0",
+    "p": 0.08653954562902567
+   },
+   {
+    "score": "0-0",
+    "p": 0.07958153647713534
+   }
+  ],
+  "tail_mass": 7.797495434891388e-07
+ },
+ "grid": [
+  [
+   0.079582,
+   0.073087,
+   0.040688,
+   0.014477,
+   0.003863,
+   0.000825,
+   0.000147,
+   2.2e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.108425,
+   0.129531,
+   0.063102,
+   0.022451,
+   0.005991,
+   0.001279,
+   0.000228,
+   3.5e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.08654,
+   0.09237,
+   0.052213,
+   0.01741,
+   0.004646,
+   0.000992,
+   0.000176,
+   2.7e-05,
+   4e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.044737,
+   0.047751,
+   0.025484,
+   0.009603,
+   0.002402,
+   0.000513,
+   9.1e-05,
+   1.4e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.017345,
+   0.018514,
+   0.009881,
+   0.003515,
+   0.000994,
+   0.000199,
+   3.5e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.00538,
+   0.005743,
+   0.003065,
+   0.00109,
+   0.000291,
+   6.6e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001391,
+   0.001484,
+   0.000792,
+   0.000282,
+   7.5e-05,
+   1.6e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000308,
+   0.000329,
+   0.000176,
+   6.2e-05,
+   1.7e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   6e-05,
+   6.4e-05,
+   3.4e-05,
+   1.2e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-05,
+   1.1e-05,
+   6e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.48168510672526427,
+   0.2602637419969606,
+   0.2580511512777752
+  ],
+  "elo": [
+   0.494218,
+   0.27871,
+   0.227072
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.2957427945422373,
+  "home_adv": 0.26559623338272703,
+  "rho": -0.02666598679938187,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.14090526452813926,
+  "defense_home": -0.03542619897541854,
+  "attack_away": -0.19511505075121469,
+  "defense_away": 0.018382170879130057,
+  "n_home": 152,
+  "n_away": 76
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Osasuna",
+     "player": "Moi Gómez",
+     "kind": "lesió",
+     "detail": "Molestias musculares",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.088,
+     "starts": 0.6
+    },
+    {
+     "team": "Osasuna",
+     "player": "Abel Bretones",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.1,
+     "ga_share": 0.069,
+     "starts": 0.6
+    },
+    {
+     "team": "Osasuna",
+     "player": "Aitor Fernández",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    },
+    {
+     "team": "Osasuna",
+     "player": "Rockson Yeboah",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.2
+    }
+   ],
+   "att_abs": 0.1503,
+   "def_abs": 1.09,
+   "rest_days": 2.7083333333333335,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Elche",
+     "player": "Thomas Lemar",
+     "kind": "lesió",
+     "detail": "Sobrecarga en el bíceps femoral",
+     "status": "Duda para la jornada 15",
+     "p_play": 0.3,
+     "ga_share": 0.048,
+     "starts": 0.56
+    },
+    {
+     "team": "Elche",
+     "player": "Facundo Buonanotte",
+     "kind": "sanció",
+     "detail": "Sanción disciplinaria (2/3)",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.069,
+     "starts": 0.21
+    },
+    {
+     "team": "Elche",
+     "player": "Rubén Sánchez",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.22
+    },
+    {
+     "team": "Elche",
+     "player": "Adam Boayar",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.023,
+     "starts": 0.0
+    },
+    {
+     "team": "Elche",
+     "player": "Yago Santiago",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1256,
+   "def_abs": 0.2222,
+   "rest_days": 4.708333333333333,
+   "short_rest": false,
+   "load": 1.0
+  }
+ }
+}

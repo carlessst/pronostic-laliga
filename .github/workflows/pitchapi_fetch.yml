@@ -1,0 +1,41 @@
+name: Descàrrega de PitchAPI (temporades)
+on:
+  workflow_dispatch:
+    inputs:
+      seasons:
+        description: "Temporades separades per espais (p. ex. 2026-27 2025-26)"
+        default: "2026-27"
+      refresh:
+        description: "Torna a baixar els partits que ja teníem (per si eren dades provisionals)"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: pitchapi
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v6
+      - name: Desxifrar el codi
+        env:
+          CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}
+        run: bash unlock.sh
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/pitchapi_fetch.py ${{ inputs.refresh && '--refresh' || '' }} ${{ inputs.seasons }}
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/pitchapi data/processed/pitchapi || true
+          git commit -m "dades: PitchAPI ${{ inputs.seasons }}" || exit 0
+          git pull --rebase origin main && git push

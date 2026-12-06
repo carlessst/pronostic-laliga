@@ -1,0 +1,33 @@
+name: Prova de PitchAPI
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pitchapi
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - name: Desxifrar el codi
+        env:
+          CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}
+        run: bash unlock.sh
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python scripts/pitchapi_probe.py
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/pitchapi_samples || true
+          git commit -m "dades: mostres de PitchAPI" || exit 0
+          git pull --rebase origin main && git push

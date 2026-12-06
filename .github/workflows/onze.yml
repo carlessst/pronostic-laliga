@@ -1,0 +1,80 @@
+name: Onze confirmat
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # cada 15 minuts: només fa feina si un partit comença aviat
+  workflow_dispatch:
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  onze:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      written: ${{ steps.job.outputs.written }}
+    steps:
+      - uses: actions/checkout@v6
+      - name: Desxifrar el codi
+        env:
+          CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}
+        run: bash unlock.sh
+      - name: Hi ha algun partit aviat?
+        id: soon
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import csv, datetime as dt
+          now = dt.datetime.now(dt.timezone.utc)
+          soon = 0
+          for r in csv.DictReader(open("data/processed/matches.csv")):
+              if r["status"] != "scheduled":
+                  continue
+              ko = dt.datetime.fromisoformat(r["kickoff_utc"].replace("Z", "+00:00"))
+              if now < ko <= now + dt.timedelta(minutes=75):
+                  soon += 1
+          print(f"soon={soon}")
+          PY
+      - uses: actions/setup-python@v6
+        if: steps.soon.outputs.soon != '0'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - if: steps.soon.outputs.soon != '0'
+        run: pip install -r requirements.txt
+      - name: Predicció amb l'onze
+        id: job
+        if: steps.soon.outputs.soon != '0'
+        run: |
+          python -m predictor.lineup_job
+          echo "written=$(cat onze_written.txt)" >> "$GITHUB_OUTPUT"
+      - name: Web i dades
+        if: steps.job.outputs.written != '' && steps.job.outputs.written != '0'
+        run: |
+          python -c "import pandas as pd; from pathlib import Path; from predictor.site.build import build_site; build_site(Path('data'), Path('_site'), pd.Timestamp.now(tz='UTC').floor('min'))"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "dades: predicció amb onze confirmat $(date -u +%Y-%m-%dT%H:%MZ)" || true
+          git pull --rebase origin main && git push
+      - uses: actions/upload-pages-artifact@v4
+        if: steps.job.outputs.written != '' && steps.job.outputs.written != '0'
+        with:
+          path: _site
+
+  deploy:
+    needs: onze
+    if: needs.onze.outputs.written != '' && needs.onze.outputs.written != '0'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

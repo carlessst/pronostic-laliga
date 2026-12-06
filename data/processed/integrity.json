@@ -1,0 +1,88 @@
+{
+ "player_checks": {
+  "minuts": {
+   "ok": true,
+   "detail": "292 de 292 equips-partit sumen exactament els minuts esperats"
+  },
+  "gols": {
+   "ok": true,
+   "detail": "292 de 292 equips-partit: els gols dels jugadors quadren amb el resultat"
+  },
+  "fd_sh": {
+   "ok": true,
+   "detail": "xuts: ESPN i Football-Data coincideixen en el 99,3 % dels equips-partit"
+  },
+  "fd_sot": {
+   "ok": true,
+   "detail": "xuts a porteria: ESPN i Football-Data coincideixen en el 99,6 % dels equips-partit"
+  },
+  "fd_f": {
+   "ok": true,
+   "detail": "faltes: ESPN i Football-Data coincideixen en el 100,0 % dels equips-partit"
+  },
+  "relat_xuts": {
+   "ok": true,
+   "detail": "xuts del relat = xuts d'ESPN en el 99,9 % dels jugadors-partit"
+  },
+  "relat_gols": {
+   "ok": true,
+   "detail": "gols del relat = gols d'ESPN en el 100,0 % dels jugadors-partit"
+  },
+  "relat_assistències": {
+   "ok": true,
+   "detail": "assistències del relat = assistències d'ESPN en el 100,0 % dels jugadors-partit"
+  },
+  "relat_noms": {
+   "ok": true,
+   "detail": "13135 de 13201 accions del relat assignades a un jugador (0,5 % sense identificar)"
+  },
+  "pa_partits": {
+   "ok": true,
+   "detail": "146 de 146 partits de PitchAPI identificats amb el calendari"
+  },
+  "pa_g": {
+   "ok": true,
+   "detail": "gols: PitchAPI i Football-Data coincideixen en el 100,0 % dels equips-partit"
+  },
+  "pa_sh": {
+   "ok": true,
+   "detail": "xuts: PitchAPI i Football-Data coincideixen en el 98,9 % dels equips-partit"
+  },
+  "pa_sot": {
+   "ok": true,
+   "detail": "xuts a porteria: PitchAPI i Football-Data coincideixen en el 99,6 % dels equips-partit"
+  },
+  "pa_f": {
+   "ok": true,
+   "detail": "faltes: PitchAPI i Football-Data coincideixen en el 100,0 % dels equips-partit"
+  },
+  "pa_jugadors": {
+   "ok": true,
+   "detail": "98,8 % dels jugadors de PitchAPI identificats a ESPN"
+  },
+  "pa_minutes_played": {
+   "ok": true,
+   "detail": "minuts (±1): PitchAPI i ESPN coincideixen en el 100,0 % dels jugadors-partit"
+  },
+  "pa_goals": {
+   "ok": true,
+   "detail": "gols: PitchAPI i ESPN coincideixen en el 100,0 % dels jugadors-partit"
+  },
+  "pa_assists": {
+   "ok": true,
+   "detail": "assistències: PitchAPI i ESPN coincideixen en el 100,0 % dels jugadors-partit"
+  },
+  "ga_porteria": {
+   "ok": true,
+   "detail": "porteria: el costat per on entra el gol coincideix entre el relat d'ESPN i PitchAPI en el 99,5 % de 409 gols"
+  },
+  "ga_area": {
+   "ok": true,
+   "detail": "lloc del xut: dins o fora de l'àrea coincideix entre el relat i PitchAPI en el 98,8 % de 409 gols"
+  }
+ },
+ "checked_utc": "2026-12-06T11:13:00+00:00",
+ "n_errors": 0,
+ "n_warnings": 0,
+ "issues": []
+}

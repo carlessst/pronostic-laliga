@@ -1,0 +1,331 @@
+{
+ "fixture_id": "2026-27_levante_alaves",
+ "season": "2026-27",
+ "home": "Levante",
+ "away": "Alavés",
+ "kickoff_utc": "2026-12-12T13:00:00+00:00",
+ "generated_at": "2026-12-05T19:28:00+00:00",
+ "cutoff": "2026-12-05T19:28:00+00:00",
+ "horizon_hours": 161.5,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "0cd9d401e9d87399",
+ "lam_home": 1.279864934356646,
+ "lam_away": 1.3135158554109985,
+ "rho": -0.026665984475056952,
+ "markets": {
+  "p_home": 0.3540638778618328,
+  "p_draw": 0.2833733323774433,
+  "p_away": 0.362562789760724,
+  "p_1x": 0.637437210239276,
+  "p_x2": 0.6459361221381672,
+  "p_12": 0.7166266676225568,
+  "btts": 0.5342501984876497,
+  "home_clean_sheet": 0.271080315330052,
+  "away_clean_sheet": 0.2763650721581691,
+  "exp_home": 1.2807627619775306,
+  "exp_away": 1.3021952249133528,
+  "over_0.5": 0.9183044140241291,
+  "under_0.5": 0.0816955859758709,
+  "over_1.5": 0.7342799641215615,
+  "under_1.5": 0.2657200358784385,
+  "over_2.5": 0.4757375659519072,
+  "under_2.5": 0.5242624340480928,
+  "over_3.5": 0.26208347439231255,
+  "under_3.5": 0.7379165256076874,
+  "over_4.5": 0.12025495666707295,
+  "under_4.5": 0.879745043332927,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.1349528596166137
+   },
+   {
+    "score": "0-1",
+    "p": 0.09234776935252893
+   },
+   {
+    "score": "1-0",
+    "p": 0.0916766805500387
+   },
+   {
+    "score": "0-0",
+    "p": 0.08169558597587084
+   },
+   {
+    "score": "1-2",
+    "p": 0.08036680136475041
+   }
+  ],
+  "tail_mass": 2.692987597363583e-07
+ },
+ "grid": [
+  [
+   0.081696,
+   0.092348,
+   0.062793,
+   0.027493,
+   0.009028,
+   0.002372,
+   0.000519,
+   9.7e-05,
+   1.6e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.091677,
+   0.134953,
+   0.080367,
+   0.035188,
+   0.011555,
+   0.003036,
+   0.000665,
+   0.000125,
+   2e-05,
+   3e-06,
+   0.0
+  ],
+  [
+   0.060796,
+   0.079857,
+   0.055245,
+   0.022518,
+   0.007394,
+   0.001943,
+   0.000425,
+   8e-05,
+   1.3e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.025937,
+   0.034069,
+   0.022375,
+   0.010319,
+   0.003155,
+   0.000829,
+   0.000181,
+   3.4e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.008299,
+   0.010901,
+   0.007159,
+   0.003135,
+   0.001084,
+   0.000265,
+   5.8e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.002124,
+   0.00279,
+   0.001833,
+   0.000802,
+   0.000263,
+   7.3e-05,
+   1.5e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000453,
+   0.000595,
+   0.000391,
+   0.000171,
+   5.6e-05,
+   1.5e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   8.3e-05,
+   0.000109,
+   7.1e-05,
+   3.1e-05,
+   1e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.3e-05,
+   1.7e-05,
+   1.1e-05,
+   5e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.3566248135802968,
+   0.27096591834082373,
+   0.37240926807887953
+  ],
+  "elo": [
+   0.413806,
+   0.297517,
+   0.288677
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.2957428876031253,
+  "home_adv": 0.2655962311677348,
+  "rho": -0.026665984475056952,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.1690618182634109,
+  "defense_home": 0.09142237821999467,
+  "attack_away": -0.11445786463641701,
+  "defense_away": -0.14552274817742405,
+  "n_home": 53,
+  "n_away": 129
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Levante",
+     "player": "Manu Sánchez",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.02,
+     "starts": 0.9
+    },
+    {
+     "team": "Levante",
+     "player": "Jeremy Toljan",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.041,
+     "starts": 0.7
+    },
+    {
+     "team": "Levante",
+     "player": "Oriol Rey",
+     "kind": "lesió",
+     "detail": "Rotura en el recto interno",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.043,
+     "starts": 0.5
+    }
+   ],
+   "att_abs": 0.103,
+   "def_abs": 1.6,
+   "rest_days": 6.90625,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Alavés",
+     "player": "Lucas Boyé",
+     "kind": "lesió",
+     "detail": "Molestias en el aductor",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.5,
+     "ga_share": 0.222,
+     "starts": 0.8
+    },
+    {
+     "team": "Alavés",
+     "player": "Facundo Garcés",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.83
+    },
+    {
+     "team": "Alavés",
+     "player": "Mikel Rodriguez",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.125,
+     "starts": 0.67
+    },
+    {
+     "team": "Alavés",
+     "player": "Hugo Novoa",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.027,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.2631,
+   "def_abs": 0.8333,
+   "rest_days": 7.708333333333333,
+   "short_rest": false,
+   "load": 1.0
+  }
+ }
+}

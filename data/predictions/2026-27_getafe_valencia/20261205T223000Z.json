@@ -1,0 +1,351 @@
+{
+ "fixture_id": "2026-27_getafe_valencia",
+ "season": "2026-27",
+ "home": "Getafe",
+ "away": "Valencia",
+ "kickoff_utc": "2026-12-06T17:30:00+00:00",
+ "generated_at": "2026-12-05T22:30:00+00:00",
+ "cutoff": "2026-12-05T22:30:00+00:00",
+ "horizon_hours": 19.0,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "f36354fbcab8f33a",
+ "lam_home": 1.0007138087480294,
+ "lam_away": 0.8779850691042155,
+ "rho": -0.026909159167178717,
+ "markets": {
+  "p_home": 0.36501336982850596,
+  "p_draw": 0.337599530524019,
+  "p_away": 0.29738709964747495,
+  "p_1x": 0.702612900352525,
+  "p_x2": 0.6349866301714939,
+  "p_12": 0.6624004694759809,
+  "btts": 0.37553771852987516,
+  "home_clean_sheet": 0.4176109543093585,
+  "away_clean_sheet": 0.3684285910431137,
+  "exp_home": 0.9968937627815093,
+  "exp_away": 0.8719719284769074,
+  "over_0.5": 0.8384227361176526,
+  "under_0.5": 0.1615772638823474,
+  "over_1.5": 0.5631347227337871,
+  "under_1.5": 0.43686527726621294,
+  "over_2.5": 0.2874821070498351,
+  "under_2.5": 0.7125178929501649,
+  "over_3.5": 0.12134058106190847,
+  "under_3.5": 0.8786594189380915,
+  "over_4.5": 0.041846449993769554,
+  "under_4.5": 0.9581535500062305,
+  "top_scores": [
+   {
+    "score": "0-0",
+    "p": 0.16157726388234736
+   },
+   {
+    "score": "1-0",
+    "p": 0.14745140376246635
+   },
+   {
+    "score": "1-1",
+    "p": 0.1424166954883353
+   },
+   {
+    "score": "0-1",
+    "p": 0.12783660962139926
+   },
+   {
+    "score": "2-0",
+    "p": 0.07556358100463673
+   }
+  ],
+  "tail_mass": 1.280381034529654e-08
+ },
+ "grid": [
+  [
+   0.161577,
+   0.127837,
+   0.057672,
+   0.016878,
+   0.003705,
+   0.000651,
+   9.5e-05,
+   1.2e-05,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.147451,
+   0.142417,
+   0.057714,
+   0.016891,
+   0.003707,
+   0.000651,
+   9.5e-05,
+   1.2e-05,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.075564,
+   0.066344,
+   0.030463,
+   0.008451,
+   0.001855,
+   0.000326,
+   4.8e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.025206,
+   0.02213,
+   0.009715,
+   0.002974,
+   0.000619,
+   0.000109,
+   1.6e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.006306,
+   0.005537,
+   0.00243,
+   0.000711,
+   0.000163,
+   2.7e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001262,
+   0.001108,
+   0.000486,
+   0.000142,
+   3.1e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.00021,
+   0.000185,
+   8.1e-05,
+   2.4e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3e-05,
+   2.6e-05,
+   1.2e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   4e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.3695536365986963,
+   0.32678448547277783,
+   0.3036618779285257
+  ],
+  "elo": [
+   0.413772,
+   0.297112,
+   0.289115
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.29566964566267284,
+  "home_adv": 0.2670181405784692,
+  "rho": -0.026909159167178717,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.4545501403653627,
+  "defense_home": -0.12864113135415475,
+  "attack_away": -0.29715420537619924,
+  "defense_away": -0.10742409176804511,
+  "n_home": 152,
+  "n_away": 152
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Getafe",
+     "player": "Christantus Uche",
+     "kind": "lesió",
+     "detail": "Rotura de ligamento cruzado y menisco",
+     "status": "Baja hasta mayo 2027",
+     "p_play": 0.0,
+     "ga_share": 0.25,
+     "starts": 1.0
+    },
+    {
+     "team": "Getafe",
+     "player": "Daniel Carvajal",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 1.0
+    },
+    {
+     "team": "Getafe",
+     "player": "Juanmi Jiménez",
+     "kind": "lesió",
+     "detail": "Lesión de rodilla",
+     "status": "Baja indefinida",
+     "p_play": 0.0,
+     "ga_share": 0.042,
+     "starts": 0.0
+    },
+    {
+     "team": "Getafe",
+     "player": "Dakonam Djené",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Disponible para la jornada 15",
+     "p_play": 0.6,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.2917,
+   "def_abs": 1.0,
+   "rest_days": 2.9791666666666665,
+   "short_rest": true,
+   "load": 2.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Valencia",
+     "player": "Guido Rodríguez",
+     "kind": "lesió",
+     "detail": "Trabajo al margen",
+     "status": "Baja por sanción",
+     "p_play": 0.0,
+     "ga_share": 0.103,
+     "starts": 1.0
+    },
+    {
+     "team": "Valencia",
+     "player": "Diego López",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.044,
+     "starts": 0.3
+    },
+    {
+     "team": "Valencia",
+     "player": "Jesús Vázquez",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Duda para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.3
+    },
+    {
+     "team": "Valencia",
+     "player": "Aliou Dieng",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.14
+    },
+    {
+     "team": "Valencia",
+     "player": "Sergi Canós",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.147,
+   "def_abs": 0.3,
+   "rest_days": 2.8958333333333335,
+   "short_rest": true,
+   "load": 0.0
+  }
+ }
+}

@@ -1,0 +1,343 @@
+{
+ "fixture_id": "2026-27_sevilla_malaga",
+ "season": "2026-27",
+ "home": "Sevilla",
+ "away": "Málaga",
+ "kickoff_utc": "2026-12-07T20:00:00+00:00",
+ "generated_at": "2026-12-05T22:30:00+00:00",
+ "cutoff": "2026-12-05T22:30:00+00:00",
+ "horizon_hours": 45.5,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "f36354fbcab8f33a",
+ "lam_home": 1.7659387029106124,
+ "lam_away": 0.8843624068941901,
+ "rho": -0.026909159167178717,
+ "markets": {
+  "p_home": 0.5738766789227473,
+  "p_draw": 0.24779713054291622,
+  "p_away": 0.1783261905343362,
+  "p_1x": 0.8216738094656635,
+  "p_x2": 0.4261233210772524,
+  "p_12": 0.7522028694570835,
+  "btts": 0.49202838060617793,
+  "home_clean_sheet": 0.41285072177539345,
+  "away_clean_sheet": 0.17168817426273544,
+  "exp_home": 1.759394239074651,
+  "exp_away": 0.8820857710559702,
+  "over_0.5": 0.9234327233556928,
+  "under_0.5": 0.07656727664430718,
+  "over_1.5": 0.7446976734866528,
+  "under_1.5": 0.25530232651334717,
+  "over_2.5": 0.49076231692136424,
+  "under_2.5": 0.5092376830786358,
+  "over_3.5": 0.2744485988849137,
+  "under_3.5": 0.7255514011150863,
+  "over_4.5": 0.12868079787842096,
+  "under_4.5": 0.871319202121579,
+  "top_scores": [
+   {
+    "score": "1-0",
+    "p": 0.1206496322136251
+   },
+   {
+    "score": "1-1",
+    "p": 0.11784280065349961
+   },
+   {
+    "score": "2-0",
+    "p": 0.10912686857313099
+   },
+   {
+    "score": "2-1",
+    "p": 0.09650770014816006
+   },
+   {
+    "score": "0-0",
+    "p": 0.07656727664430708
+   }
+  ],
+  "tail_mass": 2.6140114863792974e-06
+ },
+ "grid": [
+  [
+   0.076567,
+   0.058085,
+   0.026966,
+   0.007949,
+   0.001757,
+   0.000311,
+   4.6e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.12065,
+   0.117843,
+   0.04762,
+   0.014038,
+   0.003104,
+   0.000549,
+   8.1e-05,
+   1e-05,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.109127,
+   0.096508,
+   0.044804,
+   0.012395,
+   0.00274,
+   0.000485,
+   7.1e-05,
+   9e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.064237,
+   0.056809,
+   0.02512,
+   0.007775,
+   0.001613,
+   0.000285,
+   4.2e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.02836,
+   0.02508,
+   0.01109,
+   0.003269,
+   0.000759,
+   0.000126,
+   1.9e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.010016,
+   0.008858,
+   0.003917,
+   0.001155,
+   0.000255,
+   4.7e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.002948,
+   0.002607,
+   0.001153,
+   0.00034,
+   7.5e-05,
+   1.3e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000744,
+   0.000658,
+   0.000291,
+   8.6e-05,
+   1.9e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000164,
+   0.000145,
+   6.4e-05,
+   1.9e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3.2e-05,
+   2.8e-05,
+   1.3e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   6e-06,
+   5e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.5791594206411121,
+   0.23818868716237554,
+   0.182651892196512
+  ],
+  "elo": [
+   0.628551,
+   0.226414,
+   0.145035
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.29566964566267284,
+  "home_adv": 0.2670181405784692,
+  "rho": -0.026909159167178717,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.17296415497582113,
+  "defense_home": -0.10632855509296846,
+  "attack_away": -0.3122294283758951,
+  "defense_away": 0.17895876075041692,
+  "n_home": 152,
+  "n_away": 14
+ },
+ "quality": {
+  "tier": "mitjana",
+  "reasons": [
+   "Málaga: només 14 partits recents a Primera"
+  ]
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Sevilla",
+     "player": "Marcão",
+     "kind": "lesió",
+     "detail": "Lesión en el recto anterior",
+     "status": "Disponible para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.6
+    },
+    {
+     "team": "Sevilla",
+     "player": "Miguel Sierra",
+     "kind": "lesió",
+     "detail": "Luxación acromioclavicular",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.047,
+     "starts": 0.4
+    },
+    {
+     "team": "Sevilla",
+     "player": "José Ángel Carmona",
+     "kind": "lesió",
+     "detail": "Fractura de tibia",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    },
+    {
+     "team": "Sevilla",
+     "player": "Alfonso González",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta julio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.15
+    }
+   ],
+   "att_abs": 0.0465,
+   "def_abs": 0.95,
+   "rest_days": 4.083333333333333,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Málaga",
+     "player": "Rafa Garrido",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta febrero-marzo",
+     "p_play": 0.0,
+     "ga_share": 0.067,
+     "starts": 0.92
+    },
+    {
+     "team": "Málaga",
+     "player": "Carlos Dotor",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.118,
+     "starts": 0.85
+    },
+    {
+     "team": "Málaga",
+     "player": "Julen Lobete",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    },
+    {
+     "team": "Málaga",
+     "player": "Aarón Ochoa",
+     "kind": "lesió",
+     "detail": "Rotura de menisco",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1843,
+   "def_abs": 0.9167,
+   "rest_days": 4.0,
+   "short_rest": true,
+   "load": 0.0
+  }
+ }
+}
