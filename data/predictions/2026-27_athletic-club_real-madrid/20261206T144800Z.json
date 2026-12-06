@@ -1,0 +1,341 @@
+{
+ "fixture_id": "2026-27_athletic-club_real-madrid",
+ "season": "2026-27",
+ "home": "Athletic Club",
+ "away": "Real Madrid",
+ "kickoff_utc": "2026-12-06T15:15:00+00:00",
+ "generated_at": "2026-12-06T14:48:00+00:00",
+ "cutoff": "2026-12-06T14:48:00+00:00",
+ "horizon_hours": 0.5,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "c2fa6f7e4dee27f0",
+ "lam_home": 1.2647627117408524,
+ "lam_away": 1.660272037405093,
+ "rho": -0.026909159167827434,
+ "markets": {
+  "p_home": 0.2796804836708095,
+  "p_draw": 0.25824817807180717,
+  "p_away": 0.4620713382573833,
+  "p_1x": 0.5379286617426167,
+  "p_x2": 0.7203195163291904,
+  "p_12": 0.7417518219281928,
+  "btts": 0.586878840513925,
+  "home_clean_sheet": 0.18832792963894535,
+  "away_clean_sheet": 0.28398850948636506,
+  "exp_home": 1.2547005177874557,
+  "exp_away": 1.6619867218368878,
+  "over_0.5": 0.9408047203607645,
+  "under_0.5": 0.05919527963923554,
+  "over_1.5": 0.7922858729894567,
+  "under_1.5": 0.20771412701054326,
+  "over_2.5": 0.5562242224992675,
+  "under_2.5": 0.4437757775007325,
+  "over_3.5": 0.3357363202198436,
+  "under_3.5": 0.6642636797801564,
+  "over_4.5": 0.17084226553216741,
+  "under_4.5": 0.8291577344678326,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.12081914849737799
+   },
+   {
+    "score": "1-2",
+    "p": 0.09320397585020232
+   },
+   {
+    "score": "0-1",
+    "p": 0.08575078462785733
+   },
+   {
+    "score": "0-2",
+    "p": 0.07369285557281645
+   },
+   {
+    "score": "2-1",
+    "p": 0.06898371611518622
+   }
+  ],
+  "tail_mass": 1.5621517779340621e-06
+ },
+ "grid": [
+  [
+   0.059195,
+   0.085751,
+   0.073693,
+   0.040783,
+   0.016928,
+   0.005621,
+   0.001555,
+   0.000369,
+   7.7e-05,
+   1.4e-05,
+   2e-06
+  ],
+  [
+   0.062768,
+   0.120819,
+   0.093204,
+   0.051581,
+   0.02141,
+   0.007109,
+   0.001967,
+   0.000467,
+   9.7e-05,
+   1.8e-05,
+   3e-06
+  ],
+  [
+   0.04155,
+   0.068984,
+   0.061764,
+   0.032619,
+   0.013539,
+   0.004496,
+   0.001244,
+   0.000295,
+   6.1e-05,
+   1.1e-05,
+   2e-06
+  ],
+  [
+   0.017517,
+   0.029083,
+   0.024143,
+   0.01441,
+   0.005708,
+   0.001895,
+   0.000524,
+   0.000124,
+   2.6e-05,
+   5e-06,
+   1e-06
+  ],
+  [
+   0.005539,
+   0.009196,
+   0.007634,
+   0.004225,
+   0.001891,
+   0.000599,
+   0.000166,
+   3.9e-05,
+   8e-06,
+   2e-06,
+   0.0
+  ],
+  [
+   0.001401,
+   0.002326,
+   0.001931,
+   0.001069,
+   0.000444,
+   0.000159,
+   4.2e-05,
+   1e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000295,
+   0.00049,
+   0.000407,
+   0.000225,
+   9.3e-05,
+   3.1e-05,
+   9e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   5.3e-05,
+   8.9e-05,
+   7.4e-05,
+   4.1e-05,
+   1.7e-05,
+   6e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   8e-06,
+   1.4e-05,
+   1.2e-05,
+   6e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.28890640329173234,
+   0.24734096858815463,
+   0.4637526281201129
+  ],
+  "elo": [
+   0.184659,
+   0.256362,
+   0.558978
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.295669645654744,
+  "home_adv": 0.2670181405680314,
+  "rho": -0.026909159167827434,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": 0.04471473714553114,
+  "defense_home": -0.20117698191263578,
+  "attack_away": 0.41248880315469366,
+  "defense_away": -0.3725179984355863,
+  "n_home": 151,
+  "n_away": 153
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Athletic Club",
+     "player": "Gorka Guruzeta",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta mayo",
+     "p_play": 0.0,
+     "ga_share": 0.186,
+     "starts": 0.7
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Dani Vivian",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.022,
+     "starts": 0.75
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Maroan Sannadi",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.15
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Unai Egiluz",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta enero 2027",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.2083,
+   "def_abs": 0.75,
+   "rest_days": 4.802083333333333,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Real Madrid",
+     "player": "Kylian Mbappé",
+     "kind": "lesió",
+     "detail": "Molestias musculares",
+     "status": "Disponible para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.253,
+     "starts": 0.95
+    },
+    {
+     "team": "Real Madrid",
+     "player": "Ibrahima Konaté",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.93
+    },
+    {
+     "team": "Real Madrid",
+     "player": "Raúl Asencio",
+     "kind": "lesió",
+     "detail": "Operado de la tibia",
+     "status": "Baja hasta diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.028,
+     "starts": 0.6
+    },
+    {
+     "team": "Real Madrid",
+     "player": "Rodrygo Goes",
+     "kind": "lesió",
+     "detail": "Rotura de ligamento cruzado y menisco",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.056,
+     "starts": 0.25
+    }
+   ],
+   "att_abs": 0.3369,
+   "def_abs": 1.5286,
+   "rest_days": 3.8854166666666665,
+   "short_rest": true,
+   "load": 1.0
+  }
+ }
+}
