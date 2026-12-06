@@ -1,5 +1,5 @@
 {
- "fetched_utc": "2026-12-06T15:36:00+00:00",
+ "fetched_utc": "2026-12-06T17:13:00+00:00",
  "rows": [
   {
    "team": "Alavés",
@@ -198,16 +198,8 @@
    "player": "Yago Santiago",
    "kind": "lesió",
    "detail": "Molestias sin determinar",
-   "status": "Baja confirmada para la jornada 15",
+   "status": "Duda para la jornada 16",
    "p_play": 0.0
-  },
-  {
-   "team": "Elche",
-   "player": "Tete Morente",
-   "kind": "lesió",
-   "detail": "Indisposición",
-   "status": "Baja confirmada para la jornada 15",
-   "p_play": 0.3
   },
   {
    "team": "Elche",
@@ -215,15 +207,23 @@
    "kind": "lesió",
    "detail": "Lesión en el aductor",
    "status": "Baja hasta mediados de diciembre",
-   "p_play": 0.0
+   "p_play": 0.1
   },
   {
    "team": "Elche",
    "player": "Adam Boayar",
    "kind": "lesió",
    "detail": "Molestias sin determinar",
-   "status": "Baja confirmada para la jornada 15",
+   "status": "Duda para la jornada 16",
    "p_play": 0.0
+  },
+  {
+   "team": "Elche",
+   "player": "Tete Morente",
+   "kind": "lesió",
+   "detail": "Indisposición",
+   "status": "Disponible para la jornada 16",
+   "p_play": 0.3
   },
   {
    "team": "Espanyol",
@@ -398,15 +398,15 @@
    "player": "Moi Gómez",
    "kind": "lesió",
    "detail": "Molestias musculares",
-   "status": "Baja confirmada para la jornada 15",
-   "p_play": 0.0
+   "status": "Duda para la jornada 16",
+   "p_play": 0.5
   },
   {
    "team": "Osasuna",
    "player": "Abel Bretones",
    "kind": "lesió",
    "detail": "Lesión en el sóleo",
-   "status": "Baja confirmada para la jornada 15",
+   "status": "Duda para la jornada 16",
    "p_play": 0.1
   },
   {
@@ -414,7 +414,7 @@
    "player": "Rockson Yeboah",
    "kind": "lesió",
    "detail": "Esguince de rodilla",
-   "status": "Baja confirmada para la jornada 15",
+   "status": "Duda para la jornada 16",
    "p_play": 0.0
   },
   {
@@ -670,6 +670,14 @@
    "player": "Pablo Ramón",
    "kind": "sanció",
    "detail": "Acumulación de tarjetas",
+   "status": null,
+   "p_play": 0.0
+  },
+  {
+   "team": "Real Madrid",
+   "player": "Aurélien Tchouaméni",
+   "kind": "sanció",
+   "detail": "Roja directa",
    "status": null,
    "p_play": 0.0
   },
