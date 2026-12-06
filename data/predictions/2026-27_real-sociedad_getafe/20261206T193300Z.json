@@ -1,0 +1,391 @@
+{
+ "fixture_id": "2026-27_real-sociedad_getafe",
+ "season": "2026-27",
+ "home": "Real Sociedad",
+ "away": "Getafe",
+ "kickoff_utc": "2026-12-13T17:30:00+00:00",
+ "generated_at": "2026-12-06T19:33:00+00:00",
+ "cutoff": "2026-12-06T19:33:00+00:00",
+ "horizon_hours": 165.9,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "4c80c6bf38a6d869",
+ "lam_home": 1.547698576314529,
+ "lam_away": 0.8271920714618244,
+ "rho": -0.02986717222493491,
+ "markets": {
+  "p_home": 0.5311321738498703,
+  "p_draw": 0.27441409943867623,
+  "p_away": 0.19445372671145356,
+  "p_1x": 0.8055462732885466,
+  "p_x2": 0.4688678261501298,
+  "p_12": 0.7255859005613239,
+  "btts": 0.4494244235772759,
+  "home_clean_sheet": 0.43584078768430323,
+  "away_clean_sheet": 0.21542023037604205,
+  "exp_home": 1.5356695828017746,
+  "exp_away": 0.827999106193859,
+  "over_0.5": 0.8993145583623788,
+  "under_0.5": 0.10068544163762116,
+  "over_1.5": 0.688685263754702,
+  "under_1.5": 0.31131473624529804,
+  "over_2.5": 0.41978261672326644,
+  "under_2.5": 0.5802173832767336,
+  "over_3.5": 0.2152528855415342,
+  "under_3.5": 0.7847471144584658,
+  "over_4.5": 0.09165644550759917,
+  "under_4.5": 0.9083435544924008,
+  "top_scores": [
+   {
+    "score": "1-0",
+    "p": 0.13813460969198582
+   },
+   {
+    "score": "1-1",
+    "p": 0.1278627458146556
+   },
+   {
+    "score": "2-0",
+    "p": 0.10960321411922973
+   },
+   {
+    "score": "0-0",
+    "p": 0.10068544163762128
+   },
+   {
+    "score": "2-1",
+    "p": 0.09066290972615952
+   }
+  ],
+  "tail_mass": 7.470592459091208e-07
+ },
+ "grid": [
+  [
+   0.100685,
+   0.072495,
+   0.031437,
+   0.008668,
+   0.001793,
+   0.000297,
+   4.1e-05,
+   5e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.138135,
+   0.127863,
+   0.048655,
+   0.013416,
+   0.002774,
+   0.000459,
+   6.3e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.109603,
+   0.090663,
+   0.039737,
+   0.010382,
+   0.002147,
+   0.000355,
+   4.9e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.056544,
+   0.046773,
+   0.019345,
+   0.005653,
+   0.001108,
+   0.000183,
+   2.5e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.021878,
+   0.018098,
+   0.007485,
+   0.002064,
+   0.000452,
+   7.1e-05,
+   1e-05,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.006772,
+   0.005602,
+   0.002317,
+   0.000639,
+   0.000132,
+   2.3e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001747,
+   0.001445,
+   0.000598,
+   0.000165,
+   3.4e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000386,
+   0.000319,
+   0.000132,
+   3.6e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   7.5e-05,
+   6.2e-05,
+   2.6e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.3e-05,
+   1.1e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.5399089310240442,
+   0.26322963240489194,
+   0.19686143657106364
+  ],
+  "elo": [
+   0.523872,
+   0.269265,
+   0.206863
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.29342755455010516,
+  "home_adv": 0.2652281501723363,
+  "rho": -0.02986717222493491,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.028832614630592328,
+  "defense_home": -0.006184674153317866,
+  "attack_away": -0.47696124046055816,
+  "defense_away": -0.09305405202742185,
+  "n_home": 154,
+  "n_away": 153
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Real Sociedad",
+     "player": "Ander Barrenetxea",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja hasta mayo",
+     "p_play": 0.0,
+     "ga_share": 0.111,
+     "starts": 0.75
+    },
+    {
+     "team": "Real Sociedad",
+     "player": "Igor Zubeldia",
+     "kind": "sanció",
+     "detail": "Acumulación de tarjetas",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.6
+    },
+    {
+     "team": "Real Sociedad",
+     "player": "Yangel Herrera",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.02,
+     "starts": 0.45
+    },
+    {
+     "team": "Real Sociedad",
+     "player": "Álvaro Odriozola",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.019,
+     "starts": 0.1
+    }
+   ],
+   "att_abs": 0.1496,
+   "def_abs": 0.7,
+   "rest_days": 2.8958333333333335,
+   "short_rest": true,
+   "load": 2.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Getafe",
+     "player": "Christantus Uche",
+     "kind": "lesió",
+     "detail": "Rotura de ligamento cruzado y menisco",
+     "status": "Baja hasta mayo 2027",
+     "p_play": 0.0,
+     "ga_share": 0.286,
+     "starts": 1.0
+    },
+    {
+     "team": "Getafe",
+     "player": "Ramón Terrats",
+     "kind": "sanció",
+     "detail": "Acumulación de tarjetas",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.1,
+     "starts": 0.95
+    },
+    {
+     "team": "Getafe",
+     "player": "Daniel Carvajal",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 1.0
+    },
+    {
+     "team": "Getafe",
+     "player": "Dakonam Djené",
+     "kind": "lesió",
+     "detail": "Lesión muscular en el muslo",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 1.0
+    },
+    {
+     "team": "Getafe",
+     "player": "Kiko Femenia",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.048,
+     "starts": 0.75
+    },
+    {
+     "team": "Getafe",
+     "player": "Abdel Abqar",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.062,
+     "starts": 0.45
+    },
+    {
+     "team": "Getafe",
+     "player": "Sebastián Boselli",
+     "kind": "sanció",
+     "detail": "Doble amarilla",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.3
+    },
+    {
+     "team": "Getafe",
+     "player": "Jean Ives Valou",
+     "kind": "lesió",
+     "detail": "Molestias en la rodilla",
+     "status": "Baja confirmada para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.29
+    },
+    {
+     "team": "Getafe",
+     "player": "Juanmi Jiménez",
+     "kind": "lesió",
+     "detail": "Lesión de rodilla",
+     "status": "Baja indefinida",
+     "p_play": 0.0,
+     "ga_share": 0.042,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.5375,
+   "def_abs": 3.7857,
+   "rest_days": 2.9895833333333335,
+   "short_rest": true,
+   "load": 2.0
+  }
+ }
+}
