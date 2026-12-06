@@ -1,0 +1,585 @@
+{
+ "fixture_id": "2026-27_getafe_valencia",
+ "season": "2026-27",
+ "home": "Getafe",
+ "away": "Valencia",
+ "kickoff_utc": "2026-12-06T17:30:00+00:00",
+ "generated_at": "2026-12-06T16:41:00+00:00",
+ "cutoff": "2026-12-06T16:41:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.82,
+ "model_version": "dc-1.8-onze",
+ "data_version": "onze",
+ "lam_home": 1.0168804778962506,
+ "lam_away": 0.8985934272369476,
+ "rho": -0.024258111732050638,
+ "markets": {
+  "p_home": 0.3658091891183103,
+  "p_draw": 0.33336398443679865,
+  "p_away": 0.30082682644489106,
+  "p_1x": 0.699173173555109,
+  "p_x2": 0.6341908108816897,
+  "p_12": 0.6666360155632014,
+  "btts": 0.3841102530762114,
+  "home_clean_sheet": 0.40914150783283293,
+  "away_clean_sheet": 0.36239430084340996,
+  "exp_home": 1.0132282479149837,
+  "exp_away": 0.8923743736764959,
+  "over_0.5": 0.8443539382475458,
+  "under_0.5": 0.1556460617524542,
+  "over_1.5": 0.573274344748551,
+  "under_1.5": 0.426725655251449,
+  "over_2.5": 0.29732992879144027,
+  "under_2.5": 0.7026700712085597,
+  "over_3.5": 0.12761301730340233,
+  "under_3.5": 0.8723869826965976,
+  "over_4.5": 0.04478826948269519,
+  "under_4.5": 0.9552117305173048,
+  "top_scores": [
+   {
+    "score": "0-0",
+    "p": 0.15564606175245427
+   },
+   {
+    "score": "1-0",
+    "p": 0.14471812029746434
+   },
+   {
+    "score": "1-1",
+    "p": 0.14251454936687466
+   },
+   {
+    "score": "0-1",
+    "p": 0.1263614732015302
+   },
+   {
+    "score": "2-0",
+    "p": 0.0752201786397038
+   }
+  ],
+  "tail_mass": 1.52941909137283e-08
+ },
+ "grid": [
+  [
+   0.155646,
+   0.126361,
+   0.05821,
+   0.017436,
+   0.003917,
+   0.000704,
+   0.000105,
+   1.4e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.144718,
+   0.142515,
+   0.059192,
+   0.01773,
+   0.003983,
+   0.000716,
+   0.000107,
+   1.4e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.07522,
+   0.067592,
+   0.031785,
+   0.009015,
+   0.002025,
+   0.000364,
+   5.5e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.025497,
+   0.022911,
+   0.010294,
+   0.003227,
+   0.000686,
+   0.000123,
+   1.8e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.006482,
+   0.005824,
+   0.002617,
+   0.000784,
+   0.000184,
+   3.1e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001318,
+   0.001185,
+   0.000532,
+   0.000159,
+   3.6e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000223,
+   0.000201,
+   9e-05,
+   2.7e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3.2e-05,
+   2.9e-05,
+   1.3e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   4e-06,
+   4e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.3702971194148255,
+   0.32242023730608493,
+   0.30728264327908955
+  ],
+  "elo": [
+   0.414062,
+   0.296971,
+   0.288967
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Getafe": {
+   "formation": "3-5-2",
+   "players": [
+    {
+     "id": "196339",
+     "name": "David Soria",
+     "short": "D. Soria",
+     "number": "13",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "359826",
+     "name": "Sebastián Boselli",
+     "short": "S. Boselli",
+     "number": "15",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "136673",
+     "name": "Nemanja Gudelj",
+     "short": "N. Gudelj",
+     "number": "8",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "300111",
+     "name": "Zaid Romero",
+     "short": "Z. Romero",
+     "number": "24",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "173247",
+     "name": "Johan Mojica",
+     "short": "J. Mojica",
+     "number": "22",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "309838",
+     "name": "Ramón Terrats",
+     "short": "R. Terrats",
+     "number": "11",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "356080",
+     "name": "Andrés García",
+     "short": "A. García",
+     "number": "21",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "357147",
+     "name": "Mario Martín",
+     "short": "M. Martín",
+     "number": "6",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "228424",
+     "name": "Orel Mangala",
+     "short": "O. Mangala",
+     "number": "23",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "218122",
+     "name": "Enes Ünal",
+     "short": "E. Ünal",
+     "number": "19",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "284854",
+     "name": "Martín Satriano",
+     "short": "M. Satriano",
+     "number": "10",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "344245",
+     "name": "Jirí Letácek",
+     "short": "J. Letácek",
+     "number": "1",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "388898",
+     "name": "Diego Ferrer",
+     "short": "D. Ferrer",
+     "number": "35",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "314403",
+     "name": "Saba Sazonov",
+     "short": "S. Sazonov",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "307186",
+     "name": "Francho Serrano",
+     "short": "F. Serrano",
+     "number": "16",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "218793",
+     "name": "Borja Mayoral",
+     "short": "B. Mayoral",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "383912",
+     "name": "Alberto Risco",
+     "short": "A. Risco",
+     "number": "28",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "406832",
+     "name": "Davinchi",
+     "short": "Davinchi",
+     "number": "3",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "310259",
+     "name": "Ivan Azón",
+     "short": "I. Azón",
+     "number": "20",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Valencia": {
+   "formation": "4-4-2",
+   "players": [
+    {
+     "id": "165334",
+     "name": "Stole Dimitrievski",
+     "short": "S. Dimitrievski",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "178747",
+     "name": "José Gayà",
+     "short": "J. Gayà",
+     "number": "14",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "300927",
+     "name": "Copete",
+     "short": "Copete",
+     "number": "3",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "308728",
+     "name": "Arnau Martínez",
+     "short": "A. Martínez",
+     "number": "22",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "330552",
+     "name": "César Tárrega",
+     "short": "C. Tárrega",
+     "number": "5",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "231618",
+     "name": "Arnaut Danjuma",
+     "short": "A. Danjuma",
+     "number": "7",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "231603",
+     "name": "Pepelu",
+     "short": "Pepelu",
+     "number": "18",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "248681",
+     "name": "Filip Ugrinic",
+     "short": "F. Ugrinic",
+     "number": "23",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "222661",
+     "name": "Pablo Maffeo",
+     "short": "P. Maffeo",
+     "number": "24",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "16340",
+     "name": "Javier Guerra",
+     "short": "J. Guerra",
+     "number": "8",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "211770",
+     "name": "Umar Sadiq",
+     "short": "U. Sadiq",
+     "number": "6",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "419048",
+     "name": "Aaron Mayol",
+     "short": "A. Mayol",
+     "number": "33",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "324582",
+     "name": "Kayne Van Oevelen",
+     "short": "K. Van Oevelen",
+     "number": "25",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "267477",
+     "name": "Hugo Duro",
+     "short": "H. Duro",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "377768",
+     "name": "David Otorbi",
+     "short": "D. Otorbi",
+     "number": "27",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "253763",
+     "name": "Dani Raba",
+     "short": "D. Raba",
+     "number": "19",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "264177",
+     "name": "Luis Rioja",
+     "short": "L. Rioja",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "157739",
+     "name": "Dimitri Foulquier",
+     "short": "D. Foulquier",
+     "number": "20",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "409380",
+     "name": "Aimar Blázquez",
+     "short": "A. Blázquez",
+     "number": "37",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "360096",
+     "name": "Ryunosuke Sato",
+     "short": "R. Sato",
+     "number": "39",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "282086",
+     "name": "Justin de Haas",
+     "short": "J. de Haas",
+     "number": "12",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "280806",
+     "name": "Harvey Elliott",
+     "short": "H. Elliott",
+     "number": "10",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "241117",
+     "name": "Mouctar Diakhaby",
+     "short": "M. Diakhaby",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "xi_missing": {
+  "home": {
+   "att": 0.36886030636030637,
+   "def": 2.75
+  },
+  "away": {
+   "att": 0.5151641041884945,
+   "def": 1.7363636363636363
+  }
+ }
+}
