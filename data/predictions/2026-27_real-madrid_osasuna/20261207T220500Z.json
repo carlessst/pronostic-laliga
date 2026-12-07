@@ -1,0 +1,351 @@
+{
+ "fixture_id": "2026-27_real-madrid_osasuna",
+ "season": "2026-27",
+ "home": "Real Madrid",
+ "away": "Osasuna",
+ "kickoff_utc": "2026-12-13T20:00:00+00:00",
+ "generated_at": "2026-12-07T22:05:00+00:00",
+ "cutoff": "2026-12-07T22:05:00+00:00",
+ "horizon_hours": 141.9,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "1e5fd5677b90dc19",
+ "lam_home": 2.4785643576037124,
+ "lam_away": 0.7962173874974994,
+ "rho": -0.028720270300779643,
+ "markets": {
+  "p_home": 0.7364881964706699,
+  "p_draw": 0.16861276200576897,
+  "p_away": 0.09489904152356132,
+  "p_1x": 0.9051009584764389,
+  "p_x2": 0.2635118035293303,
+  "p_12": 0.8313872379942312,
+  "btts": 0.5066100226245808,
+  "home_clean_sheet": 0.45067926087765725,
+  "away_clean_sheet": 0.08412128085660736,
+  "exp_home": 2.472901135624468,
+  "exp_away": 0.7953657276730995,
+  "over_0.5": 0.958589435641155,
+  "under_0.5": 0.04141056435884505,
+  "over_1.5": 0.8401567077864395,
+  "under_1.5": 0.15984329221356053,
+  "over_2.5": 0.6332444118616926,
+  "under_2.5": 0.36675558813830744,
+  "over_3.5": 0.41354338378673294,
+  "under_3.5": 0.5864566162132671,
+  "over_4.5": 0.23177101893508542,
+  "under_4.5": 0.7682289810649146,
+  "top_scores": [
+   {
+    "score": "2-0",
+    "p": 0.11568534156971101
+   },
+   {
+    "score": "3-0",
+    "p": 0.09557785477063227
+   },
+   {
+    "score": "2-1",
+    "p": 0.09211068043639115
+   },
+   {
+    "score": "1-0",
+    "p": 0.09121401071003589
+   },
+   {
+    "score": "1-1",
+    "p": 0.07956046708371914
+   }
+  ],
+  "tail_mass": 5.714977852322445e-05
+ },
+ "grid": [
+  [
+   0.041411,
+   0.027219,
+   0.011666,
+   0.003096,
+   0.000616,
+   9.8e-05,
+   1.3e-05,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.091214,
+   0.07956,
+   0.028916,
+   0.007675,
+   0.001528,
+   0.000243,
+   3.2e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.115685,
+   0.092111,
+   0.038157,
+   0.009511,
+   0.001893,
+   0.000301,
+   4e-05,
+   5e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.095578,
+   0.076101,
+   0.030296,
+   0.008367,
+   0.001564,
+   0.000249,
+   3.3e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.059224,
+   0.047155,
+   0.018773,
+   0.004982,
+   0.001032,
+   0.000154,
+   2e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.029358,
+   0.023375,
+   0.009306,
+   0.00247,
+   0.000492,
+   8.1e-05,
+   1e-05,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.012128,
+   0.009656,
+   0.003844,
+   0.00102,
+   0.000203,
+   3.2e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.004294,
+   0.003419,
+   0.001361,
+   0.000361,
+   7.2e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.00133,
+   0.001059,
+   0.000422,
+   0.000112,
+   2.2e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000366,
+   0.000292,
+   0.000116,
+   3.1e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   9.1e-05,
+   7.2e-05,
+   2.9e-05,
+   8e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.7397126427971573,
+   0.16275241909544277,
+   0.09753493810740009
+  ],
+  "elo": [
+   0.811141,
+   0.12612,
+   0.062738
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.32191067203046575,
+  "home_adv": 0.26564374512027206,
+  "rho": -0.028720270300779643,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": 0.39677025411682837,
+  "defense_home": -0.4031088795597305,
+  "attack_away": -0.1466848230222406,
+  "defense_away": -0.07664516677408144,
+  "n_home": 154,
+  "n_away": 153
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Real Madrid",
+     "player": "Kylian Mbappé",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.5,
+     "ga_share": 0.25,
+     "starts": 0.9
+    },
+    {
+     "team": "Real Madrid",
+     "player": "Ibrahima Konaté",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Disponible para la jornada 16",
+     "p_play": 0.5,
+     "ga_share": 0.0,
+     "starts": 0.93
+    },
+    {
+     "team": "Real Madrid",
+     "player": "Aurélien Tchouaméni",
+     "kind": "sanció",
+     "detail": "Roja directa",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.014,
+     "starts": 0.8
+    },
+    {
+     "team": "Real Madrid",
+     "player": "Raúl Asencio",
+     "kind": "lesió",
+     "detail": "Operado de la tibia",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.028,
+     "starts": 0.6
+    },
+    {
+     "team": "Real Madrid",
+     "player": "Rodrygo Goes",
+     "kind": "lesió",
+     "detail": "Rotura de ligamento cruzado y menisco",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.056,
+     "starts": 0.25
+    }
+   ],
+   "att_abs": 0.2228,
+   "def_abs": 1.0643,
+   "rest_days": 4.0,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Osasuna",
+     "player": "Moi Gómez",
+     "kind": "lesió",
+     "detail": "Molestias musculares",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.5,
+     "ga_share": 0.088,
+     "starts": 0.6
+    },
+    {
+     "team": "Osasuna",
+     "player": "Abel Bretones",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.1,
+     "ga_share": 0.069,
+     "starts": 0.6
+    },
+    {
+     "team": "Osasuna",
+     "player": "Aitor Fernández",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    },
+    {
+     "team": "Osasuna",
+     "player": "Rockson Yeboah",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.2
+    }
+   ],
+   "att_abs": 0.1062,
+   "def_abs": 1.09,
+   "rest_days": 7.291666666666667,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
