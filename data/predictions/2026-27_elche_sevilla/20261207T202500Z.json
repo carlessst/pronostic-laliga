@@ -1,0 +1,361 @@
+{
+ "fixture_id": "2026-27_elche_sevilla",
+ "season": "2026-27",
+ "home": "Elche",
+ "away": "Sevilla",
+ "kickoff_utc": "2026-12-11T20:00:00+00:00",
+ "generated_at": "2026-12-07T20:25:00+00:00",
+ "cutoff": "2026-12-07T20:25:00+00:00",
+ "horizon_hours": 95.6,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "bd016a5f8d52f88e",
+ "lam_home": 1.2530143167147263,
+ "lam_away": 1.1546852973375825,
+ "rho": -0.02858138523260681,
+ "markets": {
+  "p_home": 0.37562743098092377,
+  "p_draw": 0.29541260560388294,
+  "p_away": 0.3289599634151933,
+  "p_1x": 0.6710400365848067,
+  "p_x2": 0.6243725690190762,
+  "p_12": 0.7045873943961171,
+  "btts": 0.4959614778720937,
+  "home_clean_sheet": 0.31539239101730926,
+  "away_clean_sheet": 0.28645898466423675,
+  "exp_home": 1.2467989500080392,
+  "exp_away": 1.1503661144697155,
+  "over_0.5": 0.9021871464463602,
+  "under_0.5": 0.09781285355363978,
+  "over_1.5": 0.6964723574851303,
+  "under_1.5": 0.30352764251486974,
+  "over_2.5": 0.42824617060435416,
+  "under_2.5": 0.5717538293956459,
+  "over_3.5": 0.22242135289158674,
+  "under_3.5": 0.7775786471084133,
+  "over_4.5": 0.09567900088246915,
+  "under_4.5": 0.9043209991175308,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.13978367302879444
+   },
+   {
+    "score": "1-0",
+    "p": 0.10718841705150492
+   },
+   {
+    "score": "0-1",
+    "p": 0.09852637190972516
+   },
+   {
+    "score": "0-0",
+    "p": 0.09781285355363972
+   },
+   {
+    "score": "2-1",
+    "p": 0.08018851703352414
+   }
+  ],
+  "tail_mass": 1.3788611108456195e-07
+ },
+ "grid": [
+  [
+   0.097813,
+   0.098526,
+   0.058996,
+   0.022707,
+   0.006555,
+   0.001514,
+   0.000291,
+   4.8e-05,
+   7e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.107188,
+   0.139784,
+   0.073923,
+   0.028453,
+   0.008213,
+   0.001897,
+   0.000365,
+   6e-05,
+   9e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.069446,
+   0.080189,
+   0.049156,
+   0.017826,
+   0.005146,
+   0.001188,
+   0.000229,
+   3.8e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.029006,
+   0.033492,
+   0.019337,
+   0.007902,
+   0.002149,
+   0.000496,
+   9.6e-05,
+   1.6e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.009086,
+   0.010492,
+   0.006057,
+   0.002331,
+   0.000715,
+   0.000155,
+   3e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.002277,
+   0.002629,
+   0.001518,
+   0.000584,
+   0.000169,
+   4.1e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000476,
+   0.000549,
+   0.000317,
+   0.000122,
+   3.5e-05,
+   8e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   8.5e-05,
+   9.8e-05,
+   5.7e-05,
+   2.2e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.3e-05,
+   1.5e-05,
+   9e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.38224360488193526,
+   0.28312636173902617,
+   0.33463003337903835
+  ],
+  "elo": [
+   0.371234,
+   0.301335,
+   0.327431
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.29935997535218467,
+  "home_adv": 0.2610175981132097,
+  "rho": -0.02858138523260681,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.22948044168048443,
+  "defense_home": 0.025371435117863567,
+  "attack_away": -0.18090357346053249,
+  "defense_away": -0.10534502998675221,
+  "n_home": 77,
+  "n_away": 152
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Elche",
+     "player": "Tete Morente",
+     "kind": "lesió",
+     "detail": "Indisposición",
+     "status": "Disponible para la jornada 16",
+     "p_play": 0.3,
+     "ga_share": 0.073,
+     "starts": 0.45
+    },
+    {
+     "team": "Elche",
+     "player": "Facundo Buonanotte",
+     "kind": "sanció",
+     "detail": "Sanción disciplinaria (2/3)",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.069,
+     "starts": 0.21
+    },
+    {
+     "team": "Elche",
+     "player": "Rubén Sánchez",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.1,
+     "ga_share": 0.0,
+     "starts": 0.22
+    },
+    {
+     "team": "Elche",
+     "player": "Adam Boayar",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.023,
+     "starts": 0.0
+    },
+    {
+     "team": "Elche",
+     "player": "Yago Santiago",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1434,
+   "def_abs": 0.2,
+   "rest_days": 5.291666666666667,
+   "short_rest": false,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Sevilla",
+     "player": "Marcão",
+     "kind": "lesió",
+     "detail": "Lesión en el recto anterior",
+     "status": "Duda para la jornada 15",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.6
+    },
+    {
+     "team": "Sevilla",
+     "player": "Jon Guridi",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Disponible para la jornada 15",
+     "p_play": 0.5,
+     "ga_share": 0.029,
+     "starts": 0.54
+    },
+    {
+     "team": "Sevilla",
+     "player": "Miguel Sierra",
+     "kind": "lesió",
+     "detail": "Luxación acromioclavicular",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.047,
+     "starts": 0.4
+    },
+    {
+     "team": "Sevilla",
+     "player": "José Ángel Carmona",
+     "kind": "lesió",
+     "detail": "Fractura de tibia",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    },
+    {
+     "team": "Sevilla",
+     "player": "Alfonso González",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta julio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.15
+    }
+   ],
+   "att_abs": 0.0608,
+   "def_abs": 0.95,
+   "rest_days": 4.0,
+   "short_rest": true,
+   "load": 1.0
+  }
+ }
+}
