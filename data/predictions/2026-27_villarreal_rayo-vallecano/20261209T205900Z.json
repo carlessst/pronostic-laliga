@@ -1,0 +1,331 @@
+{
+ "fixture_id": "2026-27_villarreal_rayo-vallecano",
+ "season": "2026-27",
+ "home": "Villarreal",
+ "away": "Rayo Vallecano",
+ "kickoff_utc": "2026-12-12T15:15:00+00:00",
+ "generated_at": "2026-12-09T20:59:00+00:00",
+ "cutoff": "2026-12-09T20:59:00+00:00",
+ "horizon_hours": 66.3,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "19c3927927862005",
+ "lam_home": 1.938792348073824,
+ "lam_away": 1.062542039668715,
+ "rho": -0.02884109671476343,
+ "markets": {
+  "p_home": 0.5697178566878175,
+  "p_draw": 0.23463215565688098,
+  "p_away": 0.1956499876553015,
+  "p_1x": 0.8043500123446985,
+  "p_x2": 0.4302821433121825,
+  "p_12": 0.765367844343119,
+  "btts": 0.5657081948365016,
+  "home_clean_sheet": 0.3453859822186776,
+  "away_clean_sheet": 0.1439403190149966,
+  "exp_home": 1.9330764237125229,
+  "exp_away": 1.059531814070511,
+  "over_0.5": 0.9449655039298244,
+  "under_0.5": 0.05503449607017563,
+  "over_1.5": 0.8037143231094311,
+  "under_1.5": 0.19628567689056886,
+  "over_2.5": 0.573616995342719,
+  "under_2.5": 0.42638300465728096,
+  "over_3.5": 0.35258514884272707,
+  "under_3.5": 0.6474148511572729,
+  "over_4.5": 0.18348068481100838,
+  "under_4.5": 0.8165193151889916,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.11010194390989032
+   },
+   {
+    "score": "2-1",
+    "p": 0.09842864359837776
+   },
+   {
+    "score": "2-0",
+    "p": 0.09263505811879814
+   },
+   {
+    "score": "1-0",
+    "p": 0.092631135230636
+   },
+   {
+    "score": "3-1",
+    "p": 0.06361090034660678
+   }
+  ],
+  "tail_mass": 6.2564518061858365e-06
+ },
+ "grid": [
+  [
+   0.055034,
+   0.04862,
+   0.02736,
+   0.00969,
+   0.002574,
+   0.000547,
+   9.7e-05,
+   1.5e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.092631,
+   0.110102,
+   0.053046,
+   0.018788,
+   0.004991,
+   0.001061,
+   0.000188,
+   2.9e-05,
+   4e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.092635,
+   0.098429,
+   0.055114,
+   0.018213,
+   0.004838,
+   0.001028,
+   0.000182,
+   2.8e-05,
+   4e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.059867,
+   0.063611,
+   0.033795,
+   0.012615,
+   0.003127,
+   0.000664,
+   0.000118,
+   1.8e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.029017,
+   0.030832,
+   0.01638,
+   0.005802,
+   0.001624,
+   0.000322,
+   5.7e-05,
+   9e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.011252,
+   0.011955,
+   0.006352,
+   0.00225,
+   0.000598,
+   0.000134,
+   2.2e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.003636,
+   0.003863,
+   0.002052,
+   0.000727,
+   0.000193,
+   4.1e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001007,
+   0.00107,
+   0.000568,
+   0.000201,
+   5.3e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000244,
+   0.000259,
+   0.000138,
+   4.9e-05,
+   1.3e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   5.3e-05,
+   5.6e-05,
+   3e-05,
+   1.1e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-05,
+   1.1e-05,
+   6e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.574720655520616,
+   0.22457324829333716,
+   0.2007060961860467
+  ],
+  "elo": [
+   0.619845,
+   0.229871,
+   0.150284
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.2990071598945218,
+  "home_adv": 0.263110879394346,
+  "rho": -0.02884109671476343,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": 0.1497608660437226,
+  "defense_home": -0.16167683287388102,
+  "attack_away": -0.07666613923992303,
+  "defense_away": -0.0498136270844165,
+  "n_home": 153,
+  "n_away": 153
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Villarreal",
+     "player": "Renato Veiga",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.4,
+     "ga_share": 0.016,
+     "starts": 0.9
+    },
+    {
+     "team": "Villarreal",
+     "player": "Tajon Buchanan",
+     "kind": "lesió",
+     "detail": "Molestias musculares",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.5,
+     "ga_share": 0.045,
+     "starts": 0.7
+    },
+    {
+     "team": "Villarreal",
+     "player": "Nathan-Dylan Saliba",
+     "kind": "lesió",
+     "detail": "Operado del tobillo",
+     "status": "baja hasta finales de febrero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.38
+    },
+    {
+     "team": "Villarreal",
+     "player": "Alassane Diatta",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0326,
+   "def_abs": 0.54,
+   "rest_days": 3.8958333333333335,
+   "short_rest": true,
+   "load": 2.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Rayo Vallecano",
+     "player": "Unai López",
+     "kind": "sanció",
+     "detail": "Acumulación de tarjetas",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.106,
+     "starts": 0.9
+    },
+    {
+     "team": "Rayo Vallecano",
+     "player": "Augusto Batalla",
+     "kind": "lesió",
+     "detail": "Fractura de tibia",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.85
+    },
+    {
+     "team": "Rayo Vallecano",
+     "player": "Luiz Felipe",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta agosto",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.25
+    }
+   ],
+   "att_abs": 0.1064,
+   "def_abs": 1.1,
+   "rest_days": 2.84375,
+   "short_rest": true,
+   "load": 1.0
+  }
+ }
+}

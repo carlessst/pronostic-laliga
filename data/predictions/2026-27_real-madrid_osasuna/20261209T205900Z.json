@@ -1,0 +1,331 @@
+{
+ "fixture_id": "2026-27_real-madrid_osasuna",
+ "season": "2026-27",
+ "home": "Real Madrid",
+ "away": "Osasuna",
+ "kickoff_utc": "2026-12-13T20:00:00+00:00",
+ "generated_at": "2026-12-09T20:59:00+00:00",
+ "cutoff": "2026-12-09T20:59:00+00:00",
+ "horizon_hours": 95.0,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "19c3927927862005",
+ "lam_home": 2.52510341993931,
+ "lam_away": 0.798190731520966,
+ "rho": -0.02884109671476343,
+ "markets": {
+  "p_home": 0.7431342230258018,
+  "p_draw": 0.16467585772797982,
+  "p_away": 0.09218991924621853,
+  "p_1x": 0.9078100807537817,
+  "p_x2": 0.2568657769741983,
+  "p_12": 0.8353241422720203,
+  "btts": 0.5095089128843023,
+  "home_clean_sheet": 0.4496437266354447,
+  "away_clean_sheet": 0.08039645590448002,
+  "exp_home": 2.518723869381288,
+  "exp_away": 0.7977110002909249,
+  "over_0.5": 0.9604509045757732,
+  "under_0.5": 0.0395490954242268,
+  "over_1.5": 0.8459797134792707,
+  "under_1.5": 0.1540202865207293,
+  "over_2.5": 0.6429376270770043,
+  "under_2.5": 0.3570623729229957,
+  "over_3.5": 0.4241943796314007,
+  "under_3.5": 0.5758056203685993,
+  "over_4.5": 0.24054123030560265,
+  "under_4.5": 0.7594587696943973,
+  "top_scores": [
+   {
+    "score": "2-0",
+    "p": 0.11435205322907467
+   },
+   {
+    "score": "3-0",
+    "p": 0.0962502535619395
+   },
+   {
+    "score": "2-1",
+    "p": 0.09127474901783955
+   },
+   {
+    "score": "1-0",
+    "p": 0.08848713956256136
+   },
+   {
+    "score": "1-1",
+    "p": 0.07750537639768718
+   }
+  ],
+  "tail_mass": 6.725153969333597e-05
+ },
+ "grid": [
+  [
+   0.039549,
+   0.025984,
+   0.011185,
+   0.002976,
+   0.000594,
+   9.5e-05,
+   1.3e-05,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.088487,
+   0.077505,
+   0.028242,
+   0.007514,
+   0.001499,
+   0.000239,
+   3.2e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.114352,
+   0.091275,
+   0.037959,
+   0.009487,
+   0.001893,
+   0.000302,
+   4e-05,
+   5e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.09625,
+   0.076826,
+   0.030661,
+   0.008501,
+   0.001593,
+   0.000254,
+   3.4e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.06076,
+   0.048498,
+   0.019356,
+   0.00515,
+   0.001071,
+   0.000161,
+   2.1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.030685,
+   0.024493,
+   0.009775,
+   0.002601,
+   0.000519,
+   8.6e-05,
+   1.1e-05,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.012914,
+   0.010308,
+   0.004114,
+   0.001095,
+   0.000218,
+   3.5e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.004658,
+   0.003718,
+   0.001484,
+   0.000395,
+   7.9e-05,
+   1.3e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.00147,
+   0.001174,
+   0.000468,
+   0.000125,
+   2.5e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000413,
+   0.000329,
+   0.000131,
+   3.5e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000104,
+   8.3e-05,
+   3.3e-05,
+   9e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.7466078224572954,
+   0.1587717219679725,
+   0.0946204555747319
+  ],
+  "elo": [
+   0.810996,
+   0.126029,
+   0.062974
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.2990071598945218,
+  "home_adv": 0.263110879394346,
+  "rho": -0.02884109671476343,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": 0.4078180103455595,
+  "defense_home": -0.3859170966159058,
+  "attack_away": -0.13849776143871032,
+  "defense_away": -0.043654029354070256,
+  "n_home": 154,
+  "n_away": 153
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Real Madrid",
+     "player": "Aurélien Tchouaméni",
+     "kind": "sanció",
+     "detail": "Roja directa",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.014,
+     "starts": 0.8
+    },
+    {
+     "team": "Real Madrid",
+     "player": "Raúl Asencio",
+     "kind": "lesió",
+     "detail": "Operado de la tibia",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.028,
+     "starts": 0.6
+    },
+    {
+     "team": "Real Madrid",
+     "player": "Rodrygo Goes",
+     "kind": "lesió",
+     "detail": "Rotura de ligamento cruzado y menisco",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.056,
+     "starts": 0.25
+    }
+   ],
+   "att_abs": 0.0978,
+   "def_abs": 0.6,
+   "rest_days": 4.0,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Osasuna",
+     "player": "Moi Gómez",
+     "kind": "lesió",
+     "detail": "Molestias musculares",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.5,
+     "ga_share": 0.088,
+     "starts": 0.6
+    },
+    {
+     "team": "Osasuna",
+     "player": "Abel Bretones",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.1,
+     "ga_share": 0.069,
+     "starts": 0.6
+    },
+    {
+     "team": "Osasuna",
+     "player": "Aitor Fernández",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    },
+    {
+     "team": "Osasuna",
+     "player": "Rockson Yeboah",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.2
+    }
+   ],
+   "att_abs": 0.1062,
+   "def_abs": 1.09,
+   "rest_days": 7.291666666666667,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
