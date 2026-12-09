@@ -1,6 +1,6 @@
 {
  "2026-27_levante_alaves": {
-  "fetched_utc": "2026-12-09T12:13:00+00:00",
+  "fetched_utc": "2026-12-09T18:19:00+00:00",
   "home": [
    {
     "ff_id": "9157",
@@ -497,7 +497,7 @@
   ]
  },
  "2026-27_espanyol_celta": {
-  "fetched_utc": "2026-12-09T12:13:00+00:00",
+  "fetched_utc": "2026-12-09T18:19:00+00:00",
   "home": [
    {
     "ff_id": "9987",
@@ -1034,7 +1034,7 @@
   ]
  },
  "2026-27_malaga_fc-barcelona": {
-  "fetched_utc": "2026-12-09T12:13:00+00:00",
+  "fetched_utc": "2026-12-09T18:19:00+00:00",
   "home": [
    {
     "ff_id": "15417",
@@ -1581,7 +1581,7 @@
   ]
  },
  "2026-27_deportivo_athletic-club": {
-  "fetched_utc": "2026-12-09T12:13:00+00:00",
+  "fetched_utc": "2026-12-09T18:19:00+00:00",
   "home": [
    {
     "ff_id": "3414",
@@ -1804,16 +1804,6 @@
     "gk": false
    },
    {
-    "ff_id": "18030",
-    "name": "Ede",
-    "slug": "bright-ede",
-    "p_start": 0.0,
-    "starter": false,
-    "x": null,
-    "y": null,
-    "gk": false
-   },
-   {
     "ff_id": "13970",
     "name": "Barcia",
     "slug": "dani-barcia",
@@ -1847,6 +1837,16 @@
     "ff_id": "698",
     "name": "Germán Parreño",
     "slug": "german-parreno",
+    "p_start": 0.0,
+    "starter": false,
+    "x": null,
+    "y": null,
+    "gk": false
+   },
+   {
+    "ff_id": "18030",
+    "name": "Ede",
+    "slug": "bright-ede",
     "p_start": 0.0,
     "starter": false,
     "x": null,
@@ -2128,7 +2128,7 @@
   ]
  },
  "2026-27_elche_sevilla": {
-  "fetched_utc": "2026-12-09T12:13:00+00:00",
+  "fetched_utc": "2026-12-09T18:19:00+00:00",
   "home": [
    {
     "ff_id": "17495",
@@ -2413,82 +2413,22 @@
   ],
   "away": [
    {
-    "ff_id": "6235",
-    "name": "Vlachodimos",
-    "slug": "odysseas-vlachodimos",
-    "p_start": 0.95,
+    "ff_id": "18437",
+    "name": "Stassin",
+    "slug": "lucas-stassin",
+    "p_start": 0.7,
     "starter": true,
     "x": 50.0,
-    "y": 87.0,
-    "gk": true
-   },
-   {
-    "ff_id": "8686",
-    "name": "Iglesias",
-    "slug": "juan-iglesias",
-    "p_start": 0.95,
-    "starter": true,
-    "x": 89.0,
-    "y": 66.0,
+    "y": 18.0,
     "gk": false
    },
    {
-    "ff_id": "13888",
-    "name": "Castrín",
-    "slug": "andres-castrin",
-    "p_start": 0.8,
-    "starter": true,
-    "x": 68.0,
-    "y": 70.0,
-    "gk": false
-   },
-   {
-    "ff_id": "9931",
-    "name": "Kike Salas",
-    "slug": "kike-salas",
-    "p_start": 0.95,
-    "starter": true,
-    "x": 32.0,
-    "y": 70.0,
-    "gk": false
-   },
-   {
-    "ff_id": "12358",
-    "name": "Suazo",
-    "slug": "gabriel-suazo",
-    "p_start": 0.95,
+    "ff_id": "8091",
+    "name": "Félix Correia",
+    "slug": "felix-correia",
+    "p_start": 0.9,
     "starter": true,
     "x": 11.0,
-    "y": 66.0,
-    "gk": false
-   },
-   {
-    "ff_id": "9670",
-    "name": "Fofana",
-    "slug": "youssouf-fofana",
-    "p_start": 0.95,
-    "starter": true,
-    "x": 68.0,
-    "y": 48.0,
-    "gk": false
-   },
-   {
-    "ff_id": "7249",
-    "name": "Agoume",
-    "slug": "lucien-agoume",
-    "p_start": 0.95,
-    "starter": true,
-    "x": 32.0,
-    "y": 48.0,
-    "gk": false
-   },
-   {
-    "ff_id": "9125",
-    "name": "Vargas",
-    "slug": "ruben-vargas",
-    "p_start": 0.8,
-    "starter": true,
-    "x": 89.0,
     "y": 27.0,
     "gk": false
    },
@@ -2503,24 +2443,84 @@
     "gk": false
    },
    {
-    "ff_id": "8091",
-    "name": "Félix Correia",
-    "slug": "felix-correia",
-    "p_start": 0.9,
+    "ff_id": "9125",
+    "name": "Vargas",
+    "slug": "ruben-vargas",
+    "p_start": 0.8,
     "starter": true,
-    "x": 11.0,
+    "x": 89.0,
     "y": 27.0,
     "gk": false
    },
    {
-    "ff_id": "18437",
-    "name": "Stassin",
-    "slug": "lucas-stassin",
-    "p_start": 0.7,
+    "ff_id": "7249",
+    "name": "Agoume",
+    "slug": "lucien-agoume",
+    "p_start": 0.95,
+    "starter": true,
+    "x": 32.0,
+    "y": 48.0,
+    "gk": false
+   },
+   {
+    "ff_id": "9670",
+    "name": "Fofana",
+    "slug": "youssouf-fofana",
+    "p_start": 0.95,
+    "starter": true,
+    "x": 68.0,
+    "y": 48.0,
+    "gk": false
+   },
+   {
+    "ff_id": "12358",
+    "name": "Suazo",
+    "slug": "gabriel-suazo",
+    "p_start": 0.95,
+    "starter": true,
+    "x": 11.0,
+    "y": 66.0,
+    "gk": false
+   },
+   {
+    "ff_id": "9931",
+    "name": "Kike Salas",
+    "slug": "kike-salas",
+    "p_start": 0.95,
+    "starter": true,
+    "x": 32.0,
+    "y": 70.0,
+    "gk": false
+   },
+   {
+    "ff_id": "13888",
+    "name": "Castrín",
+    "slug": "andres-castrin",
+    "p_start": 0.8,
+    "starter": true,
+    "x": 68.0,
+    "y": 70.0,
+    "gk": false
+   },
+   {
+    "ff_id": "8686",
+    "name": "Iglesias",
+    "slug": "juan-iglesias",
+    "p_start": 0.95,
+    "starter": true,
+    "x": 89.0,
+    "y": 66.0,
+    "gk": false
+   },
+   {
+    "ff_id": "6235",
+    "name": "Vlachodimos",
+    "slug": "odysseas-vlachodimos",
+    "p_start": 0.95,
     "starter": true,
     "x": 50.0,
-    "y": 18.0,
-    "gk": false
+    "y": 87.0,
+    "gk": true
    },
    {
     "ff_id": "3736",
@@ -2665,8 +2665,18 @@
   ]
  },
  "2026-27_villarreal_rayo-vallecano": {
-  "fetched_utc": "2026-12-09T12:13:00+00:00",
+  "fetched_utc": "2026-12-09T18:19:00+00:00",
   "home": [
+   {
+    "ff_id": "12354",
+    "name": "Logan Costa",
+    "slug": "logan-costa",
+    "p_start": 0.8,
+    "starter": true,
+    "x": 32.0,
+    "y": 70.0,
+    "gk": false
+   },
    {
     "ff_id": "11678",
     "name": "Mouriño",
@@ -2728,23 +2738,13 @@
     "gk": false
    },
    {
-    "ff_id": "4511",
-    "name": "Ayoze",
-    "slug": "ayoze-perez",
+    "ff_id": "7209",
+    "name": "Pépé",
+    "slug": "nicolas-pepe",
     "p_start": 0.5,
     "starter": true,
     "x": 89.0,
     "y": 27.0,
-    "gk": false
-   },
-   {
-    "ff_id": "12354",
-    "name": "Logan Costa",
-    "slug": "logan-costa",
-    "p_start": 0.8,
-    "starter": true,
-    "x": 32.0,
-    "y": 70.0,
     "gk": false
    },
    {
@@ -2808,9 +2808,9 @@
     "gk": false
    },
    {
-    "ff_id": "10114",
-    "name": "Veiga",
-    "slug": "renato-veiga",
+    "ff_id": "4511",
+    "name": "Ayoze",
+    "slug": "ayoze-perez",
     "p_start": 0.4,
     "starter": false,
     "x": null,
@@ -2818,10 +2818,10 @@
     "gk": false
    },
    {
-    "ff_id": "7209",
-    "name": "Pépé",
-    "slug": "nicolas-pepe",
-    "p_start": 0.3,
+    "ff_id": "10114",
+    "name": "Veiga",
+    "slug": "renato-veiga",
+    "p_start": 0.4,
     "starter": false,
     "x": null,
     "y": null,
@@ -3192,7 +3192,7 @@
   ]
  },
  "2026-27_real-betis_racing-de-santander": {
-  "fetched_utc": "2026-12-09T12:13:00+00:00",
+  "fetched_utc": "2026-12-09T18:19:00+00:00",
   "home": [
    {
     "ff_id": "9750",
@@ -3729,7 +3729,7 @@
   ]
  },
  "2026-27_atletico-de-madrid_valencia": {
-  "fetched_utc": "2026-12-09T12:13:00+00:00",
+  "fetched_utc": "2026-12-09T18:19:00+00:00",
   "home": [
    {
     "ff_id": "1931",
@@ -3964,56 +3964,6 @@
   ],
   "away": [
    {
-    "ff_id": "9234",
-    "name": "Copete",
-    "slug": "jose-manuel-copete",
-    "p_start": 0.8,
-    "starter": true,
-    "x": 32.0,
-    "y": 70.0,
-    "gk": false
-   },
-   {
-    "ff_id": "2663",
-    "name": "Maffeo",
-    "slug": "pablo-maffeo",
-    "p_start": 0.5,
-    "starter": true,
-    "x": 89.0,
-    "y": 27.0,
-    "gk": false
-   },
-   {
-    "ff_id": "9218",
-    "name": "Arnau",
-    "slug": "arnau-martinez",
-    "p_start": 0.7,
-    "starter": true,
-    "x": 89.0,
-    "y": 66.0,
-    "gk": false
-   },
-   {
-    "ff_id": "989",
-    "name": "Dimitrievski",
-    "slug": "stole-dimitrievski",
-    "p_start": 0.95,
-    "starter": true,
-    "x": 50.0,
-    "y": 87.0,
-    "gk": true
-   },
-   {
-    "ff_id": "6174",
-    "name": "Danjuma",
-    "slug": "arnaut-danjuma",
-    "p_start": 0.8,
-    "starter": true,
-    "x": 11.0,
-    "y": 27.0,
-    "gk": false
-   },
-   {
     "ff_id": "9762",
     "name": "Tárrega",
     "slug": "cesar-tarrega",
@@ -4024,33 +3974,13 @@
     "gk": false
    },
    {
-    "ff_id": "7676",
-    "name": "Guido",
-    "slug": "guido-rodriguez",
-    "p_start": 0.8,
-    "starter": true,
-    "x": 68.0,
-    "y": 48.0,
-    "gk": false
-   },
-   {
-    "ff_id": "8294",
-    "name": "Sadiq",
-    "slug": "umar-sadiq",
-    "p_start": 0.7,
-    "starter": true,
-    "x": 50.0,
-    "y": 18.0,
-    "gk": false
-   },
-   {
-    "ff_id": "9927",
-    "name": "Javi Guerra",
-    "slug": "javi-guerra-1",
+    "ff_id": "663",
+    "name": "Gayà",
+    "slug": "jose-gaya",
     "p_start": 0.9,
     "starter": true,
-    "x": 50.0,
-    "y": 34.0,
+    "x": 11.0,
+    "y": 66.0,
     "gk": false
    },
    {
@@ -4064,13 +3994,83 @@
     "gk": false
    },
    {
-    "ff_id": "663",
-    "name": "Gayà",
-    "slug": "jose-gaya",
+    "ff_id": "9927",
+    "name": "Javi Guerra",
+    "slug": "javi-guerra-1",
     "p_start": 0.9,
     "starter": true,
+    "x": 50.0,
+    "y": 34.0,
+    "gk": false
+   },
+   {
+    "ff_id": "8294",
+    "name": "Sadiq",
+    "slug": "umar-sadiq",
+    "p_start": 0.7,
+    "starter": true,
+    "x": 50.0,
+    "y": 18.0,
+    "gk": false
+   },
+   {
+    "ff_id": "7676",
+    "name": "Guido",
+    "slug": "guido-rodriguez",
+    "p_start": 0.8,
+    "starter": true,
+    "x": 68.0,
+    "y": 48.0,
+    "gk": false
+   },
+   {
+    "ff_id": "9234",
+    "name": "Copete",
+    "slug": "jose-manuel-copete",
+    "p_start": 0.8,
+    "starter": true,
+    "x": 32.0,
+    "y": 70.0,
+    "gk": false
+   },
+   {
+    "ff_id": "6174",
+    "name": "Danjuma",
+    "slug": "arnaut-danjuma",
+    "p_start": 0.8,
+    "starter": true,
     "x": 11.0,
+    "y": 27.0,
+    "gk": false
+   },
+   {
+    "ff_id": "989",
+    "name": "Dimitrievski",
+    "slug": "stole-dimitrievski",
+    "p_start": 0.95,
+    "starter": true,
+    "x": 50.0,
+    "y": 87.0,
+    "gk": true
+   },
+   {
+    "ff_id": "9218",
+    "name": "Arnau",
+    "slug": "arnau-martinez",
+    "p_start": 0.7,
+    "starter": true,
+    "x": 89.0,
     "y": 66.0,
+    "gk": false
+   },
+   {
+    "ff_id": "2663",
+    "name": "Maffeo",
+    "slug": "pablo-maffeo",
+    "p_start": 0.5,
+    "starter": true,
+    "x": 89.0,
+    "y": 27.0,
     "gk": false
    },
    {
@@ -4256,35 +4256,75 @@
   ]
  },
  "2026-27_real-sociedad_getafe": {
-  "fetched_utc": "2026-12-09T12:13:00+00:00",
+  "fetched_utc": "2026-12-09T18:19:00+00:00",
   "home": [
    {
-    "ff_id": "1975",
-    "name": "Remiro",
-    "slug": "alex-remiro",
-    "p_start": 0.9,
+    "ff_id": "8392",
+    "name": "L. Sucic",
+    "slug": "luka-sucic",
+    "p_start": 0.8,
     "starter": true,
-    "x": 50.0,
-    "y": 87.0,
-    "gk": true
-   },
-   {
-    "ff_id": "15944",
-    "name": "M. Sarr",
-    "slug": "mamadou-sarr",
-    "p_start": 0.95,
-    "starter": true,
-    "x": 68.0,
-    "y": 70.0,
+    "x": 89.0,
+    "y": 27.0,
     "gk": false
    },
    {
-    "ff_id": "12538",
-    "name": "Aramburu",
-    "slug": "jon-aramburu",
+    "ff_id": "2242",
+    "name": "Guedes",
+    "slug": "goncalo-guedes",
+    "p_start": 0.8,
+    "starter": true,
+    "x": 11.0,
+    "y": 27.0,
+    "gk": false
+   },
+   {
+    "ff_id": "2675",
+    "name": "Oyarzabal",
+    "slug": "mikel-oyarzabal",
+    "p_start": 0.9,
+    "starter": true,
+    "x": 50.0,
+    "y": 34.0,
+    "gk": false
+   },
+   {
+    "ff_id": "10660",
+    "name": "Óskarsson",
+    "slug": "orri-steinn-skarsson",
+    "p_start": 0.5,
+    "starter": true,
+    "x": 50.0,
+    "y": 18.0,
+    "gk": false
+   },
+   {
+    "ff_id": "11683",
+    "name": "Gorrotxategi",
+    "slug": "jon-gorrotxategi",
     "p_start": 0.7,
     "starter": true,
-    "x": 89.0,
+    "x": 32.0,
+    "y": 48.0,
+    "gk": false
+   },
+   {
+    "ff_id": "2799",
+    "name": "Carlos Soler",
+    "slug": "carlos-soler",
+    "p_start": 0.7,
+    "starter": true,
+    "x": 68.0,
+    "y": 48.0,
+    "gk": false
+   },
+   {
+    "ff_id": "6180",
+    "name": "Sergio Gómez",
+    "slug": "sergio-gomez",
+    "p_start": 0.7,
+    "starter": true,
+    "x": 11.0,
     "y": 66.0,
     "gk": false
    },
@@ -4299,74 +4339,34 @@
     "gk": false
    },
    {
-    "ff_id": "6180",
-    "name": "Sergio Gómez",
-    "slug": "sergio-gomez",
+    "ff_id": "12538",
+    "name": "Aramburu",
+    "slug": "jon-aramburu",
     "p_start": 0.7,
     "starter": true,
-    "x": 11.0,
+    "x": 89.0,
     "y": 66.0,
     "gk": false
    },
    {
-    "ff_id": "2799",
-    "name": "Carlos Soler",
-    "slug": "carlos-soler",
-    "p_start": 0.7,
+    "ff_id": "15944",
+    "name": "M. Sarr",
+    "slug": "mamadou-sarr",
+    "p_start": 0.95,
     "starter": true,
     "x": 68.0,
-    "y": 48.0,
+    "y": 70.0,
     "gk": false
    },
    {
-    "ff_id": "11683",
-    "name": "Gorrotxategi",
-    "slug": "jon-gorrotxategi",
-    "p_start": 0.7,
-    "starter": true,
-    "x": 32.0,
-    "y": 48.0,
-    "gk": false
-   },
-   {
-    "ff_id": "10660",
-    "name": "Óskarsson",
-    "slug": "orri-steinn-skarsson",
-    "p_start": 0.5,
-    "starter": true,
-    "x": 50.0,
-    "y": 18.0,
-    "gk": false
-   },
-   {
-    "ff_id": "2675",
-    "name": "Oyarzabal",
-    "slug": "mikel-oyarzabal",
+    "ff_id": "1975",
+    "name": "Remiro",
+    "slug": "alex-remiro",
     "p_start": 0.9,
     "starter": true,
     "x": 50.0,
-    "y": 34.0,
-    "gk": false
-   },
-   {
-    "ff_id": "2242",
-    "name": "Guedes",
-    "slug": "goncalo-guedes",
-    "p_start": 0.8,
-    "starter": true,
-    "x": 11.0,
-    "y": 27.0,
-    "gk": false
-   },
-   {
-    "ff_id": "8392",
-    "name": "L. Sucic",
-    "slug": "luka-sucic",
-    "p_start": 0.8,
-    "starter": true,
-    "x": 89.0,
-    "y": 27.0,
-    "gk": false
+    "y": 87.0,
+    "gk": true
    },
    {
     "ff_id": "8651",
@@ -4753,7 +4753,7 @@
   ]
  },
  "2026-27_real-madrid_osasuna": {
-  "fetched_utc": "2026-12-09T12:13:00+00:00",
+  "fetched_utc": "2026-12-09T18:19:00+00:00",
   "home": [
    {
     "ff_id": "59",
@@ -5270,7 +5270,7 @@
   ]
  },
  "2026-27_rayo-vallecano_athletic-club": {
-  "fetched_utc": "2026-12-09T12:13:00+00:00",
+  "fetched_utc": "2026-12-09T18:19:00+00:00",
   "home": [
    {
     "ff_id": "2413",
