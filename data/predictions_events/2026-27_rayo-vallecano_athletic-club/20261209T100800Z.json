@@ -1,0 +1,323 @@
+{
+"fixture_id": "2026-27_rayo-vallecano_athletic-club",
+"home": "Rayo Vallecano",
+"away": "Athletic Club",
+"kickoff_utc": "2026-12-09T19:00:00+00:00",
+"generated_at": "2026-12-09T10:08:00+00:00",
+"model_version": "ev-1",
+"referee": "José María Sánchez Martínez",
+"team": {
+"corners": {
+"exp_home": 5.37,
+"exp_away": 5.62,
+"exp_total": 10.98,
+"line": 9.5,
+"p_over": 0.6219,
+"p_home_more": 0.4222,
+"p_equal": 0.1052,
+"p_away_more": 0.4725,
+"ref_factor": null
+},
+"yellows": {
+"exp_home": 2.27,
+"exp_away": 2.16,
+"exp_total": 4.43,
+"line": 4.5,
+"p_over": 0.4545,
+"p_home_more": 0.4232,
+"p_equal": 0.1956,
+"p_away_more": 0.3812,
+"ref_factor": 1.036
+},
+"fouls": {
+"exp_home": 12.58,
+"exp_away": 13.3,
+"exp_total": 25.87,
+"line": 24.5,
+"p_over": 0.5878,
+"p_home_more": 0.4092,
+"p_equal": 0.0746,
+"p_away_more": 0.5161,
+"ref_factor": 1.056
+},
+"shots": {
+"exp_home": 13.32,
+"exp_away": 12.72,
+"exp_total": 26.04,
+"line": 24.5,
+"p_over": 0.5693,
+"p_home_more": 0.5053,
+"p_equal": 0.0613,
+"p_away_more": 0.4334,
+"ref_factor": null
+},
+"sot": {
+"exp_home": 4.83,
+"exp_away": 3.93,
+"exp_total": 8.76,
+"line": 8.5,
+"p_over": 0.509,
+"p_home_more": 0.55,
+"p_equal": 0.1283,
+"p_away_more": 0.3217,
+"ref_factor": null
+},
+"offsides": {
+"exp_home": 2.87,
+"exp_away": 1.13,
+"exp_total": 4.0,
+"line": 3.5,
+"p_over": 0.5462,
+"p_home_more": 0.7051,
+"p_equal": 0.1525,
+"p_away_more": 0.1423,
+"ref_factor": null
+},
+"pens": {
+"exp_home": 0.14,
+"exp_away": 0.16,
+"exp_total": 0.3,
+"line": 0.5,
+"p_over": 0.2571,
+"p_home_more": 0.1118,
+"p_equal": 0.7593,
+"p_away_more": 0.1289,
+"ref_factor": null
+},
+"referee": {
+"name": "José María Sánchez Martínez",
+"factor": 1.036,
+"n": 22
+}
+},
+"lam_home": 1.3302134442433335,
+"lam_away": 1.2700282086795565,
+"players": {
+"home": [
+{
+"id": "276652",
+"name": "Camello",
+"min": 73.6,
+"lam_g": 0.2759,
+"p_goal": 0.2411,
+"p_assist": 0.1019,
+"p_sot": 0.7215,
+"p_first": 0.0982
+},
+{
+"id": "260740",
+"name": "De Frutos",
+"min": 76.3,
+"lam_g": 0.2291,
+"p_goal": 0.2047,
+"p_assist": 0.1043,
+"p_sot": 0.5524,
+"p_first": 0.0816
+},
+{
+"id": "294228",
+"name": "Pathé Ciss",
+"min": 90.0,
+"lam_g": 0.2026,
+"p_goal": 0.1834,
+"p_assist": 0.0376,
+"p_sot": 0.2275,
+"p_first": 0.0721
+},
+{
+"id": "125200",
+"name": "Álvaro García",
+"min": 76.1,
+"lam_g": 0.19,
+"p_goal": 0.1731,
+"p_assist": 0.1537,
+"p_sot": 0.4393,
+"p_first": 0.0676
+},
+{
+"id": "264078",
+"name": "Pedro Díaz",
+"min": 78.4,
+"lam_g": 0.136,
+"p_goal": 0.1271,
+"p_assist": 0.0898,
+"p_sot": 0.3414,
+"p_first": 0.0484
+},
+{
+"id": "265996",
+"name": "Mujaid",
+"min": 81.4,
+"lam_g": 0.073,
+"p_goal": 0.0704,
+"p_assist": 0.0549,
+"p_sot": 0.2305,
+"p_first": 0.026
+},
+{
+"id": "140754",
+"name": "Lejeune",
+"min": 90.0,
+"lam_g": 0.0701,
+"p_goal": 0.0677,
+"p_assist": 0.0306,
+"p_sot": 0.394,
+"p_first": 0.025
+},
+{
+"id": "158151",
+"name": "Balliu",
+"min": 78.8,
+"lam_g": 0.0538,
+"p_goal": 0.0524,
+"p_assist": 0.0693,
+"p_sot": 0.1499,
+"p_first": 0.0192
+},
+{
+"id": "203711",
+"name": "Unai López",
+"min": 81.7,
+"lam_g": 0.0529,
+"p_goal": 0.0515,
+"p_assist": 0.1353,
+"p_sot": 0.2452,
+"p_first": 0.0188
+},
+{
+"id": "277292",
+"name": "Pedrosa",
+"min": 81.1,
+"lam_g": 0.0468,
+"p_goal": 0.0457,
+"p_assist": 0.1272,
+"p_sot": 0.2495,
+"p_first": 0.0167
+},
+{
+"id": "207834",
+"name": "Audero",
+"min": 90.0,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+],
+"away": [
+{
+"id": "214412",
+"name": "I. Williams",
+"min": 76.2,
+"lam_g": 0.3209,
+"p_goal": 0.2745,
+"p_assist": 0.0902,
+"p_sot": 0.5931,
+"p_first": 0.1143
+},
+{
+"id": "209579",
+"name": "Berenguer",
+"min": 87.8,
+"lam_g": 0.3029,
+"p_goal": 0.2614,
+"p_assist": 0.163,
+"p_sot": 0.5352,
+"p_first": 0.1078
+},
+{
+"id": "276996",
+"name": "Navarro",
+"min": 74.7,
+"lam_g": 0.1966,
+"p_goal": 0.1785,
+"p_assist": 0.0998,
+"p_sot": 0.4922,
+"p_first": 0.07
+},
+{
+"id": "388805",
+"name": "Canales",
+"min": 83.5,
+"lam_g": 0.1076,
+"p_goal": 0.102,
+"p_assist": 0.0937,
+"p_sot": 0.3618,
+"p_first": 0.0383
+},
+{
+"id": "388803",
+"name": "Gerenabarrena",
+"min": 74.4,
+"lam_g": 0.0743,
+"p_goal": 0.0716,
+"p_assist": 0.0687,
+"p_sot": 0.1592,
+"p_first": 0.0265
+},
+{
+"id": "308254",
+"name": "Paredes",
+"min": 87.7,
+"lam_g": 0.0728,
+"p_goal": 0.0702,
+"p_assist": 0.0372,
+"p_sot": 0.2525,
+"p_first": 0.0259
+},
+{
+"id": "217225",
+"name": "Yeray",
+"min": 82.5,
+"lam_g": 0.0681,
+"p_goal": 0.0659,
+"p_assist": 0.0485,
+"p_sot": 0.1423,
+"p_first": 0.0242
+},
+{
+"id": "133768",
+"name": "Yuri",
+"min": 82.8,
+"lam_g": 0.0511,
+"p_goal": 0.0498,
+"p_assist": 0.1007,
+"p_sot": 0.2127,
+"p_first": 0.0182
+},
+{
+"id": "157708",
+"name": "R. de Galarreta",
+"min": 60.9,
+"lam_g": 0.0379,
+"p_goal": 0.0372,
+"p_assist": 0.1026,
+"p_sot": 0.1174,
+"p_first": 0.0135
+},
+{
+"id": "300876",
+"name": "Areso",
+"min": 74.8,
+"lam_g": 0.0377,
+"p_goal": 0.037,
+"p_assist": 0.0631,
+"p_sot": 0.1445,
+"p_first": 0.0134
+},
+{
+"id": "222375",
+"name": "Unai Simón",
+"min": 90.0,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+]
+},
+"lineup_kind": "probable",
+"data_version": "63a87ebd429b0aa2"
+}
