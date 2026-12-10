@@ -1,0 +1,331 @@
+{
+ "fixture_id": "2026-27_atletico-de-madrid_valencia",
+ "season": "2026-27",
+ "home": "Atlético de Madrid",
+ "away": "Valencia",
+ "kickoff_utc": "2026-12-13T13:00:00+00:00",
+ "generated_at": "2026-12-10T15:22:00+00:00",
+ "cutoff": "2026-12-10T15:22:00+00:00",
+ "horizon_hours": 69.6,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "4637d9e85758b853",
+ "lam_home": 1.9407437448961382,
+ "lam_away": 0.7728894908013909,
+ "rho": -0.0292233609227627,
+ "markets": {
+  "p_home": 0.6397633031635359,
+  "p_draw": 0.22449424297540857,
+  "p_away": 0.13574245386105557,
+  "p_1x": 0.8642575461389445,
+  "p_x2": 0.36023669683646414,
+  "p_12": 0.7755057570245915,
+  "btts": 0.46627761969725157,
+  "home_clean_sheet": 0.46069713104432847,
+  "away_clean_sheet": 0.14505691515821414,
+  "exp_home": 1.9311829366942255,
+  "exp_away": 0.7730695812051912,
+  "over_0.5": 0.9279683341002058,
+  "under_0.5": 0.07203166589979415,
+  "over_1.5": 0.7559889023000075,
+  "under_1.5": 0.24401109769999252,
+  "over_2.5": 0.5063794163785217,
+  "under_2.5": 0.4936205836214783,
+  "over_3.5": 0.2881072973208709,
+  "under_3.5": 0.7118927026791291,
+  "over_4.5": 0.13798031467576333,
+  "under_4.5": 0.8620196853242367,
+  "top_scores": [
+   {
+    "score": "1-0",
+    "p": 0.12453663590861906
+   },
+   {
+    "score": "2-0",
+    "p": 0.12363942153463223
+   },
+   {
+    "score": "1-1",
+    "p": 0.10653371137924794
+   },
+   {
+    "score": "2-1",
+    "p": 0.09555960955288043
+   },
+   {
+    "score": "3-0",
+    "p": 0.07998414465530479
+   }
+  ],
+  "tail_mass": 6.296976816089206e-06
+ },
+ "grid": [
+  [
+   0.072032,
+   0.047443,
+   0.019436,
+   0.005007,
+   0.000968,
+   0.00015,
+   1.9e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.124537,
+   0.106534,
+   0.037721,
+   0.009718,
+   0.001878,
+   0.00029,
+   3.7e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.123639,
+   0.09556,
+   0.038815,
+   0.00943,
+   0.001822,
+   0.000282,
+   3.6e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.079984,
+   0.061819,
+   0.02389,
+   0.006469,
+   0.001179,
+   0.000182,
+   2.3e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.038807,
+   0.029994,
+   0.011591,
+   0.002986,
+   0.000606,
+   8.8e-05,
+   1.1e-05,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.015063,
+   0.011642,
+   0.004499,
+   0.001159,
+   0.000224,
+   3.6e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.004872,
+   0.003766,
+   0.001455,
+   0.000375,
+   7.2e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001351,
+   0.001044,
+   0.000403,
+   0.000104,
+   2e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000328,
+   0.000253,
+   9.8e-05,
+   2.5e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   7.1e-05,
+   5.5e-05,
+   2.1e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.4e-05,
+   1.1e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.6460342602134713,
+   0.21567518442020098,
+   0.13829055536632767
+  ],
+  "elo": [
+   0.677426,
+   0.201678,
+   0.120896
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.29486303110459045,
+  "home_adv": 0.2683548241496233,
+  "rho": -0.0292233609227627,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": 0.21043678022041123,
+  "defense_home": -0.2831804264877223,
+  "attack_away": -0.269301806678646,
+  "defense_away": -0.11058336221048909,
+  "n_home": 154,
+  "n_away": 153
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Atlético de Madrid",
+     "player": "Álex Baena",
+     "kind": "lesió",
+     "detail": "Molestias en el aductor",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.5,
+     "ga_share": 0.162,
+     "starts": 0.75
+    },
+    {
+     "team": "Atlético de Madrid",
+     "player": "Ademola Lookman",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Baja hasta mediados de enero",
+     "p_play": 0.0,
+     "ga_share": 0.073,
+     "starts": 0.7
+    },
+    {
+     "team": "Atlético de Madrid",
+     "player": "Alexander Sorloth",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1536,
+   "def_abs": 0.0,
+   "rest_days": 3.7083333333333335,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Valencia",
+     "player": "Diego López",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.044,
+     "starts": 0.3
+    },
+    {
+     "team": "Valencia",
+     "player": "Jesús Vázquez",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.3
+    },
+    {
+     "team": "Valencia",
+     "player": "Aliou Dieng",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.14
+    },
+    {
+     "team": "Valencia",
+     "player": "Sergi Canós",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0444,
+   "def_abs": 0.3,
+   "rest_days": 6.8125,
+   "short_rest": false,
+   "load": 1.0
+  }
+ }
+}

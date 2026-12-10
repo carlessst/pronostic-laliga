@@ -1,0 +1,341 @@
+{
+ "fixture_id": "2026-27_elche_sevilla",
+ "season": "2026-27",
+ "home": "Elche",
+ "away": "Sevilla",
+ "kickoff_utc": "2026-12-11T20:00:00+00:00",
+ "generated_at": "2026-12-10T15:22:00+00:00",
+ "cutoff": "2026-12-10T15:22:00+00:00",
+ "horizon_hours": 28.6,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "4637d9e85758b853",
+ "lam_home": 1.291528563855165,
+ "lam_away": 1.1689132654704242,
+ "rho": -0.0292233609227627,
+ "markets": {
+  "p_home": 0.38226701395532797,
+  "p_draw": 0.2918398784271185,
+  "p_away": 0.32589310761755313,
+  "p_1x": 0.6741068923824465,
+  "p_x2": 0.6177329860446716,
+  "p_12": 0.7081601215728811,
+  "btts": 0.5066543582140873,
+  "home_clean_sheet": 0.31044142164836164,
+  "away_clean_sheet": 0.27600754745487177,
+  "exp_home": 1.2840210419289857,
+  "exp_away": 1.165833326856981,
+  "over_0.5": 0.906896672682679,
+  "under_0.5": 0.09310332731732096,
+  "over_1.5": 0.7077759487676119,
+  "under_1.5": 0.29222405123238815,
+  "over_2.5": 0.4418841555892229,
+  "under_2.5": 0.5581158444107771,
+  "over_3.5": 0.23351572745785354,
+  "under_3.5": 0.7664842725421465,
+  "over_4.5": 0.10237099233603025,
+  "under_4.5": 0.8976290076639697,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.13855159502478573
+   },
+   {
+    "score": "1-0",
+    "p": 0.10450512120442379
+   },
+   {
+    "score": "0-1",
+    "p": 0.09461560271064316
+   },
+   {
+    "score": "0-0",
+    "p": 0.093103327317321
+   },
+   {
+    "score": "2-1",
+    "p": 0.08167487931736968
+   }
+  ],
+  "tail_mass": 1.7651476036384395e-07
+ },
+ "grid": [
+  [
+   0.093103,
+   0.094616,
+   0.057468,
+   0.022392,
+   0.006543,
+   0.00153,
+   0.000298,
+   5e-05,
+   7e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.104505,
+   0.138552,
+   0.074221,
+   0.028919,
+   0.008451,
+   0.001976,
+   0.000385,
+   6.4e-05,
+   9e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.069872,
+   0.081675,
+   0.050808,
+   0.018675,
+   0.005457,
+   0.001276,
+   0.000249,
+   4.2e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.030081,
+   0.035162,
+   0.020551,
+   0.008523,
+   0.002349,
+   0.000549,
+   0.000107,
+   1.8e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.009713,
+   0.011353,
+   0.006635,
+   0.002585,
+   0.000804,
+   0.000177,
+   3.5e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.002509,
+   0.002933,
+   0.001714,
+   0.000668,
+   0.000195,
+   4.9e-05,
+   9e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.00054,
+   0.000631,
+   0.000369,
+   0.000144,
+   4.2e-05,
+   1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0001,
+   0.000116,
+   6.8e-05,
+   2.7e-05,
+   8e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.6e-05,
+   1.9e-05,
+   1.1e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   3e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.3896569372918116,
+   0.279494207155149,
+   0.33084885555303944
+  ],
+  "elo": [
+   0.363965,
+   0.300624,
+   0.335411
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.29486303110459045,
+  "home_adv": 0.2683548241496233,
+  "rho": -0.0292233609227627,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.19090199545659262,
+  "defense_home": 0.01447983138854844,
+  "attack_away": -0.15326837824733971,
+  "defense_away": -0.1164894096822688,
+  "n_home": 77,
+  "n_away": 153
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Elche",
+     "player": "Facundo Buonanotte",
+     "kind": "sanció",
+     "detail": "Sanción disciplinaria (2/3)",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.069,
+     "starts": 0.21
+    },
+    {
+     "team": "Elche",
+     "player": "Rubén Sánchez",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.22
+    },
+    {
+     "team": "Elche",
+     "player": "Adam Boayar",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.023,
+     "starts": 0.0
+    },
+    {
+     "team": "Elche",
+     "player": "Yago Santiago",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0922,
+   "def_abs": 0.2222,
+   "rest_days": 5.291666666666667,
+   "short_rest": false,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Sevilla",
+     "player": "Marcão",
+     "kind": "lesió",
+     "detail": "Lesión en el recto anterior",
+     "status": "Disponible para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.6
+    },
+    {
+     "team": "Sevilla",
+     "player": "Miguel Sierra",
+     "kind": "lesió",
+     "detail": "Luxación acromioclavicular",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.047,
+     "starts": 0.4
+    },
+    {
+     "team": "Sevilla",
+     "player": "José Ángel Carmona",
+     "kind": "lesió",
+     "detail": "Fractura de tibia",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    },
+    {
+     "team": "Sevilla",
+     "player": "Alfonso González",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta julio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.15
+    }
+   ],
+   "att_abs": 0.0465,
+   "def_abs": 0.95,
+   "rest_days": 4.0,
+   "short_rest": true,
+   "load": 1.0
+  }
+ }
+}
