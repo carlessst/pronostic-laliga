@@ -1,0 +1,383 @@
+{
+ "fixture_id": "2026-27_malaga_fc-barcelona",
+ "season": "2026-27",
+ "home": "Málaga",
+ "away": "FC Barcelona",
+ "kickoff_utc": "2026-12-12T17:30:00+00:00",
+ "generated_at": "2026-12-11T11:02:00+00:00",
+ "cutoff": "2026-12-11T11:02:00+00:00",
+ "horizon_hours": 30.5,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "9a3982ee96a03078",
+ "lam_home": 0.9405053946862261,
+ "lam_away": 2.86895130950545,
+ "rho": -0.029223360881404363,
+ "markets": {
+  "p_home": 0.09022239348663007,
+  "p_draw": 0.146044278431003,
+  "p_away": 0.7637333280823669,
+  "p_1x": 0.23626667191763306,
+  "p_x2": 0.9097776065133699,
+  "p_12": 0.853955721568997,
+  "btts": 0.5782224909931395,
+  "home_clean_sheet": 0.05693156317284749,
+  "away_clean_sheet": 0.38975834800407977,
+  "exp_home": 0.9404139277517731,
+  "exp_away": 2.861119430377031,
+  "over_0.5": 0.9750875978299332,
+  "under_0.5": 0.02491240217006685,
+  "over_1.5": 0.8949170759429984,
+  "under_1.5": 0.10508292405700159,
+  "over_2.5": 0.7304350286189469,
+  "under_2.5": 0.26956497138105306,
+  "over_3.5": 0.52779985264805,
+  "under_3.5": 0.47220014735195004,
+  "over_4.5": 0.3325236123789379,
+  "under_4.5": 0.6674763876210621,
+  "top_scores": [
+   {
+    "score": "0-2",
+    "p": 0.09080125451647234
+   },
+   {
+    "score": "0-3",
+    "p": 0.08683479268325699
+   },
+   {
+    "score": "1-2",
+    "p": 0.08539906971701926
+   },
+   {
+    "score": "1-3",
+    "p": 0.08166859096506324
+   },
+   {
+    "score": "1-1",
+    "p": 0.06412800049879758
+   }
+  ],
+  "tail_mass": 0.00020114403901472233
+ },
+ "grid": [
+  [
+   0.024912,
+   0.06156,
+   0.090801,
+   0.086835,
+   0.062281,
+   0.035736,
+   0.017088,
+   0.007003,
+   0.002512,
+   0.000801,
+   0.00023
+  ],
+  [
+   0.018611,
+   0.064128,
+   0.085399,
+   0.081669,
+   0.058576,
+   0.03361,
+   0.016071,
+   0.006587,
+   0.002362,
+   0.000753,
+   0.000216
+  ],
+  [
+   0.009553,
+   0.027406,
+   0.04203,
+   0.038405,
+   0.027545,
+   0.015805,
+   0.007557,
+   0.003097,
+   0.001111,
+   0.000354,
+   0.000102
+  ],
+  [
+   0.002995,
+   0.008592,
+   0.012325,
+   0.012601,
+   0.008636,
+   0.004955,
+   0.002369,
+   0.000971,
+   0.000348,
+   0.000111,
+   3.2e-05
+  ],
+  [
+   0.000704,
+   0.00202,
+   0.002898,
+   0.002771,
+   0.002125,
+   0.001165,
+   0.000557,
+   0.000228,
+   8.2e-05,
+   2.6e-05,
+   7e-06
+  ],
+  [
+   0.000132,
+   0.00038,
+   0.000545,
+   0.000521,
+   0.000374,
+   0.000229,
+   0.000105,
+   4.3e-05,
+   1.5e-05,
+   5e-06,
+   1e-06
+  ],
+  [
+   2.1e-05,
+   6e-05,
+   8.5e-05,
+   8.2e-05,
+   5.9e-05,
+   3.4e-05,
+   1.7e-05,
+   7e-06,
+   2e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   3e-06,
+   8e-06,
+   1.1e-05,
+   1.1e-05,
+   8e-06,
+   5e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1e-06,
+   1e-06,
+   1e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.09258442499482233,
+   0.1401820126403574,
+   0.7672335623648202
+  ],
+  "elo": [
+   0.060016,
+   0.121168,
+   0.818816
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.2948630316537017,
+  "home_adv": 0.26835482424134494,
+  "rho": -0.029223360881404363,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.3227607792240664,
+  "defense_home": 0.20086223627148125,
+  "attack_away": 0.5582212976875953,
+  "defense_away": -0.3017949709516344,
+  "n_home": 15,
+  "n_away": 154
+ },
+ "quality": {
+  "tier": "mitjana",
+  "reasons": [
+   "Málaga: només 15 partits recents a Primera"
+  ]
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Málaga",
+     "player": "Diego Murillo",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 1.0
+    },
+    {
+     "team": "Málaga",
+     "player": "Rafa Garrido",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta febrero-marzo",
+     "p_play": 0.0,
+     "ga_share": 0.067,
+     "starts": 0.92
+    },
+    {
+     "team": "Málaga",
+     "player": "Carlos Dotor",
+     "kind": "lesió",
+     "detail": "Lesión en el bíceps femoral",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.118,
+     "starts": 0.85
+    },
+    {
+     "team": "Málaga",
+     "player": "Julen Lobete",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    },
+    {
+     "team": "Málaga",
+     "player": "Aarón Ochoa",
+     "kind": "lesió",
+     "detail": "Rotura de menisco",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1843,
+   "def_abs": 1.9167,
+   "rest_days": 4.895833333333333,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "FC Barcelona",
+     "player": "Lamine Yamal",
+     "kind": "lesió",
+     "detail": "Lesión en el bíceps femoral",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.227,
+     "starts": 0.95
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Pedri González",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.052,
+     "starts": 0.75
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Frenkie de Jong",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.0,
+     "ga_share": 0.043,
+     "starts": 0.5
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Xavi Espart",
+     "kind": "lesió",
+     "detail": "Lesión de tobillo",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.03,
+     "starts": 0.4
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Andreas Christensen",
+     "kind": "lesió",
+     "detail": "Molestias musculares",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.009,
+     "starts": 0.2
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Roony Bardghji",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta marzo",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.2
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Hamza Abdelkarim",
+     "kind": "lesió",
+     "detail": "Lesión muscular en el muslo",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.3607,
+   "def_abs": 0.6,
+   "rest_days": 3.8958333333333335,
+   "short_rest": true,
+   "load": 2.0
+  }
+ }
+}
