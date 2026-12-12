@@ -1,0 +1,341 @@
+{
+ "fixture_id": "2026-27_atletico-de-madrid_valencia",
+ "season": "2026-27",
+ "home": "Atlético de Madrid",
+ "away": "Valencia",
+ "kickoff_utc": "2026-12-13T13:00:00+00:00",
+ "generated_at": "2026-12-12T22:06:00+00:00",
+ "cutoff": "2026-12-12T22:06:00+00:00",
+ "horizon_hours": 14.9,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "73681cc959522eb5",
+ "lam_home": 1.9346095283895701,
+ "lam_away": 0.7759621868075273,
+ "rho": -0.03780655247557772,
+ "markets": {
+  "p_home": 0.6368542055119544,
+  "p_draw": 0.22703823875945514,
+  "p_away": 0.13610755572859065,
+  "p_1x": 0.8638924442714095,
+  "p_x2": 0.3631457944880458,
+  "p_12": 0.772961761240545,
+  "btts": 0.4678569631217451,
+  "home_clean_sheet": 0.45931540441942015,
+  "away_clean_sheet": 0.14594339408393625,
+  "exp_home": 1.9250786558541932,
+  "exp_away": 0.7760452938857968,
+  "over_0.5": 0.9268842383748988,
+  "under_0.5": 0.07311576162510125,
+  "over_1.5": 0.7562843457104749,
+  "under_1.5": 0.24371565428952513,
+  "over_2.5": 0.5056094443332289,
+  "under_2.5": 0.49439055566677115,
+  "over_3.5": 0.28742056636597335,
+  "under_3.5": 0.7125794336340266,
+  "over_4.5": 0.13752057625564737,
+  "under_4.5": 0.8624794237443526,
+  "top_scores": [
+   {
+    "score": "1-0",
+    "p": 0.12366296576989314
+   },
+   {
+    "score": "2-0",
+    "p": 0.12323505562399797
+   },
+   {
+    "score": "1-1",
+    "p": 0.10779215545729982
+   },
+   {
+    "score": "2-1",
+    "p": 0.09562574325334476
+   },
+   {
+    "score": "3-0",
+    "p": 0.07947057094726838
+   }
+  ],
+  "tail_mass": 6.115331420253334e-06
+ },
+ "grid": [
+  [
+   0.073116,
+   0.046937,
+   0.019648,
+   0.005082,
+   0.000986,
+   0.000153,
+   2e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.123663,
+   0.107792,
+   0.038011,
+   0.009832,
+   0.001907,
+   0.000296,
+   3.8e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.123235,
+   0.095626,
+   0.03898,
+   0.00951,
+   0.001845,
+   0.000286,
+   3.7e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.079471,
+   0.061666,
+   0.023925,
+   0.006502,
+   0.00119,
+   0.000185,
+   2.4e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.038436,
+   0.029825,
+   0.011572,
+   0.002993,
+   0.00061,
+   8.9e-05,
+   1.2e-05,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.014872,
+   0.01154,
+   0.004477,
+   0.001158,
+   0.000225,
+   3.7e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.004795,
+   0.003721,
+   0.001444,
+   0.000373,
+   7.2e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001325,
+   0.001028,
+   0.000399,
+   0.000103,
+   2e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.00032,
+   0.000249,
+   9.6e-05,
+   2.5e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   6.9e-05,
+   5.3e-05,
+   2.1e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.3e-05,
+   1e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.643100314504774,
+   0.2182119142032887,
+   0.1386877712919372
+  ],
+  "elo": [
+   0.676089,
+   0.202773,
+   0.121138
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.2955233470544737,
+  "home_adv": 0.2621483944345232,
+  "rho": -0.03780655247557772,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": 0.2204460685688102,
+  "defense_home": -0.29250142763716575,
+  "attack_away": -0.2566734077443058,
+  "defense_away": -0.11821229805315098,
+  "n_home": 154,
+  "n_away": 153
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Atlético de Madrid",
+     "player": "Álex Baena",
+     "kind": "lesió",
+     "detail": "Lesión muscular en el muslo",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.162,
+     "starts": 0.75
+    },
+    {
+     "team": "Atlético de Madrid",
+     "player": "Ademola Lookman",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Baja hasta mediados de enero",
+     "p_play": 0.0,
+     "ga_share": 0.073,
+     "starts": 0.7
+    },
+    {
+     "team": "Atlético de Madrid",
+     "player": "Julián Álvarez",
+     "kind": "lesió",
+     "detail": "Contusión en el pie",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.145,
+     "starts": 0.35
+    },
+    {
+     "team": "Atlético de Madrid",
+     "player": "Alexander Sorloth",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.3794,
+   "def_abs": 0.0,
+   "rest_days": 3.7083333333333335,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Valencia",
+     "player": "Diego López",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.044,
+     "starts": 0.3
+    },
+    {
+     "team": "Valencia",
+     "player": "Jesús Vázquez",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.3
+    },
+    {
+     "team": "Valencia",
+     "player": "Aliou Dieng",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.14
+    },
+    {
+     "team": "Valencia",
+     "player": "Kayne van Oevelen",
+     "kind": "lesió",
+     "detail": "Molestias en la rodilla",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.05,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0444,
+   "def_abs": 0.3,
+   "rest_days": 6.8125,
+   "short_rest": false,
+   "load": 1.0
+  }
+ }
+}
