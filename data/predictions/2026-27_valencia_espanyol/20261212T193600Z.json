@@ -1,0 +1,341 @@
+{
+ "fixture_id": "2026-27_valencia_espanyol",
+ "season": "2026-27",
+ "home": "Valencia",
+ "away": "Espanyol",
+ "kickoff_utc": "2026-12-19T15:15:00+00:00",
+ "generated_at": "2026-12-12T19:36:00+00:00",
+ "cutoff": "2026-12-12T19:36:00+00:00",
+ "horizon_hours": 163.7,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "c871a8be62d00586",
+ "lam_home": 1.2940257431375435,
+ "lam_away": 0.9672488838736643,
+ "rho": -0.03488166889544895,
+ "markets": {
+  "p_home": 0.43229406523647396,
+  "p_draw": 0.3013738136655303,
+  "p_away": 0.266332121097996,
+  "p_1x": 0.7336678789020042,
+  "p_x2": 0.5677059347635263,
+  "p_12": 0.6986261863344699,
+  "btts": 0.45698740901662754,
+  "home_clean_sheet": 0.3820893901016248,
+  "away_clean_sheet": 0.27367603421786957,
+  "exp_home": 1.292233363991845,
+  "exp_away": 0.959901253915597,
+  "over_0.5": 0.8872471666638784,
+  "under_0.5": 0.11275283333612163,
+  "over_1.5": 0.6642580102040517,
+  "under_1.5": 0.33574198979594827,
+  "over_2.5": 0.390279995953544,
+  "under_2.5": 0.609720004046456,
+  "over_3.5": 0.19248176943066583,
+  "under_3.5": 0.8075182305693341,
+  "over_4.5": 0.07846301198226473,
+  "under_4.5": 0.9215369880177353,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.13993955727207502
+   },
+   {
+    "score": "1-0",
+    "p": 0.1293385963244725
+   },
+   {
+    "score": "0-0",
+    "p": 0.11275283333612172
+   },
+   {
+    "score": "0-1",
+    "p": 0.09365056013535412
+   },
+   {
+    "score": "2-0",
+    "p": 0.08660575012714557
+   }
+  ],
+  "tail_mass": 1.3818931732245687e-07
+ },
+ "grid": [
+  [
+   0.112753,
+   0.093651,
+   0.047433,
+   0.015293,
+   0.003698,
+   0.000715,
+   0.000115,
+   1.6e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.129339,
+   0.13994,
+   0.061379,
+   0.01979,
+   0.004785,
+   0.000926,
+   0.000149,
+   2.1e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.086606,
+   0.083769,
+   0.042313,
+   0.012804,
+   0.003096,
+   0.000599,
+   9.7e-05,
+   1.3e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.037357,
+   0.036133,
+   0.017475,
+   0.005885,
+   0.001336,
+   0.000258,
+   4.2e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.012085,
+   0.011689,
+   0.005653,
+   0.001823,
+   0.00046,
+   8.4e-05,
+   1.3e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.003128,
+   0.003025,
+   0.001463,
+   0.000472,
+   0.000114,
+   2.3e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000675,
+   0.000652,
+   0.000316,
+   0.000102,
+   2.5e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000125,
+   0.000121,
+   5.8e-05,
+   1.9e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-05,
+   2e-05,
+   9e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.4355413068295739,
+   0.2907219569566374,
+   0.27373673621378863
+  ],
+  "elo": [
+   0.51247,
+   0.272718,
+   0.214812
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.30486638546681216,
+  "home_adv": 0.26373410585777995,
+  "rho": -0.03488166889544895,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.2587053515581565,
+  "defense_home": -0.12748194754237607,
+  "attack_away": -0.21068387724373805,
+  "defense_away": -0.052137049652582396,
+  "n_home": 153,
+  "n_away": 115
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Valencia",
+     "player": "Diego López",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.044,
+     "starts": 0.3
+    },
+    {
+     "team": "Valencia",
+     "player": "Jesús Vázquez",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.3
+    },
+    {
+     "team": "Valencia",
+     "player": "Aliou Dieng",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.14
+    },
+    {
+     "team": "Valencia",
+     "player": "Kayne van Oevelen",
+     "kind": "lesió",
+     "detail": "Molestias en la rodilla",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.05,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0444,
+   "def_abs": 0.3,
+   "rest_days": 2.8020833333333335,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Espanyol",
+     "player": "Urko González de Zarate",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Disponible para la jornada 16",
+     "p_play": 0.1,
+     "ga_share": 0.0,
+     "starts": 0.8
+    },
+    {
+     "team": "Espanyol",
+     "player": "Álex Calatrava",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.05,
+     "starts": 0.64
+    },
+    {
+     "team": "Espanyol",
+     "player": "Gabriel Moscardo",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta julio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.2
+    },
+    {
+     "team": "Espanyol",
+     "player": "Kike García",
+     "kind": "lesió",
+     "detail": "Rotura completa del tendón proximal del bíceps femoral",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.05,
+   "def_abs": 0.0,
+   "rest_days": 4.802083333333333,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
