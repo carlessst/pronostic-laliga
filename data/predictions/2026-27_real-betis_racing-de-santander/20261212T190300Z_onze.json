@@ -1,0 +1,585 @@
+{
+ "fixture_id": "2026-27_real-betis_racing-de-santander",
+ "season": "2026-27",
+ "home": "Real Betis",
+ "away": "Racing de Santander",
+ "kickoff_utc": "2026-12-12T20:00:00+00:00",
+ "generated_at": "2026-12-12T19:03:00+00:00",
+ "cutoff": "2026-12-12T19:03:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.95,
+ "model_version": "dc-1.8-onze",
+ "data_version": "onze",
+ "lam_home": 2.589233214727758,
+ "lam_away": 1.2080091938612811,
+ "rho": -0.03183289164128164,
+ "markets": {
+  "p_home": 0.6637089637480459,
+  "p_draw": 0.18411805756525507,
+  "p_away": 0.15217297868669896,
+  "p_1x": 0.847827021313301,
+  "p_x2": 0.336291036251954,
+  "p_12": 0.8158819424347449,
+  "btts": 0.6528417976405004,
+  "home_clean_sheet": 0.29799943507617027,
+  "away_clean_sheet": 0.07507520979501169,
+  "exp_home": 2.5814353327865573,
+  "exp_away": 1.2070136145488561,
+  "over_0.5": 0.9740835574883174,
+  "under_0.5": 0.02591644251168257,
+  "over_1.5": 0.894397804337101,
+  "under_1.5": 0.10560219566289897,
+  "over_2.5": 0.727726503074747,
+  "under_2.5": 0.27227349692525304,
+  "over_3.5": 0.5253828565934269,
+  "under_3.5": 0.4746171434065731,
+  "over_4.5": 0.3296310851984866,
+  "under_4.5": 0.6703689148015134,
+  "top_scores": [
+   {
+    "score": "2-1",
+    "p": 0.09016808275840786
+   },
+   {
+    "score": "3-1",
+    "p": 0.07782206492879697
+   },
+   {
+    "score": "1-1",
+    "p": 0.07606839937833089
+   },
+   {
+    "score": "2-0",
+    "p": 0.07464188452920176
+   },
+   {
+    "score": "3-0",
+    "p": 0.06442174887762772
+   }
+  ],
+  "tail_mass": 8.371693781916711e-05
+ },
+ "grid": [
+  [
+   0.025916,
+   0.024247,
+   0.015961,
+   0.006427,
+   0.001941,
+   0.000469,
+   9.4e-05,
+   1.6e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.055438,
+   0.076068,
+   0.041327,
+   0.016641,
+   0.005026,
+   0.001214,
+   0.000244,
+   4.2e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.074642,
+   0.090168,
+   0.057647,
+   0.021544,
+   0.006506,
+   0.001572,
+   0.000316,
+   5.5e-05,
+   8e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.064422,
+   0.077822,
+   0.047005,
+   0.020034,
+   0.005615,
+   0.001357,
+   0.000273,
+   4.7e-05,
+   7e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.041701,
+   0.050375,
+   0.030427,
+   0.012252,
+   0.003916,
+   0.000878,
+   0.000177,
+   3.1e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.021595,
+   0.026086,
+   0.015756,
+   0.006345,
+   0.001916,
+   0.00049,
+   9.2e-05,
+   1.6e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.009319,
+   0.011257,
+   0.006799,
+   0.002738,
+   0.000827,
+   0.0002,
+   4.3e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.003447,
+   0.004164,
+   0.002515,
+   0.001013,
+   0.000306,
+   7.4e-05,
+   1.5e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001116,
+   0.001348,
+   0.000814,
+   0.000328,
+   9.9e-05,
+   2.4e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000321,
+   0.000388,
+   0.000234,
+   9.4e-05,
+   2.8e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   8.3e-05,
+   0.0001,
+   6.1e-05,
+   2.4e-05,
+   7e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.6686862076081161,
+   0.1752499158721863,
+   0.15606387651969755
+  ],
+  "elo": [
+   0.701345,
+   0.189555,
+   0.109101
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Real Betis": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "283892",
+     "name": "Álvaro Valles",
+     "short": "Á. Valles",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "181530",
+     "name": "Diego Llorente",
+     "short": "D. Llorente",
+     "number": "3",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "395941",
+     "name": "Ángel Ortiz",
+     "short": "Á. Ortiz",
+     "number": "12",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "145078",
+     "name": "Marc Bartra",
+     "short": "M. Bartra",
+     "number": "5",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "213050",
+     "name": "Fran García",
+     "short": "F. García",
+     "number": "11",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "242008",
+     "name": "Marc Roca",
+     "short": "M. Roca",
+     "number": "21",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "143564",
+     "name": "Isco",
+     "short": "Isco",
+     "number": "22",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "322908",
+     "name": "Nelson Deossa",
+     "short": "N. Deossa",
+     "number": "18",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "300912",
+     "name": "Abde Ezzalzouli",
+     "short": "A. Ezzalzouli",
+     "number": "10",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "70224",
+     "name": "Rodrigo Riquelme",
+     "short": "R. Riquelme",
+     "number": "17",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "336809",
+     "name": "Cucho Hernández",
+     "short": "C. Hernández",
+     "number": "9",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "279790",
+     "name": "Troy Parrott",
+     "short": "T. Parrott",
+     "number": "19",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "292222",
+     "name": "Iker Losada",
+     "short": "I. Losada",
+     "number": "14",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "178978",
+     "name": "Héctor Bellerín",
+     "short": "H. Bellerín",
+     "number": "2",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "411284",
+     "name": "José Morante",
+     "short": "J. Morante",
+     "number": "27",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "283827",
+     "name": "Álvaro Fidalgo",
+     "short": "Á. Fidalgo",
+     "number": "15",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "268601",
+     "name": "Aitor Ruibal",
+     "short": "A. Ruibal",
+     "number": "24",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "390091",
+     "name": "Manu González",
+     "short": "M. González",
+     "number": "31",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "359912",
+     "name": "Facundo Bernal",
+     "short": "F. Bernal",
+     "number": "6",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "279660",
+     "name": "Diego Conde",
+     "short": "D. Conde",
+     "number": "13",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "269655",
+     "name": "Junior Firpo",
+     "short": "J. Firpo",
+     "number": "23",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Racing de Santander": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "323970",
+     "name": "Julen Agirrezabala",
+     "short": "J. Agirrezabala",
+     "number": "13",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "361455",
+     "name": "Pedro Felipe ",
+     "short": "Pedro Felipe ",
+     "number": "22",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "242007",
+     "name": "Aarón Martín",
+     "short": "A. Martín",
+     "number": "3",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "367499",
+     "name": "Facundo González",
+     "short": "F. González",
+     "number": "16",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "178237",
+     "name": "Jorge Salinas",
+     "short": "J. Salinas",
+     "number": "17",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "125383",
+     "name": "Sergio Canales",
+     "short": "S. Canales",
+     "number": "20",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "107960",
+     "name": "Matteo Prati",
+     "short": "M. Prati",
+     "number": "18",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "284699",
+     "name": "Iñigo Vicente",
+     "short": "I. Vicente",
+     "number": "10",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "286604",
+     "name": "André Almeida",
+     "short": "A. Almeida",
+     "number": "8",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "417258",
+     "name": "Iker Luque",
+     "short": "I. Luque",
+     "number": "19",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "390389",
+     "name": "Yassir Zabiri",
+     "short": "Y. Zabiri",
+     "number": "21",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "289439",
+     "name": "Giorgi Guliashvili",
+     "short": "G. Guliashvili",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "279699",
+     "name": "Íñigo Sainz",
+     "short": "Í. Sainz",
+     "number": "6",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "400222",
+     "name": "Simon Eriksson",
+     "short": "S. Eriksson",
+     "number": "1",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "333927",
+     "name": "Jeanuël Belocian",
+     "short": "J. Belocian",
+     "number": "24",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "222365",
+     "name": "Asier Villalibre",
+     "short": "A. Villalibre",
+     "number": "12",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "3100788",
+     "name": "Hugo Pérez Sañudo",
+     "short": "H. Pérez Sañudo",
+     "number": "38",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "334268",
+     "name": "Juan Carlos Arana",
+     "short": "Juan Carlos Arana",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "259839",
+     "name": "Manu",
+     "short": "Manu",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "3128976",
+     "name": "Jorge Castellanos Del Olmo",
+     "short": "J. Castellanos Del Olmo",
+     "number": "33",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "330545",
+     "name": "Iván Martín",
+     "short": "I. Martín",
+     "number": "23",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "xi_missing": {
+  "home": {
+   "att": 0.5229380449939725,
+   "def": 2.1500000000000004
+  },
+  "away": {
+   "att": 0.31472922502334266,
+   "def": 2.5424242424242425
+  }
+ }
+}
