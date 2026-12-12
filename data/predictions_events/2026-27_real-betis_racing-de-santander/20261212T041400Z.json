@@ -1,0 +1,503 @@
+{
+"fixture_id": "2026-27_real-betis_racing-de-santander",
+"home": "Real Betis",
+"away": "Racing de Santander",
+"kickoff_utc": "2026-12-12T20:00:00+00:00",
+"generated_at": "2026-12-12T04:14:00+00:00",
+"model_version": "ev-1",
+"referee": "Miguel Ángel Ortiz Arias",
+"team": {
+"corners": {
+"exp_home": 9.49,
+"exp_away": 4.79,
+"exp_total": 14.27,
+"line": 9.5,
+"p_over": 0.8452,
+"p_home_more": 0.8152,
+"p_equal": 0.0553,
+"p_away_more": 0.1295,
+"ref_factor": null
+},
+"yellows": {
+"exp_home": 1.98,
+"exp_away": 2.51,
+"exp_total": 4.48,
+"line": 4.5,
+"p_over": 0.4644,
+"p_home_more": 0.3091,
+"p_equal": 0.1893,
+"p_away_more": 0.5016,
+"ref_factor": 0.965
+},
+"fouls": {
+"exp_home": 10.82,
+"exp_away": 11.74,
+"exp_total": 22.57,
+"line": 24.5,
+"p_over": 0.336,
+"p_home_more": 0.3871,
+"p_equal": 0.0798,
+"p_away_more": 0.5331,
+"ref_factor": 0.934
+},
+"shots": {
+"exp_home": 23.53,
+"exp_away": 12.32,
+"exp_total": 35.85,
+"line": 24.5,
+"p_over": 0.9179,
+"p_home_more": 0.9015,
+"p_equal": 0.0204,
+"p_away_more": 0.0781,
+"ref_factor": null
+},
+"sot": {
+"exp_home": 8.28,
+"exp_away": 4.82,
+"exp_total": 13.1,
+"line": 8.5,
+"p_over": 0.8942,
+"p_home_more": 0.7845,
+"p_equal": 0.0714,
+"p_away_more": 0.1442,
+"ref_factor": null
+},
+"offsides": {
+"exp_home": 2.49,
+"exp_away": 1.97,
+"exp_total": 4.47,
+"line": 3.5,
+"p_over": 0.6271,
+"p_home_more": 0.4956,
+"p_equal": 0.1797,
+"p_away_more": 0.3246,
+"ref_factor": null
+},
+"pens": {
+"exp_home": 0.23,
+"exp_away": 0.13,
+"exp_total": 0.36,
+"line": 0.5,
+"p_over": 0.3024,
+"p_home_more": 0.1825,
+"p_equal": 0.7186,
+"p_away_more": 0.0988,
+"ref_factor": null
+},
+"referee": {
+"name": "Miguel Ángel Ortiz Arias",
+"factor": 0.965,
+"n": 24
+}
+},
+"lam_home": 2.519733970964753,
+"lam_away": 1.1819801969725807,
+"players": {
+"home": [
+{
+"id": "336809",
+"name": "Cucho",
+"min": 57.4,
+"lam_g": 0.415,
+"p_goal": 0.3396,
+"p_assist": 0.1078,
+"p_sot": 0.6581,
+"p_first": 0.1093
+},
+{
+"id": "279790",
+"name": "Parrott",
+"min": 34.9,
+"lam_g": 0.349,
+"p_goal": 0.2946,
+"p_assist": 0.0866,
+"p_sot": 0.5243,
+"p_first": 0.092
+},
+{
+"id": "300912",
+"name": "Abde",
+"min": 60.5,
+"lam_g": 0.3309,
+"p_goal": 0.2817,
+"p_assist": 0.1728,
+"p_sot": 0.6139,
+"p_first": 0.0872
+},
+{
+"id": "143564",
+"name": "Isco",
+"min": 59.8,
+"lam_g": 0.2757,
+"p_goal": 0.2409,
+"p_assist": 0.234,
+"p_sot": 0.693,
+"p_first": 0.0726
+},
+{
+"id": "70224",
+"name": "Riquelme",
+"min": 39.6,
+"lam_g": 0.1736,
+"p_goal": 0.1594,
+"p_assist": 0.0927,
+"p_sot": 0.3874,
+"p_first": 0.0457
+},
+{
+"id": "268601",
+"name": "Ruibal",
+"min": 49.8,
+"lam_g": 0.1364,
+"p_goal": 0.1275,
+"p_assist": 0.088,
+"p_sot": 0.3713,
+"p_first": 0.0359
+},
+{
+"id": "411284",
+"name": "Morante",
+"min": 39.5,
+"lam_g": 0.1205,
+"p_goal": 0.1135,
+"p_assist": 0.0801,
+"p_sot": 0.3194,
+"p_first": 0.0317
+},
+{
+"id": "322908",
+"name": "Deossa",
+"min": 59.6,
+"lam_g": 0.1172,
+"p_goal": 0.1106,
+"p_assist": 0.1017,
+"p_sot": 0.4685,
+"p_first": 0.0309
+},
+{
+"id": "145078",
+"name": "Bartra",
+"min": 75.7,
+"lam_g": 0.0931,
+"p_goal": 0.0889,
+"p_assist": 0.0593,
+"p_sot": 0.4163,
+"p_first": 0.0245
+},
+{
+"id": "242008",
+"name": "Marc Roca",
+"min": 71.1,
+"lam_g": 0.0743,
+"p_goal": 0.0716,
+"p_assist": 0.1272,
+"p_sot": 0.2428,
+"p_first": 0.0196
+},
+{
+"id": "213050",
+"name": "Fran García",
+"min": 70.7,
+"lam_g": 0.0692,
+"p_goal": 0.0669,
+"p_assist": 0.0939,
+"p_sot": 0.2108,
+"p_first": 0.0182
+},
+{
+"id": "178978",
+"name": "Bellerín",
+"min": 53.0,
+"lam_g": 0.0687,
+"p_goal": 0.0664,
+"p_assist": 0.1156,
+"p_sot": 0.2494,
+"p_first": 0.0181
+},
+{
+"id": "359912",
+"name": "Bernal",
+"min": 35.8,
+"lam_g": 0.0547,
+"p_goal": 0.0532,
+"p_assist": 0.0485,
+"p_sot": 0.1796,
+"p_first": 0.0144
+},
+{
+"id": "336480",
+"name": "Valentín Gómez",
+"min": 48.5,
+"lam_g": 0.0526,
+"p_goal": 0.0513,
+"p_assist": 0.06,
+"p_sot": 0.2081,
+"p_first": 0.0139
+},
+{
+"id": "181530",
+"name": "D. Llorente",
+"min": 41.2,
+"lam_g": 0.0513,
+"p_goal": 0.05,
+"p_assist": 0.0311,
+"p_sot": 0.1541,
+"p_first": 0.0135
+},
+{
+"id": "395941",
+"name": "Ortiz",
+"min": 39.3,
+"lam_g": 0.0458,
+"p_goal": 0.0448,
+"p_assist": 0.0815,
+"p_sot": 0.1276,
+"p_first": 0.0121
+},
+{
+"id": "283827",
+"name": "Fidalgo",
+"min": 20.0,
+"lam_g": 0.0362,
+"p_goal": 0.0356,
+"p_assist": 0.0537,
+"p_sot": 0.1176,
+"p_first": 0.0095
+},
+{
+"id": "269655",
+"name": "Junior",
+"min": 24.3,
+"lam_g": 0.0312,
+"p_goal": 0.0307,
+"p_assist": 0.0452,
+"p_sot": 0.0756,
+"p_first": 0.0082
+},
+{
+"id": "279660",
+"name": "Conde",
+"min": 10.8,
+"lam_g": 0.0243,
+"p_goal": 0.024,
+"p_assist": 0.0246,
+"p_sot": 0.0781,
+"p_first": 0.0064
+},
+{
+"id": "283892",
+"name": "Valles",
+"min": 85.8,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+],
+"away": [
+{
+"id": "390389",
+"name": "Zabiri",
+"min": 79.5,
+"lam_g": 0.3989,
+"p_goal": 0.3289,
+"p_assist": 0.0354,
+"p_sot": 0.7498,
+"p_first": 0.1051
+},
+{
+"id": "125383",
+"name": "Canales",
+"min": 71.2,
+"lam_g": 0.1403,
+"p_goal": 0.1309,
+"p_assist": 0.0694,
+"p_sot": 0.3992,
+"p_first": 0.037
+},
+{
+"id": "417258",
+"name": "Luque",
+"min": 69.6,
+"lam_g": 0.1033,
+"p_goal": 0.0982,
+"p_assist": 0.0588,
+"p_sot": 0.4268,
+"p_first": 0.0272
+},
+{
+"id": "284699",
+"name": "Iñigo Vicente",
+"min": 78.2,
+"lam_g": 0.0689,
+"p_goal": 0.0666,
+"p_assist": 0.2247,
+"p_sot": 0.3708,
+"p_first": 0.0182
+},
+{
+"id": "222365",
+"name": "Villalibre",
+"min": 18.2,
+"lam_g": 0.0645,
+"p_goal": 0.0624,
+"p_assist": 0.0119,
+"p_sot": 0.2113,
+"p_first": 0.017
+},
+{
+"id": "289439",
+"name": "Guliashvili",
+"min": 18.3,
+"lam_g": 0.0503,
+"p_goal": 0.0491,
+"p_assist": 0.0105,
+"p_sot": 0.1745,
+"p_first": 0.0133
+},
+{
+"id": "242007",
+"name": "Aarón",
+"min": 50.2,
+"lam_g": 0.0452,
+"p_goal": 0.0442,
+"p_assist": 0.0815,
+"p_sot": 0.0954,
+"p_first": 0.0119
+},
+{
+"id": "178237",
+"name": "Salinas",
+"min": 81.2,
+"lam_g": 0.0448,
+"p_goal": 0.0438,
+"p_assist": 0.0641,
+"p_sot": 0.1908,
+"p_first": 0.0118
+},
+{
+"id": "3100788",
+"name": "Hugo Pérez",
+"min": 52.1,
+"lam_g": 0.044,
+"p_goal": 0.0431,
+"p_assist": 0.0398,
+"p_sot": 0.2447,
+"p_first": 0.0116
+},
+{
+"id": "361455",
+"name": "Pedro Felipe",
+"min": 57.6,
+"lam_g": 0.0363,
+"p_goal": 0.0356,
+"p_assist": 0.0242,
+"p_sot": 0.105,
+"p_first": 0.0096
+},
+{
+"id": "330545",
+"name": "Iván Martín",
+"min": 69.0,
+"lam_g": 0.0282,
+"p_goal": 0.0278,
+"p_assist": 0.0391,
+"p_sot": 0.1368,
+"p_first": 0.0074
+},
+{
+"id": "333927",
+"name": "Belocian",
+"min": 56.3,
+"lam_g": 0.026,
+"p_goal": 0.0257,
+"p_assist": 0.0189,
+"p_sot": 0.1029,
+"p_first": 0.0069
+},
+{
+"id": "107960",
+"name": "Prati",
+"min": 49.8,
+"lam_g": 0.0242,
+"p_goal": 0.0239,
+"p_assist": 0.0223,
+"p_sot": 0.051,
+"p_first": 0.0064
+},
+{
+"id": "259839",
+"name": "Hernando",
+"min": 36.5,
+"lam_g": 0.0231,
+"p_goal": 0.0228,
+"p_assist": 0.0116,
+"p_sot": 0.0864,
+"p_first": 0.0061
+},
+{
+"id": "286604",
+"name": "Almeida",
+"min": 36.6,
+"lam_g": 0.0222,
+"p_goal": 0.022,
+"p_assist": 0.0549,
+"p_sot": 0.1531,
+"p_first": 0.0058
+},
+{
+"id": "334268",
+"name": "Arana",
+"min": 7.7,
+"lam_g": 0.0202,
+"p_goal": 0.02,
+"p_assist": 0.0053,
+"p_sot": 0.0595,
+"p_first": 0.0053
+},
+{
+"id": "367499",
+"name": "Facu González",
+"min": 25.9,
+"lam_g": 0.0177,
+"p_goal": 0.0176,
+"p_assist": 0.0074,
+"p_sot": 0.0416,
+"p_first": 0.0047
+},
+{
+"id": "279699",
+"name": "Sainz-Maza",
+"min": 32.8,
+"lam_g": 0.0172,
+"p_goal": 0.0171,
+"p_assist": 0.0208,
+"p_sot": 0.0699,
+"p_first": 0.0045
+},
+{
+"id": "400222",
+"name": "Eriksson",
+"min": 10.8,
+"lam_g": 0.0066,
+"p_goal": 0.0066,
+"p_assist": 0.0054,
+"p_sot": 0.031,
+"p_first": 0.0017
+},
+{
+"id": "323970",
+"name": "Agirrezabala",
+"min": 85.8,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+]
+},
+"lineup_kind": "probable",
+"data_version": "87b3bcdb953207d7"
+}

@@ -1,0 +1,341 @@
+{
+ "fixture_id": "2026-27_espanyol_celta",
+ "season": "2026-27",
+ "home": "Espanyol",
+ "away": "Celta",
+ "kickoff_utc": "2026-12-14T20:00:00+00:00",
+ "generated_at": "2026-12-12T04:14:00+00:00",
+ "cutoff": "2026-12-12T04:14:00+00:00",
+ "horizon_hours": 63.8,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "9f907fae403c0238",
+ "lam_home": 1.2478868241871728,
+ "lam_away": 1.1768473330485356,
+ "rho": -0.033714333142633834,
+ "markets": {
+  "p_home": 0.37075506260311036,
+  "p_draw": 0.2956107367330502,
+  "p_away": 0.33363420066383953,
+  "p_1x": 0.6663657993361606,
+  "p_x2": 0.6292449373968898,
+  "p_12": 0.70438926326695,
+  "btts": 0.5004718415784171,
+  "home_clean_sheet": 0.30955155268111495,
+  "away_clean_sheet": 0.28682825389290595,
+  "exp_home": 1.2448538747554252,
+  "exp_away": 1.1695001373562157,
+  "over_0.5": 0.9031483518475623,
+  "under_0.5": 0.09685164815243774,
+  "over_1.5": 0.7008153551346892,
+  "under_1.5": 0.2991846448653108,
+  "over_2.5": 0.43272241263698025,
+  "under_2.5": 0.5672775873630198,
+  "over_3.5": 0.22600342853197075,
+  "under_3.5": 0.7739965714680292,
+  "over_4.5": 0.0978377427030074,
+  "under_4.5": 0.9021622572969926,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.14009269780006497
+   },
+   {
+    "score": "1-0",
+    "p": 0.1047454788836934
+   },
+   {
+    "score": "0-1",
+    "p": 0.09758751782917967
+   },
+   {
+    "score": "0-0",
+    "p": 0.09685164815243782
+   },
+   {
+    "score": "2-1",
+    "p": 0.08009088945402387
+   }
+  ],
+  "tail_mass": 1.429369942407277e-07
+ },
+ "grid": [
+  [
+   0.096852,
+   0.097588,
+   0.059945,
+   0.023515,
+   0.006918,
+   0.001628,
+   0.000319,
+   5.4e-05,
+   8e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.104745,
+   0.140093,
+   0.074804,
+   0.029344,
+   0.008633,
+   0.002032,
+   0.000399,
+   6.7e-05,
+   1e-05,
+   1e-06,
+   0.0
+  ],
+  [
+   0.068055,
+   0.080091,
+   0.049757,
+   0.018309,
+   0.005387,
+   0.001268,
+   0.000249,
+   4.2e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.028309,
+   0.033315,
+   0.019603,
+   0.008119,
+   0.002241,
+   0.000527,
+   0.000103,
+   1.7e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.008831,
+   0.010393,
+   0.006116,
+   0.002399,
+   0.000745,
+   0.000165,
+   3.2e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.002204,
+   0.002594,
+   0.001526,
+   0.000599,
+   0.000176,
+   4.4e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000458,
+   0.000539,
+   0.000317,
+   0.000125,
+   3.7e-05,
+   9e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   8.2e-05,
+   9.6e-05,
+   5.7e-05,
+   2.2e-05,
+   7e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.3e-05,
+   1.5e-05,
+   9e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.37540141130884114,
+   0.2834992846990446,
+   0.34109930399211413
+  ],
+  "elo": [
+   0.401771,
+   0.298036,
+   0.300193
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.29362556602274187,
+  "home_adv": 0.268481980991533,
+  "rho": -0.033714333142633834,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.21662895265705065,
+  "defense_home": -0.034034838812789354,
+  "attack_away": -0.09675161588459474,
+  "defense_away": -0.12402701426964703,
+  "n_home": 115,
+  "n_away": 153
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Espanyol",
+     "player": "Urko González de Zarate",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.1,
+     "ga_share": 0.0,
+     "starts": 0.8
+    },
+    {
+     "team": "Espanyol",
+     "player": "Álex Calatrava",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.05,
+     "starts": 0.64
+    },
+    {
+     "team": "Espanyol",
+     "player": "Gabriel Moscardo",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta julio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.2
+    },
+    {
+     "team": "Espanyol",
+     "player": "Kike García",
+     "kind": "lesió",
+     "detail": "Rotura completa del tendón proximal del bíceps femoral",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.05,
+   "def_abs": 0.0,
+   "rest_days": 10.0,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Celta",
+     "player": "Miguel Román",
+     "kind": "lesió",
+     "detail": "Sometido a artroscopia en la rodilla",
+     "status": "Disponible para la jornada 16",
+     "p_play": 0.1,
+     "ga_share": 0.067,
+     "starts": 0.85
+    },
+    {
+     "team": "Celta",
+     "player": "Sebastián Cáceres",
+     "kind": "lesió",
+     "detail": "Lesión en el bíceps femoral derecho",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.1,
+     "ga_share": 0.0,
+     "starts": 0.64
+    },
+    {
+     "team": "Celta",
+     "player": "Álvaro Núñez",
+     "kind": "lesió",
+     "detail": "Operado de apendicitis",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.45
+    },
+    {
+     "team": "Celta",
+     "player": "Iago Aspas",
+     "kind": "lesió",
+     "detail": "Rotura fibrilar en el bíceps femoral",
+     "status": "Baja hasta mediados de enero",
+     "p_play": 0.0,
+     "ga_share": 0.094,
+     "starts": 0.3
+    }
+   ],
+   "att_abs": 0.1537,
+   "def_abs": 1.0227,
+   "rest_days": 4.09375,
+   "short_rest": false,
+   "load": 1.0
+  }
+ }
+}
