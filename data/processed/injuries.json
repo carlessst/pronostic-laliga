@@ -1,5 +1,5 @@
 {
- "fetched_utc": "2026-12-13T14:58:00+00:00",
+ "fetched_utc": "2026-12-13T17:18:00+00:00",
  "rows": [
   {
    "team": "Alavés",
@@ -43,14 +43,6 @@
   },
   {
    "team": "Atlético de Madrid",
-   "player": "Alexander Sorloth",
-   "kind": "lesió",
-   "detail": "Lesión de gemelo",
-   "status": "Baja confirmada para la jornada 16",
-   "p_play": 0.0
-  },
-  {
-   "team": "Atlético de Madrid",
    "player": "Álex Baena",
    "kind": "lesió",
    "detail": "Lesión muscular en el muslo",
@@ -67,11 +59,19 @@
   },
   {
    "team": "Atlético de Madrid",
+   "player": "Alexander Sorloth",
+   "kind": "lesió",
+   "detail": "Lesión de gemelo",
+   "status": "Duda para la jornada 17",
+   "p_play": 0.1
+  },
+  {
+   "team": "Atlético de Madrid",
    "player": "Julián Álvarez",
    "kind": "lesió",
    "detail": "Contusión en el pie",
-   "status": "Baja confirmada para la jornada 16",
-   "p_play": 0.0
+   "status": "Duda para la jornada 17",
+   "p_play": 0.5
   },
   {
    "team": "FC Barcelona",
@@ -248,14 +248,6 @@
    "detail": "Molestias sin determinar",
    "status": "Duda para la jornada 17",
    "p_play": 0.5
-  },
-  {
-   "team": "Elche",
-   "player": "Adam Boayar",
-   "kind": "lesió",
-   "detail": "Molestias sin determinar",
-   "status": "Duda para la jornada 17",
-   "p_play": 0.0
   },
   {
    "team": "Elche",
@@ -598,7 +590,7 @@
    "player": "Jesús Vázquez",
    "kind": "lesió",
    "detail": "Lesión en el aductor",
-   "status": "Baja confirmada para la jornada 16",
+   "status": "Baja confirmada para la jornada 17",
    "p_play": 0.0
   },
   {
@@ -606,7 +598,7 @@
    "player": "Kayne van Oevelen",
    "kind": "lesió",
    "detail": "Molestias en la rodilla",
-   "status": "Baja confirmada para la jornada 16",
+   "status": "Baja confirmada para la jornada 17",
    "p_play": 0.05
   },
   {
@@ -654,6 +646,14 @@
    "player": "Antonio Sivera",
    "kind": "sanció",
    "detail": "Roja directa",
+   "status": null,
+   "p_play": 0.0
+  },
+  {
+   "team": "Deportivo",
+   "player": "José María Giménez",
+   "kind": "sanció",
+   "detail": "Acumulación de tarjetas",
    "status": null,
    "p_play": 0.0
   },
