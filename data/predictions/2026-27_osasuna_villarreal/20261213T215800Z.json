@@ -1,0 +1,341 @@
+{
+ "fixture_id": "2026-27_osasuna_villarreal",
+ "season": "2026-27",
+ "home": "Osasuna",
+ "away": "Villarreal",
+ "kickoff_utc": "2026-12-19T17:30:00+00:00",
+ "generated_at": "2026-12-13T21:58:00+00:00",
+ "cutoff": "2026-12-13T21:58:00+00:00",
+ "horizon_hours": 139.5,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "8f85b4b1f2124b96",
+ "lam_home": 1.2641250904062304,
+ "lam_away": 1.5458859340089885,
+ "rho": -0.04073262603782102,
+ "markets": {
+  "p_home": 0.3005733030854088,
+  "p_draw": 0.2715314248391188,
+  "p_away": 0.42789527207547273,
+  "p_1x": 0.5721047279245276,
+  "p_x2": 0.6994266969145915,
+  "p_12": 0.7284685751608815,
+  "btts": 0.5723936371274976,
+  "home_clean_sheet": 0.21320777191710313,
+  "away_clean_sheet": 0.2825272036939546,
+  "exp_home": 1.259246586067128,
+  "exp_away": 1.5401736766166927,
+  "over_0.5": 0.9318713872614447,
+  "under_0.5": 0.0681286127385553,
+  "over_1.5": 0.7750026693446391,
+  "under_1.5": 0.22499733065536087,
+  "over_2.5": 0.5286305417800646,
+  "under_2.5": 0.47136945821993537,
+  "over_3.5": 0.3097579023273177,
+  "under_3.5": 0.6902420976726823,
+  "over_4.5": 0.15222985477359857,
+  "under_4.5": 0.8477701452264015,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.12834340860618396
+   },
+   {
+    "score": "1-2",
+    "p": 0.08964501703501901
+   },
+   {
+    "score": "0-1",
+    "p": 0.08702219777387116
+   },
+   {
+    "score": "2-1",
+    "p": 0.07283294140875973
+   },
+   {
+    "score": "0-2",
+    "p": 0.07091467269762941
+   }
+  ],
+  "tail_mass": 8.413558505449004e-07
+ },
+ "grid": [
+  [
+   0.068129,
+   0.087022,
+   0.070915,
+   0.036542,
+   0.014122,
+   0.004366,
+   0.001125,
+   0.000248,
+   4.8e-05,
+   8e-06,
+   1e-06
+  ],
+  [
+   0.069847,
+   0.128343,
+   0.089645,
+   0.046194,
+   0.017853,
+   0.00552,
+   0.001422,
+   0.000314,
+   6.1e-05,
+   1e-05,
+   2e-06
+  ],
+  [
+   0.047114,
+   0.072833,
+   0.060248,
+   0.029197,
+   0.011284,
+   0.003489,
+   0.000899,
+   0.000199,
+   3.8e-05,
+   7e-06,
+   1e-06
+  ],
+  [
+   0.019853,
+   0.03069,
+   0.023722,
+   0.013082,
+   0.004755,
+   0.00147,
+   0.000379,
+   8.4e-05,
+   1.6e-05,
+   3e-06,
+   0.0
+  ],
+  [
+   0.006274,
+   0.009699,
+   0.007497,
+   0.003863,
+   0.001598,
+   0.000465,
+   0.00012,
+   2.6e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.001586,
+   0.002452,
+   0.001895,
+   0.000977,
+   0.000377,
+   0.000125,
+   3e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000334,
+   0.000517,
+   0.000399,
+   0.000206,
+   8e-05,
+   2.5e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   6e-05,
+   9.3e-05,
+   7.2e-05,
+   3.7e-05,
+   1.4e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-05,
+   1.5e-05,
+   1.1e-05,
+   6e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.3068867869736135,
+   0.2590486175934084,
+   0.434064595432978
+  ],
+  "elo": [
+   0.269858,
+   0.293239,
+   0.436902
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.2919075108165503,
+  "home_adv": 0.26726385828284716,
+  "rho": -0.04073262603782102,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.14184435682228272,
+  "defense_home": -0.014845837246634054,
+  "attack_away": 0.15853549250786844,
+  "defense_away": -0.18294675752007583,
+  "n_home": 154,
+  "n_away": 154
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Osasuna",
+     "player": "Moi Gómez",
+     "kind": "lesió",
+     "detail": "Molestias musculares",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.3,
+     "ga_share": 0.088,
+     "starts": 0.6
+    },
+    {
+     "team": "Osasuna",
+     "player": "Abel Bretones",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.1,
+     "ga_share": 0.069,
+     "starts": 0.6
+    },
+    {
+     "team": "Osasuna",
+     "player": "Aitor Fernández",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    }
+   ],
+   "att_abs": 0.1238,
+   "def_abs": 0.89,
+   "rest_days": 2.8958333333333335,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Villarreal",
+     "player": "Renato Veiga",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.3,
+     "ga_share": 0.016,
+     "starts": 0.9
+    },
+    {
+     "team": "Villarreal",
+     "player": "Tajon Buchanan",
+     "kind": "lesió",
+     "detail": "Lesión en el bíceps femoral de la pierna derecha",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.0,
+     "ga_share": 0.045,
+     "starts": 0.7
+    },
+    {
+     "team": "Villarreal",
+     "player": "Nathan-Dylan Saliba",
+     "kind": "lesió",
+     "detail": "Operado del tobillo",
+     "status": "baja hasta finales de febrero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.38
+    },
+    {
+     "team": "Villarreal",
+     "player": "Alassane Diatta",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    },
+    {
+     "team": "Villarreal",
+     "player": "Tani Oluwaseyi",
+     "kind": "lesió",
+     "detail": "Molestias en el aductor",
+     "status": "Disponible para la jornada 17",
+     "p_play": 0.7,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0569,
+   "def_abs": 0.63,
+   "rest_days": 3.8958333333333335,
+   "short_rest": true,
+   "load": 2.0
+  }
+ }
+}
