@@ -1,0 +1,341 @@
+{
+ "fixture_id": "2026-27_real-sociedad_getafe",
+ "season": "2026-27",
+ "home": "Real Sociedad",
+ "away": "Getafe",
+ "kickoff_utc": "2026-12-13T17:30:00+00:00",
+ "generated_at": "2026-12-13T14:58:00+00:00",
+ "cutoff": "2026-12-13T14:58:00+00:00",
+ "horizon_hours": 2.5,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "07eb61c615006429",
+ "lam_home": 1.5183012117559662,
+ "lam_away": 0.8391171927064657,
+ "rho": -0.03723467820451177,
+ "markets": {
+  "p_home": 0.52001758622991,
+  "p_draw": 0.27964845770792485,
+  "p_away": 0.20033395606216503,
+  "p_1x": 0.7996660439378349,
+  "p_x2": 0.4799824137700899,
+  "p_12": 0.720351542292075,
+  "btts": 0.4507627957175524,
+  "home_clean_sheet": 0.4309514984348569,
+  "away_clean_sheet": 0.22153520940043425,
+  "exp_home": 1.5071729784388856,
+  "exp_away": 0.8392558280101504,
+  "over_0.5": 0.8967504964471562,
+  "under_0.5": 0.10324950355284379,
+  "over_1.5": 0.6857844531160598,
+  "under_1.5": 0.31421554688394016,
+  "over_2.5": 0.4152554285071587,
+  "under_2.5": 0.5847445714928413,
+  "over_3.5": 0.21168196854388593,
+  "under_3.5": 0.788318031456114,
+  "over_4.5": 0.08955363729883603,
+  "under_4.5": 0.910446362701164,
+  "top_scores": [
+   {
+    "score": "1-0",
+    "p": 0.13704905348791535
+   },
+   {
+    "score": "1-1",
+    "p": 0.13026182297652455
+   },
+   {
+    "score": "2-0",
+    "p": 0.10739639266031331
+   },
+   {
+    "score": "0-0",
+    "p": 0.10324950355284378
+   },
+   {
+    "score": "2-1",
+    "p": 0.09011815951592338
+   }
+  ],
+  "tail_mass": 6.218011989744809e-07
+ },
+ "grid": [
+  [
+   0.10325,
+   0.073917,
+   0.032871,
+   0.009194,
+   0.001929,
+   0.000324,
+   4.5e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.137049,
+   0.130262,
+   0.049908,
+   0.013959,
+   0.002928,
+   0.000491,
+   6.9e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.107396,
+   0.090118,
+   0.04,
+   0.010597,
+   0.002223,
+   0.000373,
+   5.2e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.054353,
+   0.045609,
+   0.019136,
+   0.005662,
+   0.001125,
+   0.000189,
+   2.6e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.020631,
+   0.017312,
+   0.007263,
+   0.002032,
+   0.000451,
+   7.2e-05,
+   1e-05,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.006265,
+   0.005257,
+   0.002206,
+   0.000617,
+   0.000129,
+   2.3e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001585,
+   0.00133,
+   0.000558,
+   0.000156,
+   3.3e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000344,
+   0.000289,
+   0.000121,
+   3.4e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   6.5e-05,
+   5.5e-05,
+   2.3e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.1e-05,
+   9e-06,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.5283244189399809,
+   0.2685587634485499,
+   0.2031168176114691
+  ],
+  "elo": [
+   0.521373,
+   0.269968,
+   0.208659
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.29805952624905996,
+  "home_adv": 0.26032046283855115,
+  "rho": -0.03723467820451177,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.016294745663776686,
+  "defense_home": -0.03410484399422566,
+  "attack_away": -0.4393595831101629,
+  "defense_away": -0.12449315741766308,
+  "n_home": 154,
+  "n_away": 153
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Real Sociedad",
+     "player": "Ander Barrenetxea",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja hasta mayo",
+     "p_play": 0.0,
+     "ga_share": 0.111,
+     "starts": 0.75
+    },
+    {
+     "team": "Real Sociedad",
+     "player": "Álvaro Odriozola",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.019,
+     "starts": 0.1
+    }
+   ],
+   "att_abs": 0.13,
+   "def_abs": 0.1,
+   "rest_days": 2.8958333333333335,
+   "short_rest": true,
+   "load": 2.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Getafe",
+     "player": "Christantus Uche",
+     "kind": "lesió",
+     "detail": "Rotura de ligamento cruzado y menisco",
+     "status": "Baja hasta mayo 2027",
+     "p_play": 0.0,
+     "ga_share": 0.286,
+     "starts": 1.0
+    },
+    {
+     "team": "Getafe",
+     "player": "Daniel Carvajal",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 1.0
+    },
+    {
+     "team": "Getafe",
+     "player": "Dakonam Djené",
+     "kind": "lesió",
+     "detail": "Lesión muscular en el muslo",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 1.0
+    },
+    {
+     "team": "Getafe",
+     "player": "Orel Mangala",
+     "kind": "lesió",
+     "detail": "Lesión indeterminada",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.083,
+     "starts": 0.83
+    },
+    {
+     "team": "Getafe",
+     "player": "Kiko Femenia",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Baja confirmada para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.048,
+     "starts": 0.75
+    },
+    {
+     "team": "Getafe",
+     "player": "Juanmi Jiménez",
+     "kind": "lesió",
+     "detail": "Lesión de rodilla",
+     "status": "Baja indefinida",
+     "p_play": 0.0,
+     "ga_share": 0.042,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.4583,
+   "def_abs": 2.75,
+   "rest_days": 2.9895833333333335,
+   "short_rest": true,
+   "load": 2.0
+  }
+ }
+}
