@@ -1,0 +1,408 @@
+{
+"fixture_id": "2026-27_valencia_espanyol",
+"home": "Valencia",
+"away": "Espanyol",
+"kickoff_utc": "2026-12-19T15:15:00+00:00",
+"generated_at": "2026-12-13T21:34:00+00:00",
+"model_version": "ev-1",
+"referee": null,
+"team": {
+"corners": {
+"exp_home": 5.79,
+"exp_away": 3.7,
+"exp_total": 9.49,
+"line": 9.5,
+"p_over": 0.4664,
+"p_home_more": 0.6672,
+"p_equal": 0.0997,
+"p_away_more": 0.2331,
+"ref_factor": null
+},
+"yellows": {
+"exp_home": 2.15,
+"exp_away": 2.61,
+"exp_total": 4.76,
+"line": 4.5,
+"p_over": 0.5162,
+"p_home_more": 0.3277,
+"p_equal": 0.1849,
+"p_away_more": 0.4874,
+"ref_factor": null
+},
+"fouls": {
+"exp_home": 12.3,
+"exp_away": 13.53,
+"exp_total": 25.83,
+"line": 24.5,
+"p_over": 0.5846,
+"p_home_more": 0.3731,
+"p_equal": 0.0734,
+"p_away_more": 0.5535,
+"ref_factor": null
+},
+"shots": {
+"exp_home": 13.93,
+"exp_away": 10.38,
+"exp_total": 24.32,
+"line": 24.5,
+"p_over": 0.4643,
+"p_home_more": 0.6838,
+"p_equal": 0.0558,
+"p_away_more": 0.2604,
+"ref_factor": null
+},
+"sot": {
+"exp_home": 4.4,
+"exp_away": 3.18,
+"exp_total": 7.59,
+"line": 8.5,
+"p_over": 0.3517,
+"p_home_more": 0.5986,
+"p_equal": 0.1326,
+"p_away_more": 0.2688,
+"ref_factor": null
+},
+"offsides": {
+"exp_home": 1.84,
+"exp_away": 2.14,
+"exp_total": 3.97,
+"line": 3.5,
+"p_over": 0.5443,
+"p_home_more": 0.3489,
+"p_equal": 0.1961,
+"p_away_more": 0.455,
+"ref_factor": null
+},
+"pens": {
+"exp_home": 0.2,
+"exp_away": 0.11,
+"exp_total": 0.3,
+"line": 0.5,
+"p_over": 0.2627,
+"p_home_more": 0.1628,
+"p_equal": 0.753,
+"p_away_more": 0.0842,
+"ref_factor": null
+}
+},
+"lam_home": 1.322909218326064,
+"lam_away": 0.9704226110006324,
+"players": {
+"home": [
+{
+"id": "231618",
+"name": "Danjuma",
+"min": 79.3,
+"lam_g": 0.242,
+"p_goal": 0.2149,
+"p_assist": 0.1211,
+"p_sot": 0.5804,
+"p_first": 0.0949
+},
+{
+"id": "211770",
+"name": "Sadiq",
+"min": 67.9,
+"lam_g": 0.2325,
+"p_goal": 0.2075,
+"p_assist": 0.0645,
+"p_sot": 0.5621,
+"p_first": 0.0911
+},
+{
+"id": "231603",
+"name": "Pepelu",
+"min": 46.2,
+"lam_g": 0.1503,
+"p_goal": 0.1396,
+"p_assist": 0.0346,
+"p_sot": 0.1107,
+"p_first": 0.0589
+},
+{
+"id": "16340",
+"name": "Javi Guerra",
+"min": 74.3,
+"lam_g": 0.1071,
+"p_goal": 0.1016,
+"p_assist": 0.1123,
+"p_sot": 0.3307,
+"p_first": 0.042
+},
+{
+"id": "377768",
+"name": "Otorbi",
+"min": 34.0,
+"lam_g": 0.0785,
+"p_goal": 0.0755,
+"p_assist": 0.0688,
+"p_sot": 0.1949,
+"p_first": 0.0308
+},
+{
+"id": "300927",
+"name": "Copete",
+"min": 70.0,
+"lam_g": 0.0672,
+"p_goal": 0.065,
+"p_assist": 0.0533,
+"p_sot": 0.1528,
+"p_first": 0.0263
+},
+{
+"id": "253763",
+"name": "Raba",
+"min": 29.9,
+"lam_g": 0.0488,
+"p_goal": 0.0476,
+"p_assist": 0.0328,
+"p_sot": 0.1394,
+"p_first": 0.0191
+},
+{
+"id": "212185",
+"name": "Guido",
+"min": 66.5,
+"lam_g": 0.0486,
+"p_goal": 0.0474,
+"p_assist": 0.0377,
+"p_sot": 0.2068,
+"p_first": 0.0191
+},
+{
+"id": "308728",
+"name": "Arnau",
+"min": 63.3,
+"lam_g": 0.0477,
+"p_goal": 0.0465,
+"p_assist": 0.054,
+"p_sot": 0.1558,
+"p_first": 0.0187
+},
+{
+"id": "264177",
+"name": "Rioja",
+"min": 47.7,
+"lam_g": 0.0472,
+"p_goal": 0.0461,
+"p_assist": 0.0787,
+"p_sot": 0.1289,
+"p_first": 0.0185
+},
+{
+"id": "178747",
+"name": "Gayà",
+"min": 77.8,
+"lam_g": 0.0417,
+"p_goal": 0.0408,
+"p_assist": 0.0632,
+"p_sot": 0.1849,
+"p_first": 0.0163
+},
+{
+"id": "330552",
+"name": "Tárrega",
+"min": 76.8,
+"lam_g": 0.0382,
+"p_goal": 0.0375,
+"p_assist": 0.0189,
+"p_sot": 0.1145,
+"p_first": 0.015
+},
+{
+"id": "280806",
+"name": "Elliott",
+"min": 27.5,
+"lam_g": 0.038,
+"p_goal": 0.0373,
+"p_assist": 0.0361,
+"p_sot": 0.1515,
+"p_first": 0.0149
+},
+{
+"id": "248681",
+"name": "Ugrinic",
+"min": 45.8,
+"lam_g": 0.0358,
+"p_goal": 0.0352,
+"p_assist": 0.0572,
+"p_sot": 0.1694,
+"p_first": 0.014
+},
+{
+"id": "241117",
+"name": "Diakhaby",
+"min": 27.0,
+"lam_g": 0.027,
+"p_goal": 0.0267,
+"p_assist": 0.0165,
+"p_sot": 0.1112,
+"p_first": 0.0106
+},
+{
+"id": "419048",
+"name": "Mayol",
+"min": 24.5,
+"lam_g": 0.0241,
+"p_goal": 0.0238,
+"p_assist": 0.0234,
+"p_sot": 0.1412,
+"p_first": 0.0094
+},
+{
+"id": "282086",
+"name": "De Haas",
+"min": 13.5,
+"lam_g": 0.0193,
+"p_goal": 0.0191,
+"p_assist": 0.0064,
+"p_sot": 0.0495,
+"p_first": 0.0076
+},
+{
+"id": "222661",
+"name": "Maffeo",
+"min": 45.7,
+"lam_g": 0.0185,
+"p_goal": 0.0184,
+"p_assist": 0.0319,
+"p_sot": 0.0705,
+"p_first": 0.0073
+},
+{
+"id": "324582",
+"name": "Van Oevelen",
+"min": 10.8,
+"lam_g": 0.0105,
+"p_goal": 0.0104,
+"p_assist": 0.0078,
+"p_sot": 0.0443,
+"p_first": 0.0041
+},
+{
+"id": "165334",
+"name": "Dimitrievski",
+"min": 85.8,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+],
+"away": [
+{
+"id": "318773",
+"name": "Roberto",
+"min": 87.3,
+"lam_g": 0.3218,
+"p_goal": 0.2752,
+"p_assist": 0.0446,
+"p_sot": 0.5436,
+"p_first": 0.1262
+},
+{
+"id": "367946",
+"name": "Javier Hernández",
+"min": 78.8,
+"lam_g": 0.1793,
+"p_goal": 0.1642,
+"p_assist": 0.1214,
+"p_sot": 0.389,
+"p_first": 0.0703
+},
+{
+"id": "196914",
+"name": "Pere Milla",
+"min": 68.3,
+"lam_g": 0.1381,
+"p_goal": 0.129,
+"p_assist": 0.077,
+"p_sot": 0.3451,
+"p_first": 0.0541
+},
+{
+"id": "255272",
+"name": "Edu Expósito",
+"min": 84.7,
+"lam_g": 0.0684,
+"p_goal": 0.0661,
+"p_assist": 0.1226,
+"p_sot": 0.2546,
+"p_first": 0.0268
+},
+{
+"id": "306520",
+"name": "Dolan",
+"min": 80.0,
+"lam_g": 0.0659,
+"p_goal": 0.0638,
+"p_assist": 0.0803,
+"p_sot": 0.2251,
+"p_first": 0.0258
+},
+{
+"id": "3111255",
+"name": "Álex Santiago",
+"min": 78.8,
+"lam_g": 0.065,
+"p_goal": 0.063,
+"p_assist": 0.088,
+"p_sot": 0.3202,
+"p_first": 0.0255
+},
+{
+"id": "277314",
+"name": "Drkusic",
+"min": 84.8,
+"lam_g": 0.0477,
+"p_goal": 0.0466,
+"p_assist": 0.0345,
+"p_sot": 0.1578,
+"p_first": 0.0187
+},
+{
+"id": "323737",
+"name": "Riedel",
+"min": 87.0,
+"lam_g": 0.0379,
+"p_goal": 0.0372,
+"p_assist": 0.0219,
+"p_sot": 0.1798,
+"p_first": 0.0149
+},
+{
+"id": "361468",
+"name": "Moscardo",
+"min": 45.7,
+"lam_g": 0.0321,
+"p_goal": 0.0316,
+"p_assist": 0.0217,
+"p_sot": 0.1173,
+"p_first": 0.0126
+},
+{
+"id": "310682",
+"name": "El Hilali",
+"min": 88.9,
+"lam_g": 0.0141,
+"p_goal": 0.014,
+"p_assist": 0.0563,
+"p_sot": 0.049,
+"p_first": 0.0055
+},
+{
+"id": "307419",
+"name": "Fortuño",
+"min": 90.0,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+]
+},
+"lineup_kind": "probable",
+"data_version": "9e13f2938be3c84f"
+}

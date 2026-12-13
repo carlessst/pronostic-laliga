@@ -1,0 +1,381 @@
+{
+ "fixture_id": "2026-27_alaves_elche",
+ "season": "2026-27",
+ "home": "Alavés",
+ "away": "Elche",
+ "kickoff_utc": "2026-12-20T17:30:00+00:00",
+ "generated_at": "2026-12-13T21:34:00+00:00",
+ "cutoff": "2026-12-13T21:34:00+00:00",
+ "horizon_hours": 163.9,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "37e6711a96e25165",
+ "lam_home": 1.606979239339803,
+ "lam_away": 0.9458999870385411,
+ "rho": -0.04055338588408264,
+ "markets": {
+  "p_home": 0.5156913083538107,
+  "p_draw": 0.2705449042439898,
+  "p_away": 0.21376378740219937,
+  "p_1x": 0.7862362125978005,
+  "p_x2": 0.48430869164618917,
+  "p_12": 0.7294550957560101,
+  "btts": 0.49671207923935845,
+  "home_clean_sheet": 0.3873226877531975,
+  "away_clean_sheet": 0.2022602517830119,
+  "exp_home": 1.5966156092803185,
+  "exp_away": 0.9453775836893499,
+  "over_0.5": 0.9137049812244322,
+  "under_0.5": 0.08629501877556778,
+  "over_1.5": 0.7274650295387733,
+  "under_1.5": 0.27253497046122666,
+  "over_2.5": 0.4656204403550688,
+  "under_2.5": 0.5343795596449312,
+  "over_3.5": 0.25305391787146037,
+  "under_3.5": 0.7469460821285396,
+  "over_4.5": 0.11471138094495759,
+  "under_4.5": 0.8852886190550424,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.1285663003602221
+   },
+   {
+    "score": "1-0",
+    "p": 0.1184870856666845
+   },
+   {
+    "score": "2-0",
+    "p": 0.09900075773546298
+   },
+   {
+    "score": "2-1",
+    "p": 0.09364481545878019
+   },
+   {
+    "score": "0-0",
+    "p": 0.08629501877556787
+   }
+  ],
+  "tail_mass": 1.0741194245156294e-06
+ },
+ "grid": [
+  [
+   0.086295,
+   0.067753,
+   0.034278,
+   0.010808,
+   0.002556,
+   0.000483,
+   7.6e-05,
+   1e-05,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.118487,
+   0.128566,
+   0.055083,
+   0.017368,
+   0.004107,
+   0.000777,
+   0.000122,
+   1.7e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.099001,
+   0.093645,
+   0.046952,
+   0.013955,
+   0.0033,
+   0.000624,
+   9.8e-05,
+   1.3e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.053031,
+   0.050162,
+   0.023724,
+   0.00793,
+   0.001768,
+   0.000334,
+   5.3e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.021305,
+   0.020152,
+   0.009531,
+   0.003005,
+   0.000753,
+   0.000134,
+   2.1e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.006847,
+   0.006477,
+   0.003063,
+   0.000966,
+   0.000228,
+   4.6e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001834,
+   0.001735,
+   0.00082,
+   0.000259,
+   6.1e-05,
+   1.2e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000421,
+   0.000398,
+   0.000188,
+   5.9e-05,
+   1.4e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   8.5e-05,
+   8e-05,
+   3.8e-05,
+   1.2e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.5e-05,
+   1.4e-05,
+   7e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.5236497917680976,
+   0.2591380398743993,
+   0.21721216835750298
+  ],
+  "elo": [
+   0.516807,
+   0.271763,
+   0.21143
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.2945109498642984,
+  "home_adv": 0.26296797319041737,
+  "rho": -0.04055338588408264,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.07182521399626618,
+  "defense_home": -0.1370258930026163,
+  "attack_away": -0.21310349432747372,
+  "defense_away": -0.011297541278992105,
+  "n_home": 130,
+  "n_away": 78
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Alavés",
+     "player": "Antonio Sivera",
+     "kind": "sanció",
+     "detail": "Roja directa",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.022,
+     "starts": 1.0
+    },
+    {
+     "team": "Alavés",
+     "player": "Facundo Garcés",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.82
+    },
+    {
+     "team": "Alavés",
+     "player": "Mikel Rodriguez",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.125,
+     "starts": 0.67
+    },
+    {
+     "team": "Alavés",
+     "player": "Nicolás Valentini",
+     "kind": "lesió",
+     "detail": "Golpe en la cara",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.3,
+     "ga_share": 0.0,
+     "starts": 0.47
+    }
+   ],
+   "att_abs": 0.1472,
+   "def_abs": 2.1502,
+   "rest_days": 3.9791666666666665,
+   "short_rest": true,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Elche",
+     "player": "Federico Redondo",
+     "kind": "sanció",
+     "detail": "Acumulación de tarjetas",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.025,
+     "starts": 0.55
+    },
+    {
+     "team": "Elche",
+     "player": "Thomas Lemar",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.048,
+     "starts": 0.5
+    },
+    {
+     "team": "Elche",
+     "player": "Pedro Bigas",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.5,
+     "ga_share": 0.028,
+     "starts": 0.3
+    },
+    {
+     "team": "Elche",
+     "player": "Facundo Buonanotte",
+     "kind": "sanció",
+     "detail": "Sanción disciplinaria (3/3)",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.069,
+     "starts": 0.21
+    },
+    {
+     "team": "Elche",
+     "player": "Rubén Sánchez",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.22
+    },
+    {
+     "team": "Elche",
+     "player": "Yago Santiago",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    },
+    {
+     "team": "Elche",
+     "player": "Buba Sangaré",
+     "kind": "lesió",
+     "detail": "Fatiga muscular",
+     "status": "Disponible para la jornada 17",
+     "p_play": 0.8,
+     "ga_share": 0.0,
+     "starts": 0.0
+    },
+    {
+     "team": "Elche",
+     "player": "Gonzalo Villar",
+     "kind": "lesió",
+     "detail": "Fatiga muscular",
+     "status": "Disponible para la jornada 17",
+     "p_play": 0.7,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1555,
+   "def_abs": 0.9222,
+   "rest_days": 8.895833333333334,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
