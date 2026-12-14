@@ -1,0 +1,351 @@
+{
+ "fixture_id": "2026-27_valencia_espanyol",
+ "season": "2026-27",
+ "home": "Valencia",
+ "away": "Espanyol",
+ "kickoff_utc": "2026-12-19T15:15:00+00:00",
+ "generated_at": "2026-12-14T14:02:00+00:00",
+ "cutoff": "2026-12-14T14:02:00+00:00",
+ "horizon_hours": 121.2,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "9769f50adbfd7905",
+ "lam_home": 1.32377229831333,
+ "lam_away": 0.9669546318833705,
+ "rho": -0.04073262603639588,
+ "markets": {
+  "p_home": 0.4397049807770545,
+  "p_draw": 0.29976904636042434,
+  "p_away": 0.2605259728625211,
+  "p_1x": 0.7394740271374789,
+  "p_x2": 0.5602950192229454,
+  "p_12": 0.7002309536395757,
+  "btts": 0.46260581651973715,
+  "home_clean_sheet": 0.3819921859468623,
+  "away_clean_sheet": 0.26579359813463205,
+  "exp_home": 1.3214858682260942,
+  "exp_away": 0.9600207136377216,
+  "over_0.5": 0.8896083993987686,
+  "under_0.5": 0.11039160060123143,
+  "over_1.5": 0.6718442581234393,
+  "under_1.5": 0.3281557418765607,
+  "over_2.5": 0.39806473462466996,
+  "under_2.5": 0.60193526537533,
+  "over_3.5": 0.1984009948343604,
+  "under_3.5": 0.8015990051656396,
+  "over_4.5": 0.08181302077433923,
+  "under_4.5": 0.9181869792256607,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.139772428903897
+   },
+   {
+    "score": "1-0",
+    "p": 0.12766044505767912
+   },
+   {
+    "score": "0-0",
+    "p": 0.11039160060123154
+   },
+   {
+    "score": "0-1",
+    "p": 0.09010369621764999
+   },
+   {
+    "score": "2-0",
+    "p": 0.0879611720003999
+   }
+  ],
+  "tail_mass": 1.708937604760763e-07
+ },
+ "grid": [
+  [
+   0.110392,
+   0.090104,
+   0.046046,
+   0.014841,
+   0.003588,
+   0.000694,
+   0.000112,
+   1.5e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.12766,
+   0.139772,
+   0.060954,
+   0.019647,
+   0.004749,
+   0.000918,
+   0.000148,
+   2e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.087961,
+   0.085054,
+   0.042978,
+   0.013004,
+   0.003144,
+   0.000608,
+   9.8e-05,
+   1.4e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.038814,
+   0.037531,
+   0.018145,
+   0.006112,
+   0.001387,
+   0.000268,
+   4.3e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.012845,
+   0.012421,
+   0.006005,
+   0.001936,
+   0.000489,
+   8.9e-05,
+   1.4e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.003401,
+   0.003288,
+   0.00159,
+   0.000512,
+   0.000124,
+   2.5e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.00075,
+   0.000726,
+   0.000351,
+   0.000113,
+   2.7e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000142,
+   0.000137,
+   6.6e-05,
+   2.1e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2.3e-05,
+   2.3e-05,
+   1.1e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3e-06,
+   3e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.4432175700535056,
+   0.28911714009844386,
+   0.2676652898480506
+  ],
+  "elo": [
+   0.516557,
+   0.271848,
+   0.211595
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.29190751106879637,
+  "home_adv": 0.2672638582183237,
+  "rho": -0.04073262603639588,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.23901262921811445,
+  "defense_home": -0.11339351918787524,
+  "attack_away": -0.2121176928667609,
+  "defense_away": -0.03967327747035045,
+  "n_home": 154,
+  "n_away": 115
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Valencia",
+     "player": "Hugo Duro",
+     "kind": "sanció",
+     "detail": "Roja directa",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.077,
+     "starts": 0.45
+    },
+    {
+     "team": "Valencia",
+     "player": "Diego López",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.044,
+     "starts": 0.3
+    },
+    {
+     "team": "Valencia",
+     "player": "Jesús Vázquez",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.3
+    },
+    {
+     "team": "Valencia",
+     "player": "Aliou Dieng",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.14
+    },
+    {
+     "team": "Valencia",
+     "player": "Kayne van Oevelen",
+     "kind": "lesió",
+     "detail": "Molestias en la rodilla",
+     "status": "Disponible para la jornada 17",
+     "p_play": 0.05,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1214,
+   "def_abs": 0.3,
+   "rest_days": 2.8020833333333335,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Espanyol",
+     "player": "Urko González de Zarate",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Disponible para la jornada 16",
+     "p_play": 0.1,
+     "ga_share": 0.0,
+     "starts": 0.8
+    },
+    {
+     "team": "Espanyol",
+     "player": "Álex Calatrava",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.05,
+     "starts": 0.64
+    },
+    {
+     "team": "Espanyol",
+     "player": "Gabriel Moscardo",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta julio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.2
+    },
+    {
+     "team": "Espanyol",
+     "player": "Kike García",
+     "kind": "lesió",
+     "detail": "Rotura completa del tendón proximal del bíceps femoral",
+     "status": "Duda para la jornada 16",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.05,
+   "def_abs": 0.0,
+   "rest_days": 4.802083333333333,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
