@@ -1,0 +1,351 @@
+{
+ "fixture_id": "2026-27_fc-barcelona_real-sociedad",
+ "season": "2026-27",
+ "home": "FC Barcelona",
+ "away": "Real Sociedad",
+ "kickoff_utc": "2026-12-19T20:00:00+00:00",
+ "generated_at": "2026-12-15T13:58:00+00:00",
+ "cutoff": "2026-12-15T13:58:00+00:00",
+ "horizon_hours": 102.0,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "d06d4bc969c0c412",
+ "lam_home": 3.0154828969174914,
+ "lam_away": 0.9745719385000897,
+ "rho": -0.04387749760457358,
+ "markets": {
+  "p_home": 0.7758083757301165,
+  "p_draw": 0.1391133854322716,
+  "p_away": 0.08507823883761198,
+  "p_1x": 0.9149217611623881,
+  "p_x2": 0.2241916242698836,
+  "p_12": 0.8608866145677285,
+  "btts": 0.5959388958416642,
+  "home_clean_sheet": 0.3766110545444919,
+  "away_clean_sheet": 0.04924184728404076,
+  "exp_home": 3.006255827887999,
+  "exp_away": 0.9747710936766799,
+  "over_0.5": 0.9782082023298031,
+  "under_0.5": 0.0217917976701969,
+  "over_1.5": 0.9097806733792797,
+  "under_1.5": 0.0902193266207203,
+  "over_2.5": 0.7582512367757408,
+  "under_2.5": 0.2417487632242592,
+  "over_3.5": 0.5638348655467629,
+  "under_3.5": 0.4361651344532371,
+  "over_4.5": 0.36759141448778304,
+  "under_4.5": 0.632408585512217,
+  "top_scores": [
+   {
+    "score": "3-0",
+    "p": 0.08417542249792273
+   },
+   {
+    "score": "2-0",
+    "p": 0.08374322658301507
+   },
+   {
+    "score": "3-1",
+    "p": 0.08203500467786462
+   },
+   {
+    "score": "2-1",
+    "p": 0.08161379866726126
+   },
+   {
+    "score": "4-0",
+    "p": 0.06345738672082246
+   }
+  ],
+  "tail_mass": 0.00030511694193502414
+ },
+ "grid": [
+  [
+   0.021792,
+   0.01526,
+   0.00857,
+   0.002784,
+   0.000678,
+   0.000132,
+   2.1e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.053167,
+   0.059216,
+   0.025843,
+   0.008395,
+   0.002045,
+   0.000399,
+   6.5e-05,
+   9e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.083743,
+   0.081614,
+   0.041677,
+   0.012658,
+   0.003084,
+   0.000601,
+   9.8e-05,
+   1.4e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.084175,
+   0.082035,
+   0.039975,
+   0.013609,
+   0.0031,
+   0.000604,
+   9.8e-05,
+   1.4e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.063457,
+   0.061844,
+   0.030136,
+   0.00979,
+   0.0025,
+   0.000456,
+   7.4e-05,
+   1e-05,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.038271,
+   0.037298,
+   0.018175,
+   0.005904,
+   0.001439,
+   0.000294,
+   4.5e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.019234,
+   0.018745,
+   0.009134,
+   0.002967,
+   0.000723,
+   0.000141,
+   2.4e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.008286,
+   0.008075,
+   0.003935,
+   0.001278,
+   0.000311,
+   6.1e-05,
+   1e-05,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.003123,
+   0.003044,
+   0.001483,
+   0.000482,
+   0.000117,
+   2.3e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001046,
+   0.00102,
+   0.000497,
+   0.000161,
+   3.9e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000316,
+   0.000308,
+   0.00015,
+   4.9e-05,
+   1.2e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.7794033189424753,
+   0.13335929977820032,
+   0.08723738127932437
+  ],
+  "elo": [
+   0.825056,
+   0.117732,
+   0.057212
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.30169593628658675,
+  "home_adv": 0.26616525067925184,
+  "rho": -0.04387749760457358,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": 0.5699235958277452,
+  "defense_home": -0.30915200926422726,
+  "attack_away": -0.018300868847607815,
+  "defense_away": -0.03402480062436115,
+  "n_home": 155,
+  "n_away": 155
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "FC Barcelona",
+     "player": "Lamine Yamal",
+     "kind": "lesió",
+     "detail": "Lesión en el bíceps femoral",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.227,
+     "starts": 0.95
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Pedri González",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.1,
+     "ga_share": 0.052,
+     "starts": 0.75
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Frenkie de Jong",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.0,
+     "ga_share": 0.043,
+     "starts": 0.5
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Xavi Espart",
+     "kind": "lesió",
+     "detail": "Lesión de tobillo",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.1,
+     "ga_share": 0.03,
+     "starts": 0.4
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Andreas Christensen",
+     "kind": "lesió",
+     "detail": "Lesión indeterminada",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.0,
+     "ga_share": 0.009,
+     "starts": 0.2
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Roony Bardghji",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta marzo",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.2
+    },
+    {
+     "team": "FC Barcelona",
+     "player": "Hamza Abdelkarim",
+     "kind": "lesió",
+     "detail": "Lesión muscular en el muslo",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.3525,
+   "def_abs": 0.56,
+   "rest_days": 4.0,
+   "short_rest": true,
+   "load": 2.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Real Sociedad",
+     "player": "Ander Barrenetxea",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja hasta mayo",
+     "p_play": 0.0,
+     "ga_share": 0.111,
+     "starts": 0.75
+    },
+    {
+     "team": "Real Sociedad",
+     "player": "Álvaro Odriozola",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.019,
+     "starts": 0.1
+    }
+   ],
+   "att_abs": 0.13,
+   "def_abs": 0.1,
+   "rest_days": 3.0833333333333335,
+   "short_rest": true,
+   "load": 1.0
+  }
+ }
+}
