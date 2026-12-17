@@ -1,0 +1,341 @@
+{
+ "fixture_id": "2026-27_valencia_espanyol",
+ "season": "2026-27",
+ "home": "Valencia",
+ "away": "Espanyol",
+ "kickoff_utc": "2026-12-19T15:15:00+00:00",
+ "generated_at": "2026-12-17T13:03:00+00:00",
+ "cutoff": "2026-12-17T13:03:00+00:00",
+ "horizon_hours": 50.2,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "acf49df7deb311c5",
+ "lam_home": 1.303281986282996,
+ "lam_away": 0.9696352197228963,
+ "rho": -0.043877497615779,
+ "markets": {
+  "p_home": 0.43325951556282327,
+  "p_draw": 0.30259671639407715,
+  "p_away": 0.2641437680430998,
+  "p_1x": 0.7358562319569004,
+  "p_x2": 0.566740484437177,
+  "p_12": 0.6974032836059231,
+  "btts": 0.4603383984547147,
+  "home_clean_sheet": 0.3812164903435328,
+  "away_clean_sheet": 0.27111691898244156,
+  "exp_home": 1.301582382343975,
+  "exp_away": 0.9621474020434925,
+  "over_0.5": 0.8873281922193113,
+  "under_0.5": 0.11267180778068875,
+  "over_1.5": 0.6681283364876629,
+  "under_1.5": 0.3318716635123371,
+  "over_2.5": 0.39335595047835403,
+  "under_2.5": 0.606644049521646,
+  "over_3.5": 0.19480739491493504,
+  "under_3.5": 0.805192605085065,
+  "over_4.5": 0.07977981386683827,
+  "under_4.5": 0.9202201861331617,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.14082332278714732
+   },
+   {
+    "score": "1-0",
+    "p": 0.12761254829899898
+   },
+   {
+    "score": "0-0",
+    "p": 0.11267180778068879
+   },
+   {
+    "score": "0-1",
+    "p": 0.09158730743264938
+   },
+   {
+    "score": "2-0",
+    "p": 0.08685273168858429
+   }
+  ],
+  "tail_mass": 1.478692875922505e-07
+ },
+ "grid": [
+  [
+   0.112672,
+   0.091587,
+   0.047096,
+   0.015222,
+   0.00369,
+   0.000716,
+   0.000116,
+   1.6e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.127613,
+   0.140823,
+   0.06138,
+   0.019839,
+   0.004809,
+   0.000933,
+   0.000151,
+   2.1e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.086853,
+   0.084215,
+   0.04262,
+   0.012928,
+   0.003134,
+   0.000608,
+   9.8e-05,
+   1.4e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.037731,
+   0.036586,
+   0.017737,
+   0.005984,
+   0.001361,
+   0.000264,
+   4.3e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.012294,
+   0.01192,
+   0.005779,
+   0.001868,
+   0.000473,
+   8.6e-05,
+   1.4e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.003204,
+   0.003107,
+   0.001506,
+   0.000487,
+   0.000118,
+   2.4e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000696,
+   0.000675,
+   0.000327,
+   0.000106,
+   2.6e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.00013,
+   0.000126,
+   6.1e-05,
+   2e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2.1e-05,
+   2e-05,
+   1e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.4364113938691315,
+   0.2919917611534624,
+   0.27159684497740605
+  ],
+  "elo": [
+   0.516141,
+   0.272474,
+   0.211385
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.3016959358210461,
+  "home_adv": 0.266165250438539,
+  "rho": -0.043877497615779,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.2605721161191416,
+  "defense_home": -0.13417256767174543,
+  "attack_away": -0.1983587085044531,
+  "defense_away": -0.04240338230116334,
+  "n_home": 154,
+  "n_away": 116
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Valencia",
+     "player": "Pepelu",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Disponible para la jornada 17",
+     "p_play": 0.5,
+     "ga_share": 0.051,
+     "starts": 0.9
+    },
+    {
+     "team": "Valencia",
+     "player": "Hugo Duro",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja por sanción",
+     "p_play": 0.0,
+     "ga_share": 0.077,
+     "starts": 0.45
+    },
+    {
+     "team": "Valencia",
+     "player": "Hugo Duro",
+     "kind": "sanció",
+     "detail": "Roja directa",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.077,
+     "starts": 0.45
+    },
+    {
+     "team": "Valencia",
+     "player": "Diego López",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.044,
+     "starts": 0.3
+    },
+    {
+     "team": "Valencia",
+     "player": "Aliou Dieng",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.14
+    }
+   ],
+   "att_abs": 0.2239,
+   "def_abs": 0.0,
+   "rest_days": 2.8020833333333335,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Espanyol",
+     "player": "Álex Calatrava",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.05,
+     "starts": 0.64
+    },
+    {
+     "team": "Espanyol",
+     "player": "Gabriel Moscardo",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta julio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.2
+    },
+    {
+     "team": "Espanyol",
+     "player": "Kike García",
+     "kind": "lesió",
+     "detail": "Rotura completa del tendón proximal del bíceps femoral",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.05,
+   "def_abs": 0.0,
+   "rest_days": 4.802083333333333,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
