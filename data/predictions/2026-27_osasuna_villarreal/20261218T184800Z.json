@@ -1,0 +1,321 @@
+{
+ "fixture_id": "2026-27_osasuna_villarreal",
+ "season": "2026-27",
+ "home": "Osasuna",
+ "away": "Villarreal",
+ "kickoff_utc": "2026-12-19T17:30:00+00:00",
+ "generated_at": "2026-12-18T18:48:00+00:00",
+ "cutoff": "2026-12-18T18:48:00+00:00",
+ "horizon_hours": 22.7,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "96d05e9fb153b08b",
+ "lam_home": 1.3026898567245007,
+ "lam_away": 1.5266898781772167,
+ "rho": -0.043877497630387854,
+ "markets": {
+  "p_home": 0.3123893827581488,
+  "p_draw": 0.2723516636863721,
+  "p_away": 0.41525895355547926,
+  "p_1x": 0.5847410464445209,
+  "p_x2": 0.6876106172418514,
+  "p_12": 0.7276483363136281,
+  "btts": 0.5781300843782621,
+  "home_clean_sheet": 0.2168830540790589,
+  "away_clean_sheet": 0.2722845517005497,
+  "exp_home": 1.2961596667056816,
+  "exp_away": 1.5226472886010554,
+  "over_0.5": 0.9327023098421293,
+  "under_0.5": 0.06729769015787068,
+  "over_1.5": 0.778628698818226,
+  "under_1.5": 0.22137130118177395,
+  "over_2.5": 0.5332083272220528,
+  "under_2.5": 0.4667916727779472,
+  "over_3.5": 0.3140861647395364,
+  "under_3.5": 0.6859138352604637,
+  "over_4.5": 0.15524785981452927,
+  "under_4.5": 0.8447521401854707,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.1285010440803785
+   },
+   {
+    "score": "1-2",
+    "p": 0.08851833781647071
+   },
+   {
+    "score": "0-1",
+    "p": 0.08392859507746932
+   },
+   {
+    "score": "2-1",
+    "p": 0.07476031796154077
+   },
+   {
+    "score": "1-0",
+    "p": 0.07014501594643388
+   }
+  ],
+  "tail_mass": 7.937503161414838e-07
+ },
+ "grid": [
+  [
+   0.067298,
+   0.083929,
+   0.06795,
+   0.03458,
+   0.013198,
+   0.00403,
+   0.001025,
+   0.000224,
+   4.3e-05,
+   7e-06,
+   1e-06
+  ],
+  [
+   0.070145,
+   0.128501,
+   0.088518,
+   0.045047,
+   0.017193,
+   0.00525,
+   0.001336,
+   0.000291,
+   5.6e-05,
+   9e-06,
+   1e-06
+  ],
+  [
+   0.048969,
+   0.07476,
+   0.061205,
+   0.029341,
+   0.011199,
+   0.003419,
+   0.00087,
+   0.00019,
+   3.6e-05,
+   6e-06,
+   1e-06
+  ],
+  [
+   0.021264,
+   0.032463,
+   0.024781,
+   0.013525,
+   0.004863,
+   0.001485,
+   0.000378,
+   8.2e-05,
+   1.6e-05,
+   3e-06,
+   0.0
+  ],
+  [
+   0.006925,
+   0.010572,
+   0.00807,
+   0.004107,
+   0.001681,
+   0.000484,
+   0.000123,
+   2.7e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.001804,
+   0.002755,
+   0.002103,
+   0.00107,
+   0.000408,
+   0.000134,
+   3.2e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000392,
+   0.000598,
+   0.000457,
+   0.000232,
+   8.9e-05,
+   2.7e-05,
+   7e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   7.3e-05,
+   0.000111,
+   8.5e-05,
+   4.3e-05,
+   1.7e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.2e-05,
+   1.8e-05,
+   1.4e-05,
+   7e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   3e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.3196276616555596,
+   0.2598251032110045,
+   0.4205472351334359
+  ],
+  "elo": [
+   0.268083,
+   0.294481,
+   0.437436
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.3016959351352189,
+  "home_adv": 0.2661652501912956,
+  "rho": -0.043877497630387854,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.13615783964480846,
+  "defense_home": -0.030587980413297147,
+  "attack_away": 0.15199395866669363,
+  "defense_away": -0.1672720983386076,
+  "n_home": 154,
+  "n_away": 154
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Osasuna",
+     "player": "Aitor Fernández",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Baja hasta mediados de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    },
+    {
+     "team": "Osasuna",
+     "player": "Aimar Oroz",
+     "kind": "lesió",
+     "detail": "Fiebre",
+     "status": "Disponible para la jornada 17",
+     "p_play": 0.7,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0,
+   "def_abs": 0.35,
+   "rest_days": 2.8958333333333335,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Villarreal",
+     "player": "Renato Veiga",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.016,
+     "starts": 0.9
+    },
+    {
+     "team": "Villarreal",
+     "player": "Tajon Buchanan",
+     "kind": "lesió",
+     "detail": "Lesión en el bíceps femoral de la pierna derecha",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.0,
+     "ga_share": 0.045,
+     "starts": 0.7
+    },
+    {
+     "team": "Villarreal",
+     "player": "Nathan-Dylan Saliba",
+     "kind": "lesió",
+     "detail": "Operado del tobillo",
+     "status": "baja hasta finales de febrero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.38
+    },
+    {
+     "team": "Villarreal",
+     "player": "Alassane Diatta",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0618,
+   "def_abs": 0.9,
+   "rest_days": 3.8958333333333335,
+   "short_rest": true,
+   "load": 2.0
+  }
+ }
+}
