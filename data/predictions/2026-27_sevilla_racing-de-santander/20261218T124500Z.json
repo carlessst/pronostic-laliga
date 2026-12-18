@@ -1,0 +1,353 @@
+{
+ "fixture_id": "2026-27_sevilla_racing-de-santander",
+ "season": "2026-27",
+ "home": "Sevilla",
+ "away": "Racing de Santander",
+ "kickoff_utc": "2026-12-19T13:00:00+00:00",
+ "generated_at": "2026-12-18T12:45:00+00:00",
+ "cutoff": "2026-12-18T12:45:00+00:00",
+ "horizon_hours": 24.2,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "aeb7ba8dac55c966",
+ "lam_home": 2.005155753539535,
+ "lam_away": 1.0715573289111155,
+ "rho": -0.04387749763273534,
+ "markets": {
+  "p_home": 0.5770733749924579,
+  "p_draw": 0.23308375262001207,
+  "p_away": 0.18984287238752992,
+  "p_1x": 0.8101571276124699,
+  "p_x2": 0.42292662500754197,
+  "p_12": 0.7669162473799879,
+  "btts": 0.5762536219876858,
+  "home_clean_sheet": 0.34085758364298324,
+  "away_clean_sheet": 0.1359454519663047,
+  "exp_home": 1.992849885401281,
+  "exp_away": 1.0725356843624687,
+  "over_0.5": 0.9469433424030261,
+  "under_0.5": 0.053056657596973866,
+  "over_1.5": 0.8157319935106767,
+  "under_1.5": 0.1842680064893233,
+  "over_2.5": 0.5895567624974838,
+  "under_2.5": 0.4104432375025162,
+  "over_3.5": 0.3690183920799632,
+  "under_3.5": 0.6309816079200368,
+  "over_4.5": 0.19585134249552452,
+  "under_4.5": 0.8041486575044755,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.10874910925601369
+   },
+   {
+    "score": "2-1",
+    "p": 0.09789724626219942
+   },
+   {
+    "score": "2-0",
+    "p": 0.09135978413929537
+   },
+   {
+    "score": "1-0",
+    "p": 0.0868404340106618
+   },
+   {
+    "score": "3-1",
+    "p": 0.0654330755327753
+   }
+  ],
+  "tail_mass": 8.527298857474719e-06
+ },
+ "grid": [
+  [
+   0.053057,
+   0.044371,
+   0.026066,
+   0.009311,
+   0.002494,
+   0.000535,
+   9.5e-05,
+   1.5e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.08684,
+   0.108749,
+   0.052267,
+   0.018669,
+   0.005001,
+   0.001072,
+   0.000191,
+   2.9e-05,
+   4e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.09136,
+   0.097897,
+   0.05596,
+   0.018717,
+   0.005014,
+   0.001075,
+   0.000192,
+   2.9e-05,
+   4e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.061064,
+   0.065433,
+   0.035058,
+   0.01336,
+   0.003351,
+   0.000718,
+   0.000128,
+   2e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.03061,
+   0.032801,
+   0.017574,
+   0.006277,
+   0.001794,
+   0.00036,
+   6.4e-05,
+   1e-05,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.012276,
+   0.013154,
+   0.007048,
+   0.002517,
+   0.000674,
+   0.000154,
+   2.6e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.004102,
+   0.004396,
+   0.002355,
+   0.000841,
+   0.000225,
+   4.8e-05,
+   9e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001175,
+   0.001259,
+   0.000675,
+   0.000241,
+   6.5e-05,
+   1.4e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000295,
+   0.000316,
+   0.000169,
+   6e-05,
+   1.6e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   6.6e-05,
+   7e-05,
+   3.8e-05,
+   1.3e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.3e-05,
+   1.4e-05,
+   8e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.5855262792993394,
+   0.22166827516138415,
+   0.1928054455392766
+  ],
+  "elo": [
+   0.56249,
+   0.255874,
+   0.181637
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.301695935032209,
+  "home_adv": 0.2661652501320147,
+  "rho": -0.04387749763273534,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.16518352864946753,
+  "defense_home": -0.13321569724901253,
+  "attack_away": -0.09936719986614523,
+  "defense_away": 0.29304408379000146,
+  "n_home": 154,
+  "n_away": 16
+ },
+ "quality": {
+  "tier": "mitjana",
+  "reasons": [
+   "Racing de Santander: només 16 partits recents a Primera"
+  ]
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Sevilla",
+     "player": "Miguel Sierra",
+     "kind": "lesió",
+     "detail": "Luxación acromioclavicular",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.047,
+     "starts": 0.4
+    },
+    {
+     "team": "Sevilla",
+     "player": "José Ángel Carmona",
+     "kind": "lesió",
+     "detail": "Fractura de tibia",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    },
+    {
+     "team": "Sevilla",
+     "player": "Peque",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta julio",
+     "p_play": 0.1,
+     "ga_share": 0.049,
+     "starts": 0.2
+    },
+    {
+     "team": "Sevilla",
+     "player": "Alfonso González",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta julio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.15
+    }
+   ],
+   "att_abs": 0.0908,
+   "def_abs": 0.35,
+   "rest_days": 3.7083333333333335,
+   "short_rest": true,
+   "load": 1.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Racing de Santander",
+     "player": "Álvaro Mantilla",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.048,
+     "starts": 0.91
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Pablo Ramón",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.0,
+     "ga_share": 0.028,
+     "starts": 0.8
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Andrés Martín",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.077,
+     "starts": 0.67
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Pablo García",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.107,
+     "starts": 0.27
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Maguette Gueye",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.042,
+     "starts": 0.08
+    }
+   ],
+   "att_abs": 0.3011,
+   "def_abs": 1.7091,
+   "rest_days": 6.708333333333333,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
