@@ -1,0 +1,383 @@
+{
+ "fixture_id": "2026-27_rayo-vallecano_malaga",
+ "season": "2026-27",
+ "home": "Rayo Vallecano",
+ "away": "Málaga",
+ "kickoff_utc": "2026-12-20T13:00:00+00:00",
+ "generated_at": "2026-12-19T15:02:00+00:00",
+ "cutoff": "2026-12-19T15:02:00+00:00",
+ "horizon_hours": 22.0,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "be8f12322b99ee1c",
+ "lam_home": 2.088371911439189,
+ "lam_away": 0.8830750798620055,
+ "rho": -0.044132861673629196,
+ "markets": {
+  "p_home": 0.6392221287938096,
+  "p_draw": 0.21788632504965827,
+  "p_away": 0.14289154615653227,
+  "p_1x": 0.8571084538434679,
+  "p_x2": 0.36077787120619054,
+  "p_12": 0.7821136749503419,
+  "btts": 0.5207959737875472,
+  "home_clean_sheet": 0.41151977591165223,
+  "away_clean_sheet": 0.1258175967943507,
+  "exp_home": 2.074427804096371,
+  "exp_away": 0.8854306629830323,
+  "over_0.5": 0.94186665350645,
+  "under_0.5": 0.05813334649354995,
+  "over_1.5": 0.7998191475450713,
+  "under_1.5": 0.20018085245492867,
+  "over_2.5": 0.566323530488491,
+  "under_2.5": 0.43367646951150896,
+  "over_3.5": 0.3451971763170447,
+  "under_3.5": 0.6548028236829553,
+  "over_4.5": 0.17823741729180634,
+  "under_4.5": 0.8217625827081937,
+  "top_scores": [
+   {
+    "score": "2-0",
+    "p": 0.11024054794300896
+   },
+   {
+    "score": "1-1",
+    "p": 0.1035152831565176
+   },
+   {
+    "score": "1-0",
+    "p": 0.10146103118746401
+   },
+   {
+    "score": "2-1",
+    "p": 0.09735068067880387
+   },
+   {
+    "score": "3-0",
+    "p": 0.07674108794194838
+   }
+  ],
+  "tail_mass": 1.2345443678896117e-05
+ },
+ "grid": [
+  [
+   0.058133,
+   0.040586,
+   0.01974,
+   0.005811,
+   0.001283,
+   0.000227,
+   3.3e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.101461,
+   0.103515,
+   0.041224,
+   0.012135,
+   0.002679,
+   0.000473,
+   7e-05,
+   9e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.110241,
+   0.097351,
+   0.045708,
+   0.012671,
+   0.002797,
+   0.000494,
+   7.3e-05,
+   9e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.076741,
+   0.067768,
+   0.029922,
+   0.009366,
+   0.001947,
+   0.000344,
+   5.1e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.040066,
+   0.035381,
+   0.015622,
+   0.004599,
+   0.00108,
+   0.00018,
+   2.6e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.016735,
+   0.014778,
+   0.006525,
+   0.001921,
+   0.000424,
+   8e-05,
+   1.1e-05,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.005825,
+   0.005144,
+   0.002271,
+   0.000669,
+   0.000148,
+   2.6e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001738,
+   0.001535,
+   0.000678,
+   0.000199,
+   4.4e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000454,
+   0.000401,
+   0.000177,
+   5.2e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000105,
+   9.3e-05,
+   4.1e-05,
+   1.2e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2.2e-05,
+   1.9e-05,
+   9e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.6477664622487032,
+   0.20763906593012801,
+   0.14459447182116883
+  ],
+  "elo": [
+   0.628325,
+   0.227334,
+   0.144342
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.29941358357340486,
+  "home_adv": 0.2699838820504454,
+  "rho": -0.044132861673629196,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.053394783382518705,
+  "defense_home": -0.10289521338243421,
+  "attack_away": -0.3208634240275448,
+  "defense_away": 0.22038209042320175,
+  "n_home": 154,
+  "n_away": 16
+ },
+ "quality": {
+  "tier": "mitjana",
+  "reasons": [
+   "Málaga: només 16 partits recents a Primera"
+  ]
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Rayo Vallecano",
+     "player": "Florian Lejeune",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.0,
+     "ga_share": 0.023,
+     "starts": 0.95
+    },
+    {
+     "team": "Rayo Vallecano",
+     "player": "Augusto Batalla",
+     "kind": "lesió",
+     "detail": "Fractura de tibia",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.85
+    },
+    {
+     "team": "Rayo Vallecano",
+     "player": "Pedro Díaz",
+     "kind": "sanció",
+     "detail": "Doble amarilla",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.6
+    },
+    {
+     "team": "Rayo Vallecano",
+     "player": "Luiz Felipe",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta agosto",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.25
+    },
+    {
+     "team": "Rayo Vallecano",
+     "player": "Alemão",
+     "kind": "lesió",
+     "detail": "Lesión indeterminada",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.3,
+     "ga_share": 0.045,
+     "starts": 0.05
+    }
+   ],
+   "att_abs": 0.0545,
+   "def_abs": 2.05,
+   "rest_days": 7.90625,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Málaga",
+     "player": "Rafa Garrido",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta febrero-marzo",
+     "p_play": 0.0,
+     "ga_share": 0.067,
+     "starts": 0.92
+    },
+    {
+     "team": "Málaga",
+     "player": "Carlos Dotor",
+     "kind": "lesió",
+     "detail": "Lesión en el bíceps femoral",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.118,
+     "starts": 0.85
+    },
+    {
+     "team": "Málaga",
+     "player": "Dani Lorenzo",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja hasta mediados de enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.73
+    },
+    {
+     "team": "Málaga",
+     "player": "Carlos Puga",
+     "kind": "sanció",
+     "detail": "Acumulación de tarjetas",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.67
+    },
+    {
+     "team": "Málaga",
+     "player": "José Salinas",
+     "kind": "lesió",
+     "detail": "Fractura de nariz",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.5
+    },
+    {
+     "team": "Málaga",
+     "player": "Julen Lobete",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    },
+    {
+     "team": "Málaga",
+     "player": "Aarón Ochoa",
+     "kind": "lesió",
+     "detail": "Rotura de menisco",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1843,
+   "def_abs": 2.0833,
+   "rest_days": 4.791666666666667,
+   "short_rest": false,
+   "load": 1.0
+  }
+ }
+}
