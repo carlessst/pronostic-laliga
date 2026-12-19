@@ -1,0 +1,351 @@
+{
+ "fixture_id": "2026-27_getafe_levante",
+ "season": "2026-27",
+ "home": "Getafe",
+ "away": "Levante",
+ "kickoff_utc": "2026-12-20T17:30:00+00:00",
+ "generated_at": "2026-12-19T21:18:00+00:00",
+ "cutoff": "2026-12-19T21:18:00+00:00",
+ "horizon_hours": 20.2,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "ca0a801e24315ab9",
+ "lam_home": 1.2562985433421654,
+ "lam_away": 1.0364486678306062,
+ "rho": -0.044055387991278325,
+ "markets": {
+  "p_home": 0.4029604538098196,
+  "p_draw": 0.3050841558420459,
+  "p_away": 0.29195539034813456,
+  "p_1x": 0.7080446096518656,
+  "p_x2": 0.5970395461901805,
+  "p_12": 0.6949158441579542,
+  "btts": 0.47008184560943117,
+  "home_clean_sheet": 0.3561524229975233,
+  "away_clean_sheet": 0.2847242251800432,
+  "exp_home": 1.2528615568813837,
+  "exp_away": 1.0297978280338096,
+  "over_0.5": 0.8890415062130023,
+  "under_0.5": 0.11095849378699774,
+  "over_1.5": 0.672733584771882,
+  "under_1.5": 0.32726641522811795,
+  "over_2.5": 0.39828479175340553,
+  "under_2.5": 0.6017152082465944,
+  "over_3.5": 0.19873852252372828,
+  "under_3.5": 0.8012614774762717,
+  "over_4.5": 0.08195049784887024,
+  "under_4.5": 0.9180495021511298,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.1426593404088668
+   },
+   {
+    "score": "1-0",
+    "p": 0.11974241434829061
+   },
+   {
+    "score": "0-0",
+    "p": 0.11095849378699775
+   },
+   {
+    "score": "0-1",
+    "p": 0.0965655070928298
+   },
+   {
+    "score": "2-1",
+    "p": 0.08168758636994926
+   }
+  ],
+  "tail_mass": 1.1232548580153434e-07
+ },
+ "grid": [
+  [
+   0.110958,
+   0.096566,
+   0.052975,
+   0.018302,
+   0.004742,
+   0.000983,
+   0.00017,
+   2.5e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.119742,
+   0.142659,
+   0.066552,
+   0.022993,
+   0.005958,
+   0.001235,
+   0.000213,
+   3.2e-05,
+   4e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.078815,
+   0.081688,
+   0.044479,
+   0.014443,
+   0.003742,
+   0.000776,
+   0.000134,
+   2e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.033005,
+   0.034208,
+   0.017727,
+   0.006435,
+   0.001567,
+   0.000325,
+   5.6e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.010366,
+   0.010744,
+   0.005568,
+   0.001924,
+   0.000524,
+   0.000102,
+   1.8e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.002605,
+   0.0027,
+   0.001399,
+   0.000483,
+   0.000125,
+   2.7e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000545,
+   0.000565,
+   0.000293,
+   0.000101,
+   2.6e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   9.8e-05,
+   0.000101,
+   5.3e-05,
+   1.8e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.5e-05,
+   1.6e-05,
+   8e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.4074576385220984,
+   0.29360011502907796,
+   0.29894224644882367
+  ],
+  "elo": [
+   0.451531,
+   0.290939,
+   0.25753
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.30244955876272595,
+  "home_adv": 0.2642410907718902,
+  "rho": -0.044055387991278325,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.4385772225533383,
+  "defense_home": -0.1271942161974513,
+  "attack_away": -0.13945521542221545,
+  "defense_away": 0.10005630656380911,
+  "n_home": 154,
+  "n_away": 54
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Getafe",
+     "player": "Christantus Uche",
+     "kind": "lesió",
+     "detail": "Rotura de ligamento cruzado y menisco",
+     "status": "Baja hasta mayo 2027",
+     "p_play": 0.0,
+     "ga_share": 0.286,
+     "starts": 1.0
+    },
+    {
+     "team": "Getafe",
+     "player": "Ramón Terrats",
+     "kind": "lesió",
+     "detail": "Molestias en el muslo",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.4,
+     "ga_share": 0.1,
+     "starts": 0.95
+    },
+    {
+     "team": "Getafe",
+     "player": "Daniel Carvajal",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.1,
+     "ga_share": 0.0,
+     "starts": 1.0
+    },
+    {
+     "team": "Getafe",
+     "player": "Dakonam Djené",
+     "kind": "lesió",
+     "detail": "Lesión muscular en el muslo",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.3,
+     "ga_share": 0.0,
+     "starts": 1.0
+    },
+    {
+     "team": "Getafe",
+     "player": "Orel Mangala",
+     "kind": "lesió",
+     "detail": "Lesión indeterminada",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.3,
+     "ga_share": 0.083,
+     "starts": 0.83
+    },
+    {
+     "team": "Getafe",
+     "player": "Juanmi Jiménez",
+     "kind": "lesió",
+     "detail": "Lesión de rodilla",
+     "status": "Baja indefinida",
+     "p_play": 0.0,
+     "ga_share": 0.042,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.4457,
+   "def_abs": 1.6,
+   "rest_days": 2.8958333333333335,
+   "short_rest": true,
+   "load": 2.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Levante",
+     "player": "Manu Sánchez",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.02,
+     "starts": 0.9
+    },
+    {
+     "team": "Levante",
+     "player": "Jeremy Toljan",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.041,
+     "starts": 0.7
+    },
+    {
+     "team": "Levante",
+     "player": "Oriol Rey",
+     "kind": "lesió",
+     "detail": "Rotura en el recto interno",
+     "status": "Baja hasta finales de diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.043,
+     "starts": 0.5
+    }
+   ],
+   "att_abs": 0.103,
+   "def_abs": 1.6,
+   "rest_days": 8.1875,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}

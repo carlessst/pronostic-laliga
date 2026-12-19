@@ -1,0 +1,341 @@
+{
+ "fixture_id": "2026-27_alaves_elche",
+ "season": "2026-27",
+ "home": "Alavés",
+ "away": "Elche",
+ "kickoff_utc": "2026-12-20T17:30:00+00:00",
+ "generated_at": "2026-12-19T21:18:00+00:00",
+ "cutoff": "2026-12-19T21:18:00+00:00",
+ "horizon_hours": 20.2,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "ca0a801e24315ab9",
+ "lam_home": 1.6046889899501389,
+ "lam_away": 0.9469339021205889,
+ "rho": -0.044055387991278325,
+ "markets": {
+  "p_home": 0.5144458818293065,
+  "p_draw": 0.2716449214820477,
+  "p_away": 0.2139091966886457,
+  "p_1x": 0.7860908033113543,
+  "p_x2": 0.4855541181706934,
+  "p_12": 0.7283550785179522,
+  "btts": 0.49716357213225026,
+  "home_clean_sheet": 0.3869411739601102,
+  "away_clean_sheet": 0.20272338420821737,
+  "exp_home": 1.5943198910310534,
+  "exp_away": 0.9463510644322819,
+  "over_0.5": 0.9131718696994221,
+  "under_0.5": 0.0868281303005779,
+  "over_1.5": 0.727619744829582,
+  "under_1.5": 0.272380255170418,
+  "over_2.5": 0.4652805578491823,
+  "under_2.5": 0.5347194421508177,
+  "over_3.5": 0.25277362746181326,
+  "under_3.5": 0.7472263725381867,
+  "over_4.5": 0.11453464323081056,
+  "under_4.5": 0.8854653567691895,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.1291079639203131
+   },
+   {
+    "score": "1-0",
+    "p": 0.11804927164189291
+   },
+   {
+    "score": "2-0",
+    "p": 0.09883952512619015
+   },
+   {
+    "score": "2-1",
+    "p": 0.09359449721148923
+   },
+   {
+    "score": "0-0",
+    "p": 0.08682813030057795
+   }
+  ],
+  "tail_mass": 1.059737970598995e-06
+ },
+ "grid": [
+  [
+   0.086828,
+   0.067503,
+   0.034392,
+   0.010856,
+   0.00257,
+   0.000487,
+   7.7e-05,
+   1e-05,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.118049,
+   0.129108,
+   0.055188,
+   0.01742,
+   0.004124,
+   0.000781,
+   0.000123,
+   1.7e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.09884,
+   0.093594,
+   0.046976,
+   0.013977,
+   0.003309,
+   0.000627,
+   9.9e-05,
+   1.3e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.052869,
+   0.050063,
+   0.023703,
+   0.007931,
+   0.00177,
+   0.000335,
+   5.3e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.02121,
+   0.020084,
+   0.009509,
+   0.003002,
+   0.000753,
+   0.000134,
+   2.1e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.006807,
+   0.006446,
+   0.003052,
+   0.000963,
+   0.000228,
+   4.6e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001821,
+   0.001724,
+   0.000816,
+   0.000258,
+   6.1e-05,
+   1.2e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000417,
+   0.000395,
+   0.000187,
+   5.9e-05,
+   1.4e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   8.4e-05,
+   7.9e-05,
+   3.8e-05,
+   1.2e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.5e-05,
+   1.4e-05,
+   7e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.5224028206686628,
+   0.26021201963599866,
+   0.21738515969533856
+  ],
+  "elo": [
+   0.515848,
+   0.272792,
+   0.21136
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.30244955876272595,
+  "home_adv": 0.2642410907718902,
+  "rho": -0.044055387991278325,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.07674591549399826,
+  "defense_home": -0.16370326258739326,
+  "attack_away": -0.19327228153447432,
+  "defense_away": -0.01701477196758227,
+  "n_home": 130,
+  "n_away": 78
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Alavés",
+     "player": "Lucas Boyé",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Disponible para la jornada 17",
+     "p_play": 0.3,
+     "ga_share": 0.196,
+     "starts": 0.8
+    },
+    {
+     "team": "Alavés",
+     "player": "Facundo Garcés",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.82
+    },
+    {
+     "team": "Alavés",
+     "player": "Mikel Rodriguez",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.125,
+     "starts": 0.67
+    },
+    {
+     "team": "Alavés",
+     "player": "Ander Guevara",
+     "kind": "lesió",
+     "detail": "Fractura de arco cigomático",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.2
+    },
+    {
+     "team": "Alavés",
+     "player": "Hugo Novoa",
+     "kind": "lesió",
+     "detail": "Rotura de ligamento lateral interno",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.026,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.2876,
+   "def_abs": 0.8235,
+   "rest_days": 3.9791666666666665,
+   "short_rest": true,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Elche",
+     "player": "Thomas Lemar",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.048,
+     "starts": 0.5
+    },
+    {
+     "team": "Elche",
+     "player": "Rubén Sánchez",
+     "kind": "lesió",
+     "detail": "Lesión en el aductor",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.22
+    },
+    {
+     "team": "Elche",
+     "player": "Yago Santiago",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0476,
+   "def_abs": 0.2222,
+   "rest_days": 8.895833333333334,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
