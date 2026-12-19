@@ -1,0 +1,323 @@
+{
+"fixture_id": "2026-27_osasuna_villarreal",
+"home": "Osasuna",
+"away": "Villarreal",
+"kickoff_utc": "2026-12-19T17:30:00+00:00",
+"generated_at": "2026-12-19T17:04:00+00:00",
+"model_version": "ev-1",
+"referee": "Manuel Jesús Orellana Cid",
+"team": {
+"corners": {
+"exp_home": 4.65,
+"exp_away": 4.65,
+"exp_total": 9.3,
+"line": 9.5,
+"p_over": 0.4455,
+"p_home_more": 0.4405,
+"p_equal": 0.1174,
+"p_away_more": 0.4421,
+"ref_factor": null
+},
+"yellows": {
+"exp_home": 2.35,
+"exp_away": 2.14,
+"exp_total": 4.49,
+"line": 4.5,
+"p_over": 0.4659,
+"p_home_more": 0.4419,
+"p_equal": 0.1936,
+"p_away_more": 0.3646,
+"ref_factor": 1.004
+},
+"fouls": {
+"exp_home": 13.81,
+"exp_away": 10.83,
+"exp_total": 24.64,
+"line": 24.5,
+"p_over": 0.4955,
+"p_home_more": 0.6826,
+"p_equal": 0.0659,
+"p_away_more": 0.2514,
+"ref_factor": 1.014
+},
+"shots": {
+"exp_home": 13.62,
+"exp_away": 12.45,
+"exp_total": 26.07,
+"line": 24.5,
+"p_over": 0.5717,
+"p_home_more": 0.5389,
+"p_equal": 0.0607,
+"p_away_more": 0.4003,
+"ref_factor": null
+},
+"sot": {
+"exp_home": 4.06,
+"exp_away": 4.42,
+"exp_total": 8.48,
+"line": 8.5,
+"p_over": 0.4724,
+"p_home_more": 0.3843,
+"p_equal": 0.1352,
+"p_away_more": 0.4805,
+"ref_factor": null
+},
+"offsides": {
+"exp_home": 1.42,
+"exp_away": 1.9,
+"exp_total": 3.32,
+"line": 3.5,
+"p_over": 0.4181,
+"p_home_more": 0.3003,
+"p_equal": 0.2167,
+"p_away_more": 0.4829,
+"ref_factor": null
+},
+"pens": {
+"exp_home": 0.25,
+"exp_away": 0.16,
+"exp_total": 0.42,
+"line": 0.5,
+"p_over": 0.3422,
+"p_home_more": 0.1946,
+"p_equal": 0.6856,
+"p_away_more": 0.1198,
+"ref_factor": null
+},
+"referee": {
+"name": "Manuel Jesús Orellana Cid",
+"factor": 1.004,
+"n": 8
+}
+},
+"lam_home": 1.3040647633667903,
+"lam_away": 1.521882152444604,
+"players": {
+"home": [
+{
+"id": "207288",
+"name": "Budimir",
+"min": 84.7,
+"lam_g": 0.6133,
+"p_goal": 0.4584,
+"p_assist": 0.0569,
+"p_sot": 0.7951,
+"p_first": 0.2042
+},
+{
+"id": "288760",
+"name": "Oroz",
+"min": 75.8,
+"lam_g": 0.1164,
+"p_goal": 0.1098,
+"p_assist": 0.0966,
+"p_sot": 0.2607,
+"p_first": 0.0387
+},
+{
+"id": "303906",
+"name": "Raul Moro",
+"min": 74.7,
+"lam_g": 0.1115,
+"p_goal": 0.1055,
+"p_assist": 0.1485,
+"p_sot": 0.3756,
+"p_first": 0.0371
+},
+{
+"id": "178328",
+"name": "Rubén G.",
+"min": 69.3,
+"lam_g": 0.1046,
+"p_goal": 0.0993,
+"p_assist": 0.1495,
+"p_sot": 0.383,
+"p_first": 0.0348
+},
+{
+"id": "264175",
+"name": "Catena",
+"min": 90.0,
+"lam_g": 0.0972,
+"p_goal": 0.0926,
+"p_assist": 0.0557,
+"p_sot": 0.2298,
+"p_first": 0.0324
+},
+{
+"id": "307905",
+"name": "Boyomo",
+"min": 85.3,
+"lam_g": 0.0564,
+"p_goal": 0.0548,
+"p_assist": 0.0362,
+"p_sot": 0.176,
+"p_first": 0.0188
+},
+{
+"id": "286176",
+"name": "Moncayola",
+"min": 79.1,
+"lam_g": 0.0561,
+"p_goal": 0.0546,
+"p_assist": 0.0853,
+"p_sot": 0.195,
+"p_first": 0.0187
+},
+{
+"id": "169089",
+"name": "Moi Gómez",
+"min": 78.6,
+"lam_g": 0.0548,
+"p_goal": 0.0534,
+"p_assist": 0.1201,
+"p_sot": 0.2052,
+"p_first": 0.0182
+},
+{
+"id": "193943",
+"name": "Diego Rico",
+"min": 76.8,
+"lam_g": 0.0491,
+"p_goal": 0.0479,
+"p_assist": 0.0652,
+"p_sot": 0.1388,
+"p_first": 0.0163
+},
+{
+"id": "238252",
+"name": "Rosier",
+"min": 81.1,
+"lam_g": 0.0448,
+"p_goal": 0.0438,
+"p_assist": 0.0745,
+"p_sot": 0.155,
+"p_first": 0.0149
+},
+{
+"id": "191360",
+"name": "Herrera",
+"min": 90.0,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+],
+"away": [
+{
+"id": "300002",
+"name": "Mikautadze",
+"min": 83.5,
+"lam_g": 0.4788,
+"p_goal": 0.3805,
+"p_assist": 0.1308,
+"p_sot": 0.6985,
+"p_first": 0.1594
+},
+{
+"id": "210397",
+"name": "Pépé",
+"min": 83.7,
+"lam_g": 0.2229,
+"p_goal": 0.1998,
+"p_assist": 0.1832,
+"p_sot": 0.5577,
+"p_first": 0.0742
+},
+{
+"id": "307390",
+"name": "Moleiro",
+"min": 71.6,
+"lam_g": 0.1994,
+"p_goal": 0.1808,
+"p_assist": 0.1266,
+"p_sot": 0.3934,
+"p_first": 0.0664
+},
+{
+"id": "255889",
+"name": "Pape Gueye",
+"min": 83.5,
+"lam_g": 0.1789,
+"p_goal": 0.1638,
+"p_assist": 0.1082,
+"p_sot": 0.3991,
+"p_first": 0.0596
+},
+{
+"id": "240623",
+"name": "Comesaña",
+"min": 69.7,
+"lam_g": 0.0945,
+"p_goal": 0.0902,
+"p_assist": 0.0936,
+"p_sot": 0.1571,
+"p_first": 0.0315
+},
+{
+"id": "271904",
+"name": "Romero",
+"min": 87.2,
+"lam_g": 0.0926,
+"p_goal": 0.0884,
+"p_assist": 0.0791,
+"p_sot": 0.2725,
+"p_first": 0.0308
+},
+{
+"id": "271129",
+"name": "Logan Costa",
+"min": 88.8,
+"lam_g": 0.0774,
+"p_goal": 0.0745,
+"p_assist": 0.0843,
+"p_sot": 0.2303,
+"p_first": 0.0258
+},
+{
+"id": "248276",
+"name": "Freeman",
+"min": 90.0,
+"lam_g": 0.0648,
+"p_goal": 0.0627,
+"p_assist": 0.072,
+"p_sot": 0.2291,
+"p_first": 0.0216
+},
+{
+"id": "318098",
+"name": "Mouriño",
+"min": 82.2,
+"lam_g": 0.0607,
+"p_goal": 0.0589,
+"p_assist": 0.0449,
+"p_sot": 0.1608,
+"p_first": 0.0202
+},
+{
+"id": "289072",
+"name": "S. Cardona",
+"min": 80.1,
+"lam_g": 0.0519,
+"p_goal": 0.0505,
+"p_assist": 0.1077,
+"p_sot": 0.1892,
+"p_first": 0.0173
+},
+{
+"id": "307648",
+"name": "Luiz Junior",
+"min": 90.0,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+]
+},
+"lineup_kind": "probable",
+"data_version": "79e0d734d415c2c5"
+}
