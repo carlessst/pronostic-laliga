@@ -1,0 +1,373 @@
+{
+ "fixture_id": "2026-27_deportivo_real-madrid",
+ "season": "2026-27",
+ "home": "Deportivo",
+ "away": "Real Madrid",
+ "kickoff_utc": "2026-12-20T20:00:00+00:00",
+ "generated_at": "2026-12-19T17:21:00+00:00",
+ "cutoff": "2026-12-19T17:21:00+00:00",
+ "horizon_hours": 26.6,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "f038dbcc5a7c7783",
+ "lam_home": 0.9075633543930426,
+ "lam_away": 2.1874274443324517,
+ "rho": -0.04427383020750726,
+ "markets": {
+  "p_home": 0.13621612654262633,
+  "p_draw": 0.20704443219542842,
+  "p_away": 0.6567394412619452,
+  "p_1x": 0.3432605587380547,
+  "p_x2": 0.8637838734573736,
+  "p_12": 0.7929555678045714,
+  "btts": 0.5355964973482467,
+  "home_clean_sheet": 0.11266952109004832,
+  "away_clean_sheet": 0.40300856309602984,
+  "exp_home": 0.9063197077460539,
+  "exp_away": 2.1804386464005665,
+  "over_0.5": 0.9487254184656754,
+  "under_0.5": 0.051274581534324626,
+  "over_1.5": 0.8181475667947057,
+  "under_1.5": 0.18185243320529432,
+  "over_2.5": 0.5947014403684543,
+  "under_2.5": 0.4052985596315457,
+  "over_3.5": 0.37339246504770307,
+  "under_3.5": 0.6266075349522969,
+  "over_4.5": 0.19961684655849912,
+  "under_4.5": 0.8003831534415009,
+  "top_scores": [
+   {
+    "score": "0-2",
+    "p": 0.10755038556265797
+   },
+   {
+    "score": "1-1",
+    "p": 0.0977103725767042
+   },
+   {
+    "score": "1-2",
+    "p": 0.09760878868751094
+   },
+   {
+    "score": "0-1",
+    "p": 0.09438381226587338
+   },
+   {
+    "score": "0-3",
+    "p": 0.07841955500943158
+   }
+  ],
+  "tail_mass": 1.879576847629849e-05
+ },
+ "grid": [
+  [
+   0.051275,
+   0.094384,
+   0.10755,
+   0.07842,
+   0.042884,
+   0.018761,
+   0.00684,
+   0.002137,
+   0.000584,
+   0.000142,
+   3.1e-05
+  ],
+  [
+   0.036194,
+   0.09771,
+   0.097609,
+   0.071171,
+   0.03892,
+   0.017027,
+   0.006208,
+   0.00194,
+   0.00053,
+   0.000129,
+   2.8e-05
+  ],
+  [
+   0.018185,
+   0.039779,
+   0.046438,
+   0.032296,
+   0.017661,
+   0.007727,
+   0.002817,
+   0.00088,
+   0.000241,
+   5.8e-05,
+   1.3e-05
+  ],
+  [
+   0.005501,
+   0.012034,
+   0.013162,
+   0.010243,
+   0.005343,
+   0.002337,
+   0.000852,
+   0.000266,
+   7.3e-05,
+   1.8e-05,
+   4e-06
+  ],
+  [
+   0.001248,
+   0.00273,
+   0.002986,
+   0.002177,
+   0.001271,
+   0.00053,
+   0.000193,
+   6e-05,
+   1.7e-05,
+   4e-06,
+   1e-06
+  ],
+  [
+   0.000227,
+   0.000496,
+   0.000542,
+   0.000395,
+   0.000216,
+   0.000101,
+   3.5e-05,
+   1.1e-05,
+   3e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   3.4e-05,
+   7.5e-05,
+   8.2e-05,
+   6e-05,
+   3.3e-05,
+   1.4e-05,
+   6e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   4e-06,
+   1e-05,
+   1.1e-05,
+   8e-06,
+   4e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   1e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.13966933676536647,
+   0.19889260095462954,
+   0.6614380622800041
+  ],
+  "elo": [
+   0.1019,
+   0.18243,
+   0.71567
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.3007078514347922,
+  "home_adv": 0.26695742045905607,
+  "rho": -0.04427383020750726,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.2631020140321209,
+  "defense_home": 0.049862509747718484,
+  "attack_away": 0.4321558092118766,
+  "defense_away": -0.40155516113825024,
+  "n_home": 16,
+  "n_away": 155
+ },
+ "quality": {
+  "tier": "mitjana",
+  "reasons": [
+   "Deportivo: només 16 partits recents a Primera"
+  ]
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Deportivo",
+     "player": "Pierre-Emerick Aubameyang",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Disponible para la jornada 17",
+     "p_play": 0.5,
+     "ga_share": 0.375,
+     "starts": 0.77
+    },
+    {
+     "team": "Deportivo",
+     "player": "José María Giménez",
+     "kind": "sanció",
+     "detail": "Acumulación de tarjetas",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.92
+    },
+    {
+     "team": "Deportivo",
+     "player": "Yeremay Hernández",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Disponible para la jornada 17",
+     "p_play": 0.5,
+     "ga_share": 0.077,
+     "starts": 0.53
+    },
+    {
+     "team": "Deportivo",
+     "player": "Bright Ede",
+     "kind": "lesió",
+     "detail": "Molestias en el tendón rotuliano",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.1,
+     "ga_share": 0.0,
+     "starts": 0.56
+    },
+    {
+     "team": "Deportivo",
+     "player": "Riki Rodríguez",
+     "kind": "lesió",
+     "detail": "Calambres en los isquiotibiales",
+     "status": "Disponible para la jornada 17",
+     "p_play": 0.3,
+     "ga_share": 0.036,
+     "starts": 0.38
+    },
+    {
+     "team": "Deportivo",
+     "player": "Angeliño",
+     "kind": "lesió",
+     "detail": "Calambres en los isquiotibiales",
+     "status": "Disponible para la jornada 17",
+     "p_play": 0.1,
+     "ga_share": 0.0,
+     "starts": 0.07
+    },
+    {
+     "team": "Deportivo",
+     "player": "Zakaria Eddahchouri",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.1,
+     "ga_share": 0.048,
+     "starts": 0.0
+    },
+    {
+     "team": "Deportivo",
+     "player": "Noé Carrillo",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.2938,
+   "def_abs": 1.4831,
+   "rest_days": 4.0,
+   "short_rest": true,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Real Madrid",
+     "player": "Dean Huijsen",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.012,
+     "starts": 0.85
+    },
+    {
+     "team": "Real Madrid",
+     "player": "Raúl Asencio",
+     "kind": "lesió",
+     "detail": "Fractura de tibia",
+     "status": "Baja hasta febrero",
+     "p_play": 0.0,
+     "ga_share": 0.028,
+     "starts": 0.6
+    },
+    {
+     "team": "Real Madrid",
+     "player": "Rodrygo Goes",
+     "kind": "lesió",
+     "detail": "Rotura de ligamento cruzado y menisco",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.056,
+     "starts": 0.25
+    }
+   ],
+   "att_abs": 0.0961,
+   "def_abs": 1.45,
+   "rest_days": 3.0,
+   "short_rest": true,
+   "load": 1.0
+  }
+ }
+}
