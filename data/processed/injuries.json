@@ -1,5 +1,5 @@
 {
- "fetched_utc": "2026-12-19T17:21:00+00:00",
+ "fetched_utc": "2026-12-19T19:33:00+00:00",
  "rows": [
   {
    "team": "Alavés",
@@ -323,10 +323,18 @@
   },
   {
    "team": "Espanyol",
+   "player": "Edu Expósito",
+   "kind": "lesió",
+   "detail": "Molestias en el hombro",
+   "status": "Duda para la jornada 18",
+   "p_play": 0.5
+  },
+  {
+   "team": "Espanyol",
    "player": "Kike García",
    "kind": "lesió",
    "detail": "Rotura completa del tendón proximal del bíceps femoral",
-   "status": "Duda para la jornada 17",
+   "status": "Duda para la jornada 18",
    "p_play": 0.0
   },
   {
@@ -458,14 +466,6 @@
    "p_play": 0.0
   },
   {
-   "team": "Osasuna",
-   "player": "Aimar Oroz",
-   "kind": "lesió",
-   "detail": "Fiebre",
-   "status": "Disponible para la jornada 17",
-   "p_play": 0.7
-  },
-  {
    "team": "Racing de Santander",
    "player": "Álvaro Mantilla",
    "kind": "lesió",
@@ -479,22 +479,22 @@
    "kind": "lesió",
    "detail": "Lesión en los isquiotibiales",
    "status": "Baja hasta principios de enero",
-   "p_play": 0.0
+   "p_play": 0.5
   },
   {
    "team": "Racing de Santander",
    "player": "Andrés Martín",
    "kind": "lesió",
    "detail": "Lesión en los isquiotibiales",
-   "status": "Baja hasta finales de diciembre",
-   "p_play": 0.0
+   "status": "Duda para la jornada 18",
+   "p_play": 0.2
   },
   {
    "team": "Racing de Santander",
    "player": "Maguette Gueye",
    "kind": "lesió",
    "detail": "Rotura en los isquiotibiales",
-   "status": "Baja hasta finales de diciembre",
+   "status": "Duda para la jornada 18",
    "p_play": 0.0
   },
   {
@@ -502,8 +502,8 @@
    "player": "Pablo García",
    "kind": "lesió",
    "detail": "Lesión en los isquiotibiales",
-   "status": "Baja hasta finales de diciembre",
-   "p_play": 0.0
+   "status": "Duda para la jornada 18",
+   "p_play": 0.1
   },
   {
    "team": "Rayo Vallecano",
@@ -599,7 +599,7 @@
    "kind": "lesió",
    "detail": "Rotura de lig. cruzado anterior",
    "status": "Baja hasta julio",
-   "p_play": 0.1
+   "p_play": 0.0
   },
   {
    "team": "Sevilla",
@@ -615,7 +615,7 @@
    "kind": "lesió",
    "detail": "Luxación acromioclavicular",
    "status": "Baja hasta enero",
-   "p_play": 0.0
+   "p_play": 0.2
   },
   {
    "team": "Valencia",
@@ -639,7 +639,7 @@
    "kind": "lesió",
    "detail": "Molestias sin determinar",
    "status": "Baja por sanción",
-   "p_play": 0.0
+   "p_play": 0.4
   },
   {
    "team": "Villarreal",
@@ -674,82 +674,42 @@
    "p_play": 0.0
   },
   {
-   "team": "Alavés",
-   "player": "Antonio Sivera",
+   "team": "Osasuna",
+   "player": "Jon Moncayola",
+   "kind": "sanció",
+   "detail": "Acumulación de tarjetas",
+   "status": null,
+   "p_play": 0.0
+  },
+  {
+   "team": "Osasuna",
+   "player": "Boyomo",
    "kind": "sanció",
    "detail": "Roja directa",
    "status": null,
    "p_play": 0.0
   },
   {
-   "team": "Celta",
-   "player": "Aleix Febas",
-   "kind": "sanció",
-   "detail": "Doble amarilla",
-   "status": null,
-   "p_play": 0.0
-  },
-  {
-   "team": "Deportivo",
-   "player": "José María Giménez",
+   "team": "Racing de Santander",
+   "player": "Iñigo Vicente",
    "kind": "sanció",
    "detail": "Acumulación de tarjetas",
    "status": null,
    "p_play": 0.0
   },
   {
-   "team": "Elche",
-   "player": "Federico Redondo",
+   "team": "Sevilla",
+   "player": "Lucien Agoume",
    "kind": "sanció",
    "detail": "Acumulación de tarjetas",
    "status": null,
    "p_play": 0.0
   },
   {
-   "team": "Elche",
-   "player": "Facundo Buonanotte",
-   "kind": "sanció",
-   "detail": "Sanción disciplinaria (3/3)",
-   "status": null,
-   "p_play": 0.0
-  },
-  {
-   "team": "Getafe",
-   "player": "Davinchi",
-   "kind": "sanció",
-   "detail": "Roja directa",
-   "status": null,
-   "p_play": 0.0
-  },
-  {
-   "team": "Levante",
-   "player": "Dani Requena",
+   "team": "Villarreal",
+   "player": "Santi Comesaña",
    "kind": "sanció",
    "detail": "Acumulación de tarjetas",
-   "status": null,
-   "p_play": 0.0
-  },
-  {
-   "team": "Málaga",
-   "player": "Carlos Puga",
-   "kind": "sanció",
-   "detail": "Acumulación de tarjetas",
-   "status": null,
-   "p_play": 0.0
-  },
-  {
-   "team": "Rayo Vallecano",
-   "player": "Pedro Díaz",
-   "kind": "sanció",
-   "detail": "Doble amarilla",
-   "status": null,
-   "p_play": 0.0
-  },
-  {
-   "team": "Valencia",
-   "player": "Hugo Duro",
-   "kind": "sanció",
-   "detail": "Roja directa",
    "status": null,
    "p_play": 0.0
   }

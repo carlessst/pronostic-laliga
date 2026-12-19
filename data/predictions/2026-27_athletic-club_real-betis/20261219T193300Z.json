@@ -1,0 +1,351 @@
+{
+ "fixture_id": "2026-27_athletic-club_real-betis",
+ "season": "2026-27",
+ "home": "Athletic Club",
+ "away": "Real Betis",
+ "kickoff_utc": "2026-12-21T20:00:00+00:00",
+ "generated_at": "2026-12-19T19:33:00+00:00",
+ "cutoff": "2026-12-19T19:33:00+00:00",
+ "horizon_hours": 48.5,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "ab9d33f989712fbe",
+ "lam_home": 1.8094616308697384,
+ "lam_away": 1.128875627138983,
+ "rho": -0.04405538798762319,
+ "markets": {
+  "p_home": 0.5139384968363497,
+  "p_draw": 0.2534907163624277,
+  "p_away": 0.23257078680122253,
+  "p_1x": 0.7674292131987774,
+  "p_x2": 0.48606150316365027,
+  "p_12": 0.7465092836375723,
+  "btts": 0.5741239577244698,
+  "home_clean_sheet": 0.3194009840593808,
+  "away_clean_sheet": 0.16739719234610229,
+  "exp_home": 1.7876985760101596,
+  "exp_away": 1.1368101122175294,
+  "over_0.5": 0.9390778658700473,
+  "under_0.5": 0.06092213412995273,
+  "over_1.5": 0.7952450107058308,
+  "under_1.5": 0.20475498929416924,
+  "over_2.5": 0.5578208370364703,
+  "under_2.5": 0.44217916296352966,
+  "over_3.5": 0.3376765006248146,
+  "under_3.5": 0.6623234993751854,
+  "over_4.5": 0.17226601277477974,
+  "under_4.5": 0.8277339872252203,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.11919871893060767
+   },
+   {
+    "score": "2-1",
+    "p": 0.09521007570042712
+   },
+   {
+    "score": "1-0",
+    "p": 0.08858558434730829
+   },
+   {
+    "score": "2-0",
+    "p": 0.08434062478762792
+   },
+   {
+    "score": "1-2",
+    "p": 0.06131329966510607
+   }
+  ],
+  "tail_mass": 3.3151100148343104e-06
+ },
+ "grid": [
+  [
+   0.060922,
+   0.055247,
+   0.033885,
+   0.012751,
+   0.003598,
+   0.000812,
+   0.000153,
+   2.5e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.088586,
+   0.119199,
+   0.061313,
+   0.023072,
+   0.006511,
+   0.00147,
+   0.000277,
+   4.5e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.084341,
+   0.09521,
+   0.058302,
+   0.020874,
+   0.005891,
+   0.00133,
+   0.00025,
+   4e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.05087,
+   0.057426,
+   0.032414,
+   0.013232,
+   0.003553,
+   0.000802,
+   0.000151,
+   2.4e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.023012,
+   0.025978,
+   0.014663,
+   0.005517,
+   0.001689,
+   0.000363,
+   6.8e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.008328,
+   0.009401,
+   0.005306,
+   0.001997,
+   0.000564,
+   0.000138,
+   2.5e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.002511,
+   0.002835,
+   0.0016,
+   0.000602,
+   0.00017,
+   3.8e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000649,
+   0.000733,
+   0.000414,
+   0.000156,
+   4.4e-05,
+   1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000147,
+   0.000166,
+   9.4e-05,
+   3.5e-05,
+   1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3e-05,
+   3.3e-05,
+   1.9e-05,
+   7e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   5e-06,
+   6e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.528251671472023,
+   0.24016364558702763,
+   0.23158468294094925
+  ],
+  "elo": [
+   0.384562,
+   0.301627,
+   0.313811
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.3024495588362868,
+  "home_adv": 0.26424109075865765,
+  "rho": -0.04405538798762319,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": 0.06519917514674169,
+  "defense_home": -0.253015912535823,
+  "attack_away": 0.07178847083154338,
+  "defense_away": -0.03886046521688271,
+  "n_home": 154,
+  "n_away": 154
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Athletic Club",
+     "player": "Gorka Guruzeta",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta mayo",
+     "p_play": 0.0,
+     "ga_share": 0.16,
+     "starts": 0.65
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Yeray Álvarez",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.021,
+     "starts": 0.5
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Unai Egiluz",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta enero 2027",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Yuri Berchiche",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Disponible para la jornada 17",
+     "p_play": 0.7,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1808,
+   "def_abs": 0.5,
+   "rest_days": 4.0,
+   "short_rest": true,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Real Betis",
+     "player": "Pablo Fornals",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Duda para la jornada 17",
+     "p_play": 0.5,
+     "ga_share": 0.136,
+     "starts": 0.8
+    },
+    {
+     "team": "Real Betis",
+     "player": "Antony",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.068,
+     "starts": 0.75
+    },
+    {
+     "team": "Real Betis",
+     "player": "Giovani Lo Celso",
+     "kind": "lesió",
+     "detail": "Lesión de rodilla",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.05,
+     "starts": 0.35
+    },
+    {
+     "team": "Real Betis",
+     "player": "Valentín Gómez",
+     "kind": "lesió",
+     "detail": "Molestias en la espalda",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.017,
+     "starts": 0.35
+    },
+    {
+     "team": "Real Betis",
+     "player": "Dani Ceballos",
+     "kind": "lesió",
+     "detail": "Lesión indeterminada",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.059,
+     "starts": 0.22
+    }
+   ],
+   "att_abs": 0.2614,
+   "def_abs": 0.35,
+   "rest_days": 6.083333333333333,
+   "short_rest": false,
+   "load": 1.0
+  }
+ }
+}
