@@ -1,5 +1,5 @@
 {
- "fetched_utc": "2026-12-20T20:56:00+00:00",
+ "fetched_utc": "2026-12-20T21:31:00+00:00",
  "rows": [
   {
    "team": "Alavés",
@@ -11,18 +11,10 @@
   },
   {
    "team": "Alavés",
-   "player": "Ander Guevara",
-   "kind": "lesió",
-   "detail": "Fractura de arco cigomático",
-   "status": "Baja confirmada para la jornada 17",
-   "p_play": 0.0
-  },
-  {
-   "team": "Alavés",
    "player": "Hugo Novoa",
    "kind": "lesió",
    "detail": "Rotura de ligamento lateral interno",
-   "status": "Baja confirmada para la jornada 17",
+   "status": "Baja hasta abril",
    "p_play": 0.0
   },
   {
@@ -32,6 +24,14 @@
    "detail": "Rotura de lig. cruzado anterior",
    "status": "Baja hasta abril",
    "p_play": 0.0
+  },
+  {
+   "team": "Alavés",
+   "player": "Ander Guevara",
+   "kind": "lesió",
+   "detail": "Fractura de arco cigomático",
+   "status": "Duda para la jornada 18",
+   "p_play": 0.3
   },
   {
    "team": "Athletic Club",
@@ -258,27 +258,19 @@
    "p_play": 0.0
   },
   {
-   "team": "Elche",
-   "player": "Thomas Lemar",
+   "team": "Deportivo",
+   "player": "David Mella",
    "kind": "lesió",
-   "detail": "Rotura en los isquiotibiales",
-   "status": "Baja confirmada para la jornada 17",
-   "p_play": 0.0
-  },
-  {
-   "team": "Elche",
-   "player": "Lucas Cepeda",
-   "kind": "lesió",
-   "detail": "Enfermedad",
-   "status": "Baja confirmada para la jornada 17",
-   "p_play": 0.4
+   "detail": "Contusión en el gemelo",
+   "status": "Disponible para la jornada 17",
+   "p_play": 0.7
   },
   {
    "team": "Elche",
    "player": "Pedro Bigas",
    "kind": "lesió",
    "detail": "Molestias sin determinar",
-   "status": "Duda para la jornada 17",
+   "status": "Duda para la jornada 18",
    "p_play": 0.5
   },
   {
@@ -286,15 +278,15 @@
    "player": "Yago Santiago",
    "kind": "lesió",
    "detail": "Molestias sin determinar",
-   "status": "Duda para la jornada 17",
+   "status": "Duda para la jornada 18",
    "p_play": 0.0
   },
   {
    "team": "Elche",
-   "player": "Rubén Sánchez",
+   "player": "Thomas Lemar",
    "kind": "lesió",
-   "detail": "Lesión en el aductor",
-   "status": "Duda para la jornada 17",
+   "detail": "Rotura en los isquiotibiales",
+   "status": "Duda para la jornada 18",
    "p_play": 0.0
   },
   {
@@ -302,8 +294,16 @@
    "player": "Gonzalo Villar",
    "kind": "lesió",
    "detail": "Fatiga muscular",
-   "status": "Disponible para la jornada 17",
+   "status": "Disponible para la jornada 18",
    "p_play": 0.0
+  },
+  {
+   "team": "Elche",
+   "player": "Lucas Cepeda",
+   "kind": "lesió",
+   "detail": "Enfermedad",
+   "status": "Disponible para la jornada 18",
+   "p_play": 0.4
   },
   {
    "team": "Espanyol",
@@ -347,14 +347,6 @@
   },
   {
    "team": "Getafe",
-   "player": "Kiko Femenia",
-   "kind": "lesió",
-   "detail": "Molestias sin determinar",
-   "status": "Baja confirmada para la jornada 17",
-   "p_play": 0.0
-  },
-  {
-   "team": "Getafe",
    "player": "Christantus Uche",
    "kind": "lesió",
    "detail": "Rotura de ligamento cruzado y menisco",
@@ -363,10 +355,18 @@
   },
   {
    "team": "Getafe",
+   "player": "Kiko Femenia",
+   "kind": "lesió",
+   "detail": "Molestias sin determinar",
+   "status": "Duda para la jornada 18",
+   "p_play": 0.0
+  },
+  {
+   "team": "Getafe",
    "player": "Orel Mangala",
    "kind": "lesió",
    "detail": "Lesión indeterminada",
-   "status": "Baja confirmada para la jornada 17",
+   "status": "Duda para la jornada 18",
    "p_play": 0.0
   },
   {
@@ -374,24 +374,8 @@
    "player": "Mario Martín",
    "kind": "lesió",
    "detail": "Contusión en la rodilla",
-   "status": "Disponible para la jornada 17",
+   "status": "Disponible para la jornada 18",
    "p_play": 0.7
-  },
-  {
-   "team": "Levante",
-   "player": "Oriol Rey",
-   "kind": "lesió",
-   "detail": "Rotura en el recto interno",
-   "status": "Baja hasta finales de diciembre",
-   "p_play": 0.0
-  },
-  {
-   "team": "Levante",
-   "player": "Jeremy Toljan",
-   "kind": "lesió",
-   "detail": "Lesión en los isquiotibiales",
-   "status": "Baja hasta finales de diciembre",
-   "p_play": 0.0
   },
   {
    "team": "Levante",
@@ -400,6 +384,22 @@
    "detail": "Rotura de lig. cruzado anterior",
    "status": "Baja hasta junio",
    "p_play": 0.0
+  },
+  {
+   "team": "Levante",
+   "player": "Oriol Rey",
+   "kind": "lesió",
+   "detail": "Rotura en el recto interno",
+   "status": "Duda para la jornada 18",
+   "p_play": 0.3
+  },
+  {
+   "team": "Levante",
+   "player": "Jeremy Toljan",
+   "kind": "lesió",
+   "detail": "Lesión en los isquiotibiales",
+   "status": "Duda para la jornada 18",
+   "p_play": 0.5
   },
   {
    "team": "Málaga",
