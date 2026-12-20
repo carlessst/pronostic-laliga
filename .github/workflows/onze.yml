@@ -66,7 +66,7 @@ jobs:
           git add data
           git commit -m "dades: predicció amb onze confirmat $(date -u +%Y-%m-%dT%H:%MZ)" || true
           for i in 1 2 3 4 5 6; do git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 pull --rebase origin main && git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 push && break; [ $i = 6 ] && exit 1; echo "GitHub no respon, ho torno a provar en $((i*30)) s"; sleep $((i*30)); done
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: steps.job.outputs.written != '' && steps.job.outputs.written != '0'
         with:
           path: _site
@@ -84,4 +84,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
