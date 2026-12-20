@@ -54,6 +54,8 @@ jobs:
       - name: Predicció amb l'onze
         id: job
         if: steps.soon.outputs.soon != '0'
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
         run: |
           python -m predictor.lineup_job
           echo "written=$(cat onze_written.txt)" >> "$GITHUB_OUTPUT"
