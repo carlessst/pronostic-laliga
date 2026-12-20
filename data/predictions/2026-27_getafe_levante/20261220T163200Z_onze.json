@@ -1,0 +1,599 @@
+{
+ "fixture_id": "2026-27_getafe_levante",
+ "season": "2026-27",
+ "home": "Getafe",
+ "away": "Levante",
+ "kickoff_utc": "2026-12-20T17:30:00+00:00",
+ "generated_at": "2026-12-20T16:32:00+00:00",
+ "cutoff": "2026-12-20T16:32:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.97,
+ "model_version": "dc-1.9-onze",
+ "data_version": "onze",
+ "lam_home": 1.285220801687202,
+ "lam_away": 1.103012194036595,
+ "rho": -0.039373865211294455,
+ "markets": {
+  "p_home": 0.406027586946434,
+  "p_draw": 0.29658380878549034,
+  "p_away": 0.29738860426807573,
+  "p_1x": 0.7026113957319243,
+  "p_x2": 0.5939724130535661,
+  "p_12": 0.7034161912145097,
+  "btts": 0.4908461296252421,
+  "home_clean_sheet": 0.3382577265404678,
+  "away_clean_sheet": 0.27131836435364703,
+  "exp_home": 1.297136962048659,
+  "exp_away": 1.0828518402717515,
+  "over_0.5": 0.8995777794806432,
+  "under_0.5": 0.10042222051935679,
+  "over_1.5": 0.6939172774641525,
+  "under_1.5": 0.30608272253584745,
+  "over_2.5": 0.42392385567147967,
+  "under_2.5": 0.5760761443285203,
+  "over_3.5": 0.21861678934706977,
+  "under_3.5": 0.7813832106529303,
+  "over_4.5": 0.09352393931835797,
+  "under_4.5": 0.906476060681642,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.14014288126238306
+   },
+   {
+    "score": "1-0",
+    "p": 0.11423281570617642
+   },
+   {
+    "score": "0-0",
+    "p": 0.10042222051935683
+   },
+   {
+    "score": "0-1",
+    "p": 0.09142768631031432
+   },
+   {
+    "score": "2-1",
+    "p": 0.0846451585891341
+   }
+  ],
+  "tail_mass": 1.4940848491740155e-07
+ },
+ "grid": [
+  [
+   0.100422,
+   0.091428,
+   0.053111,
+   0.019527,
+   0.005385,
+   0.001188,
+   0.000218,
+   3.4e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.114233,
+   0.140143,
+   0.068259,
+   0.025097,
+   0.006921,
+   0.001527,
+   0.000281,
+   4.4e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.07674,
+   0.084645,
+   0.047786,
+   0.016127,
+   0.004447,
+   0.000981,
+   0.00018,
+   2.8e-05,
+   4e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.032876,
+   0.036263,
+   0.019999,
+   0.007527,
+   0.001905,
+   0.00042,
+   7.7e-05,
+   1.2e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.010563,
+   0.011651,
+   0.006426,
+   0.002363,
+   0.000667,
+   0.000135,
+   2.5e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.002715,
+   0.002995,
+   0.001652,
+   0.000607,
+   0.000167,
+   3.8e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000582,
+   0.000642,
+   0.000354,
+   0.00013,
+   3.6e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000107,
+   0.000118,
+   6.5e-05,
+   2.4e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.7e-05,
+   1.9e-05,
+   1e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   3e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.4011094396121542,
+   0.2862265406000476,
+   0.31266401978779834
+  ],
+  "elo": null,
+  "draw_boost": 0.09,
+  "elo_weight": 1.0,
+  "sharpen": 1.25
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Getafe": {
+   "formation": "5-4-1",
+   "players": [
+    {
+     "id": "196339",
+     "name": "David Soria",
+     "short": "D. Soria",
+     "number": "13",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "181355",
+     "name": "Djené",
+     "short": "Djené",
+     "number": "2",
+     "pos": "CD",
+     "starter": true
+    },
+    {
+     "id": "300111",
+     "name": "Zaid Romero",
+     "short": "Z. Romero",
+     "number": "24",
+     "pos": "CD-L",
+     "starter": true
+    },
+    {
+     "id": "359826",
+     "name": "Sebastián Boselli",
+     "short": "S. Boselli",
+     "number": "15",
+     "pos": "CD-R",
+     "starter": true
+    },
+    {
+     "id": "173247",
+     "name": "Johan Mojica",
+     "short": "J. Mojica",
+     "number": "22",
+     "pos": "LB",
+     "starter": true
+    },
+    {
+     "id": "168531",
+     "name": "Dani Carvajal",
+     "short": "D. Carvajal",
+     "number": "14",
+     "pos": "RB",
+     "starter": true
+    },
+    {
+     "id": "357147",
+     "name": "Mario Martín",
+     "short": "M. Martín",
+     "number": "6",
+     "pos": "CM-L",
+     "starter": true
+    },
+    {
+     "id": "136673",
+     "name": "Nemanja Gudelj",
+     "short": "N. Gudelj",
+     "number": "8",
+     "pos": "CM-R",
+     "starter": true
+    },
+    {
+     "id": "284854",
+     "name": "Martín Satriano",
+     "short": "M. Satriano",
+     "number": "10",
+     "pos": "LM",
+     "starter": true
+    },
+    {
+     "id": "356080",
+     "name": "Andrés García",
+     "short": "A. García",
+     "number": "21",
+     "pos": "RM",
+     "starter": true
+    },
+    {
+     "id": "310259",
+     "name": "Ivan Azón",
+     "short": "I. Azón",
+     "number": "20",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "309838",
+     "name": "Ramón Terrats",
+     "short": "R. Terrats",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "395479",
+     "name": "Jean Ives Valou",
+     "short": "J. Valou",
+     "number": "26",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "383912",
+     "name": "Alberto Risco",
+     "short": "A. Risco",
+     "number": "28",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "218793",
+     "name": "Borja Mayoral",
+     "short": "B. Mayoral",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "388898",
+     "name": "Diego Ferrer",
+     "short": "D. Ferrer",
+     "number": "35",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "277876",
+     "name": "Abdel Abqar",
+     "short": "A. Abqar",
+     "number": "5",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "218122",
+     "name": "Enes Ünal",
+     "short": "E. Ünal",
+     "number": "19",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "307186",
+     "name": "Francho Serrano",
+     "short": "F. Serrano",
+     "number": "16",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "314403",
+     "name": "Saba Sazonov",
+     "short": "S. Sazonov",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "344245",
+     "name": "Jirí Letácek",
+     "short": "J. Letácek",
+     "number": "1",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Levante": {
+   "formation": "4-4-2",
+   "players": [
+    {
+     "id": "141438",
+     "name": "Mathew Ryan",
+     "short": "M. Ryan",
+     "number": "13",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "276841",
+     "name": "Adrián de la Fuente",
+     "short": "A. de la Fuente",
+     "number": "4",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "3129043",
+     "name": "Marc Santos Gavilán",
+     "short": "M. Santos Gavilán",
+     "number": "33",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "409383",
+     "name": "Nacho Pérez",
+     "short": "N. Pérez",
+     "number": "29",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "150451",
+     "name": "Aïssa Mandi",
+     "short": "A. Mandi",
+     "number": "2",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "317784",
+     "name": "Jon Ander Olasagasti",
+     "short": "J. Olasagasti",
+     "number": "8",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "267591",
+     "name": "Roger Brugué",
+     "short": "R. Brugué",
+     "number": "7",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "334794",
+     "name": "Enzo Bardeli",
+     "short": "E. Bardeli",
+     "number": "18",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "319114",
+     "name": "Hugo Sotelo",
+     "short": "H. Sotelo",
+     "number": "5",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "342136",
+     "name": "Petar Ratkov",
+     "short": "P. Ratkov",
+     "number": "10",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "311054",
+     "name": "Iván Romero",
+     "short": "I. Romero",
+     "number": "9",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "384985",
+     "name": "Paco Cortés",
+     "short": "P. Cortés",
+     "number": "27",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "407397",
+     "name": "Ifeanyi Ndukwe",
+     "short": "I. Ndukwe",
+     "number": "3",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "414294",
+     "name": "Pablo Rosón",
+     "short": "P. Rosón",
+     "number": "28",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "340744",
+     "name": "Alejandro Primo",
+     "short": "A. Primo",
+     "number": "32",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "346676",
+     "name": "Etta Eyong",
+     "short": "E. Eyong",
+     "number": "21",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "3102194",
+     "name": "Yanis Kasonga Musuayi",
+     "short": "Y. Musuayi",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "396655",
+     "name": "Axel Tape",
+     "short": "A. Tape",
+     "number": "16",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "381071",
+     "name": "Jorge Cabello",
+     "short": "J. Cabello",
+     "number": "14",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "3129045",
+     "name": "Alberto Calatrava Ragull",
+     "short": "A. Calatrava Ragull",
+     "number": "38",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "203680",
+     "name": "Víctor García",
+     "short": "V. García",
+     "number": "17",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "339195",
+     "name": "Thiago Fernández",
+     "short": "T. Fernández",
+     "number": "24",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "316040",
+     "name": "Pablo Cuñat",
+     "short": "P. Cuñat",
+     "number": "1",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {},
+ "xi_missing": {
+  "home": {
+   "att": 0.5846611721611721,
+   "def": 0.75
+  },
+  "away": {
+   "att": 0.36665083054498393,
+   "def": 1.6
+  }
+ }
+}
