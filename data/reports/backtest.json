@@ -1,12 +1,12 @@
 {
- "generated_at": "2026-12-20T15:14:51.920087+00:00",
- "model_version": "dc-1.9",
+ "generated_at": "2026-12-20T22:39:27.263542+00:00",
+ "model_version": "dc-1.10",
  "start": "2022-07-01",
  "best_half_life_days": 365,
  "best_xg_weight": 0.85,
- "best_draw_boost": 0.09,
+ "best_draw_boost": 0.18,
  "best_elo_weight": 1.0,
- "best_sharpen": 1.25,
+ "best_sharpen": 1.3,
  "validation_log_loss_by_combination": {
   "empats +0, Dixon–Coles 1, afinat 1": 0.9695062404821638,
   "empats +0, Dixon–Coles 1, afinat 1.05": 0.9681248891131518,
@@ -259,15 +259,330 @@
   "empats +0.09, Dixon–Coles 0.7, afinat 1.25": 0.9653494821954621,
   "empats +0.09, Dixon–Coles 0.7, afinat 1.3": 0.9656263580344822,
   "empats +0.09, Dixon–Coles 0.7, afinat 1.35": 0.9662527091480324,
-  "empats +0.09, Dixon–Coles 0.7, afinat 1.4": 0.9672183104860919
+  "empats +0.09, Dixon–Coles 0.7, afinat 1.4": 0.9672183104860919,
+  "empats +0.12, Dixon–Coles 1, afinat 1": 0.9695898115989082,
+  "empats +0.12, Dixon–Coles 1, afinat 1.05": 0.9677273411608787,
+  "empats +0.12, Dixon–Coles 1, afinat 1.1": 0.9662485011119791,
+  "empats +0.12, Dixon–Coles 1, afinat 1.15": 0.9651437865784266,
+  "empats +0.12, Dixon–Coles 1, afinat 1.2": 0.9644036172763902,
+  "empats +0.12, Dixon–Coles 1, afinat 1.25": 0.964018385620779,
+  "empats +0.12, Dixon–Coles 1, afinat 1.3": 0.9639784994688847,
+  "empats +0.12, Dixon–Coles 1, afinat 1.35": 0.9642744196854861,
+  "empats +0.12, Dixon–Coles 1, afinat 1.4": 0.9648966927927292,
+  "empats +0.12, Dixon–Coles 0.95, afinat 1": 0.9695171882030189,
+  "empats +0.12, Dixon–Coles 0.95, afinat 1.05": 0.967673041832855,
+  "empats +0.12, Dixon–Coles 0.95, afinat 1.1": 0.9662140042013493,
+  "empats +0.12, Dixon–Coles 0.95, afinat 1.15": 0.9651304744204936,
+  "empats +0.12, Dixon–Coles 0.95, afinat 1.2": 0.9644127779985282,
+  "empats +0.12, Dixon–Coles 0.95, afinat 1.25": 0.9640512154723088,
+  "empats +0.12, Dixon–Coles 0.95, afinat 1.3": 0.9640361055826877,
+  "empats +0.12, Dixon–Coles 0.95, afinat 1.35": 0.9643578231848267,
+  "empats +0.12, Dixon–Coles 0.95, afinat 1.4": 0.9650068321635193,
+  "empats +0.12, Dixon–Coles 0.9, afinat 1": 0.9694861982138667,
+  "empats +0.12, Dixon–Coles 0.9, afinat 1.05": 0.9676646310252549,
+  "empats +0.12, Dixon–Coles 0.9, afinat 1.1": 0.9662297925133523,
+  "empats +0.12, Dixon–Coles 0.9, afinat 1.15": 0.9651719765983091,
+  "empats +0.12, Dixon–Coles 0.9, afinat 1.2": 0.9644814056793728,
+  "empats +0.12, Dixon–Coles 0.9, afinat 1.25": 0.9641482798204166,
+  "empats +0.12, Dixon–Coles 0.9, afinat 1.3": 0.9641628203790192,
+  "empats +0.12, Dixon–Coles 0.9, afinat 1.35": 0.9645153082772899,
+  "empats +0.12, Dixon–Coles 0.9, afinat 1.4": 0.9651961171922335,
+  "empats +0.12, Dixon–Coles 0.85, afinat 1": 0.9694970891074465,
+  "empats +0.12, Dixon–Coles 0.85, afinat 1.05": 0.9677023719601509,
+  "empats +0.12, Dixon–Coles 0.85, afinat 1.1": 0.966296143855864,
+  "empats +0.12, Dixon–Coles 0.85, afinat 1.15": 0.9652685842128436,
+  "empats +0.12, Dixon–Coles 0.85, afinat 1.2": 0.964609803306405,
+  "empats +0.12, Dixon–Coles 0.85, afinat 1.25": 0.964309892036845,
+  "empats +0.12, Dixon–Coles 0.85, afinat 1.3": 0.9643589660335877,
+  "empats +0.12, Dixon–Coles 0.85, afinat 1.35": 0.9647472043010554,
+  "empats +0.12, Dixon–Coles 0.85, afinat 1.4": 0.965464882692776,
+  "empats +0.12, Dixon–Coles 0.8, afinat 1": 0.9695501439773385,
+  "empats +0.12, Dixon–Coles 0.8, afinat 1.05": 0.9677865658051473,
+  "empats +0.12, Dixon–Coles 0.8, afinat 1.1": 0.9664133761772683,
+  "empats +0.12, Dixon–Coles 0.8, afinat 1.15": 0.9654206305547391,
+  "empats +0.12, Dixon–Coles 0.8, afinat 1.2": 0.9647983179498917,
+  "empats +0.12, Dixon–Coles 0.8, afinat 1.25": 0.9645364113054211,
+  "empats +0.12, Dixon–Coles 0.8, afinat 1.3": 0.9646249120942185,
+  "empats +0.12, Dixon–Coles 0.8, afinat 1.35": 0.9650538893538771,
+  "empats +0.12, Dixon–Coles 0.8, afinat 1.4": 0.9658135134521513,
+  "empats +0.12, Dixon–Coles 0.75, afinat 1": 0.9696456828335359,
+  "empats +0.12, Dixon–Coles 0.75, afinat 1.05": 0.9679175530454602,
+  "empats +0.12, Dixon–Coles 0.75, afinat 1.1": 0.9665818490095516,
+  "empats +0.12, Dixon–Coles 0.75, afinat 1.15": 0.965628492616574,
+  "empats +0.12, Dixon–Coles 0.75, afinat 1.2": 0.9650473423429556,
+  "empats +0.12, Dixon–Coles 0.75, afinat 1.25": 0.9648282442691204,
+  "empats +0.12, Dixon–Coles 0.75, afinat 1.3": 0.9649610771947135,
+  "empats +0.12, Dixon–Coles 0.75, afinat 1.35": 0.9654357920741856,
+  "empats +0.12, Dixon–Coles 0.75, afinat 1.4": 0.9662424460799229,
+  "empats +0.12, Dixon–Coles 0.7, afinat 1": 0.9697840640913685,
+  "empats +0.12, Dixon–Coles 0.7, afinat 1.05": 0.9680957150572239,
+  "empats +0.12, Dixon–Coles 0.7, afinat 1.1": 0.9668019651233501,
+  "empats +0.12, Dixon–Coles 0.7, afinat 1.15": 0.9658925928274388,
+  "empats +0.12, Dixon–Coles 0.7, afinat 1.2": 0.9653573166940077,
+  "empats +0.12, Dixon–Coles 0.7, afinat 1.25": 0.9651858469193121,
+  "empats +0.12, Dixon–Coles 0.7, afinat 1.3": 0.9653679310205396,
+  "empats +0.12, Dixon–Coles 0.7, afinat 1.35": 0.9658933936835717,
+  "empats +0.12, Dixon–Coles 0.7, afinat 1.4": 0.9667521711285709,
+  "empats +0.15, Dixon–Coles 1, afinat 1": 0.969964782270074,
+  "empats +0.15, Dixon–Coles 1, afinat 1.05": 0.9680223805600481,
+  "empats +0.15, Dixon–Coles 1, afinat 1.1": 0.966454280357272,
+  "empats +0.15, Dixon–Coles 1, afinat 1.15": 0.965251138808913,
+  "empats +0.15, Dixon–Coles 1, afinat 1.2": 0.964403551458563,
+  "empats +0.15, Dixon–Coles 1, afinat 1.25": 0.9639020979854794,
+  "empats +0.15, Dixon–Coles 1, afinat 1.3": 0.9637373827775916,
+  "empats +0.15, Dixon–Coles 1, afinat 1.35": 0.9639000705275255,
+  "empats +0.15, Dixon–Coles 1, afinat 1.4": 0.9643809171120856,
+  "empats +0.15, Dixon–Coles 0.95, afinat 1": 0.9698761346549687,
+  "empats +0.15, Dixon–Coles 0.95, afinat 1.05": 0.9679563566679953,
+  "empats +0.15, Dixon–Coles 0.95, afinat 1.1": 0.9664128323238159,
+  "empats +0.15, Dixon–Coles 0.95, afinat 1.15": 0.9652361146382348,
+  "empats +0.15, Dixon–Coles 0.95, afinat 1.2": 0.9644166961857856,
+  "empats +0.15, Dixon–Coles 0.95, afinat 1.25": 0.9639450554580126,
+  "empats +0.15, Dixon–Coles 0.95, afinat 1.3": 0.9638116979575377,
+  "empats +0.15, Dixon–Coles 0.95, afinat 1.35": 0.9640071922221595,
+  "empats +0.15, Dixon–Coles 0.95, afinat 1.4": 0.9645222010460489,
+  "empats +0.15, Dixon–Coles 0.9, afinat 1": 0.969829009964358,
+  "empats +0.15, Dixon–Coles 0.9, afinat 1.05": 0.9679360934586139,
+  "empats +0.15, Dixon–Coles 0.9, afinat 1.1": 0.9664215246728971,
+  "empats +0.15, Dixon–Coles 0.9, afinat 1.15": 0.9652757434509645,
+  "empats +0.15, Dixon–Coles 0.9, afinat 1.2": 0.9644891306256718,
+  "empats +0.15, Dixon–Coles 0.9, afinat 1.25": 0.9640520550268191,
+  "empats +0.15, Dixon–Coles 0.9, afinat 1.3": 0.9639549151191044,
+  "empats +0.15, Dixon–Coles 0.9, afinat 1.35": 0.9641881754703703,
+  "empats +0.15, Dixon–Coles 0.9, afinat 1.4": 0.9647423983247806,
+  "empats +0.15, Dixon–Coles 0.85, afinat 1": 0.9698236284498698,
+  "empats +0.15, Dixon–Coles 0.85, afinat 1.05": 0.9679618246561481,
+  "empats +0.15, Dixon–Coles 0.85, afinat 1.1": 0.9664806032484867,
+  "empats +0.15, Dixon–Coles 0.85, afinat 1.15": 0.9653702817019808,
+  "empats +0.15, Dixon–Coles 0.85, afinat 1.2": 0.9646211201982527,
+  "empats +0.15, Dixon–Coles 0.85, afinat 1.25": 0.9642233693132892,
+  "empats +0.15, Dixon–Coles 0.85, afinat 1.3": 0.9641673122217232,
+  "empats +0.15, Dixon–Coles 0.85, afinat 1.35": 0.9644433016246987,
+  "empats +0.15, Dixon–Coles 0.85, afinat 1.4": 0.965041791684515,
+  "empats +0.15, Dixon–Coles 0.8, afinat 1": 0.9698602458724382,
+  "empats +0.15, Dixon–Coles 0.8, afinat 1.05": 0.9680338218125047,
+  "empats +0.15, Dixon–Coles 0.8, afinat 1.1": 0.9665903539077615,
+  "empats +0.15, Dixon–Coles 0.8, afinat 1.15": 0.9655200278992238,
+  "empats +0.15, Dixon–Coles 0.8, afinat 1.2": 0.96481297426053,
+  "empats +0.15, Dixon–Coles 0.8, afinat 1.25": 0.9644593165959768,
+  "empats +0.15, Dixon–Coles 0.8, afinat 1.3": 0.964449214433032,
+  "empats +0.15, Dixon–Coles 0.8, afinat 1.35": 0.9647729006245039,
+  "empats +0.15, Dixon–Coles 0.8, afinat 1.4": 0.9654207136531828,
+  "empats +0.15, Dixon–Coles 0.75, afinat 1": 0.9699391546952805,
+  "empats +0.15, Dixon–Coles 0.75, afinat 1.05": 0.9681523955664317,
+  "empats +0.15, Dixon–Coles 0.75, afinat 1.1": 0.9667511038445372,
+  "empats +0.15, Dixon–Coles 0.75, afinat 1.15": 0.9657253239898997,
+  "empats +0.15, Dixon–Coles 0.75, afinat 1.2": 0.9650650475545471,
+  "empats +0.15, Dixon–Coles 0.75, afinat 1.25": 0.9647602623202862,
+  "empats +0.15, Dixon–Coles 0.75, afinat 1.3": 0.964800995700641,
+  "empats +0.15, Dixon–Coles 0.75, afinat 1.35": 0.9651773526310373,
+  "empats +0.15, Dixon–Coles 0.75, afinat 1.4": 0.9658795482507982,
+  "empats +0.15, Dixon–Coles 0.7, afinat 1": 0.9700606854631525,
+  "empats +0.15, Dixon–Coles 0.7, afinat 1.05": 0.9683178970998989,
+  "empats +0.15, Dixon–Coles 0.7, afinat 1.1": 0.9669632231204124,
+  "empats +0.15, Dixon–Coles 0.7, afinat 1.15": 0.9659865569645556,
+  "empats +0.15, Dixon–Coles 0.7, afinat 1.2": 0.9653777418831839,
+  "empats +0.15, Dixon–Coles 0.7, afinat 1.25": 0.9651266208455022,
+  "empats +0.15, Dixon–Coles 0.7, afinat 1.3": 0.9652230805707013,
+  "empats +0.15, Dixon–Coles 0.7, afinat 1.35": 0.9656570899186758,
+  "empats +0.15, Dixon–Coles 0.7, afinat 1.4": 0.9664187329553273,
+  "empats +0.18, Dixon–Coles 1, afinat 1": 0.9704626839374887,
+  "empats +0.18, Dixon–Coles 1, afinat 1.05": 0.968454683381878,
+  "empats +0.18, Dixon–Coles 1, afinat 1.1": 0.9668122774229627,
+  "empats +0.18, Dixon–Coles 1, afinat 1.15": 0.9655262594209829,
+  "empats +0.18, Dixon–Coles 1, afinat 1.2": 0.9645873750126145,
+  "empats +0.18, Dixon–Coles 1, afinat 1.25": 0.9639863656026691,
+  "empats +0.18, Dixon–Coles 1, afinat 1.3": 0.9637140068721938,
+  "empats +0.18, Dixon–Coles 1, afinat 1.35": 0.9637611424957004,
+  "empats +0.18, Dixon–Coles 1, afinat 1.4": 0.9641187133261551,
+  "empats +0.18, Dixon–Coles 0.95, afinat 1": 0.9703457649792893,
+  "empats +0.18, Dixon–Coles 0.95, afinat 1.05": 0.9683633348145992,
+  "empats +0.18, Dixon–Coles 0.95, afinat 1.1": 0.9667488698409157,
+  "empats +0.18, Dixon–Coles 0.95, afinat 1.15": 0.9654930535809944,
+  "empats +0.18, Dixon–Coles 0.95, afinat 1.2": 0.9645865223439108,
+  "empats +0.18, Dixon–Coles 0.95, afinat 1.25": 0.9640199094209307,
+  "empats +0.18, Dixon–Coles 0.95, afinat 1.3": 0.9637838841949035,
+  "empats +0.18, Dixon–Coles 0.95, afinat 1.35": 0.9638691863605373,
+  "empats +0.18, Dixon–Coles 0.95, afinat 1.4": 0.9642666555206145,
+  "empats +0.18, Dixon–Coles 0.9, afinat 1": 0.970270921278448,
+  "empats +0.18, Dixon–Coles 0.9, afinat 1.05": 0.9683183502058627,
+  "empats +0.18, Dixon–Coles 0.9, afinat 1.1": 0.966736259720093,
+  "empats +0.18, Dixon–Coles 0.9, afinat 1.15": 0.9655152144780405,
+  "empats +0.18, Dixon–Coles 0.9, afinat 1.2": 0.9646457326934288,
+  "empats +0.18, Dixon–Coles 0.9, afinat 1.25": 0.9641183310687337,
+  "empats +0.18, Dixon–Coles 0.9, afinat 1.3": 0.9639235645299472,
+  "empats +0.18, Dixon–Coles 0.9, afinat 1.35": 0.9640520609670842,
+  "empats +0.18, Dixon–Coles 0.9, afinat 1.4": 0.9644945512528499,
+  "empats +0.18, Dixon–Coles 0.85, afinat 1": 0.970238339006404,
+  "empats +0.18, Dixon–Coles 0.85, afinat 1.05": 0.9683199264852925,
+  "empats +0.18, Dixon–Coles 0.85, afinat 1.1": 0.9667746532219464,
+  "empats +0.18, Dixon–Coles 0.85, afinat 1.15": 0.9655929558022766,
+  "empats +0.18, Dixon–Coles 0.85, afinat 1.2": 0.9647652254192655,
+  "empats +0.18, Dixon–Coles 0.85, afinat 1.25": 0.9642818535730137,
+  "empats +0.18, Dixon–Coles 0.85, afinat 1.3": 0.9641332724547764,
+  "empats +0.18, Dixon–Coles 0.85, afinat 1.35": 0.964309990224454,
+  "empats +0.18, Dixon–Coles 0.85, afinat 1.4": 0.9648026214623042,
+  "empats +0.18, Dixon–Coles 0.8, afinat 1": 0.9702482405187293,
+  "empats +0.18, Dixon–Coles 0.8, afinat 1.05": 0.9683682991267212,
+  "empats +0.18, Dixon–Coles 0.8, afinat 1.1": 0.9668642972767739,
+  "empats +0.18, Dixon–Coles 0.8, afinat 1.15": 0.965726534088613,
+  "empats +0.18, Dixon–Coles 0.8, afinat 1.2": 0.9649452646408488,
+  "empats +0.18, Dixon–Coles 0.8, afinat 1.25": 0.9645107464712231,
+  "empats +0.18, Dixon–Coles 0.8, afinat 1.3": 0.9644132806334973,
+  "empats +0.18, Dixon–Coles 0.8, afinat 1.35": 0.9646432475280703,
+  "empats +0.18, Dixon–Coles 0.8, afinat 1.4": 0.9651911377964977,
+  "empats +0.18, Dixon–Coles 0.75, afinat 1": 0.9703008854360922,
+  "empats +0.18, Dixon–Coles 0.75, afinat 1.05": 0.9684637432878871,
+  "empats +0.18, Dixon–Coles 0.75, afinat 1.1": 0.9670054807805026,
+  "empats +0.18, Dixon–Coles 0.75, afinat 1.15": 0.9659162499694992,
+  "empats +0.18, Dixon–Coles 0.75, afinat 1.2": 0.9651861605472983,
+  "empats +0.18, Dixon–Coles 0.75, afinat 1.25": 0.9648053271756021,
+  "empats +0.18, Dixon–Coles 0.75, afinat 1.3": 0.9647639112382116,
+  "empats +0.18, Dixon–Coles 0.75, afinat 1.35": 0.9650521572401093,
+  "empats +0.18, Dixon–Coles 0.75, afinat 1.4": 0.9656604241535016,
+  "empats +0.18, Dixon–Coles 0.7, afinat 1": 0.9703965719120704,
+  "empats +0.18, Dixon–Coles 0.7, afinat 1.05": 0.96860657514794,
+  "empats +0.18, Dixon–Coles 0.7, afinat 1.1": 0.9671985359998382,
+  "empats +0.18, Dixon–Coles 0.7, afinat 1.15": 0.9661624496462621,
+  "empats +0.18, Dixon–Coles 0.7, afinat 1.2": 0.9654882709342274,
+  "empats +0.18, Dixon–Coles 0.7, afinat 1.25": 0.9651659625755442,
+  "empats +0.18, Dixon–Coles 0.7, afinat 1.3": 0.96518553761794,
+  "empats +0.18, Dixon–Coles 0.7, afinat 1.35": 0.9655370964269105,
+  "empats +0.18, Dixon–Coles 0.7, afinat 1.4": 0.9662108584907374,
+  "empats +0.21, Dixon–Coles 1, afinat 1": 0.9710754796979211,
+  "empats +0.21, Dixon–Coles 1, afinat 1.05": 0.9690154189747785,
+  "empats +0.21, Dixon–Coles 1, afinat 1.1": 0.9673128503451979,
+  "empats +0.21, Dixon–Coles 1, afinat 1.15": 0.9659586802815116,
+  "empats +0.21, Dixon–Coles 1, afinat 1.2": 0.9649437814179384,
+  "empats +0.21, Dixon–Coles 1, afinat 1.25": 0.9642590339085958,
+  "empats +0.21, Dixon–Coles 1, afinat 1.3": 0.9638953619698917,
+  "empats +0.21, Dixon–Coles 1, afinat 1.35": 0.9638437658041791,
+  "empats +0.21, Dixon–Coles 1, afinat 1.4": 0.964095349162394,
+  "empats +0.21, Dixon–Coles 0.95, afinat 1": 0.9709189446600633,
+  "empats +0.21, Dixon–Coles 0.95, afinat 1.05": 0.9688861332697211,
+  "empats +0.21, Dixon–Coles 0.95, afinat 1.1": 0.9672135489926496,
+  "empats +0.21, Dixon–Coles 0.95, afinat 1.15": 0.9658919848283771,
+  "empats +0.21, Dixon–Coles 0.95, afinat 1.2": 0.9649121997965856,
+  "empats +0.21, Dixon–Coles 0.95, afinat 1.25": 0.9642649610750988,
+  "empats +0.21, Dixon–Coles 0.95, afinat 1.3": 0.9639410812155272,
+  "empats +0.21, Dixon–Coles 0.95, afinat 1.35": 0.9639314506376865,
+  "empats +0.21, Dixon–Coles 0.95, afinat 1.4": 0.9642270656666939,
+  "empats +0.21, Dixon–Coles 0.9, afinat 1": 0.9708056348496822,
+  "empats +0.21, Dixon–Coles 0.9, afinat 1.05": 0.9688044749933414,
+  "empats +0.21, Dixon–Coles 0.9, afinat 1.1": 0.9671664274274989,
+  "empats +0.21, Dixon–Coles 0.9, afinat 1.15": 0.9658821625675651,
+  "empats +0.21, Dixon–Coles 0.9, afinat 1.2": 0.9649423169606323,
+  "empats +0.21, Dixon–Coles 0.9, afinat 1.25": 0.9643375362370368,
+  "empats +0.21, Dixon–Coles 0.9, afinat 1.3": 0.9640585130248973,
+  "empats +0.21, Dixon–Coles 0.9, afinat 1.35": 0.9640960200338806,
+  "empats +0.21, Dixon–Coles 0.9, afinat 1.4": 0.9644409385792068,
+  "empats +0.21, Dixon–Coles 0.85, afinat 1": 0.9707356978465846,
+  "empats +0.21, Dixon–Coles 0.85, afinat 1.05": 0.9687705995019347,
+  "empats +0.21, Dixon–Coles 0.85, afinat 1.1": 0.9671716470956013,
+  "empats +0.21, Dixon–Coles 0.85, afinat 1.15": 0.9659293791513291,
+  "empats +0.21, Dixon–Coles 0.85, afinat 1.2": 0.9650343007083919,
+  "empats +0.21, Dixon–Coles 0.85, afinat 1.25": 0.9644769271207589,
+  "empats +0.21, Dixon–Coles 0.85, afinat 1.3": 0.9642478226962093,
+  "empats +0.21, Dixon–Coles 0.85, afinat 1.35": 0.9643376343877769,
+  "empats +0.21, Dixon–Coles 0.85, afinat 1.4": 0.9647371208166245,
+  "empats +0.21, Dixon–Coles 0.8, afinat 1": 0.9707093187957175,
+  "empats +0.21, Dixon–Coles 0.8, afinat 1.05": 0.9687847021652579,
+  "empats +0.21, Dixon–Coles 0.8, afinat 1.1": 0.9672294117639527,
+  "empats +0.21, Dixon–Coles 0.8, afinat 1.15": 0.9660338447060136,
+  "empats +0.21, Dixon–Coles 0.8, afinat 1.2": 0.9651883652991916,
+  "empats +0.21, Dixon–Coles 0.8, afinat 1.25": 0.9646833497258661,
+  "empats +0.21, Dixon–Coles 0.8, afinat 1.3": 0.9645092254323206,
+  "empats +0.21, Dixon–Coles 0.8, afinat 1.35": 0.9646565054457695,
+  "empats +0.21, Dixon–Coles 0.8, afinat 1.4": 0.9651158179073679,
+  "empats +0.21, Dixon–Coles 0.75, afinat 1": 0.970726721374855,
+  "empats +0.21, Dixon–Coles 0.75, afinat 1.05": 0.9688470193853568,
+  "empats +0.21, Dixon–Coles 0.75, afinat 1.1": 0.9673399685893272,
+  "empats +0.21, Dixon–Coles 0.75, afinat 1.15": 0.9661958149498217,
+  "empats +0.21, Dixon–Coles 0.75, afinat 1.2": 0.9654047726203403,
+  "empats +0.21, Dixon–Coles 0.75, afinat 1.25": 0.9649570695423187,
+  "empats +0.21, Dixon–Coles 0.75, afinat 1.3": 0.9648429876098676,
+  "empats +0.21, Dixon–Coles 0.75, afinat 1.35": 0.9650528976296474,
+  "empats +0.21, Dixon–Coles 0.75, afinat 1.4": 0.9655772893743892,
+  "empats +0.21, Dixon–Coles 0.7, afinat 1": 0.970788168953926,
+  "empats +0.21, Dixon–Coles 0.7, afinat 1.05": 0.968957829818294,
+  "empats +0.21, Dixon–Coles 0.7, afinat 1.1": 0.9675036094006564,
+  "empats +0.21, Dixon–Coles 0.7, afinat 1.15": 0.9664155925347796,
+  "empats +0.21, Dixon–Coles 0.7, afinat 1.2": 0.9656838335884463,
+  "empats +0.21, Dixon–Coles 0.7, afinat 1.25": 0.9652984030118044,
+  "empats +0.21, Dixon–Coles 0.7, afinat 1.3": 0.9652494283023839,
+  "empats +0.21, Dixon–Coles 0.7, afinat 1.35": 0.9655271296242387,
+  "empats +0.21, Dixon–Coles 0.7, afinat 1.4": 0.9661218503912015,
+  "empats +0.24, Dixon–Coles 1, afinat 1": 0.9717957630640581,
+  "empats +0.24, Dixon–Coles 1, afinat 1.05": 0.9696964408766241,
+  "empats +0.24, Dixon–Coles 1, afinat 1.1": 0.9679470950099163,
+  "empats +0.24, Dixon–Coles 1, afinat 1.15": 0.9665387243827841,
+  "empats +0.24, Dixon–Coles 1, afinat 1.2": 0.9654623079116971,
+  "empats +0.24, Dixon–Coles 1, afinat 1.25": 0.9647088438413648,
+  "empats +0.24, Dixon–Coles 1, afinat 1.3": 0.9642693844144796,
+  "empats +0.24, Dixon–Coles 1, afinat 1.35": 0.964135066082173,
+  "empats +0.24, Dixon–Coles 1, afinat 1.4": 0.9642971355127778,
+  "empats +0.24, Dixon–Coles 0.95, afinat 1": 0.9715890837156927,
+  "empats +0.24, Dixon–Coles 0.95, afinat 1.05": 0.9695175004039277,
+  "empats +0.24, Dixon–Coles 0.95, afinat 1.1": 0.9677989402101957,
+  "empats +0.24, Dixon–Coles 0.95, afinat 1.15": 0.9664242867165662,
+  "empats +0.24, Dixon–Coles 0.95, afinat 1.2": 0.9653844027172611,
+  "empats +0.24, Dixon–Coles 0.95, afinat 1.25": 0.9646701703966459,
+  "empats +0.24, Dixon–Coles 0.95, afinat 1.3": 0.9642725267366676,
+  "empats +0.24, Dixon–Coles 0.95, afinat 1.35": 0.9641824943591498,
+  "empats +0.24, Dixon–Coles 0.95, afinat 1.4": 0.9643912080664362,
+  "empats +0.24, Dixon–Coles 0.9, afinat 1": 0.9714273209148916,
+  "empats +0.24, Dixon–Coles 0.9, afinat 1.05": 0.9693880496627053,
+  "empats +0.24, Dixon–Coles 0.9, afinat 1.1": 0.9677050063058356,
+  "empats +0.24, Dixon–Coles 0.9, afinat 1.15": 0.9663689498247774,
+  "empats +0.24, Dixon–Coles 0.9, afinat 1.2": 0.9653706178720378,
+  "empats +0.24, Dixon–Coles 0.9, afinat 1.25": 0.9647007678330785,
+  "empats +0.24, Dixon–Coles 0.9, afinat 1.3": 0.9643502129988992,
+  "empats +0.24, Dixon–Coles 0.9, afinat 1.35": 0.9643098540603875,
+  "empats +0.24, Dixon–Coles 0.9, afinat 1.4": 0.9645707061947375,
+  "empats +0.24, Dixon–Coles 0.85, afinat 1": 0.9713105808164668,
+  "empats +0.24, Dixon–Coles 0.85, afinat 1.05": 0.9693081994633321,
+  "empats +0.24, Dixon–Coles 0.85, afinat 1.1": 0.9676654069240783,
+  "empats +0.24, Dixon–Coles 0.85, afinat 1.15": 0.9663728280975626,
+  "empats +0.24, Dixon–Coles 0.85, afinat 1.2": 0.9654210662786813,
+  "empats +0.24, Dixon–Coles 0.85, afinat 1.25": 0.9648007451385325,
+  "empats +0.24, Dixon–Coles 0.85, afinat 1.3": 0.9645025456898784,
+  "empats +0.24, Dixon–Coles 0.85, afinat 1.35": 0.9645172384537001,
+  "empats +0.24, Dixon–Coles 0.85, afinat 1.4": 0.9648357111049474,
+  "empats +0.24, Dixon–Coles 0.8, afinat 1": 0.9712390091892713,
+  "empats +0.24, Dixon–Coles 0.8, afinat 1.05": 0.9692781028109921,
+  "empats +0.24, Dixon–Coles 0.8, afinat 1.1": 0.9676803003194147,
+  "empats +0.24, Dixon–Coles 0.8, afinat 1.15": 0.9664360828211445,
+  "empats +0.24, Dixon–Coles 0.8, afinat 1.2": 0.9655359098287615,
+  "empats +0.24, Dixon–Coles 0.8, afinat 1.25": 0.9649702621970472,
+  "empats +0.24, Dixon–Coles 0.8, afinat 1.3": 0.9647296799091775,
+  "empats +0.24, Dixon–Coles 0.8, afinat 1.35": 0.964804794935399,
+  "empats +0.24, Dixon–Coles 0.8, afinat 1.4": 0.9651863594511263,
+  "empats +0.24, Dixon–Coles 0.75, afinat 1": 0.9712127922718109,
+  "empats +0.24, Dixon–Coles 0.75, afinat 1.05": 0.9692979558048899,
+  "empats +0.24, Dixon–Coles 0.75, afinat 1.1": 0.9677498903153785,
+  "empats +0.24, Dixon–Coles 0.75, afinat 1.15": 0.966558923161919,
+  "empats +0.24, Dixon–Coles 0.75, afinat 1.2": 0.9657153604297465,
+  "empats +0.24, Dixon–Coles 0.75, afinat 1.25": 0.965209530860254,
+  "empats +0.24, Dixon–Coles 0.75, afinat 1.3": 0.9650318244857237,
+  "empats +0.24, Dixon–Coles 0.75, afinat 1.35": 0.9651727261995898,
+  "empats +0.24, Dixon–Coles 0.75, afinat 1.4": 0.9656228445591466,
+  "empats +0.24, Dixon–Coles 0.7, afinat 1": 0.9712321578286168,
+  "empats +0.24, Dixon–Coles 0.7, afinat 1.05": 0.969367998750026,
+  "empats +0.24, Dixon–Coles 0.7, afinat 1.1": 0.9678744274702697,
+  "empats +0.24, Dixon–Coles 0.7, afinat 1.15": 0.9667416073854489,
+  "empats +0.24, Dixon–Coles 0.7, afinat 1.2": 0.9659596812775185,
+  "empats +0.24, Dixon–Coles 0.7, afinat 1.25": 0.9655188162747247,
+  "empats +0.24, Dixon–Coles 0.7, afinat 1.3": 0.9654092433624182,
+  "empats +0.24, Dixon–Coles 0.7, afinat 1.35": 0.9656212916836996,
+  "empats +0.24, Dixon–Coles 0.7, afinat 1.4": 0.9661454179380012
  },
  "use_context": false,
  "context_validation_by_variant": {
-  "cal": 0.970448657035705,
-  "abs": 0.9707484662293308,
-  "both": 0.9716841228916813
+  "cal": 0.9650157535410254,
+  "abs": 0.9654894120953167,
+  "both": 0.9667613875908398
  },
- "context_validation_log_loss": 0.970448657035705,
+ "context_validation_log_loss": 0.9650157535410254,
  "validation_log_loss_by_half_life": {
   "365 dies, xG 0": 0.9782571545929772,
   "365 dies, xG 0.5": 0.9715338471431342,
@@ -282,116 +597,116 @@
   "dixon-coles": {
    "validation": {
     "n": 760,
-    "log_loss": 0.9643483731652216,
-    "brier": 0.5732991064518523,
-    "rps": 0.19246431809330752,
-    "accuracy": 0.5460526315789473
+    "log_loss": 0.9637140068721938,
+    "brier": 0.572997500433559,
+    "rps": 0.19240676100212734,
+    "accuracy": 0.5394736842105263
    },
    "test": {
     "n": 760,
-    "log_loss": 0.9674791806257216,
-    "brier": 0.5731743072872949,
-    "rps": 0.1952729543096931,
-    "accuracy": 0.5328947368421053
+    "log_loss": 0.9666472598544827,
+    "brier": 0.5723808149915861,
+    "rps": 0.19514445585117446,
+    "accuracy": 0.5368421052631579
    },
    "current": {
-    "n": 167,
-    "log_loss": 0.9481153104372892,
-    "brier": 0.5594347515302954,
-    "rps": 0.18870912615651625,
-    "accuracy": 0.5329341317365269
+    "n": 171,
+    "log_loss": 0.9388529807092258,
+    "brier": 0.5528013540986335,
+    "rps": 0.18728371834504276,
+    "accuracy": 0.543859649122807
    }
   },
   "dixon-coles+abs": {
    "validation": {
     "n": 760,
-    "log_loss": 0.9707484662293308,
-    "brier": 0.5769831204022827,
-    "rps": 0.19408108468364385,
-    "accuracy": 0.55
+    "log_loss": 0.9654894120953167,
+    "brier": 0.5742934430932328,
+    "rps": 0.19286191994649748,
+    "accuracy": 0.5434210526315789
    },
    "test": {
     "n": 760,
-    "log_loss": 0.9709433711727714,
-    "brier": 0.5752497577419409,
-    "rps": 0.19607912444857406,
-    "accuracy": 0.5394736842105263
+    "log_loss": 0.9665500970695687,
+    "brier": 0.5722905669707515,
+    "rps": 0.19513964594771224,
+    "accuracy": 0.5421052631578948
    },
    "current": {
-    "n": 167,
-    "log_loss": 0.9542677963194753,
-    "brier": 0.562965799612813,
-    "rps": 0.18971811765063784,
-    "accuracy": 0.5389221556886228
+    "n": 171,
+    "log_loss": 0.9358094679961756,
+    "brier": 0.5505817230849597,
+    "rps": 0.18625921814199928,
+    "accuracy": 0.543859649122807
    }
   },
   "dixon-coles+both": {
    "validation": {
     "n": 760,
-    "log_loss": 0.9716841228916813,
-    "brier": 0.5776355526805215,
-    "rps": 0.19431458318198092,
-    "accuracy": 0.5407894736842105
+    "log_loss": 0.9667613875908398,
+    "brier": 0.575076199112988,
+    "rps": 0.19313246086896912,
+    "accuracy": 0.5355263157894737
    },
    "test": {
     "n": 760,
-    "log_loss": 0.9701209418078319,
-    "brier": 0.5748414473912421,
-    "rps": 0.19581821834526336,
-    "accuracy": 0.5421052631578948
+    "log_loss": 0.9654687869377833,
+    "brier": 0.5718561750019635,
+    "rps": 0.19484207068090978,
+    "accuracy": 0.5447368421052632
    },
    "current": {
-    "n": 167,
-    "log_loss": 0.956394143439808,
-    "brier": 0.5643694408182487,
-    "rps": 0.19029505310108022,
-    "accuracy": 0.5449101796407185
+    "n": 171,
+    "log_loss": 0.9379772736037918,
+    "brier": 0.5519204009231158,
+    "rps": 0.18675327909756115,
+    "accuracy": 0.5497076023391813
    }
   },
   "dixon-coles+cal": {
    "validation": {
     "n": 760,
-    "log_loss": 0.970448657035705,
-    "brier": 0.5766828370147752,
-    "rps": 0.19395898461267252,
-    "accuracy": 0.5421052631578948
+    "log_loss": 0.9650157535410254,
+    "brier": 0.5738016393122028,
+    "rps": 0.19268160534798354,
+    "accuracy": 0.5355263157894737
    },
    "test": {
     "n": 760,
-    "log_loss": 0.9701865514441979,
-    "brier": 0.5748634876577848,
-    "rps": 0.1958055269735133,
-    "accuracy": 0.5368421052631579
+    "log_loss": 0.96547994014441,
+    "brier": 0.5718798710602906,
+    "rps": 0.1948191558127237,
+    "accuracy": 0.5381578947368421
    },
    "current": {
-    "n": 167,
-    "log_loss": 0.9593845421383049,
-    "brier": 0.566550808289027,
-    "rps": 0.19132868304752812,
-    "accuracy": 0.5389221556886228
+    "n": 171,
+    "log_loss": 0.9410391581196049,
+    "brier": 0.5541769693670177,
+    "rps": 0.1878055401552081,
+    "accuracy": 0.5497076023391813
    }
   },
   "dixon-coles+onze": {
    "validation": {
     "n": 760,
-    "log_loss": 0.9636534778326473,
-    "brier": 0.573113574525954,
-    "rps": 0.19230195349993073,
-    "accuracy": 0.5421052631578948
+    "log_loss": 0.9630877662768497,
+    "brier": 0.5728778994178797,
+    "rps": 0.19225590826222175,
+    "accuracy": 0.5355263157894737
    },
    "test": {
     "n": 760,
-    "log_loss": 0.9673698025056253,
-    "brier": 0.5730406952943625,
-    "rps": 0.19513001588942483,
-    "accuracy": 0.5434210526315789
+    "log_loss": 0.9665331388231508,
+    "brier": 0.5722622505897608,
+    "rps": 0.19499884732741396,
+    "accuracy": 0.5447368421052632
    },
    "current": {
-    "n": 167,
-    "log_loss": 0.9502841516829946,
-    "brier": 0.5605217407567736,
-    "rps": 0.18969341320957755,
-    "accuracy": 0.5329341317365269
+    "n": 171,
+    "log_loss": 0.9410693776487035,
+    "brier": 0.5537439377828004,
+    "rps": 0.18823765330761336,
+    "accuracy": 0.5380116959064327
    }
   },
   "dixon-coles-goals": {
@@ -410,11 +725,11 @@
     "accuracy": 0.5263157894736842
    },
    "current": {
-    "n": 167,
-    "log_loss": 0.95131609723944,
-    "brier": 0.5621608681621836,
-    "rps": 0.18917521621519692,
-    "accuracy": 0.5149700598802395
+    "n": 171,
+    "log_loss": 0.9454321830160709,
+    "brier": 0.5579739371580353,
+    "rps": 0.18845340061107257,
+    "accuracy": 0.5263157894736842
    }
   },
   "dixon-coles-sol": {
@@ -433,11 +748,11 @@
     "accuracy": 0.5342105263157895
    },
    "current": {
-    "n": 167,
-    "log_loss": 0.957248900566058,
-    "brier": 0.5651290458867687,
-    "rps": 0.1907344721648495,
-    "accuracy": 0.5329341317365269
+    "n": 171,
+    "log_loss": 0.9511222612925184,
+    "brier": 0.5607603715593755,
+    "rps": 0.18996025225629387,
+    "accuracy": 0.543859649122807
    }
   },
   "elo": {
@@ -456,11 +771,11 @@
     "accuracy": 0.5157894736842106
    },
    "current": {
-    "n": 167,
-    "log_loss": 0.9434261700357992,
-    "brier": 0.5557984173034148,
-    "rps": 0.18705675361375304,
-    "accuracy": 0.5329341317365269
+    "n": 171,
+    "log_loss": 0.9354845535621351,
+    "brier": 0.5501324604195064,
+    "rps": 0.18557567441185582,
+    "accuracy": 0.543859649122807
    }
   },
   "frequencies": {
@@ -479,11 +794,11 @@
     "accuracy": 0.46710526315789475
    },
    "current": {
-    "n": 167,
-    "log_loss": 1.0870888681990696,
-    "brier": 0.6591735806025276,
-    "rps": 0.2338550573030907,
-    "accuracy": 0.41317365269461076
+    "n": 171,
+    "log_loss": 1.0852298222168897,
+    "brier": 0.6579866962944744,
+    "rps": 0.23475443467419208,
+    "accuracy": 0.4152046783625731
    }
   },
   "mercat": {
@@ -502,11 +817,11 @@
     "accuracy": 0.5473684210526316
    },
    "current": {
-    "n": 167,
-    "log_loss": 0.9279904167510831,
-    "brier": 0.5465093383451988,
-    "rps": 0.18434291604737,
-    "accuracy": 0.5508982035928144
+    "n": 171,
+    "log_loss": 0.921112184896616,
+    "brier": 0.5416179728415678,
+    "rps": 0.1832524634942304,
+    "accuracy": 0.5614035087719298
    }
   },
   "poisson": {
@@ -525,11 +840,11 @@
     "accuracy": 0.5276315789473685
    },
    "current": {
-    "n": 167,
-    "log_loss": 0.9515224830101786,
-    "brier": 0.5627429357415624,
-    "rps": 0.189830627713828,
-    "accuracy": 0.5149700598802395
+    "n": 171,
+    "log_loss": 0.9459339873803387,
+    "brier": 0.5587561970777094,
+    "rps": 0.18923734147109425,
+    "accuracy": 0.5263157894736842
    }
   }
  },
@@ -537,100 +852,100 @@
   {
    "outcome": "1",
    "bin_mid": 0.05,
-   "n": 7,
-   "mean_p": 0.08064030749019079,
+   "n": 10,
+   "mean_p": 0.08069800900205529,
    "freq": 0.0
   },
   {
    "outcome": "1",
    "bin_mid": 0.15000000000000002,
-   "n": 49,
-   "mean_p": 0.1643545832483332,
-   "freq": 0.20408163265306123
+   "n": 59,
+   "mean_p": 0.1656259438652526,
+   "freq": 0.2033898305084746
   },
   {
    "outcome": "1",
    "bin_mid": 0.25,
-   "n": 99,
-   "mean_p": 0.2505150370196085,
-   "freq": 0.18181818181818182
+   "n": 103,
+   "mean_p": 0.2544469499434768,
+   "freq": 0.20388349514563106
   },
   {
    "outcome": "1",
    "bin_mid": 0.35000000000000003,
-   "n": 167,
-   "mean_p": 0.3533519572938031,
-   "freq": 0.31137724550898205
+   "n": 170,
+   "mean_p": 0.35358718386893373,
+   "freq": 0.32941176470588235
   },
   {
    "outcome": "1",
    "bin_mid": 0.45,
-   "n": 202,
-   "mean_p": 0.45238120441904156,
-   "freq": 0.4405940594059406
+   "n": 193,
+   "mean_p": 0.4509393813005381,
+   "freq": 0.43523316062176165
   },
   {
    "outcome": "1",
    "bin_mid": 0.55,
-   "n": 150,
-   "mean_p": 0.5491995435207897,
-   "freq": 0.4666666666666667
+   "n": 146,
+   "mean_p": 0.5479298965069729,
+   "freq": 0.4794520547945205
   },
   {
    "outcome": "1",
    "bin_mid": 0.6500000000000001,
-   "n": 125,
-   "mean_p": 0.6437573650773155,
-   "freq": 0.608
+   "n": 123,
+   "mean_p": 0.6426274433782283,
+   "freq": 0.6016260162601627
   },
   {
    "outcome": "1",
    "bin_mid": 0.75,
-   "n": 75,
-   "mean_p": 0.7536565411143255,
-   "freq": 0.8
+   "n": 72,
+   "mean_p": 0.7538161890061229,
+   "freq": 0.8194444444444444
   },
   {
    "outcome": "1",
    "bin_mid": 0.8500000000000001,
-   "n": 48,
-   "mean_p": 0.8364235200982778,
-   "freq": 0.9583333333333334
+   "n": 50,
+   "mean_p": 0.8374821681393886,
+   "freq": 0.94
   },
   {
    "outcome": "1",
    "bin_mid": 0.95,
    "n": 5,
-   "mean_p": 0.9053924127008551,
+   "mean_p": 0.9084586253490841,
    "freq": 0.6
   },
   {
    "outcome": "X",
    "bin_mid": 0.05,
-   "n": 21,
-   "mean_p": 0.08432845133339856,
+   "n": 19,
+   "mean_p": 0.08383296926925445,
    "freq": 0.0
   },
   {
    "outcome": "X",
    "bin_mid": 0.15000000000000002,
-   "n": 182,
-   "mean_p": 0.15900475578620843,
-   "freq": 0.11538461538461539
+   "n": 155,
+   "mean_p": 0.15765223628773756,
+   "freq": 0.1032258064516129
   },
   {
    "outcome": "X",
    "bin_mid": 0.25,
-   "n": 685,
-   "mean_p": 0.25103143344805157,
-   "freq": 0.2948905109489051
+   "n": 623,
+   "mean_p": 0.25800282478621434,
+   "freq": 0.2825040128410915
   },
   {
    "outcome": "X",
    "bin_mid": 0.35000000000000003,
-   "n": 39,
-   "mean_p": 0.31567967319992024,
-   "freq": 0.2564102564102564
+   "n": 134,
+   "mean_p": 0.31701872742102744,
+   "freq": 0.30597014925373134
   },
   {
    "outcome": "X",
@@ -677,64 +992,64 @@
   {
    "outcome": "2",
    "bin_mid": 0.05,
-   "n": 108,
-   "mean_p": 0.06752161199802818,
-   "freq": 0.06481481481481481
+   "n": 115,
+   "mean_p": 0.06352175864962112,
+   "freq": 0.06086956521739131
   },
   {
    "outcome": "2",
    "bin_mid": 0.15000000000000002,
-   "n": 195,
-   "mean_p": 0.15217752620055872,
-   "freq": 0.18974358974358974
+   "n": 212,
+   "mean_p": 0.15036861323433945,
+   "freq": 0.18396226415094338
   },
   {
    "outcome": "2",
    "bin_mid": 0.25,
-   "n": 245,
-   "mean_p": 0.2457457825149339,
-   "freq": 0.2163265306122449
+   "n": 247,
+   "mean_p": 0.2454505753531743,
+   "freq": 0.242914979757085
   },
   {
    "outcome": "2",
    "bin_mid": 0.35000000000000003,
-   "n": 184,
-   "mean_p": 0.3475996762074232,
-   "freq": 0.32608695652173914
+   "n": 164,
+   "mean_p": 0.3458164233591081,
+   "freq": 0.32926829268292684
   },
   {
    "outcome": "2",
    "bin_mid": 0.45,
-   "n": 91,
-   "mean_p": 0.4461175341371507,
-   "freq": 0.5164835164835165
+   "n": 92,
+   "mean_p": 0.44299714771106563,
+   "freq": 0.5217391304347826
   },
   {
    "outcome": "2",
    "bin_mid": 0.55,
-   "n": 62,
-   "mean_p": 0.5480947897418463,
-   "freq": 0.6290322580645161
+   "n": 61,
+   "mean_p": 0.5489286455088785,
+   "freq": 0.6229508196721312
   },
   {
    "outcome": "2",
    "bin_mid": 0.6500000000000001,
-   "n": 29,
-   "mean_p": 0.6398027649793167,
-   "freq": 0.5172413793103449
+   "n": 26,
+   "mean_p": 0.6426048441827716,
+   "freq": 0.5
   },
   {
    "outcome": "2",
    "bin_mid": 0.75,
-   "n": 11,
-   "mean_p": 0.7465164719075723,
-   "freq": 0.9090909090909091
+   "n": 12,
+   "mean_p": 0.7442469707192761,
+   "freq": 0.9166666666666666
   },
   {
    "outcome": "2",
    "bin_mid": 0.8500000000000001,
    "n": 2,
-   "mean_p": 0.8429478406429238,
+   "mean_p": 0.8461116240157591,
    "freq": 1.0
   },
   {
