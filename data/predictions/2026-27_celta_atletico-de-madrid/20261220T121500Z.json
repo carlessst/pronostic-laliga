@@ -1,0 +1,351 @@
+{
+ "fixture_id": "2026-27_celta_atletico-de-madrid",
+ "season": "2026-27",
+ "home": "Celta",
+ "away": "Atlético de Madrid",
+ "kickoff_utc": "2026-12-20T15:15:00+00:00",
+ "generated_at": "2026-12-20T12:15:00+00:00",
+ "cutoff": "2026-12-20T12:15:00+00:00",
+ "horizon_hours": 3.0,
+ "model_version": "dc-1.8-hl365-xg0.85-d0.06-e0.95",
+ "data_version": "fea695238bc4b429",
+ "lam_home": 1.2026669613215724,
+ "lam_away": 1.4652065073256766,
+ "rho": -0.04444514941059858,
+ "markets": {
+  "p_home": 0.29747998519328545,
+  "p_draw": 0.2801256836082512,
+  "p_away": 0.4223943311984636,
+  "p_1x": 0.5776056688015366,
+  "p_x2": 0.7025200148067148,
+  "p_12": 0.719874316391749,
+  "btts": 0.5462506609503707,
+  "home_clean_sheet": 0.23037711171016148,
+  "away_clean_sheet": 0.30152479698248913,
+  "exp_home": 1.195056316169964,
+  "exp_away": 1.4627487513442157,
+  "over_0.5": 0.921847430356979,
+  "under_0.5": 0.07815256964302097,
+  "over_1.5": 0.7504844824890324,
+  "under_1.5": 0.24951551751096757,
+  "over_2.5": 0.4944064402420358,
+  "under_2.5": 0.5055935597579642,
+  "over_3.5": 0.27837249744669423,
+  "under_3.5": 0.7216275025533058,
+  "over_4.5": 0.1309506082041145,
+  "under_4.5": 0.8690493917958855,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.1333907626028103
+   },
+   {
+    "score": "0-1",
+    "p": 0.0953172467119348
+   },
+   {
+    "score": "1-2",
+    "p": 0.08872446669702475
+   },
+   {
+    "score": "0-0",
+    "p": 0.07815256964302114
+   },
+   {
+    "score": "1-0",
+    "p": 0.07604570115601157
+   }
+  ],
+  "tail_mass": 5.035015595566961e-07
+ },
+ "grid": [
+  [
+   0.078153,
+   0.095317,
+   0.073773,
+   0.036031,
+   0.013198,
+   0.003868,
+   0.000944,
+   0.000198,
+   3.6e-05,
+   6e-06,
+   1e-06
+  ],
+  [
+   0.076046,
+   0.133391,
+   0.088724,
+   0.043333,
+   0.015873,
+   0.004651,
+   0.001136,
+   0.000238,
+   4.4e-05,
+   7e-06,
+   1e-06
+  ],
+  [
+   0.048914,
+   0.071669,
+   0.056263,
+   0.026058,
+   0.009545,
+   0.002797,
+   0.000683,
+   0.000143,
+   2.6e-05,
+   4e-06,
+   1e-06
+  ],
+  [
+   0.019609,
+   0.028731,
+   0.021049,
+   0.011016,
+   0.003826,
+   0.001121,
+   0.000274,
+   5.7e-05,
+   1e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.005896,
+   0.008639,
+   0.006329,
+   0.003091,
+   0.001213,
+   0.000337,
+   8.2e-05,
+   1.7e-05,
+   3e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.001418,
+   0.002078,
+   0.001522,
+   0.000743,
+   0.000272,
+   8.6e-05,
+   2e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000284,
+   0.000416,
+   0.000305,
+   0.000149,
+   5.5e-05,
+   1.6e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   4.9e-05,
+   7.2e-05,
+   5.2e-05,
+   2.6e-05,
+   9e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   7e-06,
+   1.1e-05,
+   8e-06,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   1e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.30523983548892475,
+   0.26823443073686165,
+   0.4265257337742135
+  ],
+  "elo": [
+   0.241903,
+   0.285839,
+   0.472258
+  ],
+  "draw_boost": 0.06,
+  "elo_weight": 0.95
+ },
+ "factors": {
+  "mu": 0.30066381842832063,
+  "home_adv": 0.2657678464010406,
+  "rho": -0.04444514941059858,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.06,
+  "elo_weight": 0.95,
+  "attack_home": -0.0877050736968714,
+  "defense_home": -0.12788714379160138,
+  "attack_away": 0.20921951853015622,
+  "defense_away": -0.29418503259894485,
+  "n_home": 154,
+  "n_away": 155
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Celta",
+     "player": "Sebastián Cáceres",
+     "kind": "lesió",
+     "detail": "Lesión en el bíceps femoral derecho",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.64
+    },
+    {
+     "team": "Celta",
+     "player": "Álvaro Núñez",
+     "kind": "lesió",
+     "detail": "Operado de apendicitis",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.45
+    },
+    {
+     "team": "Celta",
+     "player": "Iago Aspas",
+     "kind": "lesió",
+     "detail": "Rotura fibrilar en el bíceps femoral",
+     "status": "Baja hasta mediados de enero",
+     "p_play": 0.0,
+     "ga_share": 0.094,
+     "starts": 0.3
+    },
+    {
+     "team": "Celta",
+     "player": "Borja Iglesias",
+     "kind": "lesió",
+     "detail": "Molestias en el gemelo",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.08,
+     "starts": 0.3
+    }
+   ],
+   "att_abs": 0.1738,
+   "def_abs": 1.0864,
+   "rest_days": 5.802083333333333,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Atlético de Madrid",
+     "player": "Álex Baena",
+     "kind": "lesió",
+     "detail": "Lesión muscular en el muslo",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.162,
+     "starts": 0.75
+    },
+    {
+     "team": "Atlético de Madrid",
+     "player": "Ademola Lookman",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Baja hasta mediados de enero",
+     "p_play": 0.0,
+     "ga_share": 0.073,
+     "starts": 0.7
+    },
+    {
+     "team": "Atlético de Madrid",
+     "player": "Julián Álvarez",
+     "kind": "lesió",
+     "detail": "Contusión en el pie",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.145,
+     "starts": 0.35
+    },
+    {
+     "team": "Atlético de Madrid",
+     "player": "Morten Hjulmand",
+     "kind": "lesió",
+     "detail": "Lesión muscular en el muslo",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.47
+    },
+    {
+     "team": "Atlético de Madrid",
+     "player": "Alexander Sorloth",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Baja confirmada para la jornada 17",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.3794,
+   "def_abs": 0.0,
+   "rest_days": 3.8020833333333335,
+   "short_rest": true,
+   "load": 2.0
+  }
+ }
+}
