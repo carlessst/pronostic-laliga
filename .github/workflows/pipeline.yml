@@ -54,7 +54,7 @@ jobs:
           git add data
           if ! git diff --cached --quiet; then
             git commit -m "dades: actualització $(date -u +%Y-%m-%dT%H:%MZ)"
-            for i in 1 2 3 4 5 6; do git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 pull --rebase origin main && git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 push && break; [ $i = 6 ] && exit 1; echo "GitHub no respon, ho torno a provar en $((i*30)) s"; sleep $((i*30)); done
+            for i in 1 2 3 4 5 6; do if git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 pull --rebase -X theirs origin main && git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 push; then break; fi; git rebase --abort 2>/dev/null || true; [ $i = 6 ] && exit 1; echo "GitHub no respon, ho torno a provar en $((i*30)) s"; sleep $((i*30)); done
           fi
       - uses: actions/upload-pages-artifact@v5
         with:
