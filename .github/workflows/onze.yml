@@ -18,13 +18,6 @@ jobs:
       written: ${{ steps.job.outputs.written }}
     steps:
       - uses: actions/checkout@v6
-        id: checkout
-        continue-on-error: true
-      - name: Esperar i tornar-ho a provar si GitHub no ha respost
-        if: steps.checkout.outcome == 'failure'
-        run: sleep 90
-      - uses: actions/checkout@v6
-        if: steps.checkout.outcome == 'failure'
       - name: Desxifrar el codi
         env:
           CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}
@@ -65,8 +58,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data
           git commit -m "dades: predicció amb onze confirmat $(date -u +%Y-%m-%dT%H:%MZ)" || true
-          for i in 1 2 3 4 5 6; do git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 pull --rebase origin main && git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 push && break; [ $i = 6 ] && exit 1; echo "GitHub no respon, ho torno a provar en $((i*30)) s"; sleep $((i*30)); done
-      - uses: actions/upload-pages-artifact@v5
+          git pull --rebase origin main && git push
+      - uses: actions/upload-pages-artifact@v4
         if: steps.job.outputs.written != '' && steps.job.outputs.written != '0'
         with:
           path: _site
@@ -84,4 +77,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@v4
