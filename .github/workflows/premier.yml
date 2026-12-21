@@ -6,6 +6,10 @@ on:
         description: "Experiment: aprendre també de la Championship (segona divisió)"
         type: boolean
         default: false
+      backtest:
+        description: "Tornar a fer el backtest ara"
+        type: boolean
+        default: false
   schedule:
     - cron: "41 23,5,11,17 * * *"  # quatre cops al dia: la predicció oficial és la de 24 hores abans
 permissions:
@@ -41,7 +45,7 @@ jobs:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
       - name: Dades, prediccions, classificació simulada i backtest (setmanal)
         if: ${{ !inputs.experiment }}
-        run: python -m predictor.league_pipeline premier
+        run: python -m predictor.league_pipeline premier ${{ inputs.backtest && '--backtest always' || '' }}
       - name: "Experiment: aprendre també de la Championship"
         if: ${{ inputs.experiment }}
         run: python -m predictor.league_backtest premier --experiment-aux
