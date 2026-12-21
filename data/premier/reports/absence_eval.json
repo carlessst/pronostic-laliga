@@ -1,0 +1,71 @@
+{
+ "generated_at": "2026-12-21T13:10:00+00:00",
+ "model": "dixon-coles",
+ "n_by_season": {
+  "2025-26": 380,
+  "2026-27": 150
+ },
+ "variants": {
+  "prev_imp": {
+   "folds": {
+    "2025-26->2026-27": {
+     "beta": 0.0,
+     "log_loss_official": 1.0305029553836011,
+     "log_loss_with_absences": 1.0305029553836011
+    },
+    "2026-27->2025-26": {
+     "beta": 0.010000000000000009,
+     "log_loss_official": 1.0298924329383936,
+     "log_loss_with_absences": 1.0299029135101698
+    }
+   },
+   "mean_gain": -5.240285888108431e-06
+  },
+  "prev_q": {
+   "folds": {
+    "2025-26->2026-27": {
+     "beta": -0.09000000000000008,
+     "log_loss_official": 1.0305029553836011,
+     "log_loss_with_absences": 1.0297566989005165
+    },
+    "2026-27->2025-26": {
+     "beta": -1.5,
+     "log_loss_official": 1.0298924329383936,
+     "log_loss_with_absences": 1.033849990708126
+    }
+   },
+   "mean_gain": -0.0016056506433238527
+  },
+  "now_imp": {
+   "folds": {
+    "2025-26->2026-27": {
+     "beta": 0.07000000000000006,
+     "log_loss_official": 1.0305029553836011,
+     "log_loss_with_absences": 1.0280845782183652
+    },
+    "2026-27->2025-26": {
+     "beta": 0.08000000000000007,
+     "log_loss_official": 1.0298924329383936,
+     "log_loss_with_absences": 1.027806282597848
+    }
+   },
+   "mean_gain": 0.002252263752890782
+  },
+  "now_q": {
+   "folds": {
+    "2025-26->2026-27": {
+     "beta": 0.43999999999999995,
+     "log_loss_official": 1.0305029553836011,
+     "log_loss_with_absences": 1.0274140389235678
+    },
+    "2026-27->2025-26": {
+     "beta": 1.17,
+     "log_loss_official": 1.0298924329383936,
+     "log_loss_with_absences": 1.0310789563629015
+    }
+   },
+   "mean_gain": 0.0009511965177627646
+  }
+ },
+ "enters_official_model": false
+}
