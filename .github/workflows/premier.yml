@@ -1,6 +1,11 @@
 name: "Premier League (fase 1, dades i backtest)"
 on:
   workflow_dispatch:
+    inputs:
+      experiment:
+        description: "Experiment: aprendre també de la Championship (segona divisió)"
+        type: boolean
+        default: false
   schedule:
     - cron: "41 5 * * 1"  # dilluns
 permissions:
@@ -35,7 +40,11 @@ jobs:
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
       - name: Dades de Football-Data i backtest
+        if: ${{ !inputs.experiment }}
         run: python -m predictor.league_backtest premier
+      - name: "Experiment: aprendre també de la Championship"
+        if: ${{ inputs.experiment }}
+        run: python -m predictor.league_backtest premier --experiment-aux
       - name: Guardar
         if: always()
         run: |
