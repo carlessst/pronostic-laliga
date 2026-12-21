@@ -1,6 +1,6 @@
 {
  "league": "Premier League",
- "generated_at": "2026-12-20T22:44:12.939670+00:00",
+ "generated_at": "2026-12-21T10:41:37.473383+00:00",
  "n_matches": 4710,
  "coverage": {
   "2014-15": {
@@ -72,23 +72,24 @@
  "errors": [],
  "unknown_teams": [],
  "chosen": {
-  "best_half_life_days": 365,
-  "best_xg_weight": 0.5,
-  "best_draw_boost": 0.09,
+  "best_half_life_days": 120,
+  "best_xg_weight": 0.85,
+  "best_draw_boost": 0.15,
   "best_elo_weight": 0.7,
   "best_sharpen": 1.1,
+  "best_elo_k": 28,
   "use_context": false
  },
  "log_loss": {
   "dixon-coles": {
-   "validation": 0.9567,
-   "test": 1.0073,
-   "current": 1.0306
+   "validation": 0.9483,
+   "test": 0.9986,
+   "current": 1.0305
   },
   "elo": {
-   "validation": 0.9588,
-   "test": 1.0179,
-   "current": 1.0449
+   "validation": 0.9546,
+   "test": 1.0105,
+   "current": 1.0413
   },
   "frequencies": {
    "validation": 1.056,
@@ -103,14 +104,14 @@
  },
  "laliga_log_loss": {
   "dixon-coles": {
-   "validation": 0.9643,
-   "test": 0.9675,
-   "current": 0.9481
+   "validation": 0.9637,
+   "test": 0.9666,
+   "current": 0.9389
   },
   "mercat": {
    "validation": 0.9646,
    "test": 0.9587,
-   "current": 0.928
+   "current": 0.9211
   }
  }
 }
