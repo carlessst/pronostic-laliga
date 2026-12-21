@@ -1,6 +1,6 @@
 {
  "league": "Premier League",
- "last_success_utc": "2026-12-21T15:58:00+00:00",
+ "last_success_utc": "2026-12-21T18:36:00+00:00",
  "model_version": "dc-1.11",
  "sources": {
   "football-data": true,
@@ -9,10 +9,11 @@
  },
  "n_matches": 4789,
  "n_errors": 0,
- "new_predictions": 0,
+ "new_predictions": 11,
  "new_event_predictions": 0,
  "half_life_days": 120,
  "xg_weight": 0.85,
+ "use_context": "abs",
  "draw_boost": 0.15,
  "elo_weight": 0.7,
  "sharpen": 1.1,
@@ -39,5 +40,9 @@
   "Coventry": 1350.0,
   "Hull": 1465.9,
   "Ipswich": 1297.0
+ },
+ "integrity": {
+  "errors": 0,
+  "warnings": 1
  }
 }
