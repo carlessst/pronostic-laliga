@@ -36,12 +36,19 @@ jobs:
           import csv, datetime as dt
           now = dt.datetime.now(dt.timezone.utc)
           soon = 0
-          for r in csv.DictReader(open("data/processed/matches.csv")):
-              if r["status"] != "scheduled":
+          for path in ("data/processed/matches.csv", "data/premier/processed/matches.csv"):
+              try:
+                  rows = list(csv.DictReader(open(path)))
+              except OSError:
                   continue
-              ko = dt.datetime.fromisoformat(r["kickoff_utc"].replace("Z", "+00:00"))
-              if now < ko <= now + dt.timedelta(minutes=75):
-                  soon += 1
+              for r in rows:
+                  if r["status"] != "scheduled":
+                      continue
+                  ko = dt.datetime.fromisoformat(r["kickoff_utc"].replace(" ", "T").replace("Z", "+00:00"))
+                  if ko.tzinfo is None:
+                      ko = ko.replace(tzinfo=dt.timezone.utc)
+                  if now < ko <= now + dt.timedelta(minutes=75):
+                      soon += 1
           print(f"soon={soon}")
           PY
       - uses: actions/setup-python@v6
@@ -58,7 +65,8 @@ jobs:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
         run: |
           python -m predictor.lineup_job
-          echo "written=$(cat onze_written.txt)" >> "$GITHUB_OUTPUT"
+          python -m predictor.premier_onze || echo 0 > onze_premier_written.txt
+          echo "written=$(( $(cat onze_written.txt) + $(cat onze_premier_written.txt) ))" >> "$GITHUB_OUTPUT"
       - name: Web i dades
         if: steps.job.outputs.written != '' && steps.job.outputs.written != '0'
         run: |

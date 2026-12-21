@@ -32,11 +32,12 @@ jobs:
         # GitHub desactiva les tasques programades d'un repositori públic després de 60 dies sense activitat.
         # Tornar-les a activar a cada volta (si ja ho estan, no fa res) evita que la web s'aturi.
         run: |
-          for wf in pipeline.yml watch.yml onze.yml; do gh workflow enable "$wf" --repo "$REPO" || true; done
+          for wf in pipeline.yml watch.yml onze.yml premier.yml; do gh workflow enable "$wf" --repo "$REPO" || true; done
       - name: Vigilar
         run: |
           start=$(date +%s)
           dispatched=""
+          dispatched_pl=""
           alerted=""
           while [ $(( $(date +%s) - start )) -lt 19800 ]; do
             # calendari actual (sense clonar tot el repositori)
@@ -44,6 +45,8 @@ jobs:
               "https://raw.githubusercontent.com/$REPO/main/data/processed/matches.csv" -o matches.csv || true
             curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
               "https://raw.githubusercontent.com/$REPO/main/data/processed/status.json" -o status.json || true
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+              "https://raw.githubusercontent.com/$REPO/main/data/premier/processed/matches.csv" -o matches_pl.csv || true
             out=$(python3 - <<'PY'
           import csv, datetime as dt, json
           now = dt.datetime.now(dt.timezone.utc)
@@ -64,6 +67,17 @@ jobs:
                       soon.append(r["fixture_id"])
                   if now - dt.timedelta(hours=8) < ko <= now - dt.timedelta(minutes=115) and last_ok < ko + dt.timedelta(minutes=115):
                       ended.append(r["fixture_id"])
+          except Exception:
+              pass
+          try:  # Premier League: només per llançar els onzes confirmats
+              for r in csv.DictReader(open("matches_pl.csv")):
+                  if r["status"] != "scheduled":
+                      continue
+                  ko = dt.datetime.fromisoformat(r["kickoff_utc"].replace(" ", "T").replace("Z", "+00:00"))
+                  if ko.tzinfo is None:
+                      ko = ko.replace(tzinfo=dt.timezone.utc)
+                  if now < ko <= now + dt.timedelta(minutes=75):
+                      soon.append(r["fixture_id"])
           except Exception:
               pass
           stale = True
@@ -97,6 +111,22 @@ jobs:
               echo "$(date -u +%H:%M) dades de fa més de 6 h -> pipeline"
               gh workflow run pipeline.yml --repo "$REPO" --ref main || true
               dispatched="$(date -u +%Y%m%d%H)"
+            fi
+            # Premier League: si fa més de 7 hores de l'última actualització, es llança el seu flux
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+              "https://raw.githubusercontent.com/$REPO/main/data/premier/processed/status.json" -o status_pl.json || true
+            pl=$(python3 -c "
+          import json, datetime as dt
+          try:
+              last = dt.datetime.fromisoformat(json.load(open('status_pl.json'))['last_success_utc'])
+              print('stale' if dt.datetime.now(dt.timezone.utc) - last > dt.timedelta(hours=7) else 'fresh')
+          except Exception:
+              print('stale')
+          ")
+            if [ "$pl" = "stale" ] && [ "$dispatched_pl" != "$(date -u +%Y%m%d%H)" ]; then
+              echo "$(date -u +%H:%M) Premier: dades de fa més de 7 h -> premier.yml"
+              gh workflow run premier.yml --repo "$REPO" --ref main || true
+              dispatched_pl="$(date -u +%Y%m%d%H)"
             fi
             sleep 600
           done
