@@ -1,0 +1,498 @@
+{
+"fixture_id": "2026-27_newcastle_man-city",
+"home": "Newcastle",
+"away": "Man City",
+"kickoff_utc": "2026-12-26T20:00:00+00:00",
+"generated_at": "2026-12-21T14:54:00+00:00",
+"model_version": "ev-2",
+"referee": null,
+"team": {
+"corners": {
+"exp_home": 4.61,
+"exp_away": 5.78,
+"exp_total": 10.39,
+"line": 9.5,
+"p_over": 0.5638,
+"p_home_more": 0.3282,
+"p_equal": 0.1049,
+"p_away_more": 0.5669,
+"ref_factor": null
+},
+"yellows": {
+"exp_home": 2.13,
+"exp_away": 2.16,
+"exp_total": 4.29,
+"line": 4.5,
+"p_over": 0.4275,
+"p_home_more": 0.3945,
+"p_equal": 0.1993,
+"p_away_more": 0.4063,
+"ref_factor": null
+},
+"fouls": {
+"exp_home": 11.7,
+"exp_away": 10.59,
+"exp_total": 22.3,
+"line": 24.5,
+"p_over": 0.3107,
+"p_home_more": 0.551,
+"p_equal": 0.0827,
+"p_away_more": 0.3663,
+"ref_factor": null
+},
+"shots": {
+"exp_home": 10.78,
+"exp_away": 15.15,
+"exp_total": 25.93,
+"line": 24.5,
+"p_over": 0.5693,
+"p_home_more": 0.2177,
+"p_equal": 0.0514,
+"p_away_more": 0.7309,
+"ref_factor": null
+},
+"sot": {
+"exp_home": 3.72,
+"exp_away": 5.29,
+"exp_total": 9.01,
+"line": 8.5,
+"p_over": 0.544,
+"p_home_more": 0.2458,
+"p_equal": 0.1179,
+"p_away_more": 0.6363,
+"ref_factor": null
+},
+"offsides": {
+"exp_home": 2.85,
+"exp_away": 1.0,
+"exp_total": 3.85,
+"line": 3.5,
+"p_over": 0.5367,
+"p_home_more": 0.7536,
+"p_equal": 0.1418,
+"p_away_more": 0.1046,
+"ref_factor": null
+},
+"pens": {
+"exp_home": 0.11,
+"exp_away": 0.1,
+"exp_total": 0.21,
+"line": 0.5,
+"p_over": 0.1909,
+"p_home_more": 0.0944,
+"p_equal": 0.8182,
+"p_away_more": 0.0874,
+"ref_factor": null
+}
+},
+"lam_home": 1.2950044026526615,
+"lam_away": 1.690460922276105,
+"players": {
+"home": [
+{
+"id": "p_3UL6aW",
+"name": "Harvey Barnes",
+"min": 76.1,
+"lam_g": 0.3477,
+"p_goal": 0.2937,
+"p_assist": 0.1155,
+"p_sot": 0.5856,
+"p_first": 0.1137
+},
+{
+"id": "p_2MqzKL",
+"name": "Matias Fernandez-Pardo",
+"min": 52.7,
+"lam_g": 0.1808,
+"p_goal": 0.1654,
+"p_assist": 0.0718,
+"p_sot": 0.3891,
+"p_first": 0.0591
+},
+{
+"id": "p_1PLZRA",
+"name": "William Osula",
+"min": 29.7,
+"lam_g": 0.0982,
+"p_goal": 0.0936,
+"p_assist": 0.0307,
+"p_sot": 0.2139,
+"p_first": 0.0321
+},
+{
+"id": "p_1fxTup",
+"name": "Malick Thiaw",
+"min": 78.7,
+"lam_g": 0.0911,
+"p_goal": 0.087,
+"p_assist": 0.0566,
+"p_sot": 0.2323,
+"p_first": 0.0298
+},
+{
+"id": "p_3gu8eN",
+"name": "Joelinton",
+"min": 59.5,
+"lam_g": 0.075,
+"p_goal": 0.0723,
+"p_assist": 0.0581,
+"p_sot": 0.2556,
+"p_first": 0.0245
+},
+{
+"id": "p_4KuRne",
+"name": "Anthony Elanga",
+"min": 32.2,
+"lam_g": 0.0703,
+"p_goal": 0.0679,
+"p_assist": 0.0543,
+"p_sot": 0.1859,
+"p_first": 0.023
+},
+{
+"id": "p_3hTtcc",
+"name": "Jacob Ramsey",
+"min": 70.3,
+"lam_g": 0.0699,
+"p_goal": 0.0675,
+"p_assist": 0.0856,
+"p_sot": 0.224,
+"p_first": 0.0228
+},
+{
+"id": "p_3qrZZb",
+"name": "Lewis Miley",
+"min": 77.2,
+"lam_g": 0.066,
+"p_goal": 0.0639,
+"p_assist": 0.09,
+"p_sot": 0.1959,
+"p_first": 0.0216
+},
+{
+"id": "p_12ZKIz",
+"name": "Joseph Willock",
+"min": 28.9,
+"lam_g": 0.0622,
+"p_goal": 0.0604,
+"p_assist": 0.0323,
+"p_sot": 0.1689,
+"p_first": 0.0203
+},
+{
+"id": "p_0zAyGV",
+"name": "Lewis Hall",
+"min": 78.2,
+"lam_g": 0.0448,
+"p_goal": 0.0438,
+"p_assist": 0.0984,
+"p_sot": 0.2148,
+"p_first": 0.0146
+},
+{
+"id": "p_0i4lOF",
+"name": "Daniel Burn",
+"min": 58.6,
+"lam_g": 0.0364,
+"p_goal": 0.0357,
+"p_assist": 0.0215,
+"p_sot": 0.0704,
+"p_first": 0.0119
+},
+{
+"id": "p_1IqhK0",
+"name": "Nico González",
+"min": 56.9,
+"lam_g": 0.0312,
+"p_goal": 0.0307,
+"p_assist": 0.066,
+"p_sot": 0.0925,
+"p_first": 0.0102
+},
+{
+"id": "p_3XKHvo",
+"name": "Bazoumana Touré",
+"min": 13.6,
+"lam_g": 0.0229,
+"p_goal": 0.0227,
+"p_assist": 0.0253,
+"p_sot": 0.0924,
+"p_first": 0.0075
+},
+{
+"id": "p_3em4Nv",
+"name": "Afner Cá",
+"min": 11.7,
+"lam_g": 0.0166,
+"p_goal": 0.0164,
+"p_assist": 0.0193,
+"p_sot": 0.0574,
+"p_first": 0.0054
+},
+{
+"id": "p_3uf0T9",
+"name": "Aladji Bamba",
+"min": 10.4,
+"lam_g": 0.0138,
+"p_goal": 0.0137,
+"p_assist": 0.0161,
+"p_sot": 0.0639,
+"p_first": 0.0045
+},
+{
+"id": "p_0MIjM9",
+"name": "Fabian Schär",
+"min": 11.9,
+"lam_g": 0.0097,
+"p_goal": 0.0096,
+"p_assist": 0.0079,
+"p_sot": 0.0309,
+"p_first": 0.0032
+},
+{
+"id": "p_4T4Wun",
+"name": "Amar Dedić",
+"min": 22.1,
+"lam_g": 0.0089,
+"p_goal": 0.0089,
+"p_assist": 0.0147,
+"p_sot": 0.0181,
+"p_first": 0.0029
+},
+{
+"id": "p_4J0myu",
+"name": "Lukás Hornícek",
+"min": 79.9,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+],
+"away": [
+{
+"id": "p_3WzTQX",
+"name": "Erling Haaland",
+"min": 77.6,
+"lam_g": 0.5665,
+"p_goal": 0.4325,
+"p_assist": 0.0799,
+"p_sot": 0.7774,
+"p_first": 0.1852
+},
+{
+"id": "p_4SQtOQ",
+"name": "Enzo Fernández",
+"min": 77.8,
+"lam_g": 0.2024,
+"p_goal": 0.1832,
+"p_assist": 0.169,
+"p_sot": 0.4813,
+"p_first": 0.0662
+},
+{
+"id": "p_4DOhOK",
+"name": "Iliman Ndiaye",
+"min": 72.7,
+"lam_g": 0.1927,
+"p_goal": 0.1752,
+"p_assist": 0.1173,
+"p_sot": 0.5051,
+"p_first": 0.063
+},
+{
+"id": "p_3rEFLS",
+"name": "Rayan Cherki",
+"min": 52.4,
+"lam_g": 0.129,
+"p_goal": 0.121,
+"p_assist": 0.1723,
+"p_sot": 0.3624,
+"p_first": 0.0422
+},
+{
+"id": "p_1w2dE0",
+"name": "Antoine Semenyo",
+"min": 31.3,
+"lam_g": 0.0852,
+"p_goal": 0.0817,
+"p_assist": 0.0391,
+"p_sot": 0.3194,
+"p_first": 0.0279
+},
+{
+"id": "p_2bWQwF",
+"name": "Joško Gvardiol",
+"min": 69.0,
+"lam_g": 0.0803,
+"p_goal": 0.0772,
+"p_assist": 0.0801,
+"p_sot": 0.2355,
+"p_first": 0.0262
+},
+{
+"id": "p_0ijW09",
+"name": "Marc Guéhi",
+"min": 78.3,
+"lam_g": 0.0746,
+"p_goal": 0.0719,
+"p_assist": 0.0581,
+"p_sot": 0.155,
+"p_first": 0.0244
+},
+{
+"id": "p_0q8hzd",
+"name": "Nico O'Reilly",
+"min": 29.1,
+"lam_g": 0.0591,
+"p_goal": 0.0574,
+"p_assist": 0.0338,
+"p_sot": 0.1276,
+"p_first": 0.0193
+},
+{
+"id": "p_4bJlGz",
+"name": "Elliot Anderson",
+"min": 79.8,
+"lam_g": 0.0573,
+"p_goal": 0.0557,
+"p_assist": 0.1307,
+"p_sot": 0.2271,
+"p_first": 0.0187
+},
+{
+"id": "p_3pVR6Q",
+"name": "Phil Foden",
+"min": 18.0,
+"lam_g": 0.0495,
+"p_goal": 0.0483,
+"p_assist": 0.0453,
+"p_sot": 0.1268,
+"p_first": 0.0162
+},
+{
+"id": "p_1bid3X",
+"name": "Rúben Dias",
+"min": 66.0,
+"lam_g": 0.0328,
+"p_goal": 0.0323,
+"p_assist": 0.0332,
+"p_sot": 0.1381,
+"p_first": 0.0107
+},
+{
+"id": "p_25z5j8",
+"name": "Abdukodir Khusanov",
+"min": 70.4,
+"lam_g": 0.0267,
+"p_goal": 0.0264,
+"p_assist": 0.0344,
+"p_sot": 0.1106,
+"p_first": 0.0087
+},
+{
+"id": "p_4HZ7pT",
+"name": "Ayyoub Bouaddi",
+"min": 28.9,
+"lam_g": 0.023,
+"p_goal": 0.0227,
+"p_assist": 0.0293,
+"p_sot": 0.0958,
+"p_first": 0.0075
+},
+{
+"id": "p_2CBAN4",
+"name": "Ryan McAidoo",
+"min": 8.5,
+"lam_g": 0.0113,
+"p_goal": 0.0112,
+"p_assist": 0.0126,
+"p_sot": 0.0413,
+"p_first": 0.0037
+},
+{
+"id": "p_0aJj1p",
+"name": "Allan",
+"min": 8.4,
+"lam_g": 0.0107,
+"p_goal": 0.0106,
+"p_assist": 0.0115,
+"p_sot": 0.0398,
+"p_first": 0.0035
+},
+{
+"id": "p_1PqF15",
+"name": "Floyd Samba",
+"min": 7.8,
+"lam_g": 0.01,
+"p_goal": 0.0099,
+"p_assist": 0.011,
+"p_sot": 0.04,
+"p_first": 0.0033
+},
+{
+"id": "p_2ayszD",
+"name": "Matheus Nunes",
+"min": 35.4,
+"lam_g": 0.0076,
+"p_goal": 0.0076,
+"p_assist": 0.0307,
+"p_sot": 0.0395,
+"p_first": 0.0025
+},
+{
+"id": "p_1ZvdSK",
+"name": "Gerónimo Rulli",
+"min": 5.9,
+"lam_g": 0.0075,
+"p_goal": 0.0075,
+"p_assist": 0.0084,
+"p_sot": 0.0304,
+"p_first": 0.0025
+},
+{
+"id": "p_4MG6gJ",
+"name": "Vitor Reis",
+"min": 5.7,
+"lam_g": 0.0073,
+"p_goal": 0.0072,
+"p_assist": 0.0081,
+"p_sot": 0.0293,
+"p_first": 0.0024
+},
+{
+"id": "p_0ixfLg",
+"name": "Rico Lewis",
+"min": 7.9,
+"lam_g": 0.0055,
+"p_goal": 0.0055,
+"p_assist": 0.0107,
+"p_sot": 0.0194,
+"p_first": 0.0018
+},
+{
+"id": "p_4dFYDg",
+"name": "Rayan Aït-Nouri",
+"min": 7.2,
+"lam_g": 0.0045,
+"p_goal": 0.0045,
+"p_assist": 0.0048,
+"p_sot": 0.0156,
+"p_first": 0.0015
+},
+{
+"id": "p_1aixH1",
+"name": "Gianluigi Donnarumma",
+"min": 79.9,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+]
+},
+"lineup_kind": "probable",
+"data_version": "86429159048c6406"
+}
