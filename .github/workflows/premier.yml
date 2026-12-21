@@ -1,4 +1,4 @@
-name: "Premier League (fase 1, dades i backtest)"
+name: "Premier League (dades, prediccions i backtest)"
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +7,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "41 5 * * 1"  # dilluns
+    - cron: "41 1,7,13,19 * * *"  # quatre cops al dia: la predicció oficial és la de 24 hores abans
 permissions:
   contents: write
 concurrency:
@@ -39,9 +39,9 @@ jobs:
         run: python scripts/pitchapi_fetch.py --limit 400 epl:2026-27
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
-      - name: Dades de Football-Data i backtest
+      - name: Dades, prediccions, classificació simulada i backtest (setmanal)
         if: ${{ !inputs.experiment }}
-        run: python -m predictor.league_backtest premier
+        run: python -m predictor.league_pipeline premier
       - name: "Experiment: aprendre també de la Championship"
         if: ${{ inputs.experiment }}
         run: python -m predictor.league_backtest premier --experiment-aux
@@ -51,5 +51,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/premier data/raw/pitchapi/other/epl data/processed/pitchapi/other/epl || true
-          git commit -m "dades: Premier League (fase 1)" || exit 0
+          git commit -m "dades: Premier League" || exit 0
           for i in 1 2 3 4 5 6; do if git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 pull --rebase -X theirs origin main && git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 push; then break; fi; git rebase --abort 2>/dev/null || true; [ $i = 6 ] && exit 1; echo "GitHub no respon, ho torno a provar en $((i*30)) s"; sleep $((i*30)); done
