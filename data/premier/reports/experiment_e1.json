@@ -1,0 +1,78 @@
+{
+ "half_life_days": 120,
+ "xg_weight": 0.85,
+ "elo_k": 28,
+ "aux": "E1",
+ "aux_matches": 6876,
+ "aux_seasons": [
+  "2014-15",
+  "2015-16",
+  "2016-17",
+  "2017-18",
+  "2018-19",
+  "2019-20",
+  "2020-21",
+  "2021-22",
+  "2022-23",
+  "2023-24",
+  "2024-25",
+  "2025-26",
+  "2026-27"
+ ],
+ "sense": {
+  "draw_boost": 0.15,
+  "dc_weight": 0.7,
+  "sharpen": 1.1,
+  "log_loss": {
+   "validation": 0.9483,
+   "test": 0.9986,
+   "current": 1.0305
+  },
+  "promoted_early_test": {
+   "n": 83,
+   "log_loss": 0.9621
+  }
+ },
+ "amb_0.25": {
+  "draw_boost": 0.15,
+  "dc_weight": 0.7,
+  "sharpen": 1.1,
+  "log_loss": {
+   "validation": 0.9484,
+   "test": 0.9972,
+   "current": 1.0337
+  },
+  "promoted_early_test": {
+   "n": 83,
+   "log_loss": 0.9545
+  }
+ },
+ "amb_0.5": {
+  "draw_boost": 0.18,
+  "dc_weight": 0.7,
+  "sharpen": 1.15,
+  "log_loss": {
+   "validation": 0.9482,
+   "test": 0.9987,
+   "current": 1.0347
+  },
+  "promoted_early_test": {
+   "n": 83,
+   "log_loss": 0.9568
+  }
+ },
+ "amb_1": {
+  "draw_boost": 0.18,
+  "dc_weight": 0.7,
+  "sharpen": 1.15,
+  "log_loss": {
+   "validation": 0.9481,
+   "test": 0.9999,
+   "current": 1.0361
+  },
+  "promoted_early_test": {
+   "n": 83,
+   "log_loss": 0.9587
+  }
+ }
+}
