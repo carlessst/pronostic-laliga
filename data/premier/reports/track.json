@@ -1,13 +1,230 @@
 {
- "n": 0,
+ "n": 1,
  "hits": 0,
- "rows": [],
- "n_late": 0,
- "misses": 0,
- "markets": [],
- "hit_rate": null,
- "mean_fav_prob": null,
- "buckets": [],
- "metrics": null,
- "since": null
+ "rows": [
+  {
+   "markets": {
+    "p_1x": [
+     0.7051862860321971,
+     false
+    ],
+    "p_x2": [
+     0.5680885065165292,
+     true
+    ],
+    "btts": [
+     0.6595510340003662,
+     false
+    ],
+    "over_1.5": [
+     0.8493302628838747,
+     true
+    ],
+    "over_2.5": [
+     0.6280394414073207,
+     false
+    ],
+    "over_3.5": [
+     0.41308645386987397,
+     false
+    ],
+    "exact": [
+     0.12183150640664533,
+     false
+    ]
+   },
+   "btts_hit": false,
+   "o25_hit": false,
+   "p_btts": 0.6595510340003662,
+   "p_o25": 0.6280394414073207,
+   "fid": "2026-27_chelsea_aston-villa",
+   "kickoff": "2026-12-21T20:00:00+00:00",
+   "home": "Chelsea",
+   "away": "Aston Villa",
+   "score": "0-2",
+   "p": [
+    0.431911493483471,
+    0.27327479254872616,
+    0.29481371396780304
+   ],
+   "fav": "1",
+   "fav_p": 0.431911493483471,
+   "result": "2",
+   "p_result": 0.29481371396780304,
+   "hit": false,
+   "generated_at": "2026-12-21T11:45:00+00:00",
+   "late": true
+  }
+ ],
+ "n_late": 1,
+ "misses": 1,
+ "markets": [
+  {
+   "key": "1x2",
+   "name": "Resultat (el favorit guanya)",
+   "n": 1,
+   "hits": 0,
+   "rate": 0.0,
+   "mean_p": 0.431911493483471,
+   "freq": null,
+   "brier": null,
+   "exp_hits": 0.431911493483471,
+   "exp_rate": 0.431911493483471,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  },
+  {
+   "key": "p_1x",
+   "name": "Doble oportunitat 1X",
+   "n": 1,
+   "hits": 0,
+   "rate": 0.0,
+   "mean_p": 0.7051862860321971,
+   "freq": 0.0,
+   "brier": 0.49728769800788375,
+   "exp_hits": 0.7051862860321971,
+   "exp_rate": 0.7051862860321971,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  },
+  {
+   "key": "p_x2",
+   "name": "Doble oportunitat X2",
+   "n": 1,
+   "hits": 1,
+   "rate": 1.0,
+   "mean_p": 0.5680885065165292,
+   "freq": 1.0,
+   "brier": 0.18654753820312223,
+   "exp_hits": 0.5680885065165292,
+   "exp_rate": 0.5680885065165292,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  },
+  {
+   "key": "btts",
+   "name": "Marquen tots dos",
+   "n": 1,
+   "hits": 0,
+   "rate": 0.0,
+   "mean_p": 0.6595510340003662,
+   "freq": 0.0,
+   "brier": 0.4350075664509522,
+   "exp_hits": 0.6595510340003662,
+   "exp_rate": 0.6595510340003662,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  },
+  {
+   "key": "over_1.5",
+   "name": "Més d'1,5 gols",
+   "n": 1,
+   "hits": 1,
+   "rate": 1.0,
+   "mean_p": 0.8493302628838747,
+   "freq": 1.0,
+   "brier": 0.022701369682642306,
+   "exp_hits": 0.8493302628838747,
+   "exp_rate": 0.8493302628838747,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  },
+  {
+   "key": "over_2.5",
+   "name": "Més de 2,5 gols",
+   "n": 1,
+   "hits": 0,
+   "rate": 0.0,
+   "mean_p": 0.6280394414073207,
+   "freq": 0.0,
+   "brier": 0.39443353996321945,
+   "exp_hits": 0.6280394414073207,
+   "exp_rate": 0.6280394414073207,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  },
+  {
+   "key": "over_3.5",
+   "name": "Més de 3,5 gols",
+   "n": 1,
+   "hits": 1,
+   "rate": 1.0,
+   "mean_p": 0.41308645386987397,
+   "freq": 0.0,
+   "brier": 0.17064041837078753,
+   "exp_hits": 0.586913546130126,
+   "exp_rate": 0.586913546130126,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  },
+  {
+   "key": "exact",
+   "name": "Marcador exacte (el més probable)",
+   "n": 1,
+   "hits": 0,
+   "rate": 0.0,
+   "mean_p": 0.12183150640664533,
+   "freq": 0.0,
+   "brier": 0.014842915953312464,
+   "exp_hits": 0.12183150640664533,
+   "exp_rate": 0.12183150640664533,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  }
+ ],
+ "hit_rate": 0.0,
+ "mean_fav_prob": 0.431911493483471,
+ "since": "2026-12-21T20:00:00+00:00",
+ "metrics": {
+  "n": 1,
+  "log_loss": 1.2214116001838178,
+  "brier": 0.7585143484535551,
+  "rps": 0.3419176181055031,
+  "accuracy": 0.0
+ },
+ "buckets": [
+  {
+   "label": "Menys del 40 %",
+   "n": 0,
+   "hits": 0,
+   "mean_p": null,
+   "rate": null
+  },
+  {
+   "label": "40–50 %",
+   "n": 1,
+   "hits": 0,
+   "mean_p": 0.431911493483471,
+   "rate": 0.0
+  },
+  {
+   "label": "50–60 %",
+   "n": 0,
+   "hits": 0,
+   "mean_p": null,
+   "rate": null
+  },
+  {
+   "label": "60–70 %",
+   "n": 0,
+   "hits": 0,
+   "mean_p": null,
+   "rate": null
+  },
+  {
+   "label": "70 % o més",
+   "n": 0,
+   "hits": 0,
+   "mean_p": null,
+   "rate": null
+  }
+ ]
 }
