@@ -1,12 +1,14 @@
-name: Pilot BSD (valor de mercat i traspassos)
+name: Valor de mercat i traspassos (BSD)
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "41 4 * * 3"
 permissions:
   contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v6
         id: checkout
@@ -24,14 +26,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: Pilot
+      - name: BSD
         env:
           BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
-        run: python -m predictor.ingest.bsd pilot 30
+        run: python -m predictor.ingest.bsd
       - name: Guardar
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/private/
-          git commit -m "dades: pilot BSD (xifrat)" || exit 0
+          git add data/private/bsd.json.enc data/private/bsd.json.enc.key data/external/bsd_report.json
+          git commit -m "dades: valor de mercat i traspassos (BSD, xifrat)" || exit 0
           for i in 1 2 3 4 5 6; do if git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 pull --rebase -X theirs origin main && git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 push; then break; fi; git rebase --abort 2>/dev/null || true; [ $i = 6 ] && exit 1; echo "GitHub no respon, ho torno a provar en $((i*30)) s"; sleep $((i*30)); done

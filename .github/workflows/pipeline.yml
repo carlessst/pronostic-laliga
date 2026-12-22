@@ -47,6 +47,7 @@ jobs:
         run: python -m predictor.pipeline --backtest "${{ inputs.backtest || 'auto' }}"
         env:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+          CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}  # per desxifrar les dades de BSD (valor de mercat i traspassos)
       - name: Guardar dades i prediccions (historial auditable)
         run: |
           git config user.name "github-actions[bot]"
