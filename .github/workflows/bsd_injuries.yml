@@ -1,0 +1,41 @@
+name: Lesions i data de tornada (BSD)
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * *"
+    - cron: "23 15 * * *"
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        id: checkout
+        continue-on-error: true
+      - name: Esperar i tornar-ho a provar si GitHub no ha respost
+        if: steps.checkout.outcome == 'failure'
+        run: sleep 90
+      - uses: actions/checkout@v6
+        if: steps.checkout.outcome == 'failure'
+      - name: Desxifrar el codi
+        env:
+          CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}
+        run: bash unlock.sh
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: BSD
+        env:
+          BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
+          CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}  # per conservar les dades anteriors si s'acaba la quota
+        run: python -u -m predictor.ingest.bsd injuries
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/private/bsd_injuries.json.enc data/private/bsd_injuries.json.enc.key data/external/bsd_injuries_report.json
+          git commit -m "dades: lesions (BSD, xifrat)" || exit 0
+          for i in 1 2 3 4 5 6; do if git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 pull --rebase -X theirs origin main && git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 push; then break; fi; git rebase --abort 2>/dev/null || true; [ $i = 6 ] && exit 1; echo "GitHub no respon, ho torno a provar en $((i*30)) s"; sleep $((i*30)); done
