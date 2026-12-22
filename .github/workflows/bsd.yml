@@ -29,7 +29,7 @@ jobs:
       - name: BSD
         env:
           BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
-        run: python -m predictor.ingest.bsd
+        run: python -u -m predictor.ingest.bsd
       - name: Guardar
         run: |
           git config user.name "github-actions[bot]"
