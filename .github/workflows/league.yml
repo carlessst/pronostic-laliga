@@ -50,6 +50,8 @@ jobs:
       - name: Dades, prediccions, classificació simulada i backtest (setmanal)
         if: ${{ !inputs.experiment }}
         run: python -m predictor.league_pipeline "${{ inputs.league }}" ${{ inputs.backtest && '--backtest always' || '' }}
+        env:
+          CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}  # per desxifrar les baixes de BSD
       - name: "Experiment: aprendre també de la segona divisió"
         if: ${{ inputs.experiment }}
         run: python -m predictor.league_backtest "${{ inputs.league }}" --experiment-aux

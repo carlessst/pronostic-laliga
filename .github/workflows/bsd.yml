@@ -1,8 +1,14 @@
 name: Valor de mercat i traspassos (BSD)
 on:
   workflow_dispatch:
+    inputs:
+      leagues:
+        description: "Lligues, separades per espais (predictor/leagues.py)"
+        default: "laliga premier"
+  # la quota diària de BSD (unes 5.000 peticions) només arriba per a dues lligues: cada grup, un dia diferent
   schedule:
     - cron: "41 4 * * 3"
+    - cron: "41 4 * * 5"
 permissions:
   contents: write
 jobs:
@@ -30,7 +36,7 @@ jobs:
         env:
           BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
           CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}  # per conservar les dades anteriors si s'acaba la quota
-        run: python -u -m predictor.ingest.bsd
+        run: python -u -m predictor.ingest.bsd ${{ inputs.leagues || (github.event.schedule == '41 4 * * 5' && 'seriea') || 'laliga premier' }}
       - name: Guardar
         run: |
           git config user.name "github-actions[bot]"
