@@ -1,0 +1,42 @@
+name: Comprovació de lligues noves (PitchAPI i BSD)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pitchapi
+  cancel-in-progress: false
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - name: Desxifrar el codi
+        env:
+          CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}
+        run: bash unlock.sh
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: PitchAPI
+        continue-on-error: true
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+        run: python -u scripts/pitchapi_probe.py 2026-27
+      - name: BSD
+        continue-on-error: true
+        env:
+          BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
+        run: python -u -m predictor.ingest.bsd coverage
+      - name: Guardar
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/raw/pitchapi_samples data/external/bsd_coverage_new_leagues.json || true
+          git commit -m "dades: comprovació de lligues noves" || exit 0
+          for i in 1 2 3 4 5 6; do if git pull --rebase -X theirs origin main && git push; then break; fi; git rebase --abort 2>/dev/null || true; [ $i = 6 ] && exit 1; sleep $((i*30)); done
