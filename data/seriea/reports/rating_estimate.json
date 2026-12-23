@@ -1,0 +1,26 @@
+{
+ "method": "gradient boosting sobre les estadístiques d'Opta del partit",
+ "features": 118,
+ "train_rows": 85043,
+ "train_files": [
+  "player_match_2025-26.csv.gz",
+  "player_match_2026-27.csv.gz",
+  "other/bundesliga/player_match_2025-26.csv.gz",
+  "other/epl/player_match_2025-26.csv.gz",
+  "other/eredivisie/player_match_2025-26.csv.gz",
+  "other/laliga2/player_match_2025-26.csv.gz",
+  "other/ligue1/player_match_2025-26.csv.gz",
+  "other/portugal/player_match_2025-26.csv.gz",
+  "other/seriea/player_match_2025-26.csv.gz"
+ ],
+ "validation_laliga_2026_27": {
+  "n": 4710,
+  "mae": 0.231,
+  "r2": 0.825,
+  "corr": 0.908,
+  "bias": -0.012,
+  "within_05": 0.898
+ },
+ "estimated": 4670,
+ "mean_estimate": 6.851
+}
