@@ -3,8 +3,8 @@ on:
   workflow_dispatch:
     inputs:
       parts:
-        description: "elo, coaches, players, values (separats per espais)"
-        default: "elo coaches"
+        description: "fd, coaches, players, values (separats per espais)"
+        default: "fd coaches"
 permissions:
   contents: write
 jobs:
