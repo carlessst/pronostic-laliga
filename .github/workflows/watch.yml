@@ -27,7 +27,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
-      LEAGUES: "premier"  # les lligues que no són LaLiga, separades per espais (cadascuna té <lliga>.yml)
+      LEAGUES: "premier seriea"  # les lligues que no són LaLiga, separades per espais (cadascuna té <lliga>.yml)
     steps:
       - name: Mantenir actives les tasques programades
         # GitHub desactiva les tasques programades d'un repositori públic després de 60 dies sense activitat.

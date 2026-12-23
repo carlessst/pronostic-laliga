@@ -1,6 +1,10 @@
 name: Àrbitres (historial d'ESPN)
 on:
   workflow_dispatch:
+    inputs:
+      league:
+        description: "clau de la lliga (predictor/leagues.py)"
+        default: laliga
   schedule:
     - cron: "37 2 * * 1"
 permissions:
@@ -26,11 +30,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python -u scripts/fetch_espn_referees.py laliga 6000
+      - run: python -u scripts/fetch_espn_referees.py "${{ inputs.league || 'laliga' }}" 6000
       - name: Guardar
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/external/espn_referees.csv
+          for f in data/external/espn_referees.csv data/*/external/espn_referees.csv; do [ -f "$f" ] && git add "$f"; done; true
           git commit -m "dades: àrbitres (ESPN)" || exit 0
           for i in 1 2 3 4 5 6; do if git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 pull --rebase -X theirs origin main && git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 push; then break; fi; git rebase --abort 2>/dev/null || true; [ $i = 6 ] && exit 1; echo "GitHub no respon, ho torno a provar en $((i*30)) s"; sleep $((i*30)); done

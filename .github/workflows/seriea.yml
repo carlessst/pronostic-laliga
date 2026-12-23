@@ -1,0 +1,23 @@
+name: "Serie A (dades, prediccions i backtest)"
+on:
+  workflow_dispatch:
+    inputs:
+      backtest:
+        description: "Tornar a fer el backtest ara"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "11 3,9,15,21 * * *"  # quatre cops al dia: la predicció oficial és la de 24 hores abans
+permissions:
+  contents: write
+concurrency:
+  group: pitchapi
+  cancel-in-progress: false
+jobs:
+  seriea:
+    uses: ./.github/workflows/league.yml
+    with:
+      league: seriea
+      tag: seriea
+      backtest: ${{ inputs.backtest == true }}
+    secrets: inherit
