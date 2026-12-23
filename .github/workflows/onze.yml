@@ -33,10 +33,10 @@ jobs:
         id: soon
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import csv, datetime as dt
+          import csv, datetime as dt, glob
           now = dt.datetime.now(dt.timezone.utc)
           soon = 0
-          for path in ("data/processed/matches.csv", "data/premier/processed/matches.csv"):
+          for path in ["data/processed/matches.csv", *glob.glob("data/*/processed/matches.csv")]:
               try:
                   rows = list(csv.DictReader(open(path)))
               except OSError:
@@ -65,8 +65,8 @@ jobs:
           PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
         run: |
           python -m predictor.lineup_job
-          python -m predictor.premier_onze || echo 0 > onze_premier_written.txt
-          echo "written=$(( $(cat onze_written.txt) + $(cat onze_premier_written.txt) ))" >> "$GITHUB_OUTPUT"
+          python -m predictor.league_onze || echo 0 > onze_lligues_written.txt
+          echo "written=$(( $(cat onze_written.txt) + $(cat onze_lligues_written.txt) ))" >> "$GITHUB_OUTPUT"
       - name: Web i dades
         if: steps.job.outputs.written != '' && steps.job.outputs.written != '0'
         run: |

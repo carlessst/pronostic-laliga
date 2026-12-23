@@ -27,17 +27,18 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
+      LEAGUES: "premier"  # les lligues que no són LaLiga, separades per espais (cadascuna té <lliga>.yml)
     steps:
       - name: Mantenir actives les tasques programades
         # GitHub desactiva les tasques programades d'un repositori públic després de 60 dies sense activitat.
         # Tornar-les a activar a cada volta (si ja ho estan, no fa res) evita que la web s'aturi.
         run: |
-          for wf in pipeline.yml watch.yml onze.yml premier.yml; do gh workflow enable "$wf" --repo "$REPO" || true; done
+          for wf in pipeline.yml watch.yml onze.yml $(printf '%s.yml ' $LEAGUES); do gh workflow enable "$wf" --repo "$REPO" || true; done
       - name: Vigilar
         run: |
           start=$(date +%s)
           dispatched=""
-          dispatched_pl=""
+          declare -A dispatched_lg
           alerted=""
           while [ $(( $(date +%s) - start )) -lt 19800 ]; do
             # calendari actual (sense clonar tot el repositori)
@@ -45,10 +46,12 @@ jobs:
               "https://raw.githubusercontent.com/$REPO/main/data/processed/matches.csv" -o matches.csv || true
             curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
               "https://raw.githubusercontent.com/$REPO/main/data/processed/status.json" -o status.json || true
-            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
-              "https://raw.githubusercontent.com/$REPO/main/data/premier/processed/matches.csv" -o matches_pl.csv || true
+            for lg in $LEAGUES; do
+              curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+                "https://raw.githubusercontent.com/$REPO/main/data/$lg/processed/matches.csv" -o "matches_$lg.csv" || true
+            done
             out=$(python3 - <<'PY'
-          import csv, datetime as dt, json
+          import csv, datetime as dt, glob, json
           now = dt.datetime.now(dt.timezone.utc)
           soon = []
           ended = []  # partits que ja haurien d'haver acabat i encara no tenen resultat
@@ -69,17 +72,18 @@ jobs:
                       ended.append(r["fixture_id"])
           except Exception:
               pass
-          try:  # Premier League: només per llançar els onzes confirmats
-              for r in csv.DictReader(open("matches_pl.csv")):
-                  if r["status"] != "scheduled":
-                      continue
-                  ko = dt.datetime.fromisoformat(r["kickoff_utc"].replace(" ", "T").replace("Z", "+00:00"))
-                  if ko.tzinfo is None:
-                      ko = ko.replace(tzinfo=dt.timezone.utc)
-                  if now < ko <= now + dt.timedelta(minutes=75):
-                      soon.append(r["fixture_id"])
-          except Exception:
-              pass
+          for path in glob.glob("matches_*.csv"):  # les altres lligues: només per llançar els onzes confirmats
+              try:
+                  for r in csv.DictReader(open(path)):
+                      if r["status"] != "scheduled":
+                          continue
+                      ko = dt.datetime.fromisoformat(r["kickoff_utc"].replace(" ", "T").replace("Z", "+00:00"))
+                      if ko.tzinfo is None:
+                          ko = ko.replace(tzinfo=dt.timezone.utc)
+                      if now < ko <= now + dt.timedelta(minutes=75):
+                          soon.append(r["fixture_id"])
+              except Exception:
+                  pass
           stale = True
           dead = False
           try:
@@ -112,22 +116,26 @@ jobs:
               gh workflow run pipeline.yml --repo "$REPO" --ref main || true
               dispatched="$(date -u +%Y%m%d%H)"
             fi
-            # Premier League: si fa més de 7 hores de l'última actualització, es llança el seu flux
-            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
-              "https://raw.githubusercontent.com/$REPO/main/data/premier/processed/status.json" -o status_pl.json || true
-            pl=$(python3 -c "
-          import json, datetime as dt
+            # les altres lligues: si fa més de 7 hores de l'última actualització, es llança el seu flux. Només una cada
+            # vegada: comparteixen la cua de PitchAPI, i GitHub només hi guarda una execució en espera
+            for lg in $LEAGUES; do
+              curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
+                "https://raw.githubusercontent.com/$REPO/main/data/$lg/processed/status.json" -o "status_$lg.json" || true
+              st=$(LG="$lg" python3 -c "
+          import json, os, datetime as dt
           try:
-              last = dt.datetime.fromisoformat(json.load(open('status_pl.json'))['last_success_utc'])
+              last = dt.datetime.fromisoformat(json.load(open('status_' + os.environ['LG'] + '.json'))['last_success_utc'])
               print('stale' if dt.datetime.now(dt.timezone.utc) - last > dt.timedelta(hours=7) else 'fresh')
           except Exception:
               print('stale')
           ")
-            if [ "$pl" = "stale" ] && [ "$dispatched_pl" != "$(date -u +%Y%m%d%H)" ]; then
-              echo "$(date -u +%H:%M) Premier: dades de fa més de 7 h -> premier.yml"
-              gh workflow run premier.yml --repo "$REPO" --ref main || true
-              dispatched_pl="$(date -u +%Y%m%d%H)"
-            fi
+              if [ "$st" = "stale" ] && [ "${dispatched_lg[$lg]:-}" != "$(date -u +%Y%m%d%H)" ]; then
+                echo "$(date -u +%H:%M) $lg: dades de fa més de 7 h -> $lg.yml"
+                gh workflow run "$lg.yml" --repo "$REPO" --ref main || true
+                dispatched_lg[$lg]="$(date -u +%Y%m%d%H)"
+                break
+              fi
+            done
             sleep 600
           done
       - name: Continuar la cadena

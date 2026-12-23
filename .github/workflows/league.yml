@@ -1,0 +1,66 @@
+name: "Lliga (plantilla que criden les altres)"
+# Dades, prediccions i backtest d'una lliga que no és LaLiga. No s'executa sola: la crida el flux de cada lliga
+# (premier.yml), que hi posa l'horari. Per afegir una lliga, copia premier.yml i canvia-hi «league» i «tag».
+on:
+  workflow_call:
+    inputs:
+      league:  # clau de predictor/leagues.py
+        type: string
+        required: true
+      tag:  # etiqueta de PitchAPI (League.pitchapi_tag)
+        type: string
+        required: true
+      season:
+        type: string
+        default: "2026-27"
+      backtest:
+        type: boolean
+        default: false
+      experiment:
+        type: boolean
+        default: false
+permissions:
+  contents: write
+jobs:
+  league:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v6
+        id: checkout
+        continue-on-error: true
+      - name: Esperar i tornar-ho a provar si GitHub no ha respost
+        if: steps.checkout.outcome == 'failure'
+        run: sleep 90
+      - uses: actions/checkout@v6
+        if: steps.checkout.outcome == 'failure'
+      - name: Desxifrar el codi
+        env:
+          CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}
+        run: bash unlock.sh
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Opta (PitchAPI), temporada actual
+        continue-on-error: true
+        run: python scripts/pitchapi_fetch.py --limit 400 "${{ inputs.tag }}:${{ inputs.season }}"
+        env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
+      - name: Dades, prediccions, classificació simulada i backtest (setmanal)
+        if: ${{ !inputs.experiment }}
+        run: python -m predictor.league_pipeline "${{ inputs.league }}" ${{ inputs.backtest && '--backtest always' || '' }}
+      - name: "Experiment: aprendre també de la segona divisió"
+        if: ${{ inputs.experiment }}
+        run: python -m predictor.league_backtest "${{ inputs.league }}" --experiment-aux
+      - name: Guardar
+        if: always()
+        env:
+          LEAGUE: ${{ inputs.league }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for p in "data/$LEAGUE" "data/raw/pitchapi/other/$TAG" "data/processed/pitchapi/other/$TAG"; do git add "$p" || true; done
+          git commit -m "dades: $LEAGUE" || exit 0
+          for i in 1 2 3 4 5 6; do if git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 pull --rebase -X theirs origin main && git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 push; then break; fi; git rebase --abort 2>/dev/null || true; [ $i = 6 ] && exit 1; echo "GitHub no respon, ho torno a provar en $((i*30)) s"; sleep $((i*30)); done
