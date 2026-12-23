@@ -1,0 +1,508 @@
+{
+"fixture_id": "2026-27_crystal-palace_bournemouth",
+"home": "Crystal Palace",
+"away": "Bournemouth",
+"kickoff_utc": "2026-12-30T19:30:00+00:00",
+"generated_at": "2026-12-23T22:13:00+00:00",
+"model_version": "ev-2",
+"referee": null,
+"team": {
+"corners": {
+"exp_home": 4.39,
+"exp_away": 5.87,
+"exp_total": 10.26,
+"line": 9.5,
+"p_over": 0.5502,
+"p_home_more": 0.2973,
+"p_equal": 0.1029,
+"p_away_more": 0.5998,
+"ref_factor": null
+},
+"yellows": {
+"exp_home": 1.74,
+"exp_away": 2.37,
+"exp_total": 4.12,
+"line": 4.5,
+"p_over": 0.3936,
+"p_home_more": 0.2841,
+"p_equal": 0.1955,
+"p_away_more": 0.5204,
+"ref_factor": null
+},
+"fouls": {
+"exp_home": 10.88,
+"exp_away": 12.78,
+"exp_total": 23.66,
+"line": 24.5,
+"p_over": 0.4185,
+"p_home_more": 0.3107,
+"p_equal": 0.0765,
+"p_away_more": 0.6128,
+"ref_factor": null
+},
+"shots": {
+"exp_home": 12.61,
+"exp_away": 13.98,
+"exp_total": 26.6,
+"line": 24.5,
+"p_over": 0.6112,
+"p_home_more": 0.3838,
+"p_equal": 0.0627,
+"p_away_more": 0.5535,
+"ref_factor": null
+},
+"sot": {
+"exp_home": 4.26,
+"exp_away": 4.89,
+"exp_total": 9.15,
+"line": 8.5,
+"p_over": 0.5629,
+"p_home_more": 0.3532,
+"p_equal": 0.1303,
+"p_away_more": 0.5165,
+"ref_factor": null
+},
+"offsides": {
+"exp_home": 1.68,
+"exp_away": 1.47,
+"exp_total": 3.15,
+"line": 3.5,
+"p_over": 0.3864,
+"p_home_more": 0.4283,
+"p_equal": 0.2346,
+"p_away_more": 0.3371,
+"ref_factor": null
+},
+"pens": {
+"exp_home": 0.17,
+"exp_away": 0.09,
+"exp_total": 0.27,
+"line": 0.5,
+"p_over": 0.2334,
+"p_home_more": 0.1468,
+"p_equal": 0.7789,
+"p_away_more": 0.0743,
+"ref_factor": null
+}
+},
+"lam_home": 1.3788502618127025,
+"lam_away": 1.9525919516514225,
+"players": {
+"home": [
+{
+"id": "252747",
+"name": "Jørgen Strand Larsen",
+"min": 28.5,
+"lam_g": 0.1641,
+"p_goal": 0.1514,
+"p_assist": 0.0192,
+"p_sot": 0.3119,
+"p_first": 0.0489
+},
+{
+"id": "297370",
+"name": "Yéremi Pino",
+"min": 60.5,
+"lam_g": 0.1552,
+"p_goal": 0.1437,
+"p_assist": 0.1485,
+"p_sot": 0.4188,
+"p_first": 0.0462
+},
+{
+"id": "259486",
+"name": "Edward Nketiah",
+"min": 17.2,
+"lam_g": 0.1317,
+"p_goal": 0.1234,
+"p_assist": 0.0256,
+"p_sot": 0.1768,
+"p_first": 0.0392
+},
+{
+"id": "315668",
+"name": "Darío Osorio",
+"min": 50.0,
+"lam_g": 0.1265,
+"p_goal": 0.1188,
+"p_assist": 0.1106,
+"p_sot": 0.4357,
+"p_first": 0.0377
+},
+{
+"id": "197399",
+"name": "Jefferson Lerma",
+"min": 60.7,
+"lam_g": 0.104,
+"p_goal": 0.0988,
+"p_assist": 0.0519,
+"p_sot": 0.3484,
+"p_first": 0.031
+},
+{
+"id": "219362",
+"name": "Daichi Kamada",
+"min": 77.9,
+"lam_g": 0.1017,
+"p_goal": 0.0967,
+"p_assist": 0.0956,
+"p_sot": 0.3153,
+"p_first": 0.0303
+},
+{
+"id": "231718",
+"name": "Axel Disasi",
+"min": 68.1,
+"lam_g": 0.0806,
+"p_goal": 0.0775,
+"p_assist": 0.0246,
+"p_sot": 0.1623,
+"p_first": 0.024
+},
+{
+"id": "272585",
+"name": "Chris Richards",
+"min": 79.9,
+"lam_g": 0.0694,
+"p_goal": 0.0671,
+"p_assist": 0.0344,
+"p_sot": 0.1561,
+"p_first": 0.0207
+},
+{
+"id": "333419",
+"name": "Adam Wharton",
+"min": 78.9,
+"lam_g": 0.0635,
+"p_goal": 0.0616,
+"p_assist": 0.1534,
+"p_sot": 0.2806,
+"p_first": 0.0189
+},
+{
+"id": "276546",
+"name": "Óscar Mingueza",
+"min": 62.9,
+"lam_g": 0.0584,
+"p_goal": 0.0568,
+"p_assist": 0.046,
+"p_sot": 0.1761,
+"p_first": 0.0174
+},
+{
+"id": "288924",
+"name": "Evann Guessand",
+"min": 27.8,
+"lam_g": 0.0506,
+"p_goal": 0.0493,
+"p_assist": 0.0357,
+"p_sot": 0.1914,
+"p_first": 0.0151
+},
+{
+"id": "273495",
+"name": "Dwight McNeil",
+"min": 31.8,
+"lam_g": 0.0497,
+"p_goal": 0.0485,
+"p_assist": 0.0424,
+"p_sot": 0.1222,
+"p_first": 0.0148
+},
+{
+"id": "332648",
+"name": "Anan Khalaili",
+"min": 29.0,
+"lam_g": 0.0493,
+"p_goal": 0.0481,
+"p_assist": 0.0352,
+"p_sot": 0.1148,
+"p_first": 0.0147
+},
+{
+"id": "238004",
+"name": "Takehiro Tomiyasu",
+"min": 26.1,
+"lam_g": 0.0328,
+"p_goal": 0.0323,
+"p_assist": 0.0237,
+"p_sot": 0.1141,
+"p_first": 0.0098
+},
+{
+"id": "386252",
+"name": "Jaydee Canvot",
+"min": 30.7,
+"lam_g": 0.0278,
+"p_goal": 0.0274,
+"p_assist": 0.0132,
+"p_sot": 0.0525,
+"p_first": 0.0083
+},
+{
+"id": "374519",
+"name": "Zavier Gozo",
+"min": 13.5,
+"lam_g": 0.026,
+"p_goal": 0.0257,
+"p_assist": 0.0155,
+"p_sot": 0.1099,
+"p_first": 0.0077
+},
+{
+"id": "300853",
+"name": "Tyrick Mitchell",
+"min": 16.8,
+"lam_g": 0.0146,
+"p_goal": 0.0145,
+"p_assist": 0.0166,
+"p_sot": 0.0608,
+"p_first": 0.0044
+},
+{
+"id": "168421",
+"name": "Will Hughes",
+"min": 11.9,
+"lam_g": 0.0134,
+"p_goal": 0.0133,
+"p_assist": 0.0148,
+"p_sot": 0.0254,
+"p_first": 0.004
+},
+{
+"id": "3114844",
+"name": "Lucca Benetton",
+"min": 11.7,
+"lam_g": 0.0133,
+"p_goal": 0.0132,
+"p_assist": 0.0086,
+"p_sot": 0.0536,
+"p_first": 0.004
+},
+{
+"id": "234172",
+"name": "Dean Henderson",
+"min": 79.9,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+},
+{
+"id": "195738",
+"name": "Walter Benítez",
+"min": 12.1,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0002,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+],
+"away": [
+{
+"id": "102368",
+"name": "Evanilson",
+"min": 73.5,
+"lam_g": 0.3768,
+"p_goal": 0.3139,
+"p_assist": 0.0865,
+"p_sot": 0.5049,
+"p_first": 0.1123
+},
+{
+"id": "243364",
+"name": "Marcus Tavernier",
+"min": 67.4,
+"lam_g": 0.2645,
+"p_goal": 0.2324,
+"p_assist": 0.1849,
+"p_sot": 0.5553,
+"p_first": 0.0788
+},
+{
+"id": "245916",
+"name": "Justin Kluivert",
+"min": 59.2,
+"lam_g": 0.2033,
+"p_goal": 0.184,
+"p_assist": 0.1636,
+"p_sot": 0.4102,
+"p_first": 0.0606
+},
+{
+"id": "346588",
+"name": "António Silva",
+"min": 79.9,
+"lam_g": 0.198,
+"p_goal": 0.1796,
+"p_assist": 0.0741,
+"p_sot": 0.3217,
+"p_first": 0.059
+},
+{
+"id": "361809",
+"name": "Junior Kroupi",
+"min": 28.7,
+"lam_g": 0.1481,
+"p_goal": 0.1377,
+"p_assist": 0.0486,
+"p_sot": 0.3052,
+"p_first": 0.0441
+},
+{
+"id": "291613",
+"name": "Amine Adli",
+"min": 48.1,
+"lam_g": 0.1354,
+"p_goal": 0.1266,
+"p_assist": 0.1145,
+"p_sot": 0.3433,
+"p_first": 0.0403
+},
+{
+"id": "357719",
+"name": "Rayan",
+"min": 40.4,
+"lam_g": 0.1225,
+"p_goal": 0.1153,
+"p_assist": 0.0697,
+"p_sot": 0.3162,
+"p_first": 0.0365
+},
+{
+"id": "72487",
+"name": "David Brooks",
+"min": 16.7,
+"lam_g": 0.0746,
+"p_goal": 0.0719,
+"p_assist": 0.051,
+"p_sot": 0.136,
+"p_first": 0.0222
+},
+{
+"id": "279155",
+"name": "James Hill",
+"min": 79.9,
+"lam_g": 0.0699,
+"p_goal": 0.0675,
+"p_assist": 0.094,
+"p_sot": 0.1412,
+"p_first": 0.0208
+},
+{
+"id": "93435",
+"name": "Ryan Christie",
+"min": 25.3,
+"lam_g": 0.0511,
+"p_goal": 0.0498,
+"p_assist": 0.0462,
+"p_sot": 0.139,
+"p_first": 0.0152
+},
+{
+"id": "122268",
+"name": "Adam Smith",
+"min": 72.5,
+"lam_g": 0.0509,
+"p_goal": 0.0496,
+"p_assist": 0.0556,
+"p_sot": 0.1046,
+"p_first": 0.0152
+},
+{
+"id": "305684",
+"name": "Adrien Truffert",
+"min": 79.5,
+"lam_g": 0.0453,
+"p_goal": 0.0443,
+"p_assist": 0.1137,
+"p_sot": 0.1687,
+"p_first": 0.0135
+},
+{
+"id": "222776",
+"name": "Tyler Adams",
+"min": 75.9,
+"lam_g": 0.0396,
+"p_goal": 0.0388,
+"p_assist": 0.068,
+"p_sot": 0.1989,
+"p_first": 0.0118
+},
+{
+"id": "353151",
+"name": "Álvaro Rodríguez",
+"min": 12.7,
+"lam_g": 0.0343,
+"p_goal": 0.0337,
+"p_assist": 0.0203,
+"p_sot": 0.0991,
+"p_first": 0.0102
+},
+{
+"id": "332948",
+"name": "Ben Gannon-Doak",
+"min": 13.9,
+"lam_g": 0.0238,
+"p_goal": 0.0235,
+"p_assist": 0.0295,
+"p_sot": 0.0663,
+"p_first": 0.0071
+},
+{
+"id": "339797",
+"name": "Julio Soler",
+"min": 11.7,
+"lam_g": 0.0177,
+"p_goal": 0.0176,
+"p_assist": 0.0188,
+"p_sot": 0.0534,
+"p_first": 0.0053
+},
+{
+"id": "223452",
+"name": "Lewis Cook",
+"min": 20.8,
+"lam_g": 0.0135,
+"p_goal": 0.0135,
+"p_assist": 0.0276,
+"p_sot": 0.035,
+"p_first": 0.004
+},
+{
+"id": "240055",
+"name": "Michele Di Gregorio",
+"min": 11.7,
+"lam_g": 0.0125,
+"p_goal": 0.0124,
+"p_assist": 0.0124,
+"p_sot": 0.0426,
+"p_first": 0.0037
+},
+{
+"id": "282675",
+"name": "Bafodé Diakité",
+"min": 11.7,
+"lam_g": 0.0079,
+"p_goal": 0.0078,
+"p_assist": 0.0098,
+"p_sot": 0.0237,
+"p_first": 0.0024
+},
+{
+"id": "289824",
+"name": "Djordje Petrović",
+"min": 79.9,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+]
+},
+"lineup_kind": "probable",
+"data_version": "5809c04f122f31d8"
+}
