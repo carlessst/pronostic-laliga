@@ -1,6 +1,10 @@
 name: Comprovació de lligues noves (PitchAPI i BSD)
 on:
   workflow_dispatch:
+    inputs:
+      leagues:
+        description: "BSD: lligues (buit = totes les noves)"
+        default: ""
 permissions:
   contents: write
 concurrency:
@@ -31,7 +35,7 @@ jobs:
         continue-on-error: true
         env:
           BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
-        run: python -u -m predictor.ingest.bsd coverage
+        run: python -u -m predictor.ingest.bsd coverage ${{ inputs.leagues }}
       - name: Guardar
         if: always()
         run: |
