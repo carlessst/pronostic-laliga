@@ -102,7 +102,48 @@
   }
  },
  "ligue1": {
-  "found": false
+  "found": true,
+  "league_name": "Ligue 1",
+  "teams": 58,
+  "players": 1643,
+  "with_birth": 1537,
+  "injured_now": 51,
+  "with_return_date": 49,
+  "status_words": {
+   "available": 1592,
+   "injured": 50,
+   "suspended": 1
+  },
+  "injury_words": [
+   "Abdominal Injury",
+   "Achilles Tendon Injury",
+   "Ankle Injury",
+   "Back Injury",
+   "Broken Ankle",
+   "Calf Injury",
+   "Cruciate Ligament Injury",
+   "Foot Injury",
+   "Groin Injury",
+   "Hamstring Injury",
+   "Hip Injury",
+   "Knee Injury",
+   "Leg Injury",
+   "Meniscus Injury",
+   "Muscle Injury",
+   "Physical Discomfort",
+   "Sprained Knee Injury",
+   "Thigh Injury",
+   "Unknown",
+   "red_card_suspension"
+  ],
+  "sample": {
+   "n": 8,
+   "value": 5,
+   "transfers": 8,
+   "foot": 7,
+   "contract": 4,
+   "career": 8
+  }
  },
- "requests": 185
+ "requests": 92
 }
