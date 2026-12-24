@@ -1,0 +1,22 @@
+name: "Bundesliga (dades, prediccions i backtest)"
+# En preparació: sense horari fins que la lliga surti a la web (leagues.BUNDESLIGA.web).
+on:
+  workflow_dispatch:
+    inputs:
+      backtest:
+        description: "Tornar a fer el backtest ara"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: pitchapi
+  cancel-in-progress: false
+jobs:
+  bundesliga:
+    uses: ./.github/workflows/league.yml
+    with:
+      league: bundesliga
+      tag: bundesliga
+      backtest: ${{ inputs.backtest == true }}
+    secrets: inherit
