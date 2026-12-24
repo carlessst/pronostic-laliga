@@ -1,0 +1,47 @@
+name: Model de plantilla (totes les lligues)
+# Valor de les plantilles, qualitat dels jugadors i baixes → previsió de cada partit que queda (predictor/squad_model.py).
+# Abans dels fluxos de les lligues, que la llegeixen.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 1 * * *"   # després de l'última jornada del dia
+  workflow_run:  # i cada cop que arriben lesions noves (GitHub pot endarrerir els horaris hores senceres)
+    workflows: ["Lesions i data de tornada (BSD)"]
+    types: [completed]
+permissions:
+  contents: write
+concurrency:
+  group: squad
+  cancel-in-progress: false
+jobs:
+  squad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        id: checkout
+        continue-on-error: true
+      - name: Esperar i tornar-ho a provar si GitHub no ha respost
+        if: steps.checkout.outcome == 'failure'
+        run: sleep 90
+      - uses: actions/checkout@v6
+        if: steps.checkout.outcome == 'failure'
+      - name: Desxifrar el codi
+        env:
+          CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}
+        run: bash unlock.sh
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Model de plantilla
+        run: python -m predictor.squad_model
+        env:
+          CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}  # les dades de BSD són xifrades
+      - name: Guardar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in $(find data -name squad_forecast.json -o -name squad_model.json); do git add "$f"; done
+          git commit -m "dades: model de plantilla" || exit 0
+          for i in 1 2 3 4 5 6; do if git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 pull --rebase -X theirs origin main && git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 push; then break; fi; git rebase --abort 2>/dev/null || true; [ $i = 6 ] && exit 1; echo "GitHub no respon, ho torno a provar en $((i*30)) s"; sleep $((i*30)); done
