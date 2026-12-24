@@ -1,0 +1,48 @@
+{
+ "league": "Bundesliga",
+ "last_success_utc": "2026-12-24T16:02:00+00:00",
+ "model_version": "dc-1.11",
+ "sources": {
+  "football-data": true,
+  "espn": true
+ },
+ "n_matches": 3879,
+ "n_errors": 0,
+ "new_predictions": 0,
+ "new_event_predictions": 0,
+ "half_life_days": 180,
+ "xg_weight": 0.7,
+ "use_context": "both",
+ "squad_model": null,
+ "draw_boost": 0.15,
+ "elo_weight": 0.8,
+ "sharpen": 1.05,
+ "elo_k": 20,
+ "crests_missing": [
+  "Elversberg"
+ ],
+ "elo": {
+  "Bayern Munich": 1831.1,
+  "Dortmund": 1711.4,
+  "Leverkusen": 1686.4,
+  "Ein Frankfurt": 1529.0,
+  "Hoffenheim": 1542.8,
+  "Augsburg": 1518.9,
+  "M'gladbach": 1401.2,
+  "Mainz": 1484.9,
+  "RB Leipzig": 1615.1,
+  "Freiburg": 1595.7,
+  "Union Berlin": 1375.5,
+  "Stuttgart": 1583.7,
+  "Werder Bremen": 1467.2,
+  "FC Koln": 1430.1,
+  "Hamburg": 1415.2,
+  "Paderborn": 1377.4,
+  "Elversberg": 1426.3,
+  "Schalke 04": 1373.7
+ },
+ "integrity": {
+  "errors": 0,
+  "warnings": 3
+ }
+}
