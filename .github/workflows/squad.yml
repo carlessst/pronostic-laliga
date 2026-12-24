@@ -44,6 +44,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in $(find data -name squad_forecast.json -o -name squad_model.json); do git add "$f"; done
+          for f in $(find data -name squad_forecast.json -o -name squad_model.json -o -name squad_predictions.csv); do git add "$f"; done
           git commit -m "dades: model de plantilla" || exit 0
           for i in 1 2 3 4 5 6; do if git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 pull --rebase -X theirs origin main && git -c http.lowSpeedLimit=1000 -c http.lowSpeedTime=30 push; then break; fi; git rebase --abort 2>/dev/null || true; [ $i = 6 ] && exit 1; echo "GitHub no respon, ho torno a provar en $((i*30)) s"; sleep $((i*30)); done
