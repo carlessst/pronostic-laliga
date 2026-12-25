@@ -1,0 +1,478 @@
+{
+"fixture_id": "2026-27_leeds_everton",
+"home": "Leeds",
+"away": "Everton",
+"kickoff_utc": "2027-01-01T20:00:00+00:00",
+"generated_at": "2026-12-25T22:12:00+00:00",
+"model_version": "ev-2",
+"referee": null,
+"team": {
+"corners": {
+"exp_home": 5.34,
+"exp_away": 3.89,
+"exp_total": 9.23,
+"line": 9.5,
+"p_over": 0.4379,
+"p_home_more": 0.6032,
+"p_equal": 0.1095,
+"p_away_more": 0.2873,
+"ref_factor": null
+},
+"yellows": {
+"exp_home": 1.4,
+"exp_away": 2.08,
+"exp_total": 3.47,
+"line": 4.5,
+"p_over": 0.2694,
+"p_home_more": 0.2561,
+"p_equal": 0.2114,
+"p_away_more": 0.5324,
+"ref_factor": null
+},
+"fouls": {
+"exp_home": 11.36,
+"exp_away": 11.2,
+"exp_total": 22.56,
+"line": 24.5,
+"p_over": 0.3306,
+"p_home_more": 0.4707,
+"p_equal": 0.0844,
+"p_away_more": 0.4449,
+"ref_factor": null
+},
+"shots": {
+"exp_home": 15.92,
+"exp_away": 10.53,
+"exp_total": 26.45,
+"line": 24.5,
+"p_over": 0.6014,
+"p_home_more": 0.7802,
+"p_equal": 0.0453,
+"p_away_more": 0.1744,
+"ref_factor": null
+},
+"sot": {
+"exp_home": 4.41,
+"exp_away": 3.59,
+"exp_total": 8.0,
+"line": 8.5,
+"p_over": 0.4071,
+"p_home_more": 0.543,
+"p_equal": 0.1373,
+"p_away_more": 0.3196,
+"ref_factor": null
+},
+"offsides": {
+"exp_home": 1.29,
+"exp_away": 1.86,
+"exp_total": 3.15,
+"line": 3.5,
+"p_over": 0.3863,
+"p_home_more": 0.2649,
+"p_equal": 0.226,
+"p_away_more": 0.5091,
+"ref_factor": null
+},
+"pens": {
+"exp_home": 0.12,
+"exp_away": 0.07,
+"exp_total": 0.19,
+"line": 0.5,
+"p_over": 0.1762,
+"p_home_more": 0.1083,
+"p_equal": 0.831,
+"p_away_more": 0.0607,
+"ref_factor": null
+}
+},
+"lam_home": 1.7659754725117955,
+"lam_away": 0.8950492323316607,
+"players": {
+"home": [
+{
+"id": "197717",
+"name": "Dominic Calvert-Lewin",
+"min": 77.3,
+"lam_g": 0.6793,
+"p_goal": 0.493,
+"p_assist": 0.0727,
+"p_sot": 0.751,
+"p_first": 0.2434
+},
+{
+"id": "251658",
+"name": "Sean Longstaff",
+"min": 68.5,
+"lam_g": 0.1512,
+"p_goal": 0.1403,
+"p_assist": 0.1807,
+"p_sot": 0.4623,
+"p_first": 0.0542
+},
+{
+"id": "253173",
+"name": "Ao Tanaka",
+"min": 64.4,
+"lam_g": 0.147,
+"p_goal": 0.1367,
+"p_assist": 0.0972,
+"p_sot": 0.2922,
+"p_first": 0.0527
+},
+{
+"id": "243408",
+"name": "Jayden Bogle",
+"min": 67.8,
+"lam_g": 0.1342,
+"p_goal": 0.1256,
+"p_assist": 0.1515,
+"p_sot": 0.2878,
+"p_first": 0.0481
+},
+{
+"id": "318390",
+"name": "Tarik Muharemović",
+"min": 79.9,
+"lam_g": 0.1112,
+"p_goal": 0.1052,
+"p_assist": 0.0768,
+"p_sot": 0.2537,
+"p_first": 0.0399
+},
+{
+"id": "212237",
+"name": "Nico Elvedi",
+"min": 78.8,
+"lam_g": 0.0988,
+"p_goal": 0.0941,
+"p_assist": 0.1283,
+"p_sot": 0.2281,
+"p_first": 0.0354
+},
+{
+"id": "231863",
+"name": "James Justin",
+"min": 74.2,
+"lam_g": 0.0924,
+"p_goal": 0.0883,
+"p_assist": 0.1256,
+"p_sot": 0.2556,
+"p_first": 0.0331
+},
+{
+"id": "270641",
+"name": "Noah Okafor",
+"min": 22.8,
+"lam_g": 0.082,
+"p_goal": 0.0787,
+"p_assist": 0.0427,
+"p_sot": 0.2146,
+"p_first": 0.0294
+},
+{
+"id": "203072",
+"name": "Daniel James",
+"min": 24.2,
+"lam_g": 0.0752,
+"p_goal": 0.0724,
+"p_assist": 0.0744,
+"p_sot": 0.1547,
+"p_first": 0.027
+},
+{
+"id": "265923",
+"name": "Melvin Bard",
+"min": 29.0,
+"lam_g": 0.0407,
+"p_goal": 0.0399,
+"p_assist": 0.0735,
+"p_sot": 0.1179,
+"p_first": 0.0146
+},
+{
+"id": "250166",
+"name": "Gabriel Gudmundsson",
+"min": 36.0,
+"lam_g": 0.0278,
+"p_goal": 0.0274,
+"p_assist": 0.0654,
+"p_sot": 0.0766,
+"p_first": 0.01
+},
+{
+"id": "408489",
+"name": "Alfie Cresswell",
+"min": 11.7,
+"lam_g": 0.0154,
+"p_goal": 0.0153,
+"p_assist": 0.0158,
+"p_sot": 0.052,
+"p_first": 0.0055
+},
+{
+"id": "184550",
+"name": "Michael Zetterer",
+"min": 11.7,
+"lam_g": 0.0154,
+"p_goal": 0.0153,
+"p_assist": 0.0158,
+"p_sot": 0.052,
+"p_first": 0.0055
+},
+{
+"id": "232325",
+"name": "Joe Rodon",
+"min": 16.2,
+"lam_g": 0.0153,
+"p_goal": 0.0152,
+"p_assist": 0.0128,
+"p_sot": 0.066,
+"p_first": 0.0055
+},
+{
+"id": "274649",
+"name": "Jaka Bijol",
+"min": 12.5,
+"lam_g": 0.0127,
+"p_goal": 0.0127,
+"p_assist": 0.0131,
+"p_sot": 0.05,
+"p_first": 0.0046
+},
+{
+"id": "30116",
+"name": "Ilia Gruev",
+"min": 8.6,
+"lam_g": 0.0096,
+"p_goal": 0.0096,
+"p_assist": 0.0143,
+"p_sot": 0.0259,
+"p_first": 0.0034
+},
+{
+"id": "307118",
+"name": "James Trafford",
+"min": 79.9,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+],
+"away": [
+{
+"id": "301166",
+"name": "Thierno Barry",
+"min": 74.3,
+"lam_g": 0.3499,
+"p_goal": 0.2952,
+"p_assist": 0.0224,
+"p_sot": 0.5236,
+"p_first": 0.1254
+},
+{
+"id": "252389",
+"name": "Kiernan Dewsbury-Hall",
+"min": 78.4,
+"lam_g": 0.1025,
+"p_goal": 0.0974,
+"p_assist": 0.0949,
+"p_sot": 0.4218,
+"p_first": 0.0367
+},
+{
+"id": "340640",
+"name": "Tyler Dibling",
+"min": 60.5,
+"lam_g": 0.0553,
+"p_goal": 0.0538,
+"p_assist": 0.0498,
+"p_sot": 0.2361,
+"p_first": 0.0198
+},
+{
+"id": "286965",
+"name": "Jarrad Branthwaite",
+"min": 79.3,
+"lam_g": 0.0509,
+"p_goal": 0.0496,
+"p_assist": 0.0273,
+"p_sot": 0.2122,
+"p_first": 0.0182
+},
+{
+"id": "368864",
+"name": "Tyrique George",
+"min": 52.3,
+"lam_g": 0.0395,
+"p_goal": 0.0387,
+"p_assist": 0.0657,
+"p_sot": 0.2817,
+"p_first": 0.0142
+},
+{
+"id": "282978",
+"name": "Hayden Hackney",
+"min": 61.9,
+"lam_g": 0.0365,
+"p_goal": 0.0358,
+"p_assist": 0.0497,
+"p_sot": 0.2101,
+"p_first": 0.0131
+},
+{
+"id": "172850",
+"name": "Jack Grealish",
+"min": 49.4,
+"lam_g": 0.0338,
+"p_goal": 0.0332,
+"p_assist": 0.0797,
+"p_sot": 0.1666,
+"p_first": 0.0121
+},
+{
+"id": "155226",
+"name": "James Tarkowski",
+"min": 61.5,
+"lam_g": 0.0289,
+"p_goal": 0.0285,
+"p_assist": 0.0285,
+"p_sot": 0.1444,
+"p_first": 0.0104
+},
+{
+"id": "311963",
+"name": "Merlin Röhl",
+"min": 65.5,
+"lam_g": 0.029,
+"p_goal": 0.0285,
+"p_assist": 0.0338,
+"p_sot": 0.1504,
+"p_first": 0.0104
+},
+{
+"id": "378458",
+"name": "Harrison Armstrong",
+"min": 23.0,
+"lam_g": 0.0196,
+"p_goal": 0.0194,
+"p_assist": 0.0152,
+"p_sot": 0.1073,
+"p_first": 0.007
+},
+{
+"id": "4946",
+"name": "Michael Keane",
+"min": 30.4,
+"lam_g": 0.0196,
+"p_goal": 0.0194,
+"p_assist": 0.0098,
+"p_sot": 0.0747,
+"p_first": 0.007
+},
+{
+"id": "283586",
+"name": "Jake O'Brien",
+"min": 33.2,
+"lam_g": 0.0183,
+"p_goal": 0.0181,
+"p_assist": 0.0116,
+"p_sot": 0.0962,
+"p_first": 0.0066
+},
+{
+"id": "262594",
+"name": "Vitaliy Mykolenko",
+"min": 78.6,
+"lam_g": 0.0159,
+"p_goal": 0.0158,
+"p_assist": 0.0513,
+"p_sot": 0.0866,
+"p_first": 0.0057
+},
+{
+"id": "291307",
+"name": "Brennan Johnson",
+"min": 12.9,
+"lam_g": 0.0146,
+"p_goal": 0.0145,
+"p_assist": 0.0093,
+"p_sot": 0.0429,
+"p_first": 0.0052
+},
+{
+"id": "302162",
+"name": "Charly Alcaraz",
+"min": 10.1,
+"lam_g": 0.0133,
+"p_goal": 0.0132,
+"p_assist": 0.0083,
+"p_sot": 0.069,
+"p_first": 0.0048
+},
+{
+"id": "214402",
+"name": "Ainsley Maitland-Niles",
+"min": 19.5,
+"lam_g": 0.011,
+"p_goal": 0.011,
+"p_assist": 0.023,
+"p_sot": 0.0644,
+"p_first": 0.0039
+},
+{
+"id": "7441",
+"name": "Mark Travers",
+"min": 11.7,
+"lam_g": 0.0105,
+"p_goal": 0.0105,
+"p_assist": 0.0102,
+"p_sot": 0.0478,
+"p_first": 0.0038
+},
+{
+"id": "148515",
+"name": "Tom King",
+"min": 11.7,
+"lam_g": 0.0071,
+"p_goal": 0.0071,
+"p_assist": 0.0065,
+"p_sot": 0.0364,
+"p_first": 0.0025
+},
+{
+"id": "367559",
+"name": "Braiden Graham",
+"min": 11.7,
+"lam_g": 0.0071,
+"p_goal": 0.0071,
+"p_assist": 0.0065,
+"p_sot": 0.0364,
+"p_first": 0.0025
+},
+{
+"id": "379897",
+"name": "George Pickford",
+"min": 11.7,
+"lam_g": 0.0071,
+"p_goal": 0.0071,
+"p_assist": 0.0065,
+"p_sot": 0.0364,
+"p_first": 0.0025
+},
+{
+"id": "159443",
+"name": "Jordan Pickford",
+"min": 79.9,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+]
+},
+"lineup_kind": "probable",
+"data_version": "a40baeb8d299d234"
+}
