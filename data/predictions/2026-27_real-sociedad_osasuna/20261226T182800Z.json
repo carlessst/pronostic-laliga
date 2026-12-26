@@ -1,0 +1,346 @@
+{
+ "fixture_id": "2026-27_real-sociedad_osasuna",
+ "season": "2026-27",
+ "home": "Real Sociedad",
+ "away": "Osasuna",
+ "kickoff_utc": "2027-01-02T17:30:00+00:00",
+ "generated_at": "2026-12-26T18:28:00+00:00",
+ "cutoff": "2026-12-26T18:28:00+00:00",
+ "horizon_hours": 167.0,
+ "model_version": "dc-1.11-hl365-xg0.85-d0.18-e1-s1.3",
+ "data_version": "cad5089739a7099e",
+ "squad_key": [
+  0.533,
+  0.279,
+  0.187
+ ],
+ "models": {
+  "base": [
+   0.50719,
+   0.2661,
+   0.22671
+  ],
+  "squad": [
+   0.52595,
+   0.27545,
+   0.1986
+  ]
+ },
+ "lam_home": 1.667903642111879,
+ "lam_away": 1.164663479795903,
+ "rho": -0.03885220969991489,
+ "markets": {
+  "p_home": 0.5071899772213079,
+  "p_draw": 0.2660968739030902,
+  "p_away": 0.22671314887560226,
+  "p_1x": 0.7732868511243981,
+  "p_x2": 0.49281002277869246,
+  "p_12": 0.7339031260969101,
+  "btts": 0.5653456716670693,
+  "home_clean_sheet": 0.3262091122405534,
+  "away_clean_sheet": 0.175509781187305,
+  "exp_home": 1.711321487033884,
+  "exp_away": 1.114321875587313,
+  "over_0.5": 0.9329354349050729,
+  "under_0.5": 0.06706456509492709,
+  "over_1.5": 0.7798044716215867,
+  "under_1.5": 0.22019552837841327,
+  "over_2.5": 0.5341197605911006,
+  "under_2.5": 0.46588023940889944,
+  "over_3.5": 0.3163232426481478,
+  "under_3.5": 0.6836767573518522,
+  "over_4.5": 0.15621502650362432,
+  "under_4.5": 0.8437849734963757,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.1258401123292682
+   },
+   {
+    "score": "2-1",
+    "p": 0.09935045799395648
+   },
+   {
+    "score": "1-0",
+    "p": 0.09766034079095294
+   },
+   {
+    "score": "2-0",
+    "p": 0.08530400387532264
+   },
+   {
+    "score": "0-0",
+    "p": 0.0670645650949273
+   }
+  ],
+  "tail_mass": 1.5686524722502426e-06
+ },
+ "grid": [
+  [
+   0.067065,
+   0.055471,
+   0.034541,
+   0.013409,
+   0.003904,
+   0.000909,
+   0.000177,
+   2.9e-05,
+   4e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.09766,
+   0.12584,
+   0.05761,
+   0.022366,
+   0.006512,
+   0.001517,
+   0.000294,
+   4.9e-05,
+   7e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.085304,
+   0.09935,
+   0.058827,
+   0.018652,
+   0.005431,
+   0.001265,
+   0.000246,
+   4.1e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.047426,
+   0.055236,
+   0.032165,
+   0.012697,
+   0.003019,
+   0.000703,
+   0.000137,
+   2.3e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.019776,
+   0.023032,
+   0.013412,
+   0.005207,
+   0.001542,
+   0.000293,
+   5.7e-05,
+   9e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.006597,
+   0.007683,
+   0.004474,
+   0.001737,
+   0.000506,
+   0.00012,
+   1.9e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001834,
+   0.002136,
+   0.001244,
+   0.000483,
+   0.000141,
+   3.3e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000437,
+   0.000509,
+   0.000296,
+   0.000115,
+   3.3e-05,
+   8e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   9.1e-05,
+   0.000106,
+   6.2e-05,
+   2.4e-05,
+   7e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.7e-05,
+   2e-05,
+   1.1e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3e-06,
+   3e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.4867944024833934,
+   0.2511760742142119,
+   0.2620295233023948
+  ],
+  "elo": null,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3
+ },
+ "factors": {
+  "mu": 0.24693729829048555,
+  "home_adv": 0.25708913685461365,
+  "rho": -0.03885220969991489,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3,
+  "attack_home": 0.020293578359219265,
+  "defense_home": 0.009131639580355025,
+  "attack_away": -0.10363675112513113,
+  "defense_away": -0.01275247975448673,
+  "n_home": 156,
+  "n_away": 155
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Real Sociedad",
+     "player": "Ander Barrenetxea",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja hasta mayo",
+     "p_play": 0.0,
+     "ga_share": 0.111,
+     "starts": 0.75
+    },
+    {
+     "team": "Real Sociedad",
+     "player": "Job Ochieng",
+     "kind": "lesió",
+     "detail": "Esguince de tobillo",
+     "status": "Duda para la jornada 20",
+     "p_play": 0.3,
+     "ga_share": 0.069,
+     "starts": 0.3
+    },
+    {
+     "team": "Real Sociedad",
+     "player": "Álvaro Odriozola",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja confirmada para la jornada 18",
+     "p_play": 0.0,
+     "ga_share": 0.019,
+     "starts": 0.1
+    },
+    {
+     "team": "Real Sociedad",
+     "player": "Jon Gorrotxategi",
+     "kind": "lesió",
+     "detail": "Fractura de nariz",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.6,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1783,
+   "def_abs": 0.1,
+   "rest_days": 13.895833333333334,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Osasuna",
+     "player": "Jon Moncayola",
+     "kind": "sanció",
+     "detail": "Acumulación de tarjetas",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.95
+    },
+    {
+     "team": "Osasuna",
+     "player": "Boyomo",
+     "kind": "sanció",
+     "detail": "Roja directa",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.034,
+     "starts": 0.7
+    },
+    {
+     "team": "Osasuna",
+     "player": "Aitor Fernández",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    }
+   ],
+   "att_abs": 0.0345,
+   "def_abs": 1.05,
+   "rest_days": 14.0,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
