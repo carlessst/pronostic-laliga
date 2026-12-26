@@ -1,0 +1,736 @@
+{
+ "fixture_id": "2026-27_fulham_brighton",
+ "season": "2026-27",
+ "home": "Fulham",
+ "away": "Brighton",
+ "kickoff_utc": "2026-12-26T15:00:00+00:00",
+ "generated_at": "2026-12-26T14:18:00+00:00",
+ "cutoff": "2026-12-26T14:18:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.7,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.1852848966593479,
+ "lam_away": 1.6904955381681814,
+ "rho": -0.12083428423303148,
+ "markets": {
+  "p_home": 0.25015426134665014,
+  "p_draw": 0.2843703169997497,
+  "p_away": 0.4654754216536002,
+  "p_1x": 0.5345245783463999,
+  "p_x2": 0.7498457386533499,
+  "p_12": 0.7156296830002503,
+  "btts": 0.5836544690813085,
+  "home_clean_sheet": 0.1870308662767319,
+  "away_clean_sheet": 0.30374760819534635,
+  "exp_home": 1.1855264184577745,
+  "exp_away": 1.6726830572302673,
+  "over_0.5": 0.9255670564466134,
+  "under_0.5": 0.07443294355338659,
+  "over_1.5": 0.7937823876547152,
+  "under_1.5": 0.2062176123452848,
+  "over_2.5": 0.5418420379182308,
+  "under_2.5": 0.4581579620817692,
+  "over_3.5": 0.3234780521869979,
+  "under_3.5": 0.6765219478130021,
+  "over_4.5": 0.16171444595085224,
+  "under_4.5": 0.8382855540491477,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.1345800077934787
+   },
+   {
+    "score": "1-2",
+    "p": 0.09291209286877497
+   },
+   {
+    "score": "0-1",
+    "p": 0.07945719547934192
+   },
+   {
+    "score": "0-2",
+    "p": 0.07838798345498364
+   },
+   {
+    "score": "0-0",
+    "p": 0.07443294355338666
+   }
+  ],
+  "tail_mass": 1.7845423061491061e-06
+ },
+ "grid": [
+  [
+   0.074433,
+   0.079457,
+   0.078388,
+   0.044172,
+   0.018668,
+   0.006312,
+   0.001778,
+   0.000429,
+   9.1e-05,
+   1.7e-05,
+   3e-06
+  ],
+  [
+   0.052327,
+   0.13458,
+   0.092912,
+   0.052356,
+   0.022127,
+   0.007481,
+   0.002108,
+   0.000509,
+   0.000108,
+   2e-05,
+   3e-06
+  ],
+  [
+   0.038972,
+   0.065883,
+   0.060147,
+   0.031028,
+   0.013113,
+   0.004434,
+   0.001249,
+   0.000302,
+   6.4e-05,
+   1.2e-05,
+   2e-06
+  ],
+  [
+   0.015398,
+   0.02603,
+   0.022002,
+   0.013391,
+   0.005181,
+   0.001752,
+   0.000494,
+   0.000119,
+   2.5e-05,
+   5e-06,
+   1e-06
+  ],
+  [
+   0.004563,
+   0.007713,
+   0.00652,
+   0.003674,
+   0.001677,
+   0.000519,
+   0.000146,
+   3.5e-05,
+   7e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.001082,
+   0.001828,
+   0.001546,
+   0.000871,
+   0.000368,
+   0.000134,
+   3.5e-05,
+   8e-06,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000214,
+   0.000361,
+   0.000305,
+   0.000172,
+   7.3e-05,
+   2.5e-05,
+   7e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3.6e-05,
+   6.1e-05,
+   5.2e-05,
+   2.9e-05,
+   1.2e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   5e-06,
+   9e-06,
+   8e-06,
+   4e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   1e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.2541744678679609,
+   0.26751436027597936,
+   0.47831117185605976
+  ],
+  "elo": [
+   0.28842,
+   0.274608,
+   0.436971
+  ],
+  "draw_boost": 0.15,
+  "elo_weight": 0.7,
+  "sharpen": 1.1
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Fulham": {
+   "formation": "4-3-3",
+   "players": [
+    {
+     "id": "153765",
+     "name": "Bernd Leno",
+     "short": "B. Leno",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "190974",
+     "name": "Kenny Tete",
+     "short": "K. Tete",
+     "number": "2",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "313230",
+     "name": "David Affengruber",
+     "short": "D. Affengruber",
+     "number": "22",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "263110",
+     "name": "Calvin Bassey",
+     "short": "C. Bassey",
+     "number": "3",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "197163",
+     "name": "Timothy Castagne",
+     "short": "T. Castagne",
+     "number": "21",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "193246",
+     "name": "Harrison Reed",
+     "short": "H. Reed",
+     "number": "6",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "218998",
+     "name": "Sander Berge",
+     "short": "S. Berge",
+     "number": "16",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "364812",
+     "name": "Manuel Ángel",
+     "short": "M. Ángel",
+     "number": "20",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "392697",
+     "name": "Macauley Zepa",
+     "short": "M. Zepa",
+     "number": "35",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "301525",
+     "name": "Rodrigo Muniz",
+     "short": "R. Muniz",
+     "number": "9",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "175063",
+     "name": "Alex Iwobi",
+     "short": "A. Iwobi",
+     "number": "17",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "330764",
+     "name": "Kevin",
+     "short": "Kevin",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "379392",
+     "name": "Dino Kaiser",
+     "short": "D. Kaiser",
+     "number": "37",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "140033",
+     "name": "Tom Cairney",
+     "short": "T. Cairney",
+     "number": "10",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "336460",
+     "name": "Hugo Larsson",
+     "short": "H. Larsson",
+     "number": "15",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "87297",
+     "name": "Gonzalo García",
+     "short": "G. García",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "196081",
+     "name": "Joachim Andersen",
+     "short": "J. Andersen",
+     "number": "5",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "266697",
+     "name": "Emile Smith Rowe",
+     "short": "E. Smith Rowe",
+     "number": "32",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "252031",
+     "name": "Jorge Cuenca",
+     "short": "J. Cuenca",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "12172",
+     "name": "César Palacios",
+     "short": "C. Palacios",
+     "number": "8",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Brighton": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "291609",
+     "name": "Bart Verbruggen",
+     "short": "B. Verbruggen",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "216017",
+     "name": "Olivier Boscagli",
+     "short": "O. Boscagli",
+     "number": "21",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "364962",
+     "name": "Luka Vuskovic",
+     "short": "L. Vuskovic",
+     "number": "44",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "238318",
+     "name": "Ferdi Kadioglu",
+     "short": "F. Kadioglu",
+     "number": "24",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "246771",
+     "name": "Pascal Struijk",
+     "short": "P. Struijk",
+     "number": "4",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "301327",
+     "name": "Maxim De Cuyper",
+     "short": "M. De Cuyper",
+     "number": "29",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "387489",
+     "name": "Chema Andrés",
+     "short": "C. Andrés",
+     "number": "14",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "192278",
+     "name": "Diego Gómez",
+     "short": "D. Gómez",
+     "number": "25",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "132659",
+     "name": "Pascal Gross",
+     "short": "P. Gross",
+     "number": "13",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "328011",
+     "name": "Jack Hinshelwood",
+     "short": "J. Hinshelwood",
+     "number": "8",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "387655",
+     "name": "Charalambos Kostoulas",
+     "short": "C. Kostoulas",
+     "number": "19",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "278061",
+     "name": "Georginio Rutter",
+     "short": "G. Rutter",
+     "number": "10",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "304242",
+     "name": "Yasin Ayari",
+     "short": "Y. Ayari",
+     "number": "26",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "348787",
+     "name": "Yankuba Minteh",
+     "short": "Y. Minteh",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "306033",
+     "name": "Jaouen Hadjam",
+     "short": "J. Hadjam",
+     "number": "3",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "111114",
+     "name": "Jason Steele",
+     "short": "J. Steele",
+     "number": "23",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "359400",
+     "name": "Ibrahim Osman",
+     "short": "I. Osman",
+     "number": "15",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "282186",
+     "name": "Mats Wieffer",
+     "short": "M. Wieffer",
+     "number": "27",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "274285",
+     "name": "Costinha",
+     "short": "Costinha",
+     "number": "20",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "289942",
+     "name": "Michael Svoboda",
+     "short": "M. Svoboda",
+     "number": "30",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {
+  "Fulham": {
+   "formation": "4-2-3-1",
+   "starters": [
+    {
+     "shirt": "1",
+     "name": "Bernd Leno",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "2",
+     "name": "Kenny Tete",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "22",
+     "name": "David Affengruber",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "3",
+     "name": "Calvin Bassey",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "21",
+     "name": "Timothy Castagne",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "6",
+     "name": "Harrison Reed",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "16",
+     "name": "Sander Berge",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "35",
+     "name": "Macauley Zepa",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.84
+    },
+    {
+     "shirt": "20",
+     "name": "Manuel Ángel",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "17",
+     "name": "Alex Iwobi",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.16
+    },
+    {
+     "shirt": "9",
+     "name": "Rodrigo Muniz",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  },
+  "Brighton": {
+   "formation": "4-2-3-1",
+   "starters": [
+    {
+     "shirt": "1",
+     "name": "Bart Verbruggen",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "24",
+     "name": "Ferdi Kadıoğlu",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "44",
+     "name": "Luka Vušković",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "4",
+     "name": "Pascal Struijk",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "21",
+     "name": "Olivier Boscagli",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "13",
+     "name": "Pascal Groß",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "14",
+     "name": "Chema Andrés",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "25",
+     "name": "Diego Gómez",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.84
+    },
+    {
+     "shirt": "8",
+     "name": "Jack Hinshelwood",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "29",
+     "name": "Maxim De Cuyper",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.16
+    },
+    {
+     "shirt": "19",
+     "name": "Charalampos Kostoulas",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  }
+ },
+ "xi_missing": {
+  "home": {
+   "att": 0.5188235294117647,
+   "def": 1.35
+  },
+  "away": {
+   "att": 0.24780860960985185,
+   "def": 0.65
+  }
+ }
+}

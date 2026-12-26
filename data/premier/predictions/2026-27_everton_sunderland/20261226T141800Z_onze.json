@@ -1,0 +1,736 @@
+{
+ "fixture_id": "2026-27_everton_sunderland",
+ "season": "2026-27",
+ "home": "Everton",
+ "away": "Sunderland",
+ "kickoff_utc": "2026-12-26T15:00:00+00:00",
+ "generated_at": "2026-12-26T14:18:00+00:00",
+ "cutoff": "2026-12-26T14:18:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.7,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.4441639158717283,
+ "lam_away": 1.137112610984755,
+ "rho": -0.12083428423303148,
+ "markets": {
+  "p_home": 0.44213947643835666,
+  "p_draw": 0.300419398366599,
+  "p_away": 0.2574411251950442,
+  "p_1x": 0.7425588748049556,
+  "p_x2": 0.5578605235616432,
+  "p_12": 0.6995806016334009,
+  "btts": 0.535443134676046,
+  "home_clean_sheet": 0.3321717227471013,
+  "away_clean_sheet": 0.22590638772460456,
+  "exp_home": 1.4748900832595608,
+  "exp_away": 1.0997880762280277,
+  "over_0.5": 0.9064787548522478,
+  "under_0.5": 0.09352124514775217,
+  "over_1.5": 0.7439348954017165,
+  "under_1.5": 0.25606510459828347,
+  "over_2.5": 0.4738401498829756,
+  "under_2.5": 0.5261598501170244,
+  "over_3.5": 0.2600357723481875,
+  "under_3.5": 0.7399642276518126,
+  "over_4.5": 0.1191677109128039,
+  "under_4.5": 0.8808322890871961,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.1436344169429225
+   },
+   {
+    "score": "1-0",
+    "p": 0.0977983530405635
+   },
+   {
+    "score": "0-0",
+    "p": 0.09352124514775205
+   },
+   {
+    "score": "2-1",
+    "p": 0.09309217108672789
+   },
+   {
+    "score": "2-0",
+    "p": 0.08186715210739665
+   }
+  ],
+  "tail_mass": 4.1885512824801907e-07
+ },
+ "grid": [
+  [
+   0.093521,
+   0.064746,
+   0.044593,
+   0.016902,
+   0.004805,
+   0.001093,
+   0.000207,
+   3.4e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.097798,
+   0.143634,
+   0.0644,
+   0.02441,
+   0.006939,
+   0.001578,
+   0.000299,
+   4.9e-05,
+   7e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.081867,
+   0.093092,
+   0.052611,
+   0.017626,
+   0.005011,
+   0.00114,
+   0.000216,
+   3.5e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.03941,
+   0.044813,
+   0.025479,
+   0.0096,
+   0.002412,
+   0.000549,
+   0.000104,
+   1.7e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.014229,
+   0.016179,
+   0.009199,
+   0.003487,
+   0.000985,
+   0.000198,
+   3.8e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.00411,
+   0.004673,
+   0.002657,
+   0.001007,
+   0.000286,
+   6.5e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000989,
+   0.001125,
+   0.00064,
+   0.000242,
+   6.9e-05,
+   1.6e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000204,
+   0.000232,
+   0.000132,
+   5e-05,
+   1.4e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3.7e-05,
+   4.2e-05,
+   2.4e-05,
+   9e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   6e-06,
+   7e-06,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.4262050810677932,
+   0.2913378148337791,
+   0.28245710409842784
+  ],
+  "elo": [
+   0.486817,
+   0.264152,
+   0.249031
+  ],
+  "draw_boost": 0.15,
+  "elo_weight": 0.7,
+  "sharpen": 1.1
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Everton": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "159443",
+     "name": "Jordan Pickford",
+     "short": "J. Pickford",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "286965",
+     "name": "Jarrad Branthwaite",
+     "short": "J. Branthwaite",
+     "number": "4",
+     "pos": "CD-L",
+     "starter": true
+    },
+    {
+     "id": "155226",
+     "name": "James Tarkowski",
+     "short": "J. Tarkowski",
+     "number": "6",
+     "pos": "CD-R",
+     "starter": true
+    },
+    {
+     "id": "262594",
+     "name": "Vitaliy Mykolenko",
+     "short": "V. Mykolenko",
+     "number": "16",
+     "pos": "LB",
+     "starter": true
+    },
+    {
+     "id": "311963",
+     "name": "Merlin Röhl",
+     "short": "M. Röhl",
+     "number": "34",
+     "pos": "RB",
+     "starter": true
+    },
+    {
+     "id": "252389",
+     "name": "Kiernan Dewsbury-Hall",
+     "short": "K. Dewsbury-Hall",
+     "number": "8",
+     "pos": "AM",
+     "starter": true
+    },
+    {
+     "id": "282978",
+     "name": "Hayden Hackney",
+     "short": "H. Hackney",
+     "number": "30",
+     "pos": "LM",
+     "starter": true
+    },
+    {
+     "id": "378458",
+     "name": "Harrison Armstrong",
+     "short": "H. Armstrong",
+     "number": "45",
+     "pos": "RM",
+     "starter": true
+    },
+    {
+     "id": "301166",
+     "name": "Thierno Barry",
+     "short": "T. Barry",
+     "number": "11",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "172850",
+     "name": "Jack Grealish",
+     "short": "J. Grealish",
+     "number": "10",
+     "pos": "AM-L",
+     "starter": true
+    },
+    {
+     "id": "340640",
+     "name": "Tyler Dibling",
+     "short": "T. Dibling",
+     "number": "20",
+     "pos": "AM-R",
+     "starter": true
+    },
+    {
+     "id": "148515",
+     "name": "Tom King",
+     "short": "T. King",
+     "number": "31",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "283586",
+     "name": "Jake O'Brien",
+     "short": "J. O'Brien",
+     "number": "15",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "214402",
+     "name": "Ainsley Maitland-Niles",
+     "short": "A. Maitland-Niles",
+     "number": "2",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "7441",
+     "name": "Mark Travers",
+     "short": "M. Travers",
+     "number": "12",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "368864",
+     "name": "Tyrique George",
+     "short": "T. George",
+     "number": "19",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "302162",
+     "name": "Charly Alcaraz",
+     "short": "C. Alcaraz",
+     "number": "24",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "367559",
+     "name": "Braiden Graham",
+     "short": "B. Graham",
+     "number": "58",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "291307",
+     "name": "Brennan Johnson",
+     "short": "B. Johnson",
+     "number": "22",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "4946",
+     "name": "Michael Keane",
+     "short": "M. Keane",
+     "number": "5",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Sunderland": {
+   "formation": "5-4-1",
+   "players": [
+    {
+     "id": "301449",
+     "name": "Robin Roefs",
+     "short": "R. Roefs",
+     "number": "22",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "250543",
+     "name": "Kevin Danso",
+     "short": "K. Danso",
+     "number": "4",
+     "pos": "CD",
+     "starter": true
+    },
+    {
+     "id": "191574",
+     "name": "Luke O'Nien",
+     "short": "L. O'Nien",
+     "number": "13",
+     "pos": "CD-L",
+     "starter": true
+    },
+    {
+     "id": "214188",
+     "name": "Nordi Mukiele",
+     "short": "N. Mukiele",
+     "number": "20",
+     "pos": "CD-R",
+     "starter": true
+    },
+    {
+     "id": "230081",
+     "name": "Reinildo Mandava",
+     "short": "R. Mandava",
+     "number": "17",
+     "pos": "LB",
+     "starter": true
+    },
+    {
+     "id": "290207",
+     "name": "Trai Hume",
+     "short": "T. Hume",
+     "number": "32",
+     "pos": "RB",
+     "starter": true
+    },
+    {
+     "id": "410687",
+     "name": "Jules Ahoka",
+     "short": "J. Ahoka",
+     "number": "29",
+     "pos": "CM-L",
+     "starter": true
+    },
+    {
+     "id": "340240",
+     "name": "Noah Sadiki",
+     "short": "N. Sadiki",
+     "number": "27",
+     "pos": "CM-R",
+     "starter": true
+    },
+    {
+     "id": "324991",
+     "name": "Habib Diarra",
+     "short": "H. Diarra",
+     "number": "19",
+     "pos": "LM",
+     "starter": true
+    },
+    {
+     "id": "318090",
+     "name": "Nilson Angulo",
+     "short": "N. Angulo",
+     "number": "10",
+     "pos": "RM",
+     "starter": true
+    },
+    {
+     "id": "387460",
+     "name": "Tymur Tutierov",
+     "short": "T. Tutierov",
+     "number": "57",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "340645",
+     "name": "Malick Fofana",
+     "short": "M. Fofana",
+     "number": "39",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "265915",
+     "name": "Wilson Isidor",
+     "short": "W. Isidor",
+     "number": "18",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "282645",
+     "name": "Danny Ballard",
+     "short": "D. Ballard",
+     "number": "5",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "3111010",
+     "name": "Tom Proctor",
+     "short": "T. Proctor",
+     "number": "77",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "388070",
+     "name": "Dayann Methalie",
+     "short": "D. Methalie",
+     "number": "6",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "243578",
+     "name": "Jenson Arron Jones",
+     "short": "J. Jones",
+     "number": "48",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "417825",
+     "name": "Jocelin Ta Bi",
+     "short": "J. Ta Bi",
+     "number": "37",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "48106",
+     "name": "Juan Angulo",
+     "short": "J. Angulo",
+     "number": "50",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "307800",
+     "name": "Melker Ellborg",
+     "short": "M. Ellborg",
+     "number": "31",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {
+  "Everton": {
+   "formation": "4-2-3-1",
+   "starters": [
+    {
+     "shirt": "1",
+     "name": "Jordan Pickford",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "34",
+     "name": "Merlin Röhl",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "6",
+     "name": "James Tarkowski",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "4",
+     "name": "Jarrad Branthwaite",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "16",
+     "name": "Vitaliy Mykolenko",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "45",
+     "name": "Harrison Armstrong",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "30",
+     "name": "Hayden Hackney",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "20",
+     "name": "Tyler Dibling",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.84
+    },
+    {
+     "shirt": "8",
+     "name": "Kiernan Dewsbury-Hall",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "10",
+     "name": "Jack Grealish",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.16
+    },
+    {
+     "shirt": "11",
+     "name": "Thierno Barry",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  },
+  "Sunderland": {
+   "formation": "3-5-2",
+   "starters": [
+    {
+     "shirt": "22",
+     "name": "Robin Roefs",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "20",
+     "name": "Nordi Mukiele",
+     "pa_player": null,
+     "pitch_x": 0.36,
+     "pitch_y": 0.79
+    },
+    {
+     "shirt": "4",
+     "name": "Kevin Danso",
+     "pa_player": null,
+     "pitch_x": 0.36,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "13",
+     "name": "Luke O'Nien",
+     "pa_player": null,
+     "pitch_x": 0.36,
+     "pitch_y": 0.21
+    },
+    {
+     "shirt": "32",
+     "name": "Trai Hume",
+     "pa_player": null,
+     "pitch_x": 0.61,
+     "pitch_y": 0.89
+    },
+    {
+     "shirt": "27",
+     "name": "Noah Sadiki",
+     "pa_player": null,
+     "pitch_x": 0.61,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "29",
+     "name": "Jules Ahoka",
+     "pa_player": null,
+     "pitch_x": 0.61,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "19",
+     "name": "Habib Diarra",
+     "pa_player": null,
+     "pitch_x": 0.61,
+     "pitch_y": 0.31
+    },
+    {
+     "shirt": "17",
+     "name": "Reinildo",
+     "pa_player": null,
+     "pitch_x": 0.61,
+     "pitch_y": 0.11
+    },
+    {
+     "shirt": "57",
+     "name": "Timur Tuterov",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "10",
+     "name": "Nilson Angulo",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.3
+    }
+   ]
+  }
+ },
+ "xi_missing": {
+  "home": {
+   "att": 0.2477326825152912,
+   "def": 0.0
+  },
+  "away": {
+   "att": 0.6005669880113707,
+   "def": 0.9090909090909091
+  }
+ }
+}

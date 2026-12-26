@@ -1,0 +1,736 @@
+{
+ "fixture_id": "2026-27_tottenham_bournemouth",
+ "season": "2026-27",
+ "home": "Tottenham",
+ "away": "Bournemouth",
+ "kickoff_utc": "2026-12-26T15:00:00+00:00",
+ "generated_at": "2026-12-26T14:18:00+00:00",
+ "cutoff": "2026-12-26T14:18:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.7,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.35002178616578,
+ "lam_away": 1.2678347383301474,
+ "rho": -0.12083428423303148,
+ "markets": {
+  "p_home": 0.35081139722506477,
+  "p_draw": 0.3075648579578258,
+  "p_away": 0.3416237448171094,
+  "p_1x": 0.6583762551828906,
+  "p_x2": 0.6491886027749352,
+  "p_12": 0.6924351420421742,
+  "btts": 0.5506467691628758,
+  "home_clean_sheet": 0.27447918319595405,
+  "away_clean_sheet": 0.26736965126025064,
+  "exp_home": 1.3177658768658504,
+  "exp_away": 1.2852121475407416,
+  "over_0.5": 0.9075043963809194,
+  "under_0.5": 0.0924956036190806,
+  "over_1.5": 0.749939331366986,
+  "under_1.5": 0.250060668633014,
+  "over_2.5": 0.4804387359023463,
+  "under_2.5": 0.5195612640976537,
+  "over_3.5": 0.2667816160648505,
+  "under_3.5": 0.7332183839351495,
+  "over_4.5": 0.12325136153259893,
+  "under_4.5": 0.876748638467401,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.14703585136816258
+   },
+   {
+    "score": "0-0",
+    "p": 0.09249560361908057
+   },
+   {
+    "score": "1-2",
+    "p": 0.08086719410632577
+   },
+   {
+    "score": "2-1",
+    "p": 0.07932092097307453
+   },
+   {
+    "score": "0-1",
+    "p": 0.07907833341327306
+   }
+  ],
+  "tail_mass": 3.05570120651133e-07
+ },
+ "grid": [
+  [
+   0.092496,
+   0.079078,
+   0.059901,
+   0.025315,
+   0.008024,
+   0.002035,
+   0.00043,
+   7.8e-05,
+   1.2e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.078487,
+   0.147036,
+   0.080867,
+   0.034175,
+   0.010832,
+   0.002747,
+   0.00058,
+   0.000105,
+   1.7e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.062564,
+   0.079321,
+   0.056134,
+   0.023069,
+   0.007312,
+   0.001854,
+   0.000392,
+   7.1e-05,
+   1.1e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.028154,
+   0.035695,
+   0.022628,
+   0.010675,
+   0.00329,
+   0.000834,
+   0.000176,
+   3.2e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.009502,
+   0.012047,
+   0.007637,
+   0.003227,
+   0.001142,
+   0.000282,
+   6e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.002566,
+   0.003253,
+   0.002062,
+   0.000871,
+   0.000276,
+   7.8e-05,
+   1.6e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000577,
+   0.000732,
+   0.000464,
+   0.000196,
+   6.2e-05,
+   1.6e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000111,
+   0.000141,
+   8.9e-05,
+   3.8e-05,
+   1.2e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.9e-05,
+   2.4e-05,
+   1.5e-05,
+   6e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3e-06,
+   4e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.3728032086548107,
+   0.2927775633328158,
+   0.3344192280123734
+  ],
+  "elo": [
+   0.330823,
+   0.280308,
+   0.388869
+  ],
+  "draw_boost": 0.15,
+  "elo_weight": 0.7,
+  "sharpen": 1.1
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Tottenham": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "324393",
+     "name": "Antonín Kinsky",
+     "short": "A. Kinsky",
+     "number": "31",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "268533",
+     "name": "Pedro Porro",
+     "short": "P. Porro",
+     "number": "23",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "290076",
+     "name": "Destiny Udogie",
+     "short": "D. Udogie",
+     "number": "13",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "282583",
+     "name": "Jan Paul van Hecke",
+     "short": "J. van Hecke",
+     "number": "6",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "296512",
+     "name": "Micky van de Ven",
+     "short": "M. van de Ven",
+     "number": "37",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "346820",
+     "name": "Mateus Fernandes",
+     "short": "M. Fernandes",
+     "number": "18",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "194450",
+     "name": "James Maddison",
+     "short": "J. Maddison",
+     "number": "10",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "395939",
+     "name": "Luca Williams-Barnett",
+     "short": "L. Williams-Barnett",
+     "number": "68",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "261047",
+     "name": "Sandro Tonali",
+     "short": "S. Tonali",
+     "number": "16",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "266599",
+     "name": "Mohammed Kudus",
+     "short": "M. Kudus",
+     "number": "20",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "194115",
+     "name": "Dominic Solanke",
+     "short": "D. Solanke",
+     "number": "19",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "266696",
+     "name": "Conor Gallagher",
+     "short": "C. Gallagher",
+     "number": "8",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "104943",
+     "name": "Andy Robertson",
+     "short": "A. Robertson",
+     "number": "3",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "328050",
+     "name": "Archie Gray",
+     "short": "A. Gray",
+     "number": "14",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "356379",
+     "name": "Lucas Bergvall",
+     "short": "L. Bergvall",
+     "number": "15",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "325042",
+     "name": "Mathys Tel",
+     "short": "M. Tel",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "272695",
+     "name": "Dejan Kulusevski",
+     "short": "D. Kulusevski",
+     "number": "21",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "233945",
+     "name": "Marcos Senesi",
+     "short": "M. Senesi",
+     "number": "5",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "215772",
+     "name": "Rodrigo Bentancur",
+     "short": "R. Bentancur",
+     "number": "30",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "328042",
+     "name": "Jacob Knightbridge",
+     "short": "J. Knightbridge",
+     "number": "51",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Bournemouth": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "289824",
+     "name": "Djordje Petrovic",
+     "short": "D. Petrovic",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "122268",
+     "name": "Adam Smith",
+     "short": "A. Smith",
+     "number": "15",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "279155",
+     "name": "James Hill",
+     "short": "J. Hill",
+     "number": "5",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "346588",
+     "name": "António Silva",
+     "short": "A. Silva",
+     "number": "14",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "305684",
+     "name": "Adrien Truffert",
+     "short": "A. Truffert",
+     "number": "3",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "357719",
+     "name": "Rayan",
+     "short": "Rayan",
+     "number": "37",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "314790",
+     "name": "Alex Scott",
+     "short": "A. Scott",
+     "number": "8",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "243364",
+     "name": "Marcus Tavernier",
+     "short": "M. Tavernier",
+     "number": "16",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "222776",
+     "name": "Tyler Adams",
+     "short": "T. Adams",
+     "number": "12",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "245916",
+     "name": "Justin Kluivert",
+     "short": "J. Kluivert",
+     "number": "19",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "361809",
+     "name": "Junior Kroupi",
+     "short": "J. Kroupi",
+     "number": "22",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "223452",
+     "name": "Lewis Cook",
+     "short": "L. Cook",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "353151",
+     "name": "Álvaro Rodríguez",
+     "short": "Á. Rodríguez",
+     "number": "30",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "240055",
+     "name": "Michele Di Gregorio",
+     "short": "M. Di Gregorio",
+     "number": "20",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "72487",
+     "name": "David Brooks",
+     "short": "D. Brooks",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "102368",
+     "name": "Evanilson",
+     "short": "Evanilson",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "93435",
+     "name": "Ryan Christie",
+     "short": "R. Christie",
+     "number": "10",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "339797",
+     "name": "Julio Soler",
+     "short": "J. Soler",
+     "number": "6",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "291613",
+     "name": "Amine Adli",
+     "short": "A. Adli",
+     "number": "21",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "282675",
+     "name": "Bafodé Diakité",
+     "short": "B. Diakité",
+     "number": "18",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {
+  "Tottenham": {
+   "formation": "4-2-3-1",
+   "starters": [
+    {
+     "shirt": "31",
+     "name": "Antonín Kinský",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "23",
+     "name": "Pedro Porro",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "6",
+     "name": "Jan Paul van Hecke",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "37",
+     "name": "Micky van de Ven",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "13",
+     "name": "Destiny Udogie",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "16",
+     "name": "Sandro Tonali",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "18",
+     "name": "Mateus Fernandes",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "20",
+     "name": "Mohammed Kudus",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.84
+    },
+    {
+     "shirt": "10",
+     "name": "James Maddison",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "68",
+     "name": "Lucá Williams-Barnett",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.16
+    },
+    {
+     "shirt": "19",
+     "name": "Dominic Solanke",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  },
+  "Bournemouth": {
+   "formation": "4-2-3-1",
+   "starters": [
+    {
+     "shirt": "1",
+     "name": "Djordje Petrović",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "15",
+     "name": "Adam Smith",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "5",
+     "name": "James Hill",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "14",
+     "name": "António Silva",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "3",
+     "name": "Adrien Truffert",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "12",
+     "name": "Tyler Adams",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "8",
+     "name": "Alex Scott",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "37",
+     "name": "Rayan",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.84
+    },
+    {
+     "shirt": "19",
+     "name": "Justin Kluivert",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "16",
+     "name": "Marcus Tavernier",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.16
+    },
+    {
+     "shirt": "22",
+     "name": "Junior Kroupi",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  }
+ },
+ "xi_missing": {
+  "home": {
+   "att": 0.5323860047997979,
+   "def": 1.35
+  },
+  "away": {
+   "att": 0.3143321513002364,
+   "def": 0.0
+  }
+ }
+}
