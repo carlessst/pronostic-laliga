@@ -69,6 +69,8 @@ jobs:
           echo "written=$(( $(cat onze_written.txt) + $(cat onze_lligues_written.txt) ))" >> "$GITHUB_OUTPUT"
       - name: Web i dades
         if: steps.job.outputs.written != '' && steps.job.outputs.written != '0'
+        env:
+          CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}  # valors de mercat i baixes de BSD (xifrats)
         run: |
           python -c "import pandas as pd; from pathlib import Path; from predictor.site.build import build_site; build_site(Path('data'), Path('_site'), pd.Timestamp.now(tz='UTC').floor('min'))"
           git config user.name "github-actions[bot]"
