@@ -3,6 +3,7 @@ name: Vigilant (substitut fiable de les tasques programades)
 # GitHub no garanteix les execucions programades (cron): es poden endarrerir hores o perdre's.
 # Aquest flux es queda despert unes 5 h 30 min i, cada 10 minuts:
 #   - si un partit comença en els pròxims 75 minuts, llança «Onze confirmat»;
+#   - si ha acabat un partit de qualsevol lliga i no en tenim les dades, llança el flux de la lliga i, després, la web;
 #   - si fa més de 6 hores de l'última actualització completa, llança el pipeline.
 # En acabar es torna a llançar ell mateix, i així la cadena no s'atura. Els crons de sota són
 # només de reserva, per si la cadena es trenca.
@@ -37,70 +38,76 @@ jobs:
       - name: Vigilar
         run: |
           start=$(date +%s)
-          dispatched=""
-          declare -A dispatched_lg
+          last_web=0
+          declare -A last_lg
           alerted=""
+          running() { [ "$(gh run list --repo "$REPO" --workflow "$1" --limit 5 --json status --jq 'map(select(.status != "completed")) | length' 2>/dev/null || echo 0)" != "0" ]; }
+          fetch() { curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://raw.githubusercontent.com/$REPO/main/data/$1" -o "$2" || true; }
           while [ $(( $(date +%s) - start )) -lt 19800 ]; do
-            # calendari actual (sense clonar tot el repositori)
-            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
-              "https://raw.githubusercontent.com/$REPO/main/data/processed/matches.csv" -o matches.csv || true
-            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
-              "https://raw.githubusercontent.com/$REPO/main/data/processed/status.json" -o status.json || true
+            # calendari i estat de cada lliga (sense clonar tot el repositori)
+            fetch processed/matches.csv matches.csv
+            fetch processed/status.json status.json
             for lg in $LEAGUES; do
-              curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
-                "https://raw.githubusercontent.com/$REPO/main/data/$lg/processed/matches.csv" -o "matches_$lg.csv" || true
+              fetch "$lg/processed/matches.csv" "matches_$lg.csv"
+              fetch "$lg/processed/status.json" "status_$lg.json"
             done
             out=$(python3 - <<'PY'
-          import csv, datetime as dt, glob, json
-          now = dt.datetime.now(dt.timezone.utc)
-          soon = []
-          ended = []  # partits que ja haurien d'haver acabat i encara no tenen resultat
-          try:
-              last_ok = dt.datetime.fromisoformat(json.load(open("status.json"))["last_success_utc"])
-          except Exception:
-              last_ok = now - dt.timedelta(days=1)
-          try:
-              for r in csv.DictReader(open("matches.csv")):
-                  if r["status"] != "scheduled":
-                      continue
-                  ko = dt.datetime.fromisoformat(r["kickoff_utc"].replace(" ", "T").replace("Z", "+00:00"))
-                  if ko.tzinfo is None:
-                      ko = ko.replace(tzinfo=dt.timezone.utc)
-                  if now < ko <= now + dt.timedelta(minutes=75):
-                      soon.append(r["fixture_id"])
-                  if now - dt.timedelta(hours=8) < ko <= now - dt.timedelta(minutes=115) and last_ok < ko + dt.timedelta(minutes=115):
-                      ended.append(r["fixture_id"])
-          except Exception:
-              pass
-          for path in glob.glob("matches_*.csv"):  # les altres lligues: només per llançar els onzes confirmats
+          # Decideix què cal llançar: «partits aviat|estat de la web|lligues per actualitzar». Ho comprova tests/test_watch.py.
+          import csv, datetime as dt, json, os
+          now = dt.datetime.fromisoformat(os.environ["NOW"]) if os.environ.get("NOW") else dt.datetime.now(dt.timezone.utc)
+          H, M = lambda n: dt.timedelta(hours=n), lambda n: dt.timedelta(minutes=n)
+          OVER = M(115)   # un partit ha acabat
+          RETRY = M(40)   # si la font encara no en tenia el resultat, es torna a provar
+
+
+          def last(path):
               try:
-                  for r in csv.DictReader(open(path)):
-                      if r["status"] != "scheduled":
-                          continue
-                      ko = dt.datetime.fromisoformat(r["kickoff_utc"].replace(" ", "T").replace("Z", "+00:00"))
-                      if ko.tzinfo is None:
-                          ko = ko.replace(tzinfo=dt.timezone.utc)
-                      if now < ko <= now + dt.timedelta(minutes=75):
-                          soon.append(r["fixture_id"])
+                  return dt.datetime.fromisoformat(json.load(open(path))["last_success_utc"])
               except Exception:
-                  pass
-          stale = True
-          dead = False
-          try:
-              last = dt.datetime.fromisoformat(json.load(open("status.json"))["last_success_utc"])
-              stale = now - last > dt.timedelta(hours=6)
-              dead = now - last > dt.timedelta(hours=14)
-          except Exception:
-              pass
-          if ended and not dead:
-              stale = True  # cal l'actualització completa per tenir el resultat
-          print(" ".join(soon) + "|" + ("dead" if dead else "stale" if stale else "fresh"))
+                  return None
+
+
+          def matches(path):
+              try:
+                  rows = list(csv.DictReader(open(path)))
+              except Exception:
+                  return
+              for r in rows:
+                  try:
+                      ko = dt.datetime.fromisoformat(r["kickoff_utc"].replace(" ", "T").replace("Z", "+00:00"))
+                  except Exception:
+                      continue
+                  yield r, ko if ko.tzinfo else ko.replace(tzinfo=dt.timezone.utc)
+
+
+          def missing(path, ok):
+              """Hi ha algun partit acabat sense resultat que valgui la pena tornar a buscar?"""
+              return any(r["status"] == "scheduled" and now - H(8) < ko <= now - OVER and (ok is None or ok < ko + OVER or now - ok > RETRY)
+                         for r, ko in matches(path))
+
+
+          soon = []
+          web = last("status.json")
+          stale = web is None or now - web > H(6) or missing("matches.csv", web)
+          dead = web is not None and now - web > H(14)
+          leagues = []
+          for lg in os.environ.get("LEAGUES", "").split():
+              ok = last(f"status_{lg}.json")
+              if ok is None or now - ok > H(7) or missing(f"matches_{lg}.csv", ok):
+                  leagues.append(lg)
+              # la lliga ja té un resultat nou i la web s'havia fet abans: cal tornar-la a fer
+              if ok and web and ok > web and any(r["status"] == "played" and now - H(10) < ko and ko + OVER > web for r, ko in matches(f"matches_{lg}.csv")):
+                  stale = True
+          for path in ["matches.csv", *(f"matches_{lg}.csv" for lg in os.environ.get("LEAGUES", "").split())]:
+              soon += [r["fixture_id"] for r, ko in matches(path) if r["status"] == "scheduled" and now < ko <= now + M(75)]
+          print(" ".join(soon) + "|" + ("dead" if dead else "stale" if stale else "fresh") + "|" + " ".join(leagues))
           PY
             )
-            soon="${out%%|*}"; fresh="${out##*|}"
+            IFS='|' read -r soon fresh todo <<< "$out"
             if [ -n "$soon" ]; then
               echo "$(date -u +%H:%M) partits aviat: $soon -> Onze confirmat"
-              gh workflow run onze.yml --repo "$REPO" --ref main || true
+              # si ja n'hi ha un en marxa o a la cua, no cal un altre
+              if ! running onze.yml; then gh workflow run onze.yml --repo "$REPO" --ref main || true; fi
             fi
             if [ "$fresh" = "dead" ] && [ -z "$alerted" ]; then
               # més de 14 hores sense cap actualització completa: alguna cosa no va
@@ -111,31 +118,21 @@ jobs:
               fi
               alerted=1
             fi
-            if [ "$fresh" != "fresh" ] && [ "$dispatched" != "$(date -u +%Y%m%d%H)" ]; then
-              echo "$(date -u +%H:%M) dades de fa més de 6 h -> pipeline"
-              gh workflow run pipeline.yml --repo "$REPO" --ref main || true
-              dispatched="$(date -u +%Y%m%d%H)"
-            fi
-            # les altres lligues: si fa més de 7 hores de l'última actualització, es llança el seu flux. Només una cada
-            # vegada: comparteixen la cua de PitchAPI, i GitHub només hi guarda una execució en espera
-            for lg in $LEAGUES; do
-              curl -fsSL -H "Authorization: Bearer $GH_TOKEN" \
-                "https://raw.githubusercontent.com/$REPO/main/data/$lg/processed/status.json" -o "status_$lg.json" || true
-              st=$(LG="$lg" python3 -c "
-          import json, os, datetime as dt
-          try:
-              last = dt.datetime.fromisoformat(json.load(open('status_' + os.environ['LG'] + '.json'))['last_success_utc'])
-              print('stale' if dt.datetime.now(dt.timezone.utc) - last > dt.timedelta(hours=7) else 'fresh')
-          except Exception:
-              print('stale')
-          ")
-              if [ "$st" = "stale" ] && [ "${dispatched_lg[$lg]:-}" != "$(date -u +%Y%m%d%H)" ]; then
-                echo "$(date -u +%H:%M) $lg: dades de fa més de 7 h -> $lg.yml"
+            t=$(date +%s)
+            # les altres lligues, abans que la web. Només una cada vegada: comparteixen la cua de PitchAPI
+            for lg in $todo; do
+              if [ $(( t - ${last_lg[$lg]:-0} )) -ge 2400 ] && ! running "$lg.yml"; then
+                echo "$(date -u +%H:%M) $lg: partits acabats sense dades, o dades de fa més de 7 h -> $lg.yml"
                 gh workflow run "$lg.yml" --repo "$REPO" --ref main || true
-                dispatched_lg[$lg]="$(date -u +%Y%m%d%H)"
+                last_lg[$lg]=$t
                 break
               fi
             done
+            if [ "$fresh" != "fresh" ] && [ $(( t - last_web )) -ge 1500 ] && ! running pipeline.yml; then
+              echo "$(date -u +%H:%M) resultats nous o web de fa més de 6 h -> pipeline"
+              gh workflow run pipeline.yml --repo "$REPO" --ref main || true
+              last_web=$t
+            fi
             sleep 600
           done
       - name: Continuar la cadena
