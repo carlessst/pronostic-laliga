@@ -1,0 +1,736 @@
+{
+ "fixture_id": "2026-27_newcastle_man-city",
+ "season": "2026-27",
+ "home": "Newcastle",
+ "away": "Man City",
+ "kickoff_utc": "2026-12-26T20:00:00+00:00",
+ "generated_at": "2026-12-26T19:07:00+00:00",
+ "cutoff": "2026-12-26T19:07:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.88,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.3062098095072285,
+ "lam_away": 1.738236341625595,
+ "rho": -0.12108823394883479,
+ "markets": {
+  "p_home": 0.26430706739620874,
+  "p_draw": 0.27900955205017586,
+  "p_away": 0.4566833805536153,
+  "p_1x": 0.5433166194463845,
+  "p_x2": 0.7356929326037911,
+  "p_12": 0.720990447949824,
+  "btts": 0.6175683317223872,
+  "home_clean_sheet": 0.17521587320079252,
+  "away_clean_sheet": 0.2720698630970034,
+  "exp_home": 1.2943244396495046,
+  "exp_away": 1.7328572624181187,
+  "over_0.5": 0.9351459319798168,
+  "under_0.5": 0.06485406802018323,
+  "over_1.5": 0.8193407988306561,
+  "under_1.5": 0.18065920116934386,
+  "over_2.5": 0.5799609235450109,
+  "under_2.5": 0.42003907645498906,
+  "over_3.5": 0.36151855076825684,
+  "under_3.5": 0.6384814492317432,
+  "over_4.5": 0.18938371220566613,
+  "under_4.5": 0.8106162877943339,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.1294828060997871
+   },
+   {
+    "score": "1-2",
+    "p": 0.09267284229577133
+   },
+   {
+    "score": "0-2",
+    "p": 0.07094789950378062
+   },
+   {
+    "score": "0-1",
+    "p": 0.06872058449694002
+   },
+   {
+    "score": "2-1",
+    "p": 0.06770286221752862
+   }
+  ],
+  "tail_mass": 2.3936417430370227e-06
+ },
+ "grid": [
+  [
+   0.064854,
+   0.068721,
+   0.070948,
+   0.041108,
+   0.017864,
+   0.00621,
+   0.001799,
+   0.000447,
+   9.7e-05,
+   1.9e-05,
+   3e-06
+  ],
+  [
+   0.047085,
+   0.129483,
+   0.092673,
+   0.053696,
+   0.023334,
+   0.008112,
+   0.00235,
+   0.000584,
+   0.000127,
+   2.4e-05,
+   4e-06
+  ],
+  [
+   0.038949,
+   0.067703,
+   0.065559,
+   0.035069,
+   0.01524,
+   0.005298,
+   0.001535,
+   0.000381,
+   8.3e-05,
+   1.6e-05,
+   3e-06
+  ],
+  [
+   0.016959,
+   0.029478,
+   0.02562,
+   0.016539,
+   0.006635,
+   0.002307,
+   0.000668,
+   0.000166,
+   3.6e-05,
+   7e-06,
+   1e-06
+  ],
+  [
+   0.005538,
+   0.009626,
+   0.008366,
+   0.004848,
+   0.002347,
+   0.000753,
+   0.000218,
+   5.4e-05,
+   1.2e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.001447,
+   0.002515,
+   0.002186,
+   0.001266,
+   0.00055,
+   0.000213,
+   5.7e-05,
+   1.4e-05,
+   3e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.000315,
+   0.000547,
+   0.000476,
+   0.000276,
+   0.00012,
+   4.2e-05,
+   1.3e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   5.9e-05,
+   0.000102,
+   8.9e-05,
+   5.1e-05,
+   2.2e-05,
+   8e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-05,
+   1.7e-05,
+   1.4e-05,
+   8e-06,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   2e-06,
+   2e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.2756902035845387,
+   0.2612061547380102,
+   0.4631036416774511
+  ],
+  "elo": [
+   0.28322,
+   0.27328,
+   0.4435
+  ],
+  "draw_boost": 0.15,
+  "elo_weight": 0.7,
+  "sharpen": 1.1
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Newcastle": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "319267",
+     "name": "Lukás Hornícek",
+     "short": "L. Hornícek",
+     "number": "21",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "198138",
+     "name": "Dan Burn",
+     "short": "D. Burn",
+     "number": "33",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "106139",
+     "name": "Lewis Hall",
+     "short": "L. Hall",
+     "number": "3",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "349078",
+     "name": "Lewis Miley",
+     "short": "L. Miley",
+     "number": "67",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "303444",
+     "name": "Malick Thiaw",
+     "short": "M. Thiaw",
+     "number": "12",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "243386",
+     "name": "Harvey Barnes",
+     "short": "H. Barnes",
+     "number": "11",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "172836",
+     "name": "Jacob Murphy",
+     "short": "J. Murphy",
+     "number": "23",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "323986",
+     "name": "Nico González",
+     "short": "N. González",
+     "number": "6",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "286090",
+     "name": "Jacob Ramsey",
+     "short": "J. Ramsey",
+     "number": "41",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "202232",
+     "name": "Joelinton",
+     "short": "Joelinton",
+     "number": "7",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "359651",
+     "name": "Matias Fernandez-Pardo",
+     "short": "M. Fernandez-Pardo",
+     "number": "20",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "296622",
+     "name": "Anthony Elanga",
+     "short": "A. Elanga",
+     "number": "19",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "274633",
+     "name": "Sven Botman",
+     "short": "S. Botman",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "259517",
+     "name": "Joe Willock",
+     "short": "J. Willock",
+     "number": "28",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "161715",
+     "name": "Nick Pope",
+     "short": "N. Pope",
+     "number": "1",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "319431",
+     "name": "William Osula",
+     "short": "W. Osula",
+     "number": "10",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "359108",
+     "name": "Bazoumana Touré",
+     "short": "B. Touré",
+     "number": "17",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "179233",
+     "name": "Fabian Schär",
+     "short": "F. Schär",
+     "number": "5",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "396630",
+     "name": "Aladji Bamba",
+     "short": "A. Bamba",
+     "number": "8",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "308979",
+     "name": "Amar Dedic",
+     "short": "A. Dedic",
+     "number": "37",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Man City": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "217092",
+     "name": "Gianluigi Donnarumma",
+     "short": "G. Donnarumma",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "299910",
+     "name": "Josko Gvardiol",
+     "short": "J. Gvardiol",
+     "number": "24",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "362211",
+     "name": "Abdukodir Khusanov",
+     "short": "A. Khusanov",
+     "number": "45",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "234878",
+     "name": "Rúben Dias",
+     "short": "R. Dias",
+     "number": "3",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "265907",
+     "name": "Marc Guéhi",
+     "short": "M. Guéhi",
+     "number": "6",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "373927",
+     "name": "Ayyoub Bouaddi",
+     "short": "A. Bouaddi",
+     "number": "32",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "273292",
+     "name": "Antoine Semenyo",
+     "short": "A. Semenyo",
+     "number": "42",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "238472",
+     "name": "Elliot Anderson",
+     "short": "E. Anderson",
+     "number": "5",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "283672",
+     "name": "Jérémy Doku",
+     "short": "J. Doku",
+     "number": "11",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "285450",
+     "name": "Enzo Fernández",
+     "short": "E. Fernández",
+     "number": "17",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "253989",
+     "name": "Erling Haaland",
+     "short": "E. Haaland",
+     "number": "9",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "298008",
+     "name": "Rayan Cherki",
+     "short": "R. Cherki",
+     "number": "10",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "250787",
+     "name": "Phil Foden",
+     "short": "P. Foden",
+     "number": "47",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "382966",
+     "name": "Allan Elias",
+     "short": "A. Elias",
+     "number": "37",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "328464",
+     "name": "Nico O'Reilly",
+     "short": "N. O'Reilly",
+     "number": "33",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "325564",
+     "name": "Rico Lewis",
+     "short": "R. Lewis",
+     "number": "82",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "361434",
+     "name": "Vitor Reis",
+     "short": "Vitor Reis",
+     "number": "22",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "268641",
+     "name": "Iliman Ndiaye",
+     "short": "I. Ndiaye",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "167192",
+     "name": "Gerónimo Rulli",
+     "short": "G. Rulli",
+     "number": "28",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "303785",
+     "name": "Matheus Nunes",
+     "short": "M. Nunes",
+     "number": "27",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {
+  "Newcastle": {
+   "formation": "4-2-3-1",
+   "starters": [
+    {
+     "shirt": "21",
+     "name": "Lukás Hornícek",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "67",
+     "name": "Lewis Miley",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "12",
+     "name": "Malick Thiaw",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "33",
+     "name": "Daniel Burn",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "3",
+     "name": "Lewis Hall",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "6",
+     "name": "Nico González",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "41",
+     "name": "Jacob Ramsey",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "23",
+     "name": "Jacob Murphy",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.84
+    },
+    {
+     "shirt": "7",
+     "name": "Joelinton",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "11",
+     "name": "Harvey Barnes",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.16
+    },
+    {
+     "shirt": "20",
+     "name": "Matias Fernandez-Pardo",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  },
+  "Man City": {
+   "formation": "4-2-3-1",
+   "starters": [
+    {
+     "shirt": "1",
+     "name": "Gianluigi Donnarumma",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "45",
+     "name": "Abdukodir Khusanov",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "3",
+     "name": "Rúben Dias",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "6",
+     "name": "Marc Guéhi",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "24",
+     "name": "Joško Gvardiol",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "5",
+     "name": "Elliot Anderson",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "32",
+     "name": "Ayyoub Bouaddi",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "42",
+     "name": "Antoine Semenyo",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.84
+    },
+    {
+     "shirt": "17",
+     "name": "Enzo Fernández",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "11",
+     "name": "Jérémy Doku",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.16
+    },
+    {
+     "shirt": "9",
+     "name": "Erling Haaland",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  }
+ },
+ "xi_missing": {
+  "home": {
+   "att": 0.4518864633976196,
+   "def": 1.8423076923076922
+  },
+  "away": {
+   "att": 0.34887931911595677,
+   "def": 1.25
+  }
+ }
+}
