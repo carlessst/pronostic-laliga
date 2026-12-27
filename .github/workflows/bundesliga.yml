@@ -1,5 +1,4 @@
 name: "Bundesliga (dades, prediccions i backtest)"
-# En preparació: sense horari fins que la lliga surti a la web (leagues.BUNDESLIGA.web).
 on:
   workflow_dispatch:
     inputs:
@@ -7,6 +6,8 @@ on:
         description: "Tornar a fer el backtest ara"
         type: boolean
         default: false
+  schedule:
+    - cron: "41 1,7,13,19 * * *"  # quatre cops al dia: la predicció oficial és la de 24 hores abans
 permissions:
   contents: write
 concurrency:
