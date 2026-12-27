@@ -1,0 +1,418 @@
+{
+ "fixture_id": "2026-27_racing-de-santander_athletic-club",
+ "season": "2026-27",
+ "home": "Racing de Santander",
+ "away": "Athletic Club",
+ "kickoff_utc": "2027-01-03T17:30:00+00:00",
+ "generated_at": "2026-12-27T18:45:00+00:00",
+ "cutoff": "2026-12-27T18:45:00+00:00",
+ "horizon_hours": 166.8,
+ "model_version": "dc-1.11-hl365-xg0.85-d0.18-e1-s1.3",
+ "data_version": "85afd722362d78af",
+ "squad_key": [
+  0.205,
+  0.248,
+  0.546
+ ],
+ "models": {
+  "base": [
+   0.18483,
+   0.22955,
+   0.58562
+  ],
+  "squad": [
+   0.19907,
+   0.24275,
+   0.55819
+  ]
+ },
+ "lam_home": 1.1974224646409661,
+ "lam_away": 1.9648322434304388,
+ "rho": -0.03885221124663271,
+ "markets": {
+  "p_home": 0.18483033726047918,
+  "p_draw": 0.2295456770036839,
+  "p_away": 0.5856239857358366,
+  "p_1x": 0.41437601426416304,
+  "p_x2": 0.8151696627395205,
+  "p_12": 0.7704543229963158,
+  "btts": 0.6029095167169723,
+  "home_clean_sheet": 0.12385610109604535,
+  "away_clean_sheet": 0.3201524777653781,
+  "exp_home": 1.1316651479356004,
+  "exp_away": 2.0397978864820607,
+  "over_0.5": 0.9530819044216039,
+  "under_0.5": 0.0469180955783961,
+  "over_1.5": 0.8300365399240878,
+  "under_1.5": 0.16996346007591223,
+  "over_2.5": 0.6128338417671997,
+  "under_2.5": 0.3871661582328003,
+  "over_3.5": 0.3924129916824294,
+  "under_3.5": 0.6075870083175706,
+  "over_4.5": 0.21393398261485788,
+  "under_4.5": 0.7860660173851421,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.10507019052956654
+   },
+   {
+    "score": "1-2",
+    "p": 0.10452123890038811
+   },
+   {
+    "score": "0-2",
+    "p": 0.08728852346337734
+   },
+   {
+    "score": "0-1",
+    "p": 0.08471730091781368
+   },
+   {
+    "score": "1-3",
+    "p": 0.06845556677159281
+   }
+  ],
+  "tail_mass": 7.1169110354984966e-06
+ },
+ "grid": [
+  [
+   0.046918,
+   0.084717,
+   0.087289,
+   0.057169,
+   0.028082,
+   0.011035,
+   0.003614,
+   0.001014,
+   0.000249,
+   5.4e-05,
+   1.1e-05
+  ],
+  [
+   0.038328,
+   0.10507,
+   0.104521,
+   0.068456,
+   0.033626,
+   0.013214,
+   0.004327,
+   0.001215,
+   0.000298,
+   6.5e-05,
+   1.3e-05
+  ],
+  [
+   0.024844,
+   0.048814,
+   0.059489,
+   0.040985,
+   0.020132,
+   0.007911,
+   0.002591,
+   0.000727,
+   0.000179,
+   3.9e-05,
+   8e-06
+  ],
+  [
+   0.009916,
+   0.019484,
+   0.019141,
+   0.015551,
+   0.008036,
+   0.003158,
+   0.001034,
+   0.00029,
+   7.1e-05,
+   1.6e-05,
+   3e-06
+  ],
+  [
+   0.002968,
+   0.005833,
+   0.00573,
+   0.003753,
+   0.002287,
+   0.000945,
+   0.00031,
+   8.7e-05,
+   2.1e-05,
+   5e-06,
+   1e-06
+  ],
+  [
+   0.000711,
+   0.001397,
+   0.001372,
+   0.000899,
+   0.000441,
+   0.000215,
+   7.4e-05,
+   2.1e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.000142,
+   0.000279,
+   0.000274,
+   0.000179,
+   8.8e-05,
+   3.5e-05,
+   1.4e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   2.4e-05,
+   4.8e-05,
+   4.7e-05,
+   3.1e-05,
+   1.5e-05,
+   6e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   4e-06,
+   7e-06,
+   7e-06,
+   5e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.22577203137300642,
+   0.22603181153639645,
+   0.5481961570905971
+  ],
+  "elo": null,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3
+ },
+ "factors": {
+  "mu": 0.24693730603506603,
+  "home_adv": 0.2570891343513688,
+  "rho": -0.03885221124663271,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3,
+  "attack_home": -0.06673951391717856,
+  "defense_home": 0.3493235589185642,
+  "attack_away": 0.07914600442314094,
+  "defense_away": -0.25711562595276144,
+  "n_home": 17,
+  "n_away": 155
+ },
+ "quality": {
+  "tier": "mitjana",
+  "reasons": [
+   "Racing de Santander: només 17 partits recents a Primera"
+  ]
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Racing de Santander",
+     "player": "Iñigo Vicente",
+     "kind": "sanció",
+     "detail": "Acumulación de tarjetas",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.132,
+     "starts": 0.94
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Álvaro Mantilla",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.048,
+     "starts": 0.91
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Pablo Ramón",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.5,
+     "ga_share": 0.028,
+     "starts": 0.8
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Andrés Martín",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.2,
+     "ga_share": 0.077,
+     "starts": 0.67
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Pablo García",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.1,
+     "ga_share": 0.107,
+     "starts": 0.27
+    },
+    {
+     "team": "Racing de Santander",
+     "player": "Maguette Gueye",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.0,
+     "ga_share": 0.042,
+     "starts": 0.08
+    }
+   ],
+   "att_abs": 0.3927,
+   "def_abs": 1.3091,
+   "rest_days": 15.1875,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Athletic Club",
+     "player": "Iñaki Williams",
+     "kind": "sanció",
+     "detail": "Roja directa",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.196,
+     "starts": 0.95
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Aymeric Laporte",
+     "kind": "lesió",
+     "detail": "Condropatía de la rodilla derecha",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.5,
+     "ga_share": 0.045,
+     "starts": 0.85
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Gorka Guruzeta",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta mayo",
+     "p_play": 0.0,
+     "ga_share": 0.16,
+     "starts": 0.65
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Íñigo Ruiz de Galarreta",
+     "kind": "lesió",
+     "detail": "Lesión en el bíceps femoral",
+     "status": "Baja hasta mediados de enero",
+     "p_play": 0.0,
+     "ga_share": 0.052,
+     "starts": 0.75
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Beñat Gerenabarrena",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.5,
+     "ga_share": 0.022,
+     "starts": 0.69
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Yeray Álvarez",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja hasta enero",
+     "p_play": 0.4,
+     "ga_share": 0.021,
+     "starts": 0.5
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Beñat Prados",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta mediados de septiembre",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.2
+    },
+    {
+     "team": "Athletic Club",
+     "player": "Unai Egiluz",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.4541,
+   "def_abs": 0.725,
+   "rest_days": 12.895833333333334,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
