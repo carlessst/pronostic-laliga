@@ -1,6 +1,6 @@
 {
  "league": "Bundesliga",
- "last_success_utc": "2026-12-24T16:59:00+00:00",
+ "last_success_utc": "2026-12-27T21:43:00+00:00",
  "model_version": "dc-1.11",
  "sources": {
   "football-data": true,
@@ -13,14 +13,12 @@
  "half_life_days": 180,
  "xg_weight": 0.7,
  "use_context": "both",
- "squad_model": null,
+ "squad_model": "official",
  "draw_boost": 0.15,
  "elo_weight": 0.8,
  "sharpen": 1.05,
  "elo_k": 20,
- "crests_missing": [
-  "Elversberg"
- ],
+ "crests_missing": [],
  "elo": {
   "Bayern Munich": 1831.1,
   "Dortmund": 1711.4,
@@ -43,6 +41,6 @@
  },
  "integrity": {
   "errors": 0,
-  "warnings": 3
+  "warnings": 2
  }
 }
