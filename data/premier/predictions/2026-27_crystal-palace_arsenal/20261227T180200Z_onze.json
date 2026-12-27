@@ -1,0 +1,571 @@
+{
+ "fixture_id": "2026-27_crystal-palace_arsenal",
+ "season": "2026-27",
+ "home": "Crystal Palace",
+ "away": "Arsenal",
+ "kickoff_utc": "2026-12-27T19:00:00+00:00",
+ "generated_at": "2026-12-27T18:02:00+00:00",
+ "cutoff": "2026-12-27T18:02:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.97,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.0810221685897556,
+ "lam_away": 2.067643485227769,
+ "rho": -0.12891076570869497,
+ "markets": {
+  "p_home": 0.14969726119743937,
+  "p_draw": 0.2296890004891603,
+  "p_away": 0.6206137383134003,
+  "p_1x": 0.37938626168659967,
+  "p_x2": 0.8503027388025606,
+  "p_12": 0.7703109995108397,
+  "btts": 0.5863608179152373,
+  "home_clean_sheet": 0.11413920505970215,
+  "away_clean_sheet": 0.35410798983459446,
+  "exp_home": 1.0308589965004098,
+  "exp_away": 2.1313906575614245,
+  "over_0.5": 0.9453919871904662,
+  "under_0.5": 0.05460801280953376,
+  "over_1.5": 0.8364168928456492,
+  "under_1.5": 0.16358310715435076,
+  "over_2.5": 0.6117487775668761,
+  "under_2.5": 0.38825122243312393,
+  "over_3.5": 0.38960974842306173,
+  "under_3.5": 0.6103902515769383,
+  "over_4.5": 0.21246466669536532,
+  "under_4.5": 0.7875353333046347,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.10697051756916688
+   },
+   {
+    "score": "1-2",
+    "p": 0.10457542533500938
+   },
+   {
+    "score": "0-2",
+    "p": 0.09673754005566136
+   },
+   {
+    "score": "0-1",
+    "p": 0.08053287957642406
+   },
+   {
+    "score": "1-3",
+    "p": 0.07207489896961838
+   }
+  ],
+  "tail_mass": 1.1290838624722355e-05
+ },
+ "grid": [
+  [
+   0.054608,
+   0.080533,
+   0.096738,
+   0.066673,
+   0.034464,
+   0.014252,
+   0.004911,
+   0.001451,
+   0.000375,
+   8.6e-05,
+   1.8e-05
+  ],
+  [
+   0.028442,
+   0.106971,
+   0.104575,
+   0.072075,
+   0.037256,
+   0.015407,
+   0.005309,
+   0.001568,
+   0.000405,
+   9.3e-05,
+   1.9e-05
+  ],
+  [
+   0.02096,
+   0.043338,
+   0.052949,
+   0.038957,
+   0.020137,
+   0.008327,
+   0.00287,
+   0.000848,
+   0.000219,
+   5e-05,
+   1e-05
+  ],
+  [
+   0.007553,
+   0.015616,
+   0.016145,
+   0.01315,
+   0.007256,
+   0.003001,
+   0.001034,
+   0.000305,
+   7.9e-05,
+   1.8e-05,
+   4e-06
+  ],
+  [
+   0.002041,
+   0.00422,
+   0.004363,
+   0.003007,
+   0.001837,
+   0.000811,
+   0.000279,
+   8.3e-05,
+   2.1e-05,
+   5e-06,
+   1e-06
+  ],
+  [
+   0.000441,
+   0.000912,
+   0.000943,
+   0.00065,
+   0.000336,
+   0.000164,
+   6e-05,
+   1.8e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   8e-05,
+   0.000164,
+   0.00017,
+   0.000117,
+   6.1e-05,
+   2.5e-05,
+   1e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   1.2e-05,
+   2.5e-05,
+   2.6e-05,
+   1.8e-05,
+   9e-06,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   3e-06,
+   4e-06,
+   2e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.17906774774130824,
+   0.23248918642035352,
+   0.5884430658383385
+  ],
+  "elo": [
+   0.141024,
+   0.201139,
+   0.657837
+  ],
+  "draw_boost": 0.15,
+  "elo_weight": 0.7,
+  "sharpen": 1.1
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Crystal Palace": {
+   "formation": "3-4-2-1",
+   "players": [
+    {
+     "id": "234172",
+     "name": "Dean Henderson",
+     "short": "D. Henderson",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "231718",
+     "name": "Axel Disasi",
+     "short": "A. Disasi",
+     "number": "5",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "386252",
+     "name": "Jaydee Canvot",
+     "short": "J. Canvot",
+     "number": "6",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "272585",
+     "name": "Chris Richards",
+     "short": "C. Richards",
+     "number": "26",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "297370",
+     "name": "Yéremy Pino",
+     "short": "Y. Pino",
+     "number": "10",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "315668",
+     "name": "Darío Osorio",
+     "short": "D. Osorio",
+     "number": "24",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "332648",
+     "name": "Anan Khalaili",
+     "short": "A. Khalaili",
+     "number": "25",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "300853",
+     "name": "Tyrick Mitchell",
+     "short": "T. Mitchell",
+     "number": "3",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "219362",
+     "name": "Daichi Kamada",
+     "short": "D. Kamada",
+     "number": "18",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "333419",
+     "name": "Adam Wharton",
+     "short": "A. Wharton",
+     "number": "20",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "259486",
+     "name": "Eddie Nketiah",
+     "short": "E. Nketiah",
+     "number": "9",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "273495",
+     "name": "Dwight McNeil",
+     "short": "D. McNeil",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "252747",
+     "name": "Jørgen Strand Larsen",
+     "short": "J. Larsen",
+     "number": "22",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "403867",
+     "name": "Dean Benamar",
+     "short": "D. Benamar",
+     "number": "54",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "168421",
+     "name": "Will Hughes",
+     "short": "W. Hughes",
+     "number": "19",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "374519",
+     "name": "Zavier Gozo",
+     "short": "Z. Gozo",
+     "number": "12",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "288924",
+     "name": "Evann Guessand",
+     "short": "E. Guessand",
+     "number": "29",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "276546",
+     "name": "Óscar Mingueza",
+     "short": "Ó. Mingueza",
+     "number": "30",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "197399",
+     "name": "Jefferson Lerma",
+     "short": "J. Lerma",
+     "number": "8",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "195738",
+     "name": "Walter Benítez",
+     "short": "W. Benítez",
+     "number": "44",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Arsenal": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "196176",
+     "name": "David Raya",
+     "short": "D. Raya",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "298329",
+     "name": "Riccardo Calafiori",
+     "short": "R. Calafiori",
+     "number": "33",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "241077",
+     "name": "Ben White",
+     "short": "B. White",
+     "number": "4",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "277385",
+     "name": "William Saliba",
+     "short": "W. Saliba",
+     "number": "2",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "236322",
+     "name": "Gabriel Magalhães",
+     "short": "G. Magalhães",
+     "number": "6",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "203669",
+     "name": "Martin Ødegaard",
+     "short": "M. Ødegaard",
+     "number": "8",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "209581",
+     "name": "Mikel Merino",
+     "short": "M. Merino",
+     "number": "23",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "238262",
+     "name": "Declan Rice",
+     "short": "D. Rice",
+     "number": "41",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "397263",
+     "name": "Max Dowman",
+     "short": "M. Dowman",
+     "number": "56",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "303793",
+     "name": "Christos Tzolis",
+     "short": "C. Tzolis",
+     "number": "17",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "231182",
+     "name": "Kai Havertz",
+     "short": "K. Havertz",
+     "number": "29",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "292062",
+     "name": "Piero Hincapié",
+     "short": "P. Hincapié",
+     "number": "5",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "251400",
+     "name": "Eberechi Eze",
+     "short": "E. Eze",
+     "number": "10",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "287266",
+     "name": "Martín Zubimendi",
+     "short": "M. Zubimendi",
+     "number": "36",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "218522",
+     "name": "Bruno Guimarães",
+     "short": "B. Guimarães",
+     "number": "39",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "293236",
+     "name": "Noni Madueke",
+     "short": "N. Madueke",
+     "number": "20",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "231859",
+     "name": "Ezri Konsa",
+     "short": "E. Konsa",
+     "number": "15",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "258906",
+     "name": "Viktor Gyökeres",
+     "short": "V. Gyökeres",
+     "number": "14",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "282716",
+     "name": "Jurriën Timber",
+     "short": "J. Timber",
+     "number": "12",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "265921",
+     "name": "Illan Meslier",
+     "short": "I. Meslier",
+     "number": "30",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {},
+ "xi_missing": {
+  "home": {
+   "att": 0.6195219648121246,
+   "def": 0.5
+  },
+  "away": {
+   "att": 0.3158520399330602,
+   "def": 1.4500000000000002
+  }
+ }
+}
