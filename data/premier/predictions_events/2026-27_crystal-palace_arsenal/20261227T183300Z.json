@@ -1,0 +1,503 @@
+{
+"fixture_id": "2026-27_crystal-palace_arsenal",
+"home": "Crystal Palace",
+"away": "Arsenal",
+"kickoff_utc": "2026-12-27T19:00:00+00:00",
+"generated_at": "2026-12-27T18:33:00+00:00",
+"model_version": "ev-2",
+"referee": "Paul Tierney",
+"team": {
+"corners": {
+"exp_home": 3.23,
+"exp_away": 5.94,
+"exp_total": 9.17,
+"line": 9.5,
+"p_over": 0.4308,
+"p_home_more": 0.1768,
+"p_equal": 0.0906,
+"p_away_more": 0.7326,
+"ref_factor": null
+},
+"yellows": {
+"exp_home": 1.84,
+"exp_away": 1.5,
+"exp_total": 3.34,
+"line": 4.5,
+"p_over": 0.2449,
+"p_home_more": 0.4602,
+"p_equal": 0.2252,
+"p_away_more": 0.3146,
+"ref_factor": 0.92
+},
+"fouls": {
+"exp_home": 11.99,
+"exp_away": 10.49,
+"exp_total": 22.48,
+"line": 24.5,
+"p_over": 0.3247,
+"p_home_more": 0.5835,
+"p_equal": 0.0806,
+"p_away_more": 0.3359,
+"ref_factor": 1.009
+},
+"shots": {
+"exp_home": 9.86,
+"exp_away": 13.98,
+"exp_total": 23.85,
+"line": 24.5,
+"p_over": 0.4347,
+"p_home_more": 0.2155,
+"p_equal": 0.0547,
+"p_away_more": 0.7299,
+"ref_factor": null
+},
+"sot": {
+"exp_home": 2.93,
+"exp_away": 5.0,
+"exp_total": 7.93,
+"line": 8.5,
+"p_over": 0.3973,
+"p_home_more": 0.1789,
+"p_equal": 0.1115,
+"p_away_more": 0.7096,
+"ref_factor": null
+},
+"offsides": {
+"exp_home": 1.35,
+"exp_away": 1.81,
+"exp_total": 3.16,
+"line": 3.5,
+"p_over": 0.389,
+"p_home_more": 0.287,
+"p_equal": 0.2286,
+"p_away_more": 0.4844,
+"ref_factor": null
+},
+"pens": {
+"exp_home": 0.11,
+"exp_away": 0.1,
+"exp_total": 0.21,
+"line": 0.5,
+"p_over": 0.1882,
+"p_home_more": 0.0936,
+"p_equal": 0.8206,
+"p_away_more": 0.0857,
+"ref_factor": null
+},
+"referee": {
+"name": "Paul Tierney",
+"factor": 0.92,
+"n": 203
+}
+},
+"lam_home": 1.0100937504192575,
+"lam_away": 2.023230358151049,
+"players": {
+"home": [
+{
+"id": "259486",
+"name": "E. Nketiah",
+"min": 56.0,
+"lam_g": 0.1887,
+"p_goal": 0.1719,
+"p_assist": 0.0491,
+"p_sot": 0.3213,
+"p_first": 0.0604
+},
+{
+"id": "297370",
+"name": "Y. Pino",
+"min": 74.9,
+"lam_g": 0.1168,
+"p_goal": 0.1102,
+"p_assist": 0.1119,
+"p_sot": 0.3374,
+"p_first": 0.0374
+},
+{
+"id": "315668",
+"name": "D. Osorio",
+"min": 63.7,
+"lam_g": 0.0978,
+"p_goal": 0.0932,
+"p_assist": 0.0852,
+"p_sot": 0.3595,
+"p_first": 0.0313
+},
+{
+"id": "332648",
+"name": "A. Khalaili",
+"min": 86.4,
+"lam_g": 0.0893,
+"p_goal": 0.0854,
+"p_assist": 0.0618,
+"p_sot": 0.1997,
+"p_first": 0.0286
+},
+{
+"id": "219362",
+"name": "D. Kamada",
+"min": 87.8,
+"lam_g": 0.0698,
+"p_goal": 0.0674,
+"p_assist": 0.0654,
+"p_sot": 0.2304,
+"p_first": 0.0223
+},
+{
+"id": "231718",
+"name": "A. Disasi",
+"min": 84.4,
+"lam_g": 0.0609,
+"p_goal": 0.0591,
+"p_assist": 0.0184,
+"p_sot": 0.1262,
+"p_first": 0.0195
+},
+{
+"id": "252747",
+"name": "J. Larsen",
+"min": 20.6,
+"lam_g": 0.0592,
+"p_goal": 0.0575,
+"p_assist": 0.0083,
+"p_sot": 0.1526,
+"p_first": 0.0189
+},
+{
+"id": "386252",
+"name": "J. Canvot",
+"min": 90.0,
+"lam_g": 0.0497,
+"p_goal": 0.0485,
+"p_assist": 0.0232,
+"p_sot": 0.0927,
+"p_first": 0.0159
+},
+{
+"id": "272585",
+"name": "C. Richards",
+"min": 90.0,
+"lam_g": 0.0477,
+"p_goal": 0.0465,
+"p_assist": 0.0234,
+"p_sot": 0.1108,
+"p_first": 0.0153
+},
+{
+"id": "300853",
+"name": "T. Mitchell",
+"min": 84.7,
+"lam_g": 0.0449,
+"p_goal": 0.0439,
+"p_assist": 0.0492,
+"p_sot": 0.1764,
+"p_first": 0.0144
+},
+{
+"id": "333419",
+"name": "A. Wharton",
+"min": 88.9,
+"lam_g": 0.0436,
+"p_goal": 0.0427,
+"p_assist": 0.1061,
+"p_sot": 0.2036,
+"p_first": 0.0139
+},
+{
+"id": "273495",
+"name": "D. McNeil",
+"min": 17.2,
+"lam_g": 0.0164,
+"p_goal": 0.0163,
+"p_assist": 0.0139,
+"p_sot": 0.0424,
+"p_first": 0.0052
+},
+{
+"id": "288924",
+"name": "E. Guessand",
+"min": 14.7,
+"lam_g": 0.0163,
+"p_goal": 0.0161,
+"p_assist": 0.0114,
+"p_sot": 0.0665,
+"p_first": 0.0052
+},
+{
+"id": "197399",
+"name": "J. Lerma",
+"min": 14.9,
+"lam_g": 0.0155,
+"p_goal": 0.0154,
+"p_assist": 0.0078,
+"p_sot": 0.0625,
+"p_first": 0.005
+},
+{
+"id": "374519",
+"name": "Z. Gozo",
+"min": 8.9,
+"lam_g": 0.0104,
+"p_goal": 0.0104,
+"p_assist": 0.0062,
+"p_sot": 0.0459,
+"p_first": 0.0033
+},
+{
+"id": "168421",
+"name": "W. Hughes",
+"min": 7.2,
+"lam_g": 0.0049,
+"p_goal": 0.0049,
+"p_assist": 0.0054,
+"p_sot": 0.0095,
+"p_first": 0.0016
+},
+{
+"id": "403867",
+"name": "D. Benamar",
+"min": 7.0,
+"lam_g": 0.0048,
+"p_goal": 0.0048,
+"p_assist": 0.0031,
+"p_sot": 0.0201,
+"p_first": 0.0015
+},
+{
+"id": "276546",
+"name": "Ó. Mingueza",
+"min": 5.4,
+"lam_g": 0.0031,
+"p_goal": 0.0031,
+"p_assist": 0.0024,
+"p_sot": 0.0102,
+"p_first": 0.001
+},
+{
+"id": "234172",
+"name": "D. Henderson",
+"min": 90.0,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+},
+{
+"id": "195738",
+"name": "W. Benítez",
+"min": 7.0,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0001,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+],
+"away": [
+{
+"id": "231182",
+"name": "K. Havertz",
+"min": 80.5,
+"lam_g": 0.4448,
+"p_goal": 0.359,
+"p_assist": 0.0772,
+"p_sot": 0.5581,
+"p_first": 0.1423
+},
+{
+"id": "209581",
+"name": "M. Merino",
+"min": 68.3,
+"lam_g": 0.2278,
+"p_goal": 0.2038,
+"p_assist": 0.1048,
+"p_sot": 0.4477,
+"p_first": 0.0729
+},
+{
+"id": "397263",
+"name": "M. Dowman",
+"min": 84.0,
+"lam_g": 0.2127,
+"p_goal": 0.1916,
+"p_assist": 0.1187,
+"p_sot": 0.3168,
+"p_first": 0.068
+},
+{
+"id": "203669",
+"name": "M. Ødegaard",
+"min": 81.4,
+"lam_g": 0.191,
+"p_goal": 0.1738,
+"p_assist": 0.1989,
+"p_sot": 0.4303,
+"p_first": 0.0611
+},
+{
+"id": "298329",
+"name": "R. Calafiori",
+"min": 78.2,
+"lam_g": 0.1413,
+"p_goal": 0.1317,
+"p_assist": 0.0675,
+"p_sot": 0.2573,
+"p_first": 0.0452
+},
+{
+"id": "236322",
+"name": "G. Magalhães",
+"min": 90.0,
+"lam_g": 0.1369,
+"p_goal": 0.1279,
+"p_assist": 0.0565,
+"p_sot": 0.2876,
+"p_first": 0.0438
+},
+{
+"id": "303793",
+"name": "C. Tzolis",
+"min": 74.8,
+"lam_g": 0.135,
+"p_goal": 0.1263,
+"p_assist": 0.1362,
+"p_sot": 0.4399,
+"p_first": 0.0432
+},
+{
+"id": "258906",
+"name": "V. Gyökeres",
+"min": 16.3,
+"lam_g": 0.0939,
+"p_goal": 0.0896,
+"p_assist": 0.0253,
+"p_sot": 0.1471,
+"p_first": 0.03
+},
+{
+"id": "238262",
+"name": "D. Rice",
+"min": 84.8,
+"lam_g": 0.0899,
+"p_goal": 0.086,
+"p_assist": 0.2016,
+"p_sot": 0.2757,
+"p_first": 0.0288
+},
+{
+"id": "277385",
+"name": "W. Saliba",
+"min": 90.0,
+"lam_g": 0.0733,
+"p_goal": 0.0707,
+"p_assist": 0.064,
+"p_sot": 0.1164,
+"p_first": 0.0234
+},
+{
+"id": "241077",
+"name": "B. White",
+"min": 76.0,
+"lam_g": 0.0545,
+"p_goal": 0.053,
+"p_assist": 0.1452,
+"p_sot": 0.1254,
+"p_first": 0.0174
+},
+{
+"id": "218522",
+"name": "B. Guimarães",
+"min": 22.1,
+"lam_g": 0.0542,
+"p_goal": 0.0528,
+"p_assist": 0.04,
+"p_sot": 0.1558,
+"p_first": 0.0173
+},
+{
+"id": "251400",
+"name": "E. Eze",
+"min": 17.5,
+"lam_g": 0.0542,
+"p_goal": 0.0527,
+"p_assist": 0.0251,
+"p_sot": 0.152,
+"p_first": 0.0173
+},
+{
+"id": "282716",
+"name": "J. Timber",
+"min": 22.8,
+"lam_g": 0.0429,
+"p_goal": 0.042,
+"p_assist": 0.0232,
+"p_sot": 0.0741,
+"p_first": 0.0137
+},
+{
+"id": "293236",
+"name": "N. Madueke",
+"min": 16.8,
+"lam_g": 0.0295,
+"p_goal": 0.0291,
+"p_assist": 0.0407,
+"p_sot": 0.1305,
+"p_first": 0.0094
+},
+{
+"id": "287266",
+"name": "M. Zubimendi",
+"min": 11.6,
+"lam_g": 0.0151,
+"p_goal": 0.015,
+"p_assist": 0.0109,
+"p_sot": 0.0381,
+"p_first": 0.0048
+},
+{
+"id": "292062",
+"name": "P. Hincapié",
+"min": 17.4,
+"lam_g": 0.0116,
+"p_goal": 0.0116,
+"p_assist": 0.0172,
+"p_sot": 0.0542,
+"p_first": 0.0037
+},
+{
+"id": "265921",
+"name": "I. Meslier",
+"min": 7.0,
+"lam_g": 0.0112,
+"p_goal": 0.0111,
+"p_assist": 0.0086,
+"p_sot": 0.0324,
+"p_first": 0.0036
+},
+{
+"id": "231859",
+"name": "E. Konsa",
+"min": 7.0,
+"lam_g": 0.0052,
+"p_goal": 0.0051,
+"p_assist": 0.0023,
+"p_sot": 0.012,
+"p_first": 0.0017
+},
+{
+"id": "196176",
+"name": "D. Raya",
+"min": 88.8,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+]
+},
+"lineup_kind": "onze",
+"data_version": "0b98d04a5affc94c"
+}
