@@ -1,0 +1,571 @@
+{
+ "fixture_id": "2026-27_coventry_chelsea",
+ "season": "2026-27",
+ "home": "Coventry",
+ "away": "Chelsea",
+ "kickoff_utc": "2026-12-27T14:00:00+00:00",
+ "generated_at": "2026-12-27T13:01:00+00:00",
+ "cutoff": "2026-12-27T13:01:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.98,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.1860311347331813,
+ "lam_away": 1.7850395944602628,
+ "rho": -0.1293882157674919,
+ "markets": {
+  "p_home": 0.23612161021553651,
+  "p_draw": 0.2777584232826184,
+  "p_away": 0.4861199665018452,
+  "p_1x": 0.5138800334981549,
+  "p_x2": 0.7638783897844637,
+  "p_12": 0.7222415767173818,
+  "btts": 0.5958243551189333,
+  "home_clean_sheet": 0.17074594570004567,
+  "away_clean_sheet": 0.3029867154676679,
+  "exp_home": 1.1880670006985474,
+  "exp_away": 1.7645209624894866,
+  "over_0.5": 0.9304429837133532,
+  "under_0.5": 0.06955701628664679,
+  "over_1.5": 0.8090217590119521,
+  "under_1.5": 0.19097824098804794,
+  "over_2.5": 0.5635219900873606,
+  "under_2.5": 0.4364780099126394,
+  "over_3.5": 0.34458502870480195,
+  "under_3.5": 0.655414971295198,
+  "over_4.5": 0.1770387460783093,
+  "under_4.5": 0.8229612539216907,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.13055177315118843
+   },
+   {
+    "score": "1-2",
+    "p": 0.09412993142399985
+   },
+   {
+    "score": "0-2",
+    "p": 0.07936548094513224
+   },
+   {
+    "score": "0-1",
+    "p": 0.07527695999166834
+   },
+   {
+    "score": "0-0",
+    "p": 0.06955701628664682
+   }
+  ],
+  "tail_mass": 2.9441921959305617e-06
+ },
+ "grid": [
+  [
+   0.069557,
+   0.075277,
+   0.079365,
+   0.047224,
+   0.021074,
+   0.007524,
+   0.002238,
+   0.000571,
+   0.000127,
+   2.5e-05,
+   5e-06
+  ],
+  [
+   0.046144,
+   0.130552,
+   0.09413,
+   0.056009,
+   0.024994,
+   0.008923,
+   0.002655,
+   0.000677,
+   0.000151,
+   3e-05,
+   5e-06
+  ],
+  [
+   0.035583,
+   0.063516,
+   0.061182,
+   0.033214,
+   0.014822,
+   0.005292,
+   0.001574,
+   0.000401,
+   9e-05,
+   1.8e-05,
+   3e-06
+  ],
+  [
+   0.014067,
+   0.025111,
+   0.022412,
+   0.014392,
+   0.00586,
+   0.002092,
+   0.000622,
+   0.000159,
+   3.5e-05,
+   7e-06,
+   1e-06
+  ],
+  [
+   0.004171,
+   0.007446,
+   0.006645,
+   0.003954,
+   0.001904,
+   0.00062,
+   0.000185,
+   4.7e-05,
+   1.1e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.000989,
+   0.001766,
+   0.001576,
+   0.000938,
+   0.000419,
+   0.000161,
+   4.4e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000196,
+   0.000349,
+   0.000312,
+   0.000185,
+   8.3e-05,
+   3e-05,
+   9e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3.3e-05,
+   5.9e-05,
+   5.3e-05,
+   3.1e-05,
+   1.4e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   5e-06,
+   9e-06,
+   8e-06,
+   5e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   1e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.2391899549384272,
+   0.2607073736776149,
+   0.5001026713839577
+  ],
+  "elo": [
+   0.278477,
+   0.272102,
+   0.449421
+  ],
+  "draw_boost": 0.15,
+  "elo_weight": 0.7,
+  "sharpen": 1.1
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Coventry": {
+   "formation": "3-4-2-1",
+   "players": [
+    {
+     "id": "307069",
+     "name": "Carl Rushworth",
+     "short": "C. Rushworth",
+     "number": "19",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "319404",
+     "name": "Aurèle Amenda",
+     "short": "A. Amenda",
+     "number": "24",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "303931",
+     "name": "Bobby Thomas",
+     "short": "B. Thomas",
+     "number": "4",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "241093",
+     "name": "Ethan Pinnock",
+     "short": "E. Pinnock",
+     "number": "2",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "236912",
+     "name": "Gustavo Hamer",
+     "short": "G. Hamer",
+     "number": "38",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "374220",
+     "name": "Stephen Mfuni",
+     "short": "S. Mfuni",
+     "number": "12",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "281139",
+     "name": "Milan van Ewijk",
+     "short": "M. van Ewijk",
+     "number": "27",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "302002",
+     "name": "Tatsuhiro Sakamoto",
+     "short": "T. Sakamoto",
+     "number": "7",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "277383",
+     "name": "Yann Gboho",
+     "short": "Y. Gboho",
+     "number": "34",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "256015",
+     "name": "Victor Torp",
+     "short": "V. Torp",
+     "number": "29",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "366817",
+     "name": "Sidiki Cherif",
+     "short": "S. Cherif",
+     "number": "49",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "240495",
+     "name": "Brandon Thomas-Asante",
+     "short": "B. Thomas-Asante",
+     "number": "23",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "286967",
+     "name": "Jack Rudoni",
+     "short": "J. Rudoni",
+     "number": "5",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "260168",
+     "name": "Joel Latibeaudiere",
+     "short": "J. Latibeaudiere",
+     "number": "22",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "258491",
+     "name": "Frank Onyeka",
+     "short": "F. Onyeka",
+     "number": "16",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "191337",
+     "name": "Matt Grimes",
+     "short": "M. Grimes",
+     "number": "6",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "143007",
+     "name": "Daniel Bentley",
+     "short": "D. Bentley",
+     "number": "25",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "246954",
+     "name": "Ephron Mason-Clark",
+     "short": "E. Mason-Clark",
+     "number": "10",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "206172",
+     "name": "Jay Da Silva",
+     "short": "J. Da Silva",
+     "number": "3",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "387659",
+     "name": "Caleb Yirenkyi",
+     "short": "C. Yirenkyi",
+     "number": "8",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Chelsea": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "158626",
+     "name": "Emiliano Martínez",
+     "short": "E. Martínez",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "265918",
+     "name": "Maxence Lacroix",
+     "short": "M. Lacroix",
+     "number": "5",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "308947",
+     "name": "Malo Gusto",
+     "short": "M. Gusto",
+     "number": "27",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "368317",
+     "name": "Josh Acheampong",
+     "short": "J. Acheampong",
+     "number": "34",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "300331",
+     "name": "Pep Chavarría",
+     "short": "P. Chavarría",
+     "number": "29",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "289877",
+     "name": "Moisés Caicedo",
+     "short": "M. Caicedo",
+     "number": "25",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "296395",
+     "name": "Cole Palmer",
+     "short": "C. Palmer",
+     "number": "10",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "265653",
+     "name": "Morgan Rogers",
+     "short": "M. Rogers",
+     "number": "17",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "256115",
+     "name": "Pedro Neto",
+     "short": "P. Neto",
+     "number": "7",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "127262",
+     "name": "Jordan Henderson",
+     "short": "J. Henderson",
+     "number": "14",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "284960",
+     "name": "João Pedro",
+     "short": "João Pedro",
+     "number": "9",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "376274",
+     "name": "Geovany Quenda",
+     "short": "G. Quenda",
+     "number": "23",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "115271",
+     "name": "Danny Welbeck",
+     "short": "D. Welbeck",
+     "number": "18",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "376481",
+     "name": "Estêvão",
+     "short": "Estêvão",
+     "number": "41",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "339879",
+     "name": "Jamie Gittens",
+     "short": "J. Gittens",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "320760",
+     "name": "Valentín Barco",
+     "short": "V. Barco",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "308217",
+     "name": "Romeo Lavia",
+     "short": "R. Lavia",
+     "number": "45",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "399564",
+     "name": "Reggie Watson",
+     "short": "R. Watson",
+     "number": "31",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "332343",
+     "name": "Mike Penders",
+     "short": "M. Penders",
+     "number": "39",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "270190",
+     "name": "Wesley Fofana",
+     "short": "W. Fofana",
+     "number": "3",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {},
+ "xi_missing": {
+  "home": {
+   "att": 0.5634782608695652,
+   "def": 0.75
+  },
+  "away": {
+   "att": 0.36143561137196323,
+   "def": 1.45
+  }
+ }
+}
