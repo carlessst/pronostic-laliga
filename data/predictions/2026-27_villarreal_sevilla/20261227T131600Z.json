@@ -1,0 +1,376 @@
+{
+ "fixture_id": "2026-27_villarreal_sevilla",
+ "season": "2026-27",
+ "home": "Villarreal",
+ "away": "Sevilla",
+ "kickoff_utc": "2027-01-03T13:00:00+00:00",
+ "generated_at": "2026-12-27T13:16:00+00:00",
+ "cutoff": "2026-12-27T13:16:00+00:00",
+ "horizon_hours": 167.7,
+ "model_version": "dc-1.11-hl365-xg0.85-d0.18-e1-s1.3",
+ "data_version": "08465171f5774814",
+ "squad_key": [
+  0.575,
+  0.261,
+  0.164
+ ],
+ "models": {
+  "base": [
+   0.62086,
+   0.23003,
+   0.14911
+  ],
+  "squad": [
+   0.58894,
+   0.2516,
+   0.15946
+  ]
+ },
+ "lam_home": 1.9112327803911806,
+ "lam_away": 1.0166864524716552,
+ "rho": -0.03885221153922031,
+ "markets": {
+  "p_home": 0.6208626816976596,
+  "p_draw": 0.2300258824159361,
+  "p_away": 0.14911143588640385,
+  "p_1x": 0.8508885641135957,
+  "p_x2": 0.37913731830234,
+  "p_12": 0.7699741175840634,
+  "btts": 0.545749000154,
+  "home_clean_sheet": 0.3844810590973238,
+  "away_clean_sheet": 0.12772572448696382,
+  "exp_home": 1.9946687659736528,
+  "exp_away": 0.9482183907202731,
+  "over_0.5": 0.9420442162617118,
+  "under_0.5": 0.05795578373828825,
+  "over_1.5": 0.7977326302673755,
+  "under_1.5": 0.2022673697326245,
+  "over_2.5": 0.5627133550923719,
+  "under_2.5": 0.43728664490762814,
+  "over_3.5": 0.3412053274000978,
+  "under_3.5": 0.6587946725999022,
+  "over_4.5": 0.17480511566657245,
+  "under_4.5": 0.8251948843334276,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.10877846002575686
+   },
+   {
+    "score": "2-1",
+    "p": 0.1066357340176516
+   },
+   {
+    "score": "1-0",
+    "p": 0.10542151949614874
+   },
+   {
+    "score": "2-0",
+    "p": 0.10488556600553753
+   },
+   {
+    "score": "3-1",
+    "p": 0.06793523680520357
+   }
+  ],
+  "tail_mass": 5.475314049596669e-06
+ },
+ "grid": [
+  [
+   0.057956,
+   0.03889,
+   0.021355,
+   0.007237,
+   0.001839,
+   0.000374,
+   6.3e-05,
+   9e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.105422,
+   0.108778,
+   0.040815,
+   0.013832,
+   0.003516,
+   0.000715,
+   0.000121,
+   1.8e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.104886,
+   0.106636,
+   0.050866,
+   0.013218,
+   0.00336,
+   0.000683,
+   0.000116,
+   1.7e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.06682,
+   0.067935,
+   0.034534,
+   0.010982,
+   0.00214,
+   0.000435,
+   7.4e-05,
+   1.1e-05,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.031927,
+   0.03246,
+   0.016501,
+   0.005592,
+   0.001334,
+   0.000208,
+   3.5e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.012204,
+   0.012408,
+   0.006307,
+   0.002138,
+   0.000543,
+   0.000104,
+   1.3e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.003887,
+   0.003952,
+   0.002009,
+   0.000681,
+   0.000173,
+   3.5e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001061,
+   0.001079,
+   0.000549,
+   0.000186,
+   4.7e-05,
+   1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000254,
+   0.000258,
+   0.000131,
+   4.4e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   5.4e-05,
+   5.5e-05,
+   2.8e-05,
+   9e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-05,
+   1e-05,
+   5e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.5784958094828759,
+   0.22840804762141573,
+   0.19309614289570848
+  ],
+  "elo": null,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3
+ },
+ "factors": {
+  "mu": 0.24693730747166204,
+  "home_adv": 0.2570891338761948,
+  "rho": -0.03885221153922031,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3,
+  "attack_home": 0.22775345409446485,
+  "defense_home": -0.12300016441816991,
+  "attack_away": -0.10738837984412339,
+  "defense_away": -0.08403142682743428,
+  "n_home": 155,
+  "n_away": 155
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Villarreal",
+     "player": "Renato Veiga",
+     "kind": "lesió",
+     "detail": "Esguince de rodilla",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.2,
+     "ga_share": 0.016,
+     "starts": 0.9
+    },
+    {
+     "team": "Villarreal",
+     "player": "Santi Comesaña",
+     "kind": "sanció",
+     "detail": "Acumulación de tarjetas",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.035,
+     "starts": 0.75
+    },
+    {
+     "team": "Villarreal",
+     "player": "Tajon Buchanan",
+     "kind": "lesió",
+     "detail": "Lesión en el bíceps femoral de la pierna derecha",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.1,
+     "ga_share": 0.045,
+     "starts": 0.7
+    },
+    {
+     "team": "Villarreal",
+     "player": "Nathan-Dylan Saliba",
+     "kind": "lesió",
+     "detail": "Operado del tobillo",
+     "status": "baja hasta finales de febrero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.38
+    },
+    {
+     "team": "Villarreal",
+     "player": "Alassane Diatta",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0891,
+   "def_abs": 0.72,
+   "rest_days": 14.8125,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Sevilla",
+     "player": "Lucien Agoume",
+     "kind": "sanció",
+     "detail": "Acumulación de tarjetas",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.032,
+     "starts": 0.95
+    },
+    {
+     "team": "Sevilla",
+     "player": "Miguel Sierra",
+     "kind": "lesió",
+     "detail": "Luxación acromioclavicular",
+     "status": "Baja hasta enero",
+     "p_play": 0.2,
+     "ga_share": 0.047,
+     "starts": 0.4
+    },
+    {
+     "team": "Sevilla",
+     "player": "José Ángel Carmona",
+     "kind": "lesió",
+     "detail": "Fractura de tibia",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.35
+    },
+    {
+     "team": "Sevilla",
+     "player": "Peque",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta julio",
+     "p_play": 0.0,
+     "ga_share": 0.049,
+     "starts": 0.2
+    },
+    {
+     "team": "Sevilla",
+     "player": "Alfonso González",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta julio",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.15
+    }
+   ],
+   "att_abs": 0.1186,
+   "def_abs": 0.35,
+   "rest_days": 15.0,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
