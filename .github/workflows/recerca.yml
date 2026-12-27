@@ -5,6 +5,9 @@ on:
       parts:
         description: "fd, coaches, players, values (separats per espais)"
         default: "fd coaches"
+      leagues:
+        description: "Lligues (traspassos)"
+        default: "laliga premier seriea bundesliga"
 permissions:
   contents: write
 jobs:
@@ -28,6 +31,7 @@ jobs:
           BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
           CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}
           PARTS: ${{ inputs.parts }}
+          RECERCA_LLIGUES: ${{ inputs.leagues }}
         run: python -u scripts/recerca_dades.py $PARTS
       - name: Guardar
         if: always()
