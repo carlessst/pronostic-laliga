@@ -1,0 +1,21 @@
+name: "Ligue 1 (dades, prediccions i backtest)"
+on:
+  workflow_dispatch:
+    inputs:
+      backtest:
+        description: "Tornar a fer el backtest ara"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: pitchapi
+  cancel-in-progress: false
+jobs:
+  ligue1:
+    uses: ./.github/workflows/league.yml
+    with:
+      league: ligue1
+      tag: ligue1
+      backtest: ${{ inputs.backtest == true }}
+    secrets: inherit

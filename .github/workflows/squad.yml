@@ -6,7 +6,7 @@ on:
   schedule:
     - cron: "37 1 * * *"   # després de l'última jornada del dia
   workflow_run:  # i cada cop que arriben lesions noves (GitHub pot endarrerir els horaris hores senceres)
-    workflows: ["Lesions i data de tornada (BSD)"]
+    workflows: ["Lesions, tornades i traspassos (BSD)"]
     types: [completed]
 permissions:
   contents: write
