@@ -1,70 +1,70 @@
 {
- "generated_at": "2026-12-21T13:10:00+00:00",
+ "generated_at": "2026-12-28T14:51:00+00:00",
  "model": "dixon-coles",
  "n_by_season": {
   "2025-26": 380,
-  "2026-27": 150
+  "2026-27": 160
  },
  "variants": {
   "prev_imp": {
    "folds": {
     "2025-26->2026-27": {
      "beta": 0.0,
-     "log_loss_official": 1.0305029553836011,
-     "log_loss_with_absences": 1.0305029553836011
+     "log_loss_official": 1.021211876822088,
+     "log_loss_with_absences": 1.021211876822088
     },
     "2026-27->2025-26": {
-     "beta": 0.010000000000000009,
-     "log_loss_official": 1.0298924329383936,
-     "log_loss_with_absences": 1.0299029135101698
+     "beta": 0.020000000000000018,
+     "log_loss_official": 1.0298919786792493,
+     "log_loss_with_absences": 1.0299734818911555
     }
    },
-   "mean_gain": -5.240285888108431e-06
+   "mean_gain": -4.0751605953071035e-05
   },
   "prev_q": {
    "folds": {
     "2025-26->2026-27": {
      "beta": -0.09000000000000008,
-     "log_loss_official": 1.0305029553836011,
-     "log_loss_with_absences": 1.0297566989005165
+     "log_loss_official": 1.021211876822088,
+     "log_loss_with_absences": 1.0204841671535356
     },
     "2026-27->2025-26": {
      "beta": -1.5,
-     "log_loss_official": 1.0298924329383936,
-     "log_loss_with_absences": 1.033849990708126
+     "log_loss_official": 1.0298919786792493,
+     "log_loss_with_absences": 1.0338491903122886
     }
    },
-   "mean_gain": -0.0016056506433238527
+   "mean_gain": -0.0016147509822435069
   },
   "now_imp": {
    "folds": {
     "2025-26->2026-27": {
      "beta": 0.07000000000000006,
-     "log_loss_official": 1.0305029553836011,
-     "log_loss_with_absences": 1.0280845782183652
+     "log_loss_official": 1.021211876822088,
+     "log_loss_with_absences": 1.0193250821761666
     },
     "2026-27->2025-26": {
-     "beta": 0.08000000000000007,
-     "log_loss_official": 1.0298924329383936,
-     "log_loss_with_absences": 1.027806282597848
+     "beta": 0.07000000000000006,
+     "log_loss_official": 1.0298919786792493,
+     "log_loss_with_absences": 1.0277528465533514
     }
    },
-   "mean_gain": 0.002252263752890782
+   "mean_gain": 0.0020129633859096163
   },
   "now_q": {
    "folds": {
     "2025-26->2026-27": {
      "beta": 0.43999999999999995,
-     "log_loss_official": 1.0305029553836011,
-     "log_loss_with_absences": 1.0274140389235678
+     "log_loss_official": 1.021211876822088,
+     "log_loss_with_absences": 1.0179540537498735
     },
     "2026-27->2025-26": {
-     "beta": 1.17,
-     "log_loss_official": 1.0298924329383936,
-     "log_loss_with_absences": 1.0310789563629015
+     "beta": 1.23,
+     "log_loss_official": 1.0298919786792493,
+     "log_loss_with_absences": 1.0313962158883712
     }
    },
-   "mean_gain": 0.0009511965177627646
+   "mean_gain": 0.0008767929315462997
   }
  },
  "enters_official_model": false
