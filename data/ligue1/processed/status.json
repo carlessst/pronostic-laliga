@@ -1,0 +1,46 @@
+{
+ "league": "Ligue 1",
+ "last_success_utc": "2026-12-28T23:30:00+00:00",
+ "model_version": "dc-1.11",
+ "sources": {
+  "football-data": true,
+  "espn": true
+ },
+ "n_matches": 4435,
+ "n_errors": 0,
+ "new_predictions": 9,
+ "new_event_predictions": 0,
+ "half_life_days": 240,
+ "xg_weight": 0.5,
+ "use_context": false,
+ "squad_model": null,
+ "draw_boost": 0.0,
+ "elo_weight": 0.7,
+ "sharpen": 1.0,
+ "elo_k": 20,
+ "crests_missing": [],
+ "elo": {
+  "Paris SG": 1811.4,
+  "Marseille": 1620.1,
+  "Lille": 1590.7,
+  "Nice": 1496.2,
+  "Lyon": 1589.5,
+  "Rennes": 1581.3,
+  "Monaco": 1590.8,
+  "Strasbourg": 1498.7,
+  "Brest": 1503.6,
+  "Lens": 1603.8,
+  "Toulouse": 1519.8,
+  "Le Havre": 1369.9,
+  "Auxerre": 1436.4,
+  "Angers": 1360.3,
+  "Paris FC": 1521.7,
+  "Lorient": 1504.8,
+  "Le Mans": 1375.9,
+  "Troyes": 1354.8
+ },
+ "integrity": {
+  "errors": 0,
+  "warnings": 5
+ }
+}
