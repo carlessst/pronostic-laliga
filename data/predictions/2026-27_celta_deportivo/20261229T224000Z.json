@@ -1,0 +1,338 @@
+{
+ "fixture_id": "2026-27_celta_deportivo",
+ "season": "2026-27",
+ "home": "Celta",
+ "away": "Deportivo",
+ "kickoff_utc": "2027-01-03T20:00:00+00:00",
+ "generated_at": "2026-12-29T22:40:00+00:00",
+ "cutoff": "2026-12-29T22:40:00+00:00",
+ "horizon_hours": 117.3,
+ "model_version": "dc-1.11-hl365-xg0.85-d0.18-e1-s1.3",
+ "data_version": "8088fbb25f1f437b",
+ "squad_key": [
+  0.495,
+  0.28,
+  0.225
+ ],
+ "models": {
+  "base": [
+   0.59067,
+   0.25371,
+   0.15562
+  ],
+  "squad": [
+   0.52431,
+   0.27315,
+   0.20254
+  ]
+ },
+ "lam_home": 1.727426437209903,
+ "lam_away": 0.9384555977313433,
+ "rho": -0.038099624161152625,
+ "markets": {
+  "p_home": 0.5906685744588407,
+  "p_draw": 0.25371387635306913,
+  "p_away": 0.15561754918809007,
+  "p_1x": 0.8443824508119098,
+  "p_x2": 0.4093314255411592,
+  "p_12": 0.7462861236469307,
+  "btts": 0.5048921911366923,
+  "home_clean_sheet": 0.4138652030328251,
+  "away_clean_sheet": 0.1574951871500091,
+  "exp_home": 1.7966142880347469,
+  "exp_away": 0.8756392781352736,
+  "over_0.5": 0.9237474186804734,
+  "under_0.5": 0.07625258131952661,
+  "over_1.5": 0.7528783488300308,
+  "under_1.5": 0.2471216511699692,
+  "over_2.5": 0.4977192129391728,
+  "under_2.5": 0.5022807870608272,
+  "over_3.5": 0.28176046836913676,
+  "under_3.5": 0.7182395316308632,
+  "over_4.5": 0.1328051065684459,
+  "under_4.5": 0.8671948934315541,
+  "top_scores": [
+   {
+    "score": "1-0",
+    "p": 0.12320374259832614
+   },
+   {
+    "score": "1-1",
+    "p": 0.1208589904279933
+   },
+   {
+    "score": "2-0",
+    "p": 0.11035854954525685
+   },
+   {
+    "score": "2-1",
+    "p": 0.10356659857825809
+   },
+   {
+    "score": "0-0",
+    "p": 0.07625258131952649
+   }
+  ],
+  "tail_mass": 2.126726500129017e-06
+ },
+ "grid": [
+  [
+   0.076253,
+   0.047665,
+   0.023942,
+   0.007489,
+   0.001757,
+   0.00033,
+   5.2e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.123204,
+   0.120859,
+   0.041357,
+   0.012937,
+   0.003035,
+   0.00057,
+   8.9e-05,
+   1.2e-05,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.110359,
+   0.103567,
+   0.047184,
+   0.011174,
+   0.002622,
+   0.000492,
+   7.7e-05,
+   1e-05,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.063545,
+   0.059635,
+   0.027982,
+   0.008499,
+   0.00151,
+   0.000283,
+   4.4e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.027443,
+   0.025754,
+   0.012084,
+   0.00378,
+   0.000861,
+   0.000122,
+   1.9e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.009481,
+   0.008897,
+   0.004175,
+   0.001306,
+   0.000306,
+   5.6e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.00273,
+   0.002562,
+   0.001202,
+   0.000376,
+   8.8e-05,
+   1.7e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000674,
+   0.000632,
+   0.000297,
+   9.3e-05,
+   2.2e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000145,
+   0.000136,
+   6.4e-05,
+   2e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2.8e-05,
+   2.6e-05,
+   1.2e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   5e-06,
+   5e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.5553030723563437,
+   0.24566350842654106,
+   0.19903341921711515
+  ],
+  "elo": null,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3
+ },
+ "factors": {
+  "mu": 0.2451996274894156,
+  "home_adv": 0.25696549989398143,
+  "rho": -0.038099624161152625,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3,
+  "attack_home": -0.06034593013102921,
+  "defense_home": -0.0825702248412545,
+  "attack_away": -0.22614913867679676,
+  "defense_away": 0.1048134951199583,
+  "n_home": 154,
+  "n_away": 17
+ },
+ "quality": {
+  "tier": "mitjana",
+  "reasons": [
+   "Deportivo: només 17 partits recents a Primera"
+  ]
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Celta",
+     "player": "Sebastián Cáceres",
+     "kind": "lesió",
+     "detail": "Lesión en el bíceps femoral derecho",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.2,
+     "ga_share": 0.0,
+     "starts": 0.64
+    },
+    {
+     "team": "Celta",
+     "player": "Carl Starfelt",
+     "kind": "lesió",
+     "detail": "Lesión en el semimembranoso",
+     "status": "Principios de febrero",
+     "p_play": 0.0,
+     "ga_share": 0.027,
+     "starts": 0.55
+    },
+    {
+     "team": "Celta",
+     "player": "Álvaro Núñez",
+     "kind": "lesió",
+     "detail": "Operado de apendicitis",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.1,
+     "ga_share": 0.0,
+     "starts": 0.45
+    },
+    {
+     "team": "Celta",
+     "player": "Iago Aspas",
+     "kind": "lesió",
+     "detail": "Rotura fibrilar en el bíceps femoral",
+     "status": "Baja hasta mediados de enero",
+     "p_play": 0.0,
+     "ga_share": 0.094,
+     "starts": 0.3
+    },
+    {
+     "team": "Celta",
+     "player": "Borja Iglesias",
+     "kind": "lesió",
+     "detail": "Molestias en el gemelo",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.1,
+     "ga_share": 0.08,
+     "starts": 0.3
+    }
+   ],
+   "att_abs": 0.1928,
+   "def_abs": 1.4641,
+   "rest_days": 14.197916666666666,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Deportivo",
+     "player": "Noé Carrillo",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0,
+   "def_abs": 0.0,
+   "rest_days": 14.0,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
