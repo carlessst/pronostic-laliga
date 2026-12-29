@@ -43,7 +43,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Tests
         run: python -m pytest -q
-      - name: Champions League (calendari, pronòstics i simulació)
+      - name: Champions, Europa League i Conference (calendari, pronòstics, simulació i força de les lligues)
         run: python -m predictor.champions
         continue-on-error: true  # si falla, la web es fa amb el que ja hi havia
       - name: Pipeline
