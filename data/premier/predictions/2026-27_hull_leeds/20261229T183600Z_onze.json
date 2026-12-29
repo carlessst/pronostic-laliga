@@ -1,0 +1,571 @@
+{
+ "fixture_id": "2026-27_hull_leeds",
+ "season": "2026-27",
+ "home": "Hull",
+ "away": "Leeds",
+ "kickoff_utc": "2026-12-29T19:30:00+00:00",
+ "generated_at": "2026-12-29T18:36:00+00:00",
+ "cutoff": "2026-12-29T18:36:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.9,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.005575194534985,
+ "lam_away": 1.4631387749254332,
+ "rho": -0.13676948618011833,
+ "markets": {
+  "p_home": 0.2642537631881326,
+  "p_draw": 0.3109191997648466,
+  "p_away": 0.42482703704702074,
+  "p_1x": 0.5751729629529791,
+  "p_x2": 0.7357462368118673,
+  "p_12": 0.6890808002351534,
+  "btts": 0.5083734143087097,
+  "home_clean_sheet": 0.24767788604884042,
+  "away_clean_sheet": 0.35029300272228986,
+  "exp_home": 1.0444852692735558,
+  "exp_away": 1.405829000137664,
+  "over_0.5": 0.89365569692016,
+  "under_0.5": 0.10634430307984,
+  "over_1.5": 0.7207414063308023,
+  "under_1.5": 0.2792585936691977,
+  "over_2.5": 0.4422994150900817,
+  "under_2.5": 0.5577005849099184,
+  "over_3.5": 0.2333876949171664,
+  "under_3.5": 0.7666123050828336,
+  "over_4.5": 0.10266926564955574,
+  "under_4.5": 0.8973307343504443,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.14806796746388465
+   },
+   {
+    "score": "0-0",
+    "p": 0.10634430307984007
+   },
+   {
+    "score": "0-1",
+    "p": 0.09872198252915684
+   },
+   {
+    "score": "1-2",
+    "p": 0.08420559615286222
+   },
+   {
+    "score": "0-2",
+    "p": 0.0837387364072778
+   }
+  ],
+  "tail_mass": 4.445414191200925e-07
+ },
+ "grid": [
+  [
+   0.106344,
+   0.098722,
+   0.083739,
+   0.04084,
+   0.014939,
+   0.004372,
+   0.001066,
+   0.000223,
+   4.1e-05,
+   7e-06,
+   1e-06
+  ],
+  [
+   0.074192,
+   0.148068,
+   0.084206,
+   0.041068,
+   0.015022,
+   0.004396,
+   0.001072,
+   0.000224,
+   4.1e-05,
+   7e-06,
+   1e-06
+  ],
+  [
+   0.046635,
+   0.068234,
+   0.04791,
+   0.020649,
+   0.007553,
+   0.00221,
+   0.000539,
+   0.000113,
+   2.1e-05,
+   3e-06,
+   0.0
+  ],
+  [
+   0.015632,
+   0.022871,
+   0.016732,
+   0.007832,
+   0.002532,
+   0.000741,
+   0.000181,
+   3.8e-05,
+   7e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.00393,
+   0.00575,
+   0.004206,
+   0.002051,
+   0.00072,
+   0.000186,
+   4.5e-05,
+   9e-06,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.00079,
+   0.001156,
+   0.000846,
+   0.000413,
+   0.000151,
+   4.2e-05,
+   9e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000132,
+   0.000194,
+   0.000142,
+   6.9e-05,
+   2.5e-05,
+   7e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.9e-05,
+   2.8e-05,
+   2e-05,
+   1e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   3e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.24263696771037227,
+   0.29744744588265054,
+   0.45991558640697716
+  ],
+  "elo": [
+   0.359157,
+   0.280642,
+   0.3602
+  ],
+  "draw_boost": 0.15,
+  "elo_weight": 0.7,
+  "sharpen": 1.1
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Hull": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "284199",
+     "name": "Konstantinos Tzolakis",
+     "short": "K. Tzolakis",
+     "number": "19",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "210139",
+     "name": "Paddy McNair",
+     "short": "P. McNair",
+     "number": "17",
+     "pos": "CD-L",
+     "starter": true
+    },
+    {
+     "id": "178051",
+     "name": "Semi Ajayi",
+     "short": "S. Ajayi",
+     "number": "6",
+     "pos": "CD-R",
+     "starter": true
+    },
+    {
+     "id": "243576",
+     "name": "Ryan Giles",
+     "short": "R. Giles",
+     "number": "3",
+     "pos": "LB",
+     "starter": true
+    },
+    {
+     "id": "168424",
+     "name": "John Egan",
+     "short": "J. Egan",
+     "number": "15",
+     "pos": "RB",
+     "starter": true
+    },
+    {
+     "id": "277531",
+     "name": "Joe Gelhardt",
+     "short": "J. Gelhardt",
+     "number": "11",
+     "pos": "AM",
+     "starter": true
+    },
+    {
+     "id": "249851",
+     "name": "Regan Slater",
+     "short": "R. Slater",
+     "number": "27",
+     "pos": "LM",
+     "starter": true
+    },
+    {
+     "id": "153613",
+     "name": "Matt Crooks",
+     "short": "M. Crooks",
+     "number": "25",
+     "pos": "RM",
+     "starter": true
+    },
+    {
+     "id": "366363",
+     "name": "Ilyas Ansah",
+     "short": "I. Ansah",
+     "number": "28",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "250478",
+     "name": "Sorba Thomas",
+     "short": "S. Thomas",
+     "number": "7",
+     "pos": "AM-L",
+     "starter": true
+    },
+    {
+     "id": "320417",
+     "name": "Mohamed Belloumi",
+     "short": "M. Belloumi",
+     "number": "10",
+     "pos": "AM-R",
+     "starter": true
+    },
+    {
+     "id": "191603",
+     "name": "Dillon Phillips",
+     "short": "D. Phillips",
+     "number": "12",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "5339539",
+     "name": "Ben Robinson",
+     "short": "B. Robinson",
+     "number": "52",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "387657",
+     "name": "Christos Mouzakitis",
+     "short": "C. Mouzakitis",
+     "number": "36",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "326187",
+     "name": "Charlie Hughes",
+     "short": "C. Hughes",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "306557",
+     "name": "Mohamed-Ali Cho",
+     "short": "M. Cho",
+     "number": "50",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "354149",
+     "name": "Jens Hjerto Dahl",
+     "short": "J. Hjerto Dahl",
+     "number": "14",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "157933",
+     "name": "Jack Butland",
+     "short": "J. Butland",
+     "number": "1",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "239750",
+     "name": "Abdülkadir Ömür",
+     "short": "A. Ömür",
+     "number": "33",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "392320",
+     "name": "Lucas Herrington",
+     "short": "L. Herrington",
+     "number": "22",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Leeds": {
+   "formation": "3-4-2-1",
+   "players": [
+    {
+     "id": "307118",
+     "name": "James Trafford",
+     "short": "J. Trafford",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "212237",
+     "name": "Nico Elvedi",
+     "short": "N. Elvedi",
+     "number": "30",
+     "pos": "CD",
+     "starter": true
+    },
+    {
+     "id": "318390",
+     "name": "Tarik Muharemovic",
+     "short": "T. Muharemovic",
+     "number": "5",
+     "pos": "CD-L",
+     "starter": true
+    },
+    {
+     "id": "232325",
+     "name": "Joe Rodon",
+     "short": "J. Rodon",
+     "number": "6",
+     "pos": "CD-R",
+     "starter": true
+    },
+    {
+     "id": "253173",
+     "name": "Ao Tanaka",
+     "short": "A. Tanaka",
+     "number": "22",
+     "pos": "CM-L",
+     "starter": true
+    },
+    {
+     "id": "241317",
+     "name": "Ethan Ampadu",
+     "short": "E. Ampadu",
+     "number": "4",
+     "pos": "CM-R",
+     "starter": true
+    },
+    {
+     "id": "231863",
+     "name": "James Justin",
+     "short": "J. Justin",
+     "number": "24",
+     "pos": "LM",
+     "starter": true
+    },
+    {
+     "id": "243408",
+     "name": "Jayden Bogle",
+     "short": "J. Bogle",
+     "number": "2",
+     "pos": "RM",
+     "starter": true
+    },
+    {
+     "id": "197717",
+     "name": "Dominic Calvert-Lewin",
+     "short": "D. Calvert-Lewin",
+     "number": "9",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "270641",
+     "name": "Noah Okafor",
+     "short": "N. Okafor",
+     "number": "19",
+     "pos": "CF-L",
+     "starter": true
+    },
+    {
+     "id": "251658",
+     "name": "Sean Longstaff",
+     "short": "S. Longstaff",
+     "number": "8",
+     "pos": "CF-R",
+     "starter": true
+    },
+    {
+     "id": "194801",
+     "name": "Harry Wilson",
+     "short": "H. Wilson",
+     "number": "10",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "258956",
+     "name": "Lukas Nmecha",
+     "short": "L. Nmecha",
+     "number": "14",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "250166",
+     "name": "Gabriel Gudmundsson",
+     "short": "G. Gudmundsson",
+     "number": "3",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "203072",
+     "name": "Daniel James",
+     "short": "D. James",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "30116",
+     "name": "Ilia Gruev",
+     "short": "I. Gruev",
+     "number": "44",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "265923",
+     "name": "Melvin Bard",
+     "short": "M. Bard",
+     "number": "26",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "274649",
+     "name": "Jaka Bijol",
+     "short": "J. Bijol",
+     "number": "15",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "184550",
+     "name": "Michael Zetterer",
+     "short": "M. Zetterer",
+     "number": "16",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "304802",
+     "name": "Anton Stach",
+     "short": "A. Stach",
+     "number": "18",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {},
+ "xi_missing": {
+  "home": {
+   "att": 0.5088544517423828,
+   "def": 1.9333333333333333
+  },
+  "away": {
+   "att": 0.36477082858661813,
+   "def": 0.0
+  }
+ }
+}
