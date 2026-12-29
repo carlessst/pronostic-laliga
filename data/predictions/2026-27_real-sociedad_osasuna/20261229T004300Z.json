@@ -1,0 +1,346 @@
+{
+ "fixture_id": "2026-27_real-sociedad_osasuna",
+ "season": "2026-27",
+ "home": "Real Sociedad",
+ "away": "Osasuna",
+ "kickoff_utc": "2027-01-02T17:30:00+00:00",
+ "generated_at": "2026-12-29T00:43:00+00:00",
+ "cutoff": "2026-12-29T00:43:00+00:00",
+ "horizon_hours": 112.8,
+ "model_version": "dc-1.11-hl365-xg0.85-d0.18-e1-s1.3",
+ "data_version": "7b4197d7dcb67fcc",
+ "squad_key": [
+  0.54,
+  0.263,
+  0.197
+ ],
+ "models": {
+  "base": [
+   0.50719,
+   0.26602,
+   0.22679
+  ],
+  "squad": [
+   0.53015,
+   0.264,
+   0.20585
+  ]
+ },
+ "lam_home": 1.6676753302441267,
+ "lam_away": 1.1646113440013288,
+ "rho": -0.03851355665385818,
+ "markets": {
+  "p_home": 0.5071910608875643,
+  "p_draw": 0.2660221614750991,
+  "p_away": 0.2267867776373369,
+  "p_1x": 0.7732132223626633,
+  "p_x2": 0.492808939112436,
+  "p_12": 0.7339778385249012,
+  "btts": 0.565263858353547,
+  "home_clean_sheet": 0.326225381442421,
+  "away_clean_sheet": 0.17554871504314137,
+  "exp_home": 1.7110985508626466,
+  "exp_away": 1.114288694771531,
+  "over_0.5": 0.9329620451608908,
+  "under_0.5": 0.06703795483910924,
+  "over_1.5": 0.7797233499314815,
+  "under_1.5": 0.2202766500685185,
+  "over_2.5": 0.5340626428197778,
+  "under_2.5": 0.4659373571802222,
+  "over_3.5": 0.31626300536853263,
+  "under_3.5": 0.6837369946314673,
+  "over_4.5": 0.15617389304386772,
+  "under_4.5": 0.8438261069561322,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.1258048756403356
+   },
+   {
+    "score": "2-1",
+    "p": 0.09934791373607268
+   },
+   {
+    "score": "1-0",
+    "p": 0.09771613818377746
+   },
+   {
+    "score": "2-0",
+    "p": 0.08530563801202276
+   },
+   {
+    "score": "0-0",
+    "p": 0.0670379548391092
+   }
+  ],
+  "tail_mass": 1.5666555306381724e-06
+ },
+ "grid": [
+  [
+   0.067038,
+   0.055523,
+   0.03455,
+   0.013413,
+   0.003905,
+   0.00091,
+   0.000177,
+   2.9e-05,
+   4e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.097716,
+   0.125805,
+   0.057619,
+   0.022368,
+   0.006512,
+   0.001517,
+   0.000294,
+   4.9e-05,
+   7e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.085306,
+   0.099348,
+   0.058819,
+   0.018651,
+   0.00543,
+   0.001265,
+   0.000246,
+   4.1e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.047421,
+   0.055227,
+   0.032159,
+   0.012693,
+   0.003019,
+   0.000703,
+   0.000136,
+   2.3e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.019771,
+   0.023025,
+   0.013408,
+   0.005205,
+   0.001541,
+   0.000293,
+   5.7e-05,
+   9e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.006594,
+   0.00768,
+   0.004472,
+   0.001736,
+   0.000505,
+   0.00012,
+   1.9e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001833,
+   0.002135,
+   0.001243,
+   0.000483,
+   0.00014,
+   3.3e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000437,
+   0.000509,
+   0.000296,
+   0.000115,
+   3.3e-05,
+   8e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   9.1e-05,
+   0.000106,
+   6.2e-05,
+   2.4e-05,
+   7e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.7e-05,
+   2e-05,
+   1.1e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3e-06,
+   3e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.4867893573914695,
+   0.2511188085959831,
+   0.2620918340125473
+  ],
+  "elo": null,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3
+ },
+ "factors": {
+  "mu": 0.24614890404809828,
+  "home_adv": 0.2570115372564899,
+  "rho": -0.03851355665385818,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3,
+  "attack_home": 0.02050898102753204,
+  "defense_home": 0.009664231551636412,
+  "attack_away": -0.1034257145416549,
+  "defense_away": -0.012238783478197759,
+  "n_home": 156,
+  "n_away": 155
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Real Sociedad",
+     "player": "Ander Barrenetxea",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Baja hasta mayo",
+     "p_play": 0.0,
+     "ga_share": 0.111,
+     "starts": 0.75
+    },
+    {
+     "team": "Real Sociedad",
+     "player": "Job Ochieng",
+     "kind": "lesió",
+     "detail": "Esguince de tobillo",
+     "status": "Duda para la jornada 20",
+     "p_play": 0.3,
+     "ga_share": 0.069,
+     "starts": 0.3
+    },
+    {
+     "team": "Real Sociedad",
+     "player": "Álvaro Odriozola",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja confirmada para la jornada 18",
+     "p_play": 0.0,
+     "ga_share": 0.019,
+     "starts": 0.1
+    },
+    {
+     "team": "Real Sociedad",
+     "player": "Jon Gorrotxategi",
+     "kind": "lesió",
+     "detail": "Fractura de nariz",
+     "status": "Disponible para la jornada 18",
+     "p_play": 0.6,
+     "ga_share": 0.0,
+     "starts": 0.0
+    },
+    {
+     "team": "Real Sociedad",
+     "player": "Carlos Soler",
+     "kind": "lesió",
+     "detail": "Trabajo al margen",
+     "status": "Disponible para la jornada 18",
+     "p_play": 0.6,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1783,
+   "def_abs": 0.1,
+   "rest_days": 13.895833333333334,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Osasuna",
+     "player": "Jon Moncayola",
+     "kind": "sanció",
+     "detail": "Acumulación de tarjetas",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.95
+    },
+    {
+     "team": "Osasuna",
+     "player": "Boyomo",
+     "kind": "sanció",
+     "detail": "Roja directa",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.034,
+     "starts": 0.7
+    }
+   ],
+   "att_abs": 0.0345,
+   "def_abs": 0.7,
+   "rest_days": 14.0,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
