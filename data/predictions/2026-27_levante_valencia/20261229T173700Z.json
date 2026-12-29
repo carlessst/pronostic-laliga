@@ -1,0 +1,366 @@
+{
+ "fixture_id": "2026-27_levante_valencia",
+ "season": "2026-27",
+ "home": "Levante",
+ "away": "Valencia",
+ "kickoff_utc": "2027-01-02T15:15:00+00:00",
+ "generated_at": "2026-12-29T17:37:00+00:00",
+ "cutoff": "2026-12-29T17:37:00+00:00",
+ "horizon_hours": 93.6,
+ "model_version": "dc-1.11-hl365-xg0.85-d0.18-e1-s1.3",
+ "data_version": "539f4f55e0f87b73",
+ "squad_key": [
+  0.333,
+  0.29,
+  0.376
+ ],
+ "models": {
+  "base": [
+   0.38062,
+   0.29083,
+   0.32855
+  ],
+  "squad": [
+   0.34738,
+   0.29085,
+   0.36177
+  ]
+ },
+ "lam_home": 1.3988827570898792,
+ "lam_away": 1.3088230208539664,
+ "rho": -0.038510904141635736,
+ "markets": {
+  "p_home": 0.3806195036710753,
+  "p_draw": 0.2908334701407122,
+  "p_away": 0.32854702618821274,
+  "p_1x": 0.6714529738117875,
+  "p_x2": 0.6193804963289249,
+  "p_12": 0.709166529859288,
+  "btts": 0.5601712993407328,
+  "home_clean_sheet": 0.27312832245054786,
+  "away_clean_sheet": 0.24450724975712293,
+  "exp_home": 1.3974808185525105,
+  "exp_away": 1.290131124629828,
+  "over_0.5": 0.9221931284515966,
+  "under_0.5": 0.07780687154840338,
+  "over_1.5": 0.7566801967813197,
+  "under_1.5": 0.2433198032186803,
+  "over_2.5": 0.5000930206000668,
+  "under_2.5": 0.4999069793999332,
+  "over_3.5": 0.2866799387636477,
+  "under_3.5": 0.7133200612363523,
+  "over_4.5": 0.1353133426245219,
+  "under_4.5": 0.8646866573754781,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.1381977083649385
+   },
+   {
+    "score": "1-0",
+    "p": 0.08706234413277072
+   },
+   {
+    "score": "2-1",
+    "p": 0.083931253052161
+   },
+   {
+    "score": "0-1",
+    "p": 0.07845058753750633
+   },
+   {
+    "score": "0-0",
+    "p": 0.0778068715484034
+   }
+  ],
+  "tail_mass": 4.2714569714608075e-07
+ },
+ "grid": [
+  [
+   0.077807,
+   0.078451,
+   0.054262,
+   0.023673,
+   0.007746,
+   0.002028,
+   0.000442,
+   8.3e-05,
+   1.4e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.087062,
+   0.138198,
+   0.075906,
+   0.033116,
+   0.010836,
+   0.002836,
+   0.000619,
+   0.000116,
+   1.9e-05,
+   3e-06,
+   0.0
+  ],
+  [
+   0.064127,
+   0.083931,
+   0.06091,
+   0.023163,
+   0.007579,
+   0.001984,
+   0.000433,
+   8.1e-05,
+   1.3e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.029902,
+   0.039137,
+   0.025611,
+   0.012391,
+   0.003534,
+   0.000925,
+   0.000202,
+   3.8e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.010457,
+   0.013687,
+   0.008957,
+   0.003908,
+   0.001418,
+   0.000324,
+   7.1e-05,
+   1.3e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.002926,
+   0.003829,
+   0.002506,
+   0.001093,
+   0.000358,
+   0.000104,
+   2e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000682,
+   0.000893,
+   0.000584,
+   0.000255,
+   8.3e-05,
+   2.2e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000136,
+   0.000178,
+   0.000117,
+   5.1e-05,
+   1.7e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2.4e-05,
+   3.1e-05,
+   2e-05,
+   9e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   4e-06,
+   5e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.38729278165630726,
+   0.26685500604039386,
+   0.34585221230329916
+  ],
+  "elo": null,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3
+ },
+ "factors": {
+  "mu": 0.24660400567985752,
+  "home_adv": 0.25699666065026644,
+  "rho": -0.038510904141635736,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3,
+  "attack_home": -0.055241170215655784,
+  "defense_home": 0.17116348893304423,
+  "attack_away": -0.14863921861795862,
+  "defense_away": -0.11268560873931162,
+  "n_home": 55,
+  "n_away": 155
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Levante",
+     "player": "Manu Sánchez",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta junio",
+     "p_play": 0.0,
+     "ga_share": 0.02,
+     "starts": 0.9
+    },
+    {
+     "team": "Levante",
+     "player": "Jeremy Toljan",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.5,
+     "ga_share": 0.041,
+     "starts": 0.7
+    },
+    {
+     "team": "Levante",
+     "player": "Nacho Pérez",
+     "kind": "sanció",
+     "detail": "Doble amarilla",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.043,
+     "starts": 0.6
+    },
+    {
+     "team": "Levante",
+     "player": "Oriol Rey",
+     "kind": "lesió",
+     "detail": "Rotura en el recto interno",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.3,
+     "ga_share": 0.043,
+     "starts": 0.5
+    }
+   ],
+   "att_abs": 0.1133,
+   "def_abs": 1.85,
+   "rest_days": 12.90625,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Valencia",
+     "player": "Arnaut Danjuma",
+     "kind": "lesió",
+     "detail": "Molestias en el pie",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.5,
+     "ga_share": 0.138,
+     "starts": 0.65
+    },
+    {
+     "team": "Valencia",
+     "player": "Diego López",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta diciembre",
+     "p_play": 0.0,
+     "ga_share": 0.044,
+     "starts": 0.3
+    },
+    {
+     "team": "Valencia",
+     "player": "Jesús Vázquez",
+     "kind": "lesió",
+     "detail": "Rotura fibrilar en el aductor",
+     "status": "Baja hasta finales de enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.3
+    },
+    {
+     "team": "Valencia",
+     "player": "David Otorbi",
+     "kind": "lesió",
+     "detail": "Molestias en el muslo",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.2,
+     "ga_share": 0.048,
+     "starts": 0.15
+    },
+    {
+     "team": "Valencia",
+     "player": "Aliou Dieng",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.14
+    }
+   ],
+   "att_abs": 0.1515,
+   "def_abs": 0.3,
+   "rest_days": 14.0,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}

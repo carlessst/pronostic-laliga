@@ -1,0 +1,388 @@
+{
+ "fixture_id": "2026-27_malaga_elche",
+ "season": "2026-27",
+ "home": "Málaga",
+ "away": "Elche",
+ "kickoff_utc": "2027-01-03T17:30:00+00:00",
+ "generated_at": "2026-12-29T17:37:00+00:00",
+ "cutoff": "2026-12-29T17:37:00+00:00",
+ "horizon_hours": 119.9,
+ "model_version": "dc-1.11-hl365-xg0.85-d0.18-e1-s1.3",
+ "data_version": "539f4f55e0f87b73",
+ "squad_key": [
+  0.344,
+  0.284,
+  0.371
+ ],
+ "models": {
+  "base": [
+   0.37485,
+   0.28644,
+   0.33871
+  ],
+  "squad": [
+   0.35333,
+   0.28518,
+   0.36149
+  ]
+ },
+ "lam_home": 1.4155410929562027,
+ "lam_away": 1.352566833573541,
+ "rho": -0.038510904141635736,
+ "markets": {
+  "p_home": 0.374852251479425,
+  "p_draw": 0.2864378892363285,
+  "p_away": 0.33870985928424624,
+  "p_1x": 0.6612901407157535,
+  "p_x2": 0.6251477485205748,
+  "p_12": 0.7135621107636713,
+  "btts": 0.5715509701083737,
+  "home_clean_sheet": 0.26056899892565916,
+  "away_clean_sheet": 0.24113095593940237,
+  "exp_home": 1.412082867294238,
+  "exp_away": 1.3368888000549524,
+  "over_0.5": 0.9267490750265647,
+  "under_0.5": 0.07325092497343533,
+  "over_1.5": 0.7673543527611719,
+  "under_1.5": 0.23264564723882808,
+  "over_2.5": 0.5151057369538367,
+  "under_2.5": 0.48489426304616334,
+  "over_3.5": 0.30006761046088815,
+  "under_3.5": 0.6999323895391119,
+  "over_4.5": 0.14445999316904026,
+  "under_4.5": 0.8555400068309598,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.13564659000382415
+   },
+   {
+    "score": "2-1",
+    "p": 0.08336216566513065
+   },
+   {
+    "score": "1-0",
+    "p": 0.08254400338913433
+   },
+   {
+    "score": "1-2",
+    "p": 0.07781152813622945
+   },
+   {
+    "score": "0-1",
+    "p": 0.07685071887625854
+   }
+  ],
+  "tail_mass": 5.170101023965756e-07
+ },
+ "grid": [
+  [
+   0.073251,
+   0.076851,
+   0.054969,
+   0.024783,
+   0.00838,
+   0.002267,
+   0.000511,
+   9.9e-05,
+   1.7e-05,
+   3e-06,
+   0.0
+  ],
+  [
+   0.082544,
+   0.135647,
+   0.077812,
+   0.035082,
+   0.011863,
+   0.003209,
+   0.000723,
+   0.00014,
+   2.4e-05,
+   4e-06,
+   0.0
+  ],
+  [
+   0.061633,
+   0.083362,
+   0.06252,
+   0.02483,
+   0.008396,
+   0.002271,
+   0.000512,
+   9.9e-05,
+   1.7e-05,
+   3e-06,
+   0.0
+  ],
+  [
+   0.029081,
+   0.039334,
+   0.026601,
+   0.0133,
+   0.003962,
+   0.001072,
+   0.000242,
+   4.7e-05,
+   8e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.010291,
+   0.01392,
+   0.009414,
+   0.004244,
+   0.001592,
+   0.000379,
+   8.5e-05,
+   1.7e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.002914,
+   0.003941,
+   0.002665,
+   0.001202,
+   0.000406,
+   0.000122,
+   2.4e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000687,
+   0.00093,
+   0.000629,
+   0.000283,
+   9.6e-05,
+   2.6e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000139,
+   0.000188,
+   0.000127,
+   5.7e-05,
+   1.9e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2.5e-05,
+   3.3e-05,
+   2.2e-05,
+   1e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   4e-06,
+   5e-06,
+   4e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.3825525161255692,
+   0.26359677165232515,
+   0.3538507122221054
+  ],
+  "elo": null,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3
+ },
+ "factors": {
+  "mu": 0.24660400567985752,
+  "home_adv": 0.25699666065026644,
+  "rho": -0.038510904141635736,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3,
+  "attack_home": -0.24301759075182522,
+  "defense_home": 0.2487525789398271,
+  "attack_away": -0.1933524392602534,
+  "defense_away": 0.08692878027038499,
+  "n_home": 17,
+  "n_away": 78
+ },
+ "quality": {
+  "tier": "mitjana",
+  "reasons": [
+   "Málaga: només 17 partits recents a Primera"
+  ]
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Málaga",
+     "player": "Rafa Garrido",
+     "kind": "lesió",
+     "detail": "Lesión en los isquiotibiales",
+     "status": "Baja hasta febrero-marzo",
+     "p_play": 0.0,
+     "ga_share": 0.067,
+     "starts": 0.92
+    },
+    {
+     "team": "Málaga",
+     "player": "Carlos Dotor",
+     "kind": "lesió",
+     "detail": "Lesión en el bíceps femoral",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.1,
+     "ga_share": 0.118,
+     "starts": 0.85
+    },
+    {
+     "team": "Málaga",
+     "player": "Dani Lorenzo",
+     "kind": "lesió",
+     "detail": "Lesión en el sóleo",
+     "status": "Baja hasta mediados de enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.73
+    },
+    {
+     "team": "Málaga",
+     "player": "José Salinas",
+     "kind": "lesió",
+     "detail": "Fractura de nariz",
+     "status": "Disponible para la jornada 18",
+     "p_play": 0.3,
+     "ga_share": 0.0,
+     "starts": 0.5
+    },
+    {
+     "team": "Málaga",
+     "player": "Ramón Enríquez",
+     "kind": "lesió",
+     "detail": "Sometido a artroscopia en la rodilla",
+     "status": "Baja hasta finales de enero",
+     "p_play": 0.0,
+     "ga_share": 0.045,
+     "starts": 0.18
+    },
+    {
+     "team": "Málaga",
+     "player": "Julen Lobete",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta abril",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    },
+    {
+     "team": "Málaga",
+     "player": "Aarón Ochoa",
+     "kind": "lesió",
+     "detail": "Rotura de menisco",
+     "status": "Baja hasta enero",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.218,
+   "def_abs": 1.2667,
+   "rest_days": 14.1875,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Elche",
+     "player": "Gonzalo Villar",
+     "kind": "lesió",
+     "detail": "Trabajo al margen",
+     "status": "Disponible para la jornada 18",
+     "p_play": 0.5,
+     "ga_share": 0.028,
+     "starts": 0.95
+    },
+    {
+     "team": "Elche",
+     "player": "Thomas Lemar",
+     "kind": "lesió",
+     "detail": "Rotura en los isquiotibiales",
+     "status": "Disponible para la jornada 18",
+     "p_play": 0.2,
+     "ga_share": 0.048,
+     "starts": 0.5
+    },
+    {
+     "team": "Elche",
+     "player": "Pedro Bigas",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Disponible para la jornada 18",
+     "p_play": 0.4,
+     "ga_share": 0.029,
+     "starts": 0.3
+    },
+    {
+     "team": "Elche",
+     "player": "Yago Santiago",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0696,
+   "def_abs": 0.18,
+   "rest_days": 14.0,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
