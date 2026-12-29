@@ -2,7 +2,7 @@
  "player_checks": {
   "minuts": {
    "ok": true,
-   "detail": "250 de 252 equips-partit sumen exactament els minuts esperats; diferents: 2026-27_rennes_le-mans (Le Mans), 2026-27_troyes_lens (Lens)"
+   "detail": "249 de 252 equips-partit sumen exactament els minuts esperats; diferents: 2026-27_rennes_le-mans (Le Mans), 2026-27_strasbourg_paris-sg (Paris SG), 2026-27_troyes_lens (Lens)"
   },
   "gols": {
    "ok": true,
@@ -21,20 +21,20 @@
    "detail": "faltes: ESPN i Football-Data coincideixen en el 99,6 % dels equips-partit"
   },
   "relat_xuts": {
-   "ok": false,
-   "detail": "xuts del relat = xuts d'ESPN en el 96,4 % dels jugadors-partit"
+   "ok": true,
+   "detail": "xuts del relat = xuts d'ESPN en el 99,6 % dels jugadors-partit"
   },
   "relat_gols": {
    "ok": true,
-   "detail": "gols del relat = gols d'ESPN en el 99,3 % dels jugadors-partit"
+   "detail": "gols del relat = gols d'ESPN en el 100,0 % dels jugadors-partit"
   },
   "relat_assistències": {
    "ok": true,
-   "detail": "assistències del relat = assistències d'ESPN en el 99,4 % dels jugadors-partit"
+   "detail": "assistències del relat = assistències d'ESPN en el 99,9 % dels jugadors-partit"
   },
   "relat_noms": {
-   "ok": false,
-   "detail": "10627 de 11336 accions del relat assignades a un jugador (6,3 % sense identificar)"
+   "ok": true,
+   "detail": "11262 de 11336 accions del relat assignades a un jugador (0,7 % sense identificar)"
   },
   "pa_partits": {
    "ok": true,
@@ -81,24 +81,14 @@
    "detail": "lloc del xut: dins o fora de l'àrea coincideix entre el relat i PitchAPI en el 99,1 % de 347 gols"
   }
  },
- "checked_utc": "2026-12-29T00:31:00+00:00",
+ "checked_utc": "2026-12-29T01:01:00+00:00",
  "n_errors": 0,
- "n_warnings": 4,
+ "n_warnings": 2,
  "issues": [
   {
    "level": "avís",
    "area": "jugadors",
    "msg": "xuts: ESPN i Football-Data coincideixen en el 94,4 % dels equips-partit"
-  },
-  {
-   "level": "avís",
-   "area": "jugadors",
-   "msg": "xuts del relat = xuts d'ESPN en el 96,4 % dels jugadors-partit"
-  },
-  {
-   "level": "avís",
-   "area": "jugadors",
-   "msg": "10627 de 11336 accions del relat assignades a un jugador (6,3 % sense identificar)"
   },
   {
    "level": "avís",
