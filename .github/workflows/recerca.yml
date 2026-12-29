@@ -28,6 +28,7 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Baixar
         env:
+          PITCHAPI_KEY: ${{ secrets.PITCHAPI_KEY }}
           BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
           CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}
           PARTS: ${{ inputs.parts }}
