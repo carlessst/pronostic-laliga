@@ -10,6 +10,7 @@ on:
     - cron: "41 4 * * 3"
     - cron: "41 4 * * 5"
     - cron: "41 4 * * 0"
+    - cron: "41 4 * * 1"
 permissions:
   contents: write
 jobs:
@@ -37,7 +38,7 @@ jobs:
         env:
           BSD_TOKEN: ${{ secrets.BSD_TOKEN }}
           CODE_PRIVATE_KEY: ${{ secrets.CODE_PRIVATE_KEY }}  # per conservar les dades anteriors si s'acaba la quota
-        run: python -u -m predictor.ingest.bsd ${{ inputs.leagues || (github.event.schedule == '41 4 * * 5' && 'seriea') || (github.event.schedule == '41 4 * * 0' && 'bundesliga') || 'laliga premier' }}
+        run: python -u -m predictor.ingest.bsd ${{ inputs.leagues || (github.event.schedule == '41 4 * * 5' && 'seriea') || (github.event.schedule == '41 4 * * 0' && 'bundesliga') || (github.event.schedule == '41 4 * * 1' && 'ligue1') || 'laliga premier' }}
       - name: Guardar
         run: |
           git config user.name "github-actions[bot]"

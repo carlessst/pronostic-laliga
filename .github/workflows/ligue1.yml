@@ -6,6 +6,8 @@ on:
         description: "Tornar a fer el backtest ara"
         type: boolean
         default: false
+  schedule:
+    - cron: "13 2,8,14,20 * * *"  # quatre cops al dia: la predicció oficial és la de 24 hores abans
 permissions:
   contents: write
 concurrency:
