@@ -1,6 +1,6 @@
 {
  "2026-27_newcastle_nott-m-forest": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2026-12-30 19:30:00+00:00",
   "home": {
@@ -487,7 +487,7 @@
   }
  },
  "2026-27_man-united_sunderland": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2026-12-30 19:30:00+00:00",
   "home": {
@@ -1018,7 +1018,7 @@
   }
  },
  "2026-27_fulham_arsenal": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2026-12-30 19:30:00+00:00",
   "home": {
@@ -1538,7 +1538,7 @@
   }
  },
  "2026-27_crystal-palace_bournemouth": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2026-12-30 19:30:00+00:00",
   "home": {
@@ -2030,7 +2030,7 @@
   }
  },
  "2026-27_coventry_brentford": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2026-12-30 19:30:00+00:00",
   "home": {
@@ -2533,7 +2533,7 @@
   }
  },
  "2026-27_aston-villa_liverpool": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2026-12-30 20:15:00+00:00",
   "home": {
@@ -3075,7 +3075,7 @@
   }
  },
  "2026-27_ipswich_chelsea": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2026-12-30 20:15:00+00:00",
   "home": {
@@ -3578,7 +3578,7 @@
   }
  },
  "2026-27_leeds_everton": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-01 20:00:00+00:00",
   "home": {
@@ -3810,15 +3810,20 @@
   },
   "away": {
    "formation": "4-2-3-1",
-   "based_on": "2026-12-26",
-   "changes": [
-    {
-     "out": "Jack Grealish",
-     "in": "Tyrique George",
-     "why": "baixa"
-    }
-   ],
+   "based_on": "2026-12-29",
+   "changes": [],
    "players": [
+    {
+     "id": "p_0415of",
+     "name": "James Garner",
+     "p_start": 0.788,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 72.9,
+     "x": 30.0,
+     "y": 51.0
+    },
     {
      "id": "p_0Onz9h",
      "name": "Kiernan Dewsbury-Hall",
@@ -3826,31 +3831,31 @@
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 82.3,
+     "exp_min": 82.6,
      "x": 50.0,
      "y": 32.0
     },
     {
-     "id": "p_1RfpBt",
-     "name": "Thierno Barry",
-     "p_start": 0.879,
+     "id": "p_15SKAj",
+     "name": "Tyrique George",
+     "p_start": 0.687,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 75.2,
-     "x": 50.0,
-     "y": 13.0
+     "exp_min": 61.1,
+     "x": 16.0,
+     "y": 32.0
     },
     {
-     "id": "p_1ZHbNW",
-     "name": "Merlin Röhl",
-     "p_start": 0.879,
+     "id": "p_1NBF1K",
+     "name": "Brennan Johnson",
+     "p_start": 0.588,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 68.0,
-     "x": 88.0,
-     "y": 71.0
+     "exp_min": 45.0,
+     "x": 50.0,
+     "y": 13.0
     },
     {
      "id": "p_1soZQ8",
@@ -3859,31 +3864,42 @@
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 77.2,
+     "exp_min": 78.6,
      "x": 13.0,
      "y": 71.0
     },
     {
      "id": "p_2K6FAy",
      "name": "Harrison Armstrong",
-     "p_start": 0.588,
+     "p_start": 0.687,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 56.3,
+     "exp_min": 62.8,
      "x": 70.0,
      "y": 51.0
     },
     {
-     "id": "p_3U57MD",
-     "name": "Tyler Dibling",
-     "p_start": 0.788,
+     "id": "p_36IsBr",
+     "name": "Charly Alcaraz",
+     "p_start": 0.588,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 54.4,
+     "exp_min": 46.9,
      "x": 84.0,
      "y": 32.0
+    },
+    {
+     "id": "p_3FeQ4b",
+     "name": "Jake O'Brien",
+     "p_start": 0.588,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 57.4,
+     "x": 88.0,
+     "y": 71.0
     },
     {
      "id": "p_3a9Axg",
@@ -3897,28 +3913,6 @@
      "y": 90.0
     },
     {
-     "id": "p_4Ct3i9",
-     "name": "James Tarkowski",
-     "p_start": 0.732,
-     "p_play": 1.0,
-     "starter": true,
-     "gk": false,
-     "exp_min": 64.1,
-     "x": 63.0,
-     "y": 71.0
-    },
-    {
-     "id": "p_4eQQPG",
-     "name": "Hayden Hackney",
-     "p_start": 0.879,
-     "p_play": 1.0,
-     "starter": true,
-     "gk": false,
-     "exp_min": 62.9,
-     "x": 30.0,
-     "y": 51.0
-    },
-    {
      "id": "p_3niViY",
      "name": "Jarrad Branthwaite",
      "p_start": 0.879,
@@ -3930,24 +3924,68 @@
      "y": 71.0
     },
     {
-     "id": "p_15SKAj",
-     "name": "Tyrique George",
-     "p_start": 0.19,
+     "id": "p_4Ct3i9",
+     "name": "James Tarkowski",
+     "p_start": 0.788,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 31.6,
-     "x": 16.0,
-     "y": 32.0
+     "exp_min": 68.5,
+     "x": 63.0,
+     "y": 71.0
     },
     {
-     "id": "p_0415of",
-     "name": "James Garner",
+     "id": "p_4eQQPG",
+     "name": "Hayden Hackney",
      "p_start": 0.434,
      "p_play": 1.0,
      "starter": false,
      "gk": false,
-     "exp_min": 45.0,
+     "exp_min": 37.3,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_1ZHbNW",
+     "name": "Merlin Röhl",
+     "p_start": 0.434,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 36.4,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_1RfpBt",
+     "name": "Thierno Barry",
+     "p_start": 0.434,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 45.2,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_3U57MD",
+     "name": "Tyler Dibling",
+     "p_start": 0.434,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 31.4,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_0aKGHI",
+     "name": "Jack Grealish",
+     "p_start": 0.286,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 45.3,
      "x": null,
      "y": null
     },
@@ -3965,50 +4003,28 @@
     {
      "id": "p_0zp2xg",
      "name": "Ainsley Maitland-Niles",
-     "p_start": 0.19,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 14.9,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_3FeQ4b",
-     "name": "Jake O'Brien",
-     "p_start": 0.19,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 29.1,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_1NBF1K",
-     "name": "Brennan Johnson",
      "p_start": 0.061,
      "p_play": 1.0,
      "starter": false,
      "gk": false,
-     "exp_min": 12.0,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_36IsBr",
-     "name": "Charly Alcaraz",
-     "p_start": 0.061,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 8.6,
+     "exp_min": 4.5,
      "x": null,
      "y": null
     },
     {
      "id": "p_202DvC",
      "name": "Mark Travers",
+     "p_start": 0.061,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 5.1,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_4MP2II",
+     "name": "Tom King",
      "p_start": 0.061,
      "p_play": 1.0,
      "starter": false,
@@ -4038,23 +4054,12 @@
      "exp_min": 5.1,
      "x": null,
      "y": null
-    },
-    {
-     "id": "p_4MP2II",
-     "name": "Tom King",
-     "p_start": 0.061,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 5.1,
-     "x": null,
-     "y": null
     }
    ]
   }
  },
  "2026-27_brighton_man-united": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-02 12:30:00+00:00",
   "home": {
@@ -4601,7 +4606,7 @@
   }
  },
  "2026-27_sunderland_hull": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-02 15:00:00+00:00",
   "home": {
@@ -5116,7 +5121,7 @@
   }
  },
  "2026-27_nott-m-forest_fulham": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-02 15:00:00+00:00",
   "home": {
@@ -5630,7 +5635,7 @@
   }
  },
  "2026-27_liverpool_coventry": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-02 15:00:00+00:00",
   "home": {
@@ -6161,7 +6166,7 @@
   }
  },
  "2026-27_brentford_crystal-palace": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-02 15:00:00+00:00",
   "home": {
@@ -6675,7 +6680,7 @@
   }
  },
  "2026-27_arsenal_ipswich": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-02 15:00:00+00:00",
   "home": {
@@ -7173,7 +7178,7 @@
   }
  },
  "2026-27_bournemouth_aston-villa": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-02 17:30:00+00:00",
   "home": {
@@ -7665,7 +7670,7 @@
   }
  },
  "2026-27_chelsea_newcastle": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-03 14:00:00+00:00",
   "home": {
@@ -8163,16 +8168,16 @@
   }
  },
  "2026-27_man-city_tottenham": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-03 16:30:00+00:00",
   "home": {
    "formation": "4-2-3-1",
-   "based_on": "2026-12-26",
+   "based_on": "2026-12-29",
    "changes": [
     {
      "out": "Jérémy Doku",
-     "in": "Iliman Ndiaye",
+     "in": "Enzo Fernández",
      "why": "baixa"
     }
    ],
@@ -8189,47 +8194,47 @@
      "y": 71.0
     },
     {
-     "id": "p_1aixH1",
-     "name": "Gianluigi Donnarumma",
-     "p_start": 0.879,
+     "id": "p_0q8hzd",
+     "name": "Nico O'Reilly",
+     "p_start": 0.687,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 59.9,
+     "x": 13.0,
+     "y": 71.0
+    },
+    {
+     "id": "p_1ZvdSK",
+     "name": "Gerónimo Rulli",
+     "p_start": 0.588,
      "p_play": 1.0,
      "starter": true,
      "gk": true,
-     "exp_min": 79.9,
+     "exp_min": 52.9,
      "x": 50.0,
      "y": 90.0
     },
     {
      "id": "p_1bid3X",
      "name": "Rúben Dias",
-     "p_start": 0.788,
+     "p_start": 0.879,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 71.3,
+     "exp_min": 79.0,
      "x": 63.0,
      "y": 71.0
     },
     {
-     "id": "p_25z5j8",
-     "name": "Abdukodir Khusanov",
-     "p_start": 0.788,
+     "id": "p_2ayszD",
+     "name": "Matheus Nunes",
+     "p_start": 0.687,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 73.6,
+     "exp_min": 62.9,
      "x": 88.0,
-     "y": 71.0
-    },
-    {
-     "id": "p_2bWQwF",
-     "name": "Joško Gvardiol",
-     "p_start": 0.788,
-     "p_play": 1.0,
-     "starter": true,
-     "gk": false,
-     "exp_min": 70.1,
-     "x": 13.0,
      "y": 71.0
     },
     {
@@ -8244,36 +8249,36 @@
      "y": 13.0
     },
     {
+     "id": "p_3rEFLS",
+     "name": "Rayan Cherki",
+     "p_start": 0.687,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 54.2,
+     "x": 50.0,
+     "y": 32.0
+    },
+    {
      "id": "p_4HZ7pT",
      "name": "Ayyoub Bouaddi",
      "p_start": 0.732,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 63.0,
-     "x": 30.0,
+     "exp_min": 63.7,
+     "x": 70.0,
      "y": 51.0
-    },
-    {
-     "id": "p_4DOhOK",
-     "name": "Iliman Ndiaye",
-     "p_start": 0.286,
-     "p_play": 1.0,
-     "starter": true,
-     "gk": false,
-     "exp_min": 48.8,
-     "x": 16.0,
-     "y": 32.0
     },
     {
      "id": "p_4SQtOQ",
      "name": "Enzo Fernández",
-     "p_start": 0.879,
+     "p_start": 0.434,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 69.4,
-     "x": 50.0,
+     "exp_min": 46.3,
+     "x": 16.0,
      "y": 32.0
     },
     {
@@ -8284,72 +8289,72 @@
      "starter": true,
      "gk": false,
      "exp_min": 78.7,
-     "x": 70.0,
+     "x": 30.0,
      "y": 51.0
     },
     {
      "id": "p_1w2dE0",
      "name": "Antoine Semenyo",
-     "p_start": 0.732,
+     "p_start": 0.788,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 61.2,
+     "exp_min": 67.1,
      "x": 84.0,
      "y": 32.0
     },
     {
-     "id": "p_2ayszD",
-     "name": "Matheus Nunes",
+     "id": "p_1aixH1",
+     "name": "Gianluigi Donnarumma",
+     "p_start": 0.434,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": true,
+     "exp_min": 39.0,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_2bWQwF",
+     "name": "Joško Gvardiol",
+     "p_start": 0.286,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 34.8,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_25z5j8",
+     "name": "Abdukodir Khusanov",
+     "p_start": 0.286,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 34.6,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_4DOhOK",
+     "name": "Iliman Ndiaye",
      "p_start": 0.254,
      "p_play": 1.0,
      "starter": false,
      "gk": false,
-     "exp_min": 30.9,
+     "exp_min": 45.3,
      "x": null,
      "y": null
     },
     {
-     "id": "p_3rEFLS",
-     "name": "Rayan Cherki",
-     "p_start": 0.19,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 28.2,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_0q8hzd",
-     "name": "Nico O'Reilly",
-     "p_start": 0.19,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 29.0,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_0ixfLg",
-     "name": "Rico Lewis",
+     "id": "p_3pVR6Q",
+     "name": "Phil Foden",
      "p_start": 0.061,
      "p_play": 1.0,
      "starter": false,
      "gk": false,
-     "exp_min": 6.1,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_1ZvdSK",
-     "name": "Gerónimo Rulli",
-     "p_start": 0.061,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 5.1,
+     "exp_min": 17.7,
      "x": null,
      "y": null
     },
@@ -8365,35 +8370,13 @@
      "y": null
     },
     {
-     "id": "p_4MG6gJ",
-     "name": "Vitor Reis",
+     "id": "p_0ixfLg",
+     "name": "Rico Lewis",
      "p_start": 0.061,
      "p_play": 1.0,
      "starter": false,
      "gk": false,
-     "exp_min": 5.1,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_2CBAN4",
-     "name": "Ryan McAidoo",
-     "p_start": 0.061,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 8.5,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_3pVR6Q",
-     "name": "Phil Foden",
-     "p_start": 0.061,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 19.9,
+     "exp_min": 6.1,
      "x": null,
      "y": null
     },
@@ -8409,13 +8392,13 @@
      "y": null
     },
     {
-     "id": "p_4dFYDg",
-     "name": "Rayan Aït-Nouri",
+     "id": "p_4MG6gJ",
+     "name": "Vitor Reis",
      "p_start": 0.061,
      "p_play": 1.0,
      "starter": false,
      "gk": false,
-     "exp_min": 5.9,
+     "exp_min": 5.1,
      "x": null,
      "y": null
     }
@@ -8672,7 +8655,7 @@
   }
  },
  "2026-27_arsenal_brentford": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-05 19:30:00+00:00",
   "home": {
@@ -9181,7 +9164,7 @@
   }
  },
  "2026-27_brighton_bournemouth": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-05 19:30:00+00:00",
   "home": {
@@ -9673,20 +9656,25 @@
   }
  },
  "2026-27_everton_aston-villa": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-05 19:30:00+00:00",
   "home": {
    "formation": "4-2-3-1",
-   "based_on": "2026-12-26",
-   "changes": [
-    {
-     "out": "Jack Grealish",
-     "in": "Tyrique George",
-     "why": "baixa"
-    }
-   ],
+   "based_on": "2026-12-29",
+   "changes": [],
    "players": [
+    {
+     "id": "p_0415of",
+     "name": "James Garner",
+     "p_start": 0.788,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 72.9,
+     "x": 30.0,
+     "y": 51.0
+    },
     {
      "id": "p_0Onz9h",
      "name": "Kiernan Dewsbury-Hall",
@@ -9694,31 +9682,31 @@
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 82.3,
+     "exp_min": 82.6,
      "x": 50.0,
      "y": 32.0
     },
     {
-     "id": "p_1RfpBt",
-     "name": "Thierno Barry",
-     "p_start": 0.879,
+     "id": "p_15SKAj",
+     "name": "Tyrique George",
+     "p_start": 0.687,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 75.2,
-     "x": 50.0,
-     "y": 13.0
+     "exp_min": 61.1,
+     "x": 16.0,
+     "y": 32.0
     },
     {
-     "id": "p_1ZHbNW",
-     "name": "Merlin Röhl",
-     "p_start": 0.879,
+     "id": "p_1NBF1K",
+     "name": "Brennan Johnson",
+     "p_start": 0.588,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 68.0,
-     "x": 88.0,
-     "y": 71.0
+     "exp_min": 45.0,
+     "x": 50.0,
+     "y": 13.0
     },
     {
      "id": "p_1soZQ8",
@@ -9727,31 +9715,42 @@
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 77.2,
+     "exp_min": 78.6,
      "x": 13.0,
      "y": 71.0
     },
     {
      "id": "p_2K6FAy",
      "name": "Harrison Armstrong",
-     "p_start": 0.588,
+     "p_start": 0.687,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 56.3,
+     "exp_min": 62.8,
      "x": 70.0,
      "y": 51.0
     },
     {
-     "id": "p_3U57MD",
-     "name": "Tyler Dibling",
-     "p_start": 0.788,
+     "id": "p_36IsBr",
+     "name": "Charly Alcaraz",
+     "p_start": 0.588,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 54.4,
+     "exp_min": 46.9,
      "x": 84.0,
      "y": 32.0
+    },
+    {
+     "id": "p_3FeQ4b",
+     "name": "Jake O'Brien",
+     "p_start": 0.588,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 57.4,
+     "x": 88.0,
+     "y": 71.0
     },
     {
      "id": "p_3a9Axg",
@@ -9765,28 +9764,6 @@
      "y": 90.0
     },
     {
-     "id": "p_4Ct3i9",
-     "name": "James Tarkowski",
-     "p_start": 0.732,
-     "p_play": 1.0,
-     "starter": true,
-     "gk": false,
-     "exp_min": 64.1,
-     "x": 63.0,
-     "y": 71.0
-    },
-    {
-     "id": "p_4eQQPG",
-     "name": "Hayden Hackney",
-     "p_start": 0.879,
-     "p_play": 1.0,
-     "starter": true,
-     "gk": false,
-     "exp_min": 62.9,
-     "x": 30.0,
-     "y": 51.0
-    },
-    {
      "id": "p_3niViY",
      "name": "Jarrad Branthwaite",
      "p_start": 0.879,
@@ -9798,24 +9775,68 @@
      "y": 71.0
     },
     {
-     "id": "p_15SKAj",
-     "name": "Tyrique George",
-     "p_start": 0.19,
+     "id": "p_4Ct3i9",
+     "name": "James Tarkowski",
+     "p_start": 0.788,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 31.6,
-     "x": 16.0,
-     "y": 32.0
+     "exp_min": 68.5,
+     "x": 63.0,
+     "y": 71.0
     },
     {
-     "id": "p_0415of",
-     "name": "James Garner",
+     "id": "p_4eQQPG",
+     "name": "Hayden Hackney",
      "p_start": 0.434,
      "p_play": 1.0,
      "starter": false,
      "gk": false,
-     "exp_min": 45.0,
+     "exp_min": 37.3,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_1ZHbNW",
+     "name": "Merlin Röhl",
+     "p_start": 0.434,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 36.4,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_1RfpBt",
+     "name": "Thierno Barry",
+     "p_start": 0.434,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 45.2,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_3U57MD",
+     "name": "Tyler Dibling",
+     "p_start": 0.434,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 31.4,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_0aKGHI",
+     "name": "Jack Grealish",
+     "p_start": 0.286,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 45.3,
      "x": null,
      "y": null
     },
@@ -9833,50 +9854,28 @@
     {
      "id": "p_0zp2xg",
      "name": "Ainsley Maitland-Niles",
-     "p_start": 0.19,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 14.9,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_3FeQ4b",
-     "name": "Jake O'Brien",
-     "p_start": 0.19,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 29.1,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_1NBF1K",
-     "name": "Brennan Johnson",
      "p_start": 0.061,
      "p_play": 1.0,
      "starter": false,
      "gk": false,
-     "exp_min": 12.0,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_36IsBr",
-     "name": "Charly Alcaraz",
-     "p_start": 0.061,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 8.6,
+     "exp_min": 4.5,
      "x": null,
      "y": null
     },
     {
      "id": "p_202DvC",
      "name": "Mark Travers",
+     "p_start": 0.061,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 5.1,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_4MP2II",
+     "name": "Tom King",
      "p_start": 0.061,
      "p_play": 1.0,
      "starter": false,
@@ -9899,17 +9898,6 @@
     {
      "id": "p_1Py07X",
      "name": "George Pickford",
-     "p_start": 0.061,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 5.1,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_4MP2II",
-     "name": "Tom King",
      "p_start": 0.061,
      "p_play": 1.0,
      "starter": false,
@@ -10182,7 +10170,7 @@
   }
  },
  "2026-27_nott-m-forest_hull": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-05 19:30:00+00:00",
   "home": {
@@ -10702,7 +10690,7 @@
   }
  },
  "2026-27_sunderland_liverpool": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-05 20:15:00+00:00",
   "home": {
@@ -11228,7 +11216,7 @@
   }
  },
  "2026-27_crystal-palace_chelsea": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-06 19:30:00+00:00",
   "home": {
@@ -11753,7 +11741,7 @@
   }
  },
  "2026-27_fulham_tottenham": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-06 19:30:00+00:00",
   "home": {
@@ -12267,7 +12255,7 @@
   }
  },
  "2026-27_ipswich_coventry": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-06 19:30:00+00:00",
   "home": {
@@ -12759,7 +12747,7 @@
   }
  },
  "2026-27_leeds_man-city": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-06 20:15:00+00:00",
   "home": {
@@ -12991,11 +12979,11 @@
   },
   "away": {
    "formation": "4-2-3-1",
-   "based_on": "2026-12-26",
+   "based_on": "2026-12-29",
    "changes": [
     {
      "out": "Jérémy Doku",
-     "in": "Iliman Ndiaye",
+     "in": "Enzo Fernández",
      "why": "baixa"
     }
    ],
@@ -13012,47 +13000,47 @@
      "y": 71.0
     },
     {
-     "id": "p_1aixH1",
-     "name": "Gianluigi Donnarumma",
-     "p_start": 0.879,
+     "id": "p_0q8hzd",
+     "name": "Nico O'Reilly",
+     "p_start": 0.687,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 59.9,
+     "x": 13.0,
+     "y": 71.0
+    },
+    {
+     "id": "p_1ZvdSK",
+     "name": "Gerónimo Rulli",
+     "p_start": 0.588,
      "p_play": 1.0,
      "starter": true,
      "gk": true,
-     "exp_min": 79.9,
+     "exp_min": 52.9,
      "x": 50.0,
      "y": 90.0
     },
     {
      "id": "p_1bid3X",
      "name": "Rúben Dias",
-     "p_start": 0.788,
+     "p_start": 0.879,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 71.3,
+     "exp_min": 79.0,
      "x": 63.0,
      "y": 71.0
     },
     {
-     "id": "p_25z5j8",
-     "name": "Abdukodir Khusanov",
-     "p_start": 0.788,
+     "id": "p_2ayszD",
+     "name": "Matheus Nunes",
+     "p_start": 0.687,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 73.6,
+     "exp_min": 62.9,
      "x": 88.0,
-     "y": 71.0
-    },
-    {
-     "id": "p_2bWQwF",
-     "name": "Joško Gvardiol",
-     "p_start": 0.788,
-     "p_play": 1.0,
-     "starter": true,
-     "gk": false,
-     "exp_min": 70.1,
-     "x": 13.0,
      "y": 71.0
     },
     {
@@ -13067,36 +13055,36 @@
      "y": 13.0
     },
     {
+     "id": "p_3rEFLS",
+     "name": "Rayan Cherki",
+     "p_start": 0.687,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 54.2,
+     "x": 50.0,
+     "y": 32.0
+    },
+    {
      "id": "p_4HZ7pT",
      "name": "Ayyoub Bouaddi",
      "p_start": 0.732,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 63.0,
-     "x": 30.0,
+     "exp_min": 63.7,
+     "x": 70.0,
      "y": 51.0
-    },
-    {
-     "id": "p_4DOhOK",
-     "name": "Iliman Ndiaye",
-     "p_start": 0.286,
-     "p_play": 1.0,
-     "starter": true,
-     "gk": false,
-     "exp_min": 48.8,
-     "x": 16.0,
-     "y": 32.0
     },
     {
      "id": "p_4SQtOQ",
      "name": "Enzo Fernández",
-     "p_start": 0.879,
+     "p_start": 0.434,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 69.4,
-     "x": 50.0,
+     "exp_min": 46.3,
+     "x": 16.0,
      "y": 32.0
     },
     {
@@ -13107,72 +13095,72 @@
      "starter": true,
      "gk": false,
      "exp_min": 78.7,
-     "x": 70.0,
+     "x": 30.0,
      "y": 51.0
     },
     {
      "id": "p_1w2dE0",
      "name": "Antoine Semenyo",
-     "p_start": 0.732,
+     "p_start": 0.788,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 61.2,
+     "exp_min": 67.1,
      "x": 84.0,
      "y": 32.0
     },
     {
-     "id": "p_2ayszD",
-     "name": "Matheus Nunes",
+     "id": "p_1aixH1",
+     "name": "Gianluigi Donnarumma",
+     "p_start": 0.434,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": true,
+     "exp_min": 39.0,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_2bWQwF",
+     "name": "Joško Gvardiol",
+     "p_start": 0.286,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 34.8,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_25z5j8",
+     "name": "Abdukodir Khusanov",
+     "p_start": 0.286,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 34.6,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_4DOhOK",
+     "name": "Iliman Ndiaye",
      "p_start": 0.254,
      "p_play": 1.0,
      "starter": false,
      "gk": false,
-     "exp_min": 30.9,
+     "exp_min": 45.3,
      "x": null,
      "y": null
     },
     {
-     "id": "p_3rEFLS",
-     "name": "Rayan Cherki",
-     "p_start": 0.19,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 28.2,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_0q8hzd",
-     "name": "Nico O'Reilly",
-     "p_start": 0.19,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 29.0,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_0ixfLg",
-     "name": "Rico Lewis",
+     "id": "p_3pVR6Q",
+     "name": "Phil Foden",
      "p_start": 0.061,
      "p_play": 1.0,
      "starter": false,
      "gk": false,
-     "exp_min": 6.1,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_1ZvdSK",
-     "name": "Gerónimo Rulli",
-     "p_start": 0.061,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 5.1,
+     "exp_min": 17.7,
      "x": null,
      "y": null
     },
@@ -13188,35 +13176,13 @@
      "y": null
     },
     {
-     "id": "p_4MG6gJ",
-     "name": "Vitor Reis",
+     "id": "p_0ixfLg",
+     "name": "Rico Lewis",
      "p_start": 0.061,
      "p_play": 1.0,
      "starter": false,
      "gk": false,
-     "exp_min": 5.1,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_2CBAN4",
-     "name": "Ryan McAidoo",
-     "p_start": 0.061,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 8.5,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_3pVR6Q",
-     "name": "Phil Foden",
-     "p_start": 0.061,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 19.9,
+     "exp_min": 6.1,
      "x": null,
      "y": null
     },
@@ -13232,13 +13198,13 @@
      "y": null
     },
     {
-     "id": "p_4dFYDg",
-     "name": "Rayan Aït-Nouri",
+     "id": "p_4MG6gJ",
+     "name": "Vitor Reis",
      "p_start": 0.061,
      "p_play": 1.0,
      "starter": false,
      "gk": false,
-     "exp_min": 5.9,
+     "exp_min": 5.1,
      "x": null,
      "y": null
     }
@@ -13246,7 +13212,7 @@
   }
  },
  "2026-27_man-united_newcastle": {
-  "fetched_utc": "2026-12-29T22:28:00+00:00",
+  "fetched_utc": "2026-12-29T22:51:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-07 20:00:00+00:00",
   "home": {
