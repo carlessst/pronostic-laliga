@@ -1,0 +1,571 @@
+{
+ "fixture_id": "2026-27_newcastle_nott-m-forest",
+ "season": "2026-27",
+ "home": "Newcastle",
+ "away": "Nott'm Forest",
+ "kickoff_utc": "2026-12-30T19:30:00+00:00",
+ "generated_at": "2026-12-30T18:33:00+00:00",
+ "cutoff": "2026-12-30T18:33:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.95,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.4584539602876059,
+ "lam_away": 1.3391110706422975,
+ "rho": -0.15864172072469643,
+ "markets": {
+  "p_home": 0.4091926522876311,
+  "p_draw": 0.29998858831955433,
+  "p_away": 0.2908187593928144,
+  "p_1x": 0.7091812406071853,
+  "p_x2": 0.5908073477123688,
+  "p_12": 0.7000114116804455,
+  "btts": 0.5867349241087713,
+  "home_clean_sheet": 0.2777655735987994,
+  "away_clean_sheet": 0.21803920572986993,
+  "exp_home": 1.5096224187811578,
+  "exp_away": 1.2790259155293913,
+  "over_0.5": 0.9174602965625593,
+  "under_0.5": 0.08253970343744066,
+  "over_1.5": 0.7867930124163176,
+  "under_1.5": 0.2132069875836824,
+  "over_2.5": 0.5262601889631999,
+  "under_2.5": 0.4737398110368001,
+  "over_3.5": 0.3071361276970896,
+  "under_3.5": 0.6928638723029104,
+  "over_4.5": 0.15071080376122645,
+  "under_4.5": 0.8492891962387735,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.14259545549395564
+   },
+   {
+    "score": "2-1",
+    "p": 0.09300680690716083
+   },
+   {
+    "score": "0-0",
+    "p": 0.08253970343744059
+   },
+   {
+    "score": "1-0",
+    "p": 0.07501008733053006
+   },
+   {
+    "score": "1-2",
+    "p": 0.07071055677077227
+   }
+  ],
+  "tail_mass": 6.039474946817336e-07
+ },
+ "grid": [
+  [
+   0.08254,
+   0.055657,
+   0.048483,
+   0.021641,
+   0.007245,
+   0.00194,
+   0.000433,
+   8.3e-05,
+   1.4e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.07501,
+   0.142595,
+   0.070711,
+   0.031563,
+   0.010567,
+   0.00283,
+   0.000632,
+   0.000121,
+   2e-05,
+   3e-06,
+   0.0
+  ],
+  [
+   0.069454,
+   0.093007,
+   0.060091,
+   0.023017,
+   0.007705,
+   0.002064,
+   0.000461,
+   8.8e-05,
+   1.5e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.033765,
+   0.045215,
+   0.030274,
+   0.01304,
+   0.003746,
+   0.001003,
+   0.000224,
+   4.3e-05,
+   7e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.012311,
+   0.016486,
+   0.011038,
+   0.004927,
+   0.001592,
+   0.000366,
+   8.2e-05,
+   1.6e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.003591,
+   0.004809,
+   0.00322,
+   0.001437,
+   0.000481,
+   0.000124,
+   2.4e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000873,
+   0.001169,
+   0.000783,
+   0.000349,
+   0.000117,
+   3.1e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000182,
+   0.000244,
+   0.000163,
+   7.3e-05,
+   2.4e-05,
+   7e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3.3e-05,
+   4.4e-05,
+   3e-05,
+   1.3e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   5e-06,
+   7e-06,
+   5e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.3819604107474565,
+   0.29019554653015395,
+   0.3278440427223897
+  ],
+  "elo": [
+   0.486114,
+   0.26443,
+   0.249456
+  ],
+  "draw_boost": 0.15,
+  "elo_weight": 0.7,
+  "sharpen": 1.1
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Newcastle": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "319267",
+     "name": "Lukás Hornícek",
+     "short": "L. Hornícek",
+     "number": "21",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "303444",
+     "name": "Malick Thiaw",
+     "short": "M. Thiaw",
+     "number": "12",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "106139",
+     "name": "Lewis Hall",
+     "short": "L. Hall",
+     "number": "3",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "349078",
+     "name": "Lewis Miley",
+     "short": "L. Miley",
+     "number": "67",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "198138",
+     "name": "Dan Burn",
+     "short": "D. Burn",
+     "number": "33",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "243386",
+     "name": "Harvey Barnes",
+     "short": "H. Barnes",
+     "number": "11",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "172836",
+     "name": "Jacob Murphy",
+     "short": "J. Murphy",
+     "number": "23",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "286090",
+     "name": "Jacob Ramsey",
+     "short": "J. Ramsey",
+     "number": "41",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "323986",
+     "name": "Nico González",
+     "short": "N. González",
+     "number": "6",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "259517",
+     "name": "Joe Willock",
+     "short": "J. Willock",
+     "number": "28",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "359651",
+     "name": "Matias Fernandez-Pardo",
+     "short": "M. Fernandez-Pardo",
+     "number": "20",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "224077",
+     "name": "Yoane Wissa",
+     "short": "Y. Wissa",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "179233",
+     "name": "Fabian Schär",
+     "short": "F. Schär",
+     "number": "5",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "396630",
+     "name": "Aladji Bamba",
+     "short": "A. Bamba",
+     "number": "8",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "202232",
+     "name": "Joelinton",
+     "short": "Joelinton",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "296622",
+     "name": "Anthony Elanga",
+     "short": "A. Elanga",
+     "number": "19",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "308979",
+     "name": "Amar Dedic",
+     "short": "A. Dedic",
+     "number": "37",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "161715",
+     "name": "Nick Pope",
+     "short": "N. Pope",
+     "number": "1",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "274633",
+     "name": "Sven Botman",
+     "short": "S. Botman",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "319431",
+     "name": "William Osula",
+     "short": "W. Osula",
+     "number": "10",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Nott'm Forest": {
+   "formation": "3-4-2-1",
+   "players": [
+    {
+     "id": "179497",
+     "name": "Matz Sels",
+     "short": "M. Sels",
+     "number": "26",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "238990",
+     "name": "Nikola Milenkovic",
+     "short": "N. Milenkovic",
+     "number": "31",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "338876",
+     "name": "Jair Cunha",
+     "short": "J. Cunha",
+     "number": "23",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "338894",
+     "name": "Murillo",
+     "short": "Murillo",
+     "number": "5",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "291638",
+     "name": "Neco Williams",
+     "short": "N. Williams",
+     "number": "3",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "298518",
+     "name": "James McAtee",
+     "short": "J. McAtee",
+     "number": "24",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "213718",
+     "name": "Ibrahim Sangaré",
+     "short": "I. Sangaré",
+     "number": "6",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "303765",
+     "name": "Luca Netz",
+     "short": "L. Netz",
+     "number": "25",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "243396",
+     "name": "Morgan Gibbs-White",
+     "short": "M. Gibbs-White",
+     "number": "10",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "275842",
+     "name": "Dan Ndoye",
+     "short": "D. Ndoye",
+     "number": "14",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "307114",
+     "name": "Liam Delap",
+     "short": "L. Delap",
+     "number": "19",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "261419",
+     "name": "Callum Hudson-Odoi",
+     "short": "C. Hudson-Odoi",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "241253",
+     "name": "Ryan Yates",
+     "short": "R. Yates",
+     "number": "22",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "233241",
+     "name": "John Victor",
+     "short": "John Victor",
+     "number": "12",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "238886",
+     "name": "Xaver Schlager",
+     "short": "X. Schlager",
+     "number": "21",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "287869",
+     "name": "Igor Jesus",
+     "short": "Igor Jesus",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "206227",
+     "name": "Ola Aina",
+     "short": "O. Aina",
+     "number": "34",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "134190",
+     "name": "Chris Wood",
+     "short": "C. Wood",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "296321",
+     "name": "Arnaud Kalimuendo",
+     "short": "A. Kalimuendo",
+     "number": "15",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "254118",
+     "name": "Nicolás Domínguez",
+     "short": "N. Domínguez",
+     "number": "8",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {},
+ "xi_missing": {
+  "home": {
+   "att": 0.43824390488036813,
+   "def": 1.7428571428571429
+  },
+  "away": {
+   "att": 0.38578072707593314,
+   "def": 1.0794117647058825
+  }
+ }
+}

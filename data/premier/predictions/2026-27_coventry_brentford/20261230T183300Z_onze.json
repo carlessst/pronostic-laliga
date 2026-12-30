@@ -1,0 +1,571 @@
+{
+ "fixture_id": "2026-27_coventry_brentford",
+ "season": "2026-27",
+ "home": "Coventry",
+ "away": "Brentford",
+ "kickoff_utc": "2026-12-30T19:30:00+00:00",
+ "generated_at": "2026-12-30T18:33:00+00:00",
+ "cutoff": "2026-12-30T18:33:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.95,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.2700281672511795,
+ "lam_away": 1.8590117570746525,
+ "rho": -0.15864172072469643,
+ "markets": {
+  "p_home": 0.2209387068518065,
+  "p_draw": 0.2699698732909919,
+  "p_away": 0.5090914198572014,
+  "p_1x": 0.4909085801427984,
+  "p_x2": 0.7790612931481933,
+  "p_12": 0.7300301267090079,
+  "btts": 0.6244461258571908,
+  "home_clean_sheet": 0.14892881216458528,
+  "away_clean_sheet": 0.28921733066144273,
+  "exp_home": 1.2332125773104448,
+  "exp_away": 1.8880709322630647,
+  "over_0.5": 0.9374077313167813,
+  "under_0.5": 0.06259226868321865,
+  "over_1.5": 0.8353352865435933,
+  "under_1.5": 0.16466471345640665,
+  "over_2.5": 0.6012665041190961,
+  "under_2.5": 0.3987334958809039,
+  "over_3.5": 0.38183692609332603,
+  "under_3.5": 0.6181630739066739,
+  "over_4.5": 0.20555598599402156,
+  "under_4.5": 0.7944440140059784,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.12456727334754253
+   },
+   {
+    "score": "1-2",
+    "p": 0.09862404147432977
+   },
+   {
+    "score": "0-2",
+    "p": 0.0776550032648405
+   },
+   {
+    "score": "0-1",
+    "p": 0.06671191334271791
+   },
+   {
+    "score": "2-2",
+    "p": 0.06345857181852224
+   }
+  ],
+  "tail_mass": 4.332044658550416e-06
+ },
+ "grid": [
+  [
+   0.062592,
+   0.066712,
+   0.077655,
+   0.048121,
+   0.022364,
+   0.008315,
+   0.002576,
+   0.000684,
+   0.000159,
+   3.3e-05,
+   6e-06
+  ],
+  [
+   0.035361,
+   0.124567,
+   0.098624,
+   0.061114,
+   0.028403,
+   0.01056,
+   0.003272,
+   0.000869,
+   0.000202,
+   4.2e-05,
+   8e-06
+  ],
+  [
+   0.031847,
+   0.059203,
+   0.063459,
+   0.038809,
+   0.018036,
+   0.006706,
+   0.002078,
+   0.000552,
+   0.000128,
+   2.6e-05,
+   5e-06
+  ],
+  [
+   0.013482,
+   0.025063,
+   0.023296,
+   0.016647,
+   0.007636,
+   0.002839,
+   0.00088,
+   0.000234,
+   5.4e-05,
+   1.1e-05,
+   2e-06
+  ],
+  [
+   0.004281,
+   0.007958,
+   0.007397,
+   0.004584,
+   0.002457,
+   0.000901,
+   0.000279,
+   7.4e-05,
+   1.7e-05,
+   4e-06,
+   1e-06
+  ],
+  [
+   0.001087,
+   0.002021,
+   0.001879,
+   0.001164,
+   0.000541,
+   0.000232,
+   7.1e-05,
+   1.9e-05,
+   4e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.00023,
+   0.000428,
+   0.000398,
+   0.000246,
+   0.000115,
+   4.3e-05,
+   1.5e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   4.2e-05,
+   7.8e-05,
+   7.2e-05,
+   4.5e-05,
+   2.1e-05,
+   8e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   7e-06,
+   1.2e-05,
+   1.1e-05,
+   7e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.2448408272196,
+   0.2594377117134559,
+   0.49572146106694404
+  ],
+  "elo": [
+   0.218917,
+   0.252386,
+   0.528698
+  ],
+  "draw_boost": 0.15,
+  "elo_weight": 0.7,
+  "sharpen": 1.1
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Coventry": {
+   "formation": "4-3-3",
+   "players": [
+    {
+     "id": "307069",
+     "name": "Carl Rushworth",
+     "short": "C. Rushworth",
+     "number": "19",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "241093",
+     "name": "Ethan Pinnock",
+     "short": "E. Pinnock",
+     "number": "2",
+     "pos": "CD-L",
+     "starter": true
+    },
+    {
+     "id": "303931",
+     "name": "Bobby Thomas",
+     "short": "B. Thomas",
+     "number": "4",
+     "pos": "CD-R",
+     "starter": true
+    },
+    {
+     "id": "374220",
+     "name": "Stephen Mfuni",
+     "short": "S. Mfuni",
+     "number": "12",
+     "pos": "LB",
+     "starter": true
+    },
+    {
+     "id": "281139",
+     "name": "Milan van Ewijk",
+     "short": "M. van Ewijk",
+     "number": "27",
+     "pos": "RB",
+     "starter": true
+    },
+    {
+     "id": "191337",
+     "name": "Matt Grimes",
+     "short": "M. Grimes",
+     "number": "6",
+     "pos": "CM",
+     "starter": true
+    },
+    {
+     "id": "258491",
+     "name": "Frank Onyeka",
+     "short": "F. Onyeka",
+     "number": "16",
+     "pos": "LM",
+     "starter": true
+    },
+    {
+     "id": "286967",
+     "name": "Jack Rudoni",
+     "short": "J. Rudoni",
+     "number": "5",
+     "pos": "RM",
+     "starter": true
+    },
+    {
+     "id": "240495",
+     "name": "Brandon Thomas-Asante",
+     "short": "B. Thomas-Asante",
+     "number": "23",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "277383",
+     "name": "Yann Gboho",
+     "short": "Y. Gboho",
+     "number": "34",
+     "pos": "LF",
+     "starter": true
+    },
+    {
+     "id": "302002",
+     "name": "Tatsuhiro Sakamoto",
+     "short": "T. Sakamoto",
+     "number": "7",
+     "pos": "RF",
+     "starter": true
+    },
+    {
+     "id": "143007",
+     "name": "Daniel Bentley",
+     "short": "D. Bentley",
+     "number": "25",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "256015",
+     "name": "Victor Torp",
+     "short": "V. Torp",
+     "number": "29",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "319404",
+     "name": "Aurèle Amenda",
+     "short": "A. Amenda",
+     "number": "24",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "282647",
+     "name": "Ellis Simms",
+     "short": "E. Simms",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "246954",
+     "name": "Ephron Mason-Clark",
+     "short": "E. Mason-Clark",
+     "number": "10",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "366817",
+     "name": "Sidiki Cherif",
+     "short": "S. Cherif",
+     "number": "49",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "260168",
+     "name": "Joel Latibeaudiere",
+     "short": "J. Latibeaudiere",
+     "number": "22",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "236912",
+     "name": "Gustavo Hamer",
+     "short": "G. Hamer",
+     "number": "38",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "206172",
+     "name": "Jay Da Silva",
+     "short": "J. Da Silva",
+     "number": "3",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Brentford": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "275599",
+     "name": "Caoimhín Kelleher",
+     "short": "C. Kelleher",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "270507",
+     "name": "Sepp van den Berg",
+     "short": "S. van den Berg",
+     "number": "4",
+     "pos": "CD-L",
+     "starter": true
+    },
+    {
+     "id": "206173",
+     "name": "Kristoffer Ajer",
+     "short": "K. Ajer",
+     "number": "20",
+     "pos": "CD-R",
+     "starter": true
+    },
+    {
+     "id": "284490",
+     "name": "Keane Lewis-Potter",
+     "short": "K. Lewis-Potter",
+     "number": "23",
+     "pos": "LB",
+     "starter": true
+    },
+    {
+     "id": "356640",
+     "name": "Michael Kayode",
+     "short": "M. Kayode",
+     "number": "33",
+     "pos": "RB",
+     "starter": true
+    },
+    {
+     "id": "308932",
+     "name": "Mikkel Damsgaard",
+     "short": "M. Damsgaard",
+     "number": "24",
+     "pos": "AM",
+     "starter": true
+    },
+    {
+     "id": "225564",
+     "name": "Vitaly Janelt",
+     "short": "V. Janelt",
+     "number": "27",
+     "pos": "LM",
+     "starter": true
+    },
+    {
+     "id": "342029",
+     "name": "Yehor Yarmoliuk",
+     "short": "Y. Yarmoliuk",
+     "number": "6",
+     "pos": "RM",
+     "starter": true
+    },
+    {
+     "id": "301894",
+     "name": "Igor Thiago",
+     "short": "I. Thiago",
+     "number": "9",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "310958",
+     "name": "Kevin Schade",
+     "short": "K. Schade",
+     "number": "7",
+     "pos": "AM-L",
+     "starter": true
+    },
+    {
+     "id": "307657",
+     "name": "Jaidon Anthony",
+     "short": "J. Anthony",
+     "number": "19",
+     "pos": "AM-R",
+     "starter": true
+    },
+    {
+     "id": "246309",
+     "name": "Josh Dasilva",
+     "short": "J. Dasilva",
+     "number": "10",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "394418",
+     "name": "Kaye Furo",
+     "short": "K. Furo",
+     "number": "47",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "359796",
+     "name": "El Hadji Malick Diouf",
+     "short": "E. Diouf",
+     "number": "25",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "231049",
+     "name": "Fábio Carvalho",
+     "short": "F. Carvalho",
+     "number": "14",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "249527",
+     "name": "Ellery Balcombe",
+     "short": "E. Balcombe",
+     "number": "31",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "228547",
+     "name": "Mamadou Sangare",
+     "short": "M. Sangare",
+     "number": "18",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "362203",
+     "name": "Kim Ji-Soo",
+     "short": "K. Ji-Soo",
+     "number": "36",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "366004",
+     "name": "Gustavo Nunes",
+     "short": "G. Nunes",
+     "number": "39",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "315530",
+     "name": "Dango Ouattara",
+     "short": "D. Ouattara",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {},
+ "xi_missing": {
+  "home": {
+   "att": 0.27411799150929583,
+   "def": 1.5630252100840336
+  },
+  "away": {
+   "att": 0.3291534435882661,
+   "def": 0.0
+  }
+ }
+}

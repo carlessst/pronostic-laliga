@@ -1,0 +1,571 @@
+{
+ "fixture_id": "2026-27_man-united_sunderland",
+ "season": "2026-27",
+ "home": "Man United",
+ "away": "Sunderland",
+ "kickoff_utc": "2026-12-30T19:30:00+00:00",
+ "generated_at": "2026-12-30T18:33:00+00:00",
+ "cutoff": "2026-12-30T18:33:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.95,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.9475541845988833,
+ "lam_away": 1.3145545662169789,
+ "rho": -0.15864172072469643,
+ "markets": {
+  "p_home": 0.5046782877217377,
+  "p_draw": 0.2671280905407939,
+  "p_away": 0.22819362173746852,
+  "p_1x": 0.7718063782625316,
+  "p_x2": 0.4953217122782624,
+  "p_12": 0.7328719094592062,
+  "btts": 0.6451567960470402,
+  "home_clean_sheet": 0.27124056207836095,
+  "away_clean_sheet": 0.14086210683446507,
+  "exp_home": 1.949478007934002,
+  "exp_away": 1.296850164530547,
+  "over_0.5": 0.942740535040134,
+  "under_0.5": 0.057259464959866,
+  "over_1.5": 0.85111982709015,
+  "under_1.5": 0.14888017290985,
+  "over_2.5": 0.626754821534986,
+  "under_2.5": 0.37324517846501404,
+  "over_3.5": 0.4102051195583136,
+  "under_3.5": 0.5897948804416864,
+  "over_4.5": 0.2277172800877264,
+  "under_4.5": 0.7722827199122736,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.12079062215756164
+   },
+   {
+    "score": "2-1",
+    "p": 0.09517053105122392
+   },
+   {
+    "score": "2-0",
+    "p": 0.07239755084880607
+   },
+   {
+    "score": "2-2",
+    "p": 0.0667255606690678
+   },
+   {
+    "score": "3-1",
+    "p": 0.06178325533310302
+   }
+  ],
+  "tail_mass": 6.656347392386408e-06
+ },
+ "grid": [
+  [
+   0.057259,
+   0.032778,
+   0.031177,
+   0.013661,
+   0.00449,
+   0.00118,
+   0.000259,
+   4.9e-05,
+   8e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.058843,
+   0.120791,
+   0.060719,
+   0.026606,
+   0.008744,
+   0.002299,
+   0.000504,
+   9.5e-05,
+   1.6e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.072398,
+   0.095171,
+   0.066726,
+   0.025908,
+   0.008514,
+   0.002239,
+   0.00049,
+   9.2e-05,
+   1.5e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.046999,
+   0.061783,
+   0.040609,
+   0.018981,
+   0.005527,
+   0.001453,
+   0.000318,
+   6e-05,
+   1e-05,
+   1e-06,
+   0.0
+  ],
+  [
+   0.022883,
+   0.030082,
+   0.019772,
+   0.008664,
+   0.003037,
+   0.000708,
+   0.000155,
+   2.9e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.008913,
+   0.011717,
+   0.007701,
+   0.003375,
+   0.001109,
+   0.000311,
+   6e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.002893,
+   0.003803,
+   0.0025,
+   0.001095,
+   0.00036,
+   9.5e-05,
+   2.2e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000805,
+   0.001058,
+   0.000696,
+   0.000305,
+   0.0001,
+   2.6e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000196,
+   0.000258,
+   0.000169,
+   7.4e-05,
+   2.4e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   4.2e-05,
+   5.6e-05,
+   3.7e-05,
+   1.6e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   8e-06,
+   1.1e-05,
+   7e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.5064387292689337,
+   0.2512989839573183,
+   0.24226228677374778
+  ],
+  "elo": [
+   0.489787,
+   0.263499,
+   0.246714
+  ],
+  "draw_boost": 0.15,
+  "elo_weight": 0.7,
+  "sharpen": 1.1
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Man United": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "301425",
+     "name": "Senne Lammens",
+     "short": "S. Lammens",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "167127",
+     "name": "Luke Shaw",
+     "short": "L. Shaw",
+     "number": "23",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "239350",
+     "name": "Noussair Mazraoui",
+     "short": "N. Mazraoui",
+     "number": "3",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "157073",
+     "name": "Harry Maguire",
+     "short": "H. Maguire",
+     "number": "5",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "366781",
+     "name": "Patrick Dorgu",
+     "short": "P. Dorgu",
+     "number": "13",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "328466",
+     "name": "Kobbie Mainoo",
+     "short": "K. Mainoo",
+     "number": "37",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "314858",
+     "name": "Andrey Santos",
+     "short": "A. Santos",
+     "number": "17",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "193297",
+     "name": "Youri Tielemans",
+     "short": "Y. Tielemans",
+     "number": "18",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "124091",
+     "name": "Bruno Fernandes",
+     "short": "B. Fernandes",
+     "number": "8",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "271170",
+     "name": "Bryan Mbeumo",
+     "short": "B. Mbeumo",
+     "number": "19",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "230945",
+     "name": "Marcus Rashford",
+     "short": "M. Rashford",
+     "number": "9",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "356940",
+     "name": "Harry Amass",
+     "short": "H. Amass",
+     "number": "41",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "291630",
+     "name": "Amad Diallo",
+     "short": "A. Diallo",
+     "number": "16",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "381055",
+     "name": "Daniel Armer",
+     "short": "D. Armer",
+     "number": "57",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "358180",
+     "name": "Shea Lacey",
+     "short": "S. Lacey",
+     "number": "31",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "356044",
+     "name": "Ayden Heaven",
+     "short": "A. Heaven",
+     "number": "26",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "276327",
+     "name": "Joshua Zirkzee",
+     "short": "J. Zirkzee",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "238902",
+     "name": "Diogo Dalot",
+     "short": "D. Dalot",
+     "number": "2",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "393138",
+     "name": "Tyler Fletcher",
+     "short": "T. Fletcher",
+     "number": "39",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "130877",
+     "name": "Karl Darlow",
+     "short": "K. Darlow",
+     "number": "12",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Sunderland": {
+   "formation": "3-4-2-1",
+   "players": [
+    {
+     "id": "301449",
+     "name": "Robin Roefs",
+     "short": "R. Roefs",
+     "number": "22",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "191574",
+     "name": "Luke O'Nien",
+     "short": "L. O'Nien",
+     "number": "13",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "214188",
+     "name": "Nordi Mukiele",
+     "short": "N. Mukiele",
+     "number": "20",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "250543",
+     "name": "Kevin Danso",
+     "short": "K. Danso",
+     "number": "4",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "417825",
+     "name": "Jocelin Ta Bi",
+     "short": "J. Ta Bi",
+     "number": "37",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "290207",
+     "name": "Trai Hume",
+     "short": "T. Hume",
+     "number": "32",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "410687",
+     "name": "Jules Ahoka",
+     "short": "J. Ahoka",
+     "number": "29",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "340240",
+     "name": "Noah Sadiki",
+     "short": "N. Sadiki",
+     "number": "27",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "387460",
+     "name": "Tymur Tutierov",
+     "short": "T. Tutierov",
+     "number": "57",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "230081",
+     "name": "Reinildo Mandava",
+     "short": "R. Mandava",
+     "number": "17",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "265915",
+     "name": "Wilson Isidor",
+     "short": "W. Isidor",
+     "number": "18",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "3111010",
+     "name": "Tom Proctor",
+     "short": "T. Proctor",
+     "number": "77",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "307800",
+     "name": "Melker Ellborg",
+     "short": "M. Ellborg",
+     "number": "31",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "340645",
+     "name": "Malick Fofana",
+     "short": "M. Fofana",
+     "number": "39",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "3111009",
+     "name": "Felix Scott",
+     "short": "F. Scott",
+     "number": "49",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "243578",
+     "name": "Jenson Arron Jones",
+     "short": "J. Jones",
+     "number": "48",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "236211",
+     "name": "Jack Whittaker",
+     "short": "J. Whittaker",
+     "number": "40",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "288340",
+     "name": "Enzo Le Fée",
+     "short": "E. Le Fée",
+     "number": "28",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "282645",
+     "name": "Danny Ballard",
+     "short": "D. Ballard",
+     "number": "5",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "3111012",
+     "name": "Ben Kindon",
+     "short": "B. Kindon",
+     "number": "58",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {},
+ "xi_missing": {
+  "home": {
+   "att": 0.2454286062250987,
+   "def": 2.85
+  },
+  "away": {
+   "att": 0.4296940413319724,
+   "def": 1.759090909090909
+  }
+ }
+}
