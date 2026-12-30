@@ -1,0 +1,528 @@
+{
+"fixture_id": "2026-27_arsenal_ipswich",
+"home": "Arsenal",
+"away": "Ipswich",
+"kickoff_utc": "2027-01-02T15:00:00+00:00",
+"generated_at": "2026-12-30T21:35:00+00:00",
+"model_version": "ev-2",
+"referee": null,
+"team": {
+"corners": {
+"exp_home": 7.14,
+"exp_away": 2.27,
+"exp_total": 9.41,
+"line": 9.5,
+"p_over": 0.4552,
+"p_home_more": 0.8937,
+"p_equal": 0.0481,
+"p_away_more": 0.0582,
+"ref_factor": null
+},
+"yellows": {
+"exp_home": 1.45,
+"exp_away": 2.56,
+"exp_total": 4.01,
+"line": 4.5,
+"p_over": 0.3726,
+"p_home_more": 0.2049,
+"p_equal": 0.181,
+"p_away_more": 0.6141,
+"ref_factor": null
+},
+"fouls": {
+"exp_home": 10.43,
+"exp_away": 13.0,
+"exp_total": 23.42,
+"line": 24.5,
+"p_over": 0.3992,
+"p_home_more": 0.2625,
+"p_equal": 0.0722,
+"p_away_more": 0.6653,
+"ref_factor": null
+},
+"shots": {
+"exp_home": 19.95,
+"exp_away": 7.22,
+"exp_total": 27.17,
+"line": 24.5,
+"p_over": 0.6374,
+"p_home_more": 0.9745,
+"p_equal": 0.0087,
+"p_away_more": 0.0168,
+"ref_factor": null
+},
+"sot": {
+"exp_home": 6.78,
+"exp_away": 2.04,
+"exp_total": 8.81,
+"line": 8.5,
+"p_over": 0.5181,
+"p_home_more": 0.9283,
+"p_equal": 0.0382,
+"p_away_more": 0.0336,
+"ref_factor": null
+},
+"offsides": {
+"exp_home": 2.57,
+"exp_away": 1.0,
+"exp_total": 3.58,
+"line": 3.5,
+"p_over": 0.4785,
+"p_home_more": 0.7093,
+"p_equal": 0.1632,
+"p_away_more": 0.1275,
+"ref_factor": null
+},
+"pens": {
+"exp_home": 0.11,
+"exp_away": 0.08,
+"exp_total": 0.2,
+"line": 0.5,
+"p_over": 0.1788,
+"p_home_more": 0.0986,
+"p_equal": 0.8291,
+"p_away_more": 0.0724,
+"ref_factor": null
+}
+},
+"lam_home": 2.535912388129618,
+"lam_away": 0.6834422641134967,
+"players": {
+"home": [
+{
+"id": "231182",
+"name": "Kai Havertz",
+"min": 72.0,
+"lam_g": 0.541,
+"p_goal": 0.4178,
+"p_assist": 0.1126,
+"p_sot": 0.6596,
+"p_first": 0.1632
+},
+{
+"id": "303793",
+"name": "Christos Tzolis",
+"min": 61.4,
+"lam_g": 0.22,
+"p_goal": 0.1975,
+"p_assist": 0.1429,
+"p_sot": 0.5095,
+"p_first": 0.0663
+},
+{
+"id": "218522",
+"name": "Bruno Guimarães",
+"min": 65.0,
+"lam_g": 0.2199,
+"p_goal": 0.1974,
+"p_assist": 0.1444,
+"p_sot": 0.5001,
+"p_first": 0.0663
+},
+{
+"id": "203669",
+"name": "Martin Ødegaard",
+"min": 73.3,
+"lam_g": 0.2184,
+"p_goal": 0.1962,
+"p_assist": 0.2378,
+"p_sot": 0.5174,
+"p_first": 0.0659
+},
+{
+"id": "293236",
+"name": "Noni Madueke",
+"min": 68.9,
+"lam_g": 0.1704,
+"p_goal": 0.1567,
+"p_assist": 0.214,
+"p_sot": 0.5472,
+"p_first": 0.0514
+},
+{
+"id": "282716",
+"name": "Jurriën Timber",
+"min": 66.5,
+"lam_g": 0.1645,
+"p_goal": 0.1517,
+"p_assist": 0.0831,
+"p_sot": 0.2525,
+"p_first": 0.0496
+},
+{
+"id": "258906",
+"name": "Viktor Gyökeres",
+"min": 18.9,
+"lam_g": 0.1437,
+"p_goal": 0.1338,
+"p_assist": 0.0377,
+"p_sot": 0.2205,
+"p_first": 0.0433
+},
+{
+"id": "292062",
+"name": "Piero Hincapié",
+"min": 67.8,
+"lam_g": 0.1299,
+"p_goal": 0.1218,
+"p_assist": 0.0907,
+"p_sot": 0.2817,
+"p_first": 0.0392
+},
+{
+"id": "251400",
+"name": "Eberechi Eze",
+"min": 27.8,
+"lam_g": 0.1175,
+"p_goal": 0.1109,
+"p_assist": 0.0514,
+"p_sot": 0.2969,
+"p_first": 0.0354
+},
+{
+"id": "397263",
+"name": "Max Dowman",
+"min": 25.0,
+"lam_g": 0.1154,
+"p_goal": 0.109,
+"p_assist": 0.0437,
+"p_sot": 0.1758,
+"p_first": 0.0348
+},
+{
+"id": "238262",
+"name": "Declan Rice",
+"min": 75.6,
+"lam_g": 0.1063,
+"p_goal": 0.1008,
+"p_assist": 0.2243,
+"p_sot": 0.3339,
+"p_first": 0.0321
+},
+{
+"id": "209581",
+"name": "Mikel Merino",
+"min": 24.5,
+"lam_g": 0.1057,
+"p_goal": 0.1003,
+"p_assist": 0.0534,
+"p_sot": 0.2377,
+"p_first": 0.0319
+},
+{
+"id": "277385",
+"name": "William Saliba",
+"min": 67.8,
+"lam_g": 0.0704,
+"p_goal": 0.068,
+"p_assist": 0.059,
+"p_sot": 0.1108,
+"p_first": 0.0212
+},
+{
+"id": "298329",
+"name": "Riccardo Calafiori",
+"min": 26.9,
+"lam_g": 0.0658,
+"p_goal": 0.0637,
+"p_assist": 0.0326,
+"p_sot": 0.1276,
+"p_first": 0.0198
+},
+{
+"id": "287266",
+"name": "Martín Zubimendi",
+"min": 15.5,
+"lam_g": 0.0279,
+"p_goal": 0.0275,
+"p_assist": 0.0189,
+"p_sot": 0.0682,
+"p_first": 0.0084
+},
+{
+"id": "231859",
+"name": "Ezri Konsa",
+"min": 25.9,
+"lam_g": 0.0265,
+"p_goal": 0.0262,
+"p_assist": 0.0112,
+"p_sot": 0.0591,
+"p_first": 0.008
+},
+{
+"id": "265921",
+"name": "Illan Meslier",
+"min": 11.7,
+"lam_g": 0.026,
+"p_goal": 0.0256,
+"p_assist": 0.0188,
+"p_sot": 0.0726,
+"p_first": 0.0078
+},
+{
+"id": "241077",
+"name": "Ben White",
+"min": 26.2,
+"lam_g": 0.0258,
+"p_goal": 0.0255,
+"p_assist": 0.0666,
+"p_sot": 0.0823,
+"p_first": 0.0078
+},
+{
+"id": "169532",
+"name": "Kepa Arrizabalaga",
+"min": 11.7,
+"lam_g": 0.0221,
+"p_goal": 0.0219,
+"p_assist": 0.016,
+"p_sot": 0.0622,
+"p_first": 0.0067
+},
+{
+"id": "352758",
+"name": "Myles Lewis-Skelly",
+"min": 17.3,
+"lam_g": 0.0189,
+"p_goal": 0.0187,
+"p_assist": 0.0242,
+"p_sot": 0.039,
+"p_first": 0.0057
+},
+{
+"id": "328497",
+"name": "Cristhian Mosquera",
+"min": 11.7,
+"lam_g": 0.0117,
+"p_goal": 0.0116,
+"p_assist": 0.013,
+"p_sot": 0.0303,
+"p_first": 0.0035
+},
+{
+"id": "196176",
+"name": "David Raya",
+"min": 79.0,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+],
+"away": [
+{
+"id": "261598",
+"name": "Zian Flemming",
+"min": 53.0,
+"lam_g": 0.1042,
+"p_goal": 0.099,
+"p_assist": 0.0149,
+"p_sot": 0.2841,
+"p_first": 0.0314
+},
+{
+"id": "283086",
+"name": "Leif Davis",
+"min": 75.8,
+"lam_g": 0.0647,
+"p_goal": 0.0626,
+"p_assist": 0.0379,
+"p_sot": 0.1258,
+"p_first": 0.0195
+},
+{
+"id": "269343",
+"name": "Jack Clarke",
+"min": 50.4,
+"lam_g": 0.0619,
+"p_goal": 0.06,
+"p_assist": 0.0483,
+"p_sot": 0.1261,
+"p_first": 0.0187
+},
+{
+"id": "322654",
+"name": "Emersonn",
+"min": 23.9,
+"lam_g": 0.0482,
+"p_goal": 0.047,
+"p_assist": 0.0069,
+"p_sot": 0.0966,
+"p_first": 0.0145
+},
+{
+"id": "318680",
+"name": "Abdul Fatawu",
+"min": 65.2,
+"lam_g": 0.0447,
+"p_goal": 0.0437,
+"p_assist": 0.0466,
+"p_sot": 0.1528,
+"p_first": 0.0135
+},
+{
+"id": "20975",
+"name": "Julio Enciso",
+"min": 39.7,
+"lam_g": 0.0395,
+"p_goal": 0.0387,
+"p_assist": 0.0563,
+"p_sot": 0.1709,
+"p_first": 0.0119
+},
+{
+"id": "230963",
+"name": "Issa Diop",
+"min": 77.6,
+"lam_g": 0.0329,
+"p_goal": 0.0324,
+"p_assist": 0.0157,
+"p_sot": 0.071,
+"p_first": 0.0099
+},
+{
+"id": "286347",
+"name": "Daizen Maeda",
+"min": 27.9,
+"lam_g": 0.03,
+"p_goal": 0.0295,
+"p_assist": 0.0101,
+"p_sot": 0.0803,
+"p_first": 0.009
+},
+{
+"id": "246825",
+"name": "Azor Matusiwa",
+"min": 66.5,
+"lam_g": 0.0296,
+"p_goal": 0.0292,
+"p_assist": 0.0338,
+"p_sot": 0.0994,
+"p_first": 0.0089
+},
+{
+"id": "181092",
+"name": "Chuba Akpom",
+"min": 18.5,
+"lam_g": 0.0277,
+"p_goal": 0.0274,
+"p_assist": 0.0101,
+"p_sot": 0.0645,
+"p_first": 0.0084
+},
+{
+"id": "222300",
+"name": "Saša Lukić",
+"min": 65.1,
+"lam_g": 0.0261,
+"p_goal": 0.0258,
+"p_assist": 0.0375,
+"p_sot": 0.0867,
+"p_first": 0.0079
+},
+{
+"id": "243440",
+"name": "Dara O'Shea",
+"min": 80.0,
+"lam_g": 0.0247,
+"p_goal": 0.0244,
+"p_assist": 0.0258,
+"p_sot": 0.092,
+"p_first": 0.0074
+},
+{
+"id": "336794",
+"name": "Abdoul Ouattara",
+"min": 77.3,
+"lam_g": 0.0236,
+"p_goal": 0.0233,
+"p_assist": 0.0322,
+"p_sot": 0.1263,
+"p_first": 0.0071
+},
+{
+"id": "256607",
+"name": "Florentino",
+"min": 64.3,
+"lam_g": 0.0231,
+"p_goal": 0.0229,
+"p_assist": 0.0198,
+"p_sot": 0.107,
+"p_first": 0.007
+},
+{
+"id": "243648",
+"name": "Cédric Kipré",
+"min": 20.0,
+"lam_g": 0.0133,
+"p_goal": 0.0132,
+"p_assist": 0.0132,
+"p_sot": 0.0452,
+"p_first": 0.004
+},
+{
+"id": "295370",
+"name": "Jaden Philogene-Bidace",
+"min": 24.3,
+"lam_g": 0.0128,
+"p_goal": 0.0127,
+"p_assist": 0.0125,
+"p_sot": 0.0918,
+"p_first": 0.0039
+},
+{
+"id": "291174",
+"name": "Jacob Greaves",
+"min": 28.1,
+"lam_g": 0.0093,
+"p_goal": 0.0092,
+"p_assist": 0.01,
+"p_sot": 0.0292,
+"p_first": 0.0028
+},
+{
+"id": "308891",
+"name": "Anis Mehmeti",
+"min": 11.7,
+"lam_g": 0.0091,
+"p_goal": 0.0091,
+"p_assist": 0.0083,
+"p_sot": 0.0287,
+"p_first": 0.0027
+},
+{
+"id": "301554",
+"name": "Marcelino Núñez",
+"min": 8.1,
+"lam_g": 0.0045,
+"p_goal": 0.0045,
+"p_assist": 0.0056,
+"p_sot": 0.0161,
+"p_first": 0.0014
+},
+{
+"id": "168746",
+"name": "Christian Walton",
+"min": 80.0,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+},
+{
+"id": "246244",
+"name": "Kjell Scherpen",
+"min": 12.1,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0004,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+]
+},
+"lineup_kind": "probable",
+"data_version": "90cf58098a99d469"
+}
