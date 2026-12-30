@@ -1,0 +1,736 @@
+{
+ "fixture_id": "2026-27_aston-villa_liverpool",
+ "season": "2026-27",
+ "home": "Aston Villa",
+ "away": "Liverpool",
+ "kickoff_utc": "2026-12-30T20:15:00+00:00",
+ "generated_at": "2026-12-30T20:09:00+00:00",
+ "cutoff": "2026-12-30T20:09:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.1,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.6022119096260092,
+ "lam_away": 1.6069074512582713,
+ "rho": -0.15863795181979232,
+ "markets": {
+  "p_home": 0.37846987156496426,
+  "p_draw": 0.2852009057538744,
+  "p_away": 0.3363292226811611,
+  "p_1x": 0.6636707773188386,
+  "p_x2": 0.6215301284350355,
+  "p_12": 0.7147990942461253,
+  "btts": 0.6582365240613672,
+  "home_clean_sheet": 0.20948475819673873,
+  "away_clean_sheet": 0.19307198387010416,
+  "exp_home": 1.6328503021533745,
+  "exp_away": 1.5570534831423994,
+  "over_0.5": 0.9392067338717899,
+  "under_0.5": 0.06079326612821012,
+  "over_1.5": 0.8449873023451543,
+  "under_1.5": 0.1550126976548457,
+  "over_2.5": 0.6148323591627962,
+  "under_2.5": 0.3851676408372038,
+  "over_3.5": 0.39789594378287424,
+  "under_3.5": 0.6021040562171258,
+  "over_4.5": 0.21759824202717906,
+  "under_4.5": 0.782401757972821,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.12875932712060223
+   },
+   {
+    "score": "2-1",
+    "p": 0.08625381294764484
+   },
+   {
+    "score": "1-2",
+    "p": 0.07645549281595353
+   },
+   {
+    "score": "2-2",
+    "p": 0.07152893805432337
+   },
+   {
+    "score": "0-0",
+    "p": 0.06079326612821012
+   }
+  ],
+  "tail_mass": 2.106457503203707e-06
+ },
+ "grid": [
+  [
+   0.060793,
+   0.044296,
+   0.047719,
+   0.02556,
+   0.010268,
+   0.0033,
+   0.000884,
+   0.000203,
+   4.1e-05,
+   7e-06,
+   1e-06
+  ],
+  [
+   0.049923,
+   0.128759,
+   0.076455,
+   0.040952,
+   0.016452,
+   0.005287,
+   0.001416,
+   0.000325,
+   6.5e-05,
+   1.2e-05,
+   2e-06
+  ],
+  [
+   0.053677,
+   0.086254,
+   0.071529,
+   0.032807,
+   0.01318,
+   0.004236,
+   0.001134,
+   0.00026,
+   5.2e-05,
+   9e-06,
+   2e-06
+  ],
+  [
+   0.028667,
+   0.046066,
+   0.037012,
+   0.020462,
+   0.007039,
+   0.002262,
+   0.000606,
+   0.000139,
+   2.8e-05,
+   5e-06,
+   1e-06
+  ],
+  [
+   0.011483,
+   0.018452,
+   0.014825,
+   0.007941,
+   0.003293,
+   0.000906,
+   0.000243,
+   5.6e-05,
+   1.1e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.00368,
+   0.005913,
+   0.004751,
+   0.002545,
+   0.001022,
+   0.000339,
+   7.8e-05,
+   1.8e-05,
+   4e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.000983,
+   0.001579,
+   0.001269,
+   0.000679,
+   0.000273,
+   8.8e-05,
+   2.4e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000225,
+   0.000361,
+   0.00029,
+   0.000156,
+   6.2e-05,
+   2e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   4.5e-05,
+   7.2e-05,
+   5.8e-05,
+   3.1e-05,
+   1.3e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   8e-06,
+   1.3e-05,
+   1e-05,
+   6e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.36555428156890685,
+   0.2668878829848239,
+   0.3675578354462691
+  ],
+  "elo": [
+   0.427638,
+   0.276187,
+   0.296175
+  ],
+  "draw_boost": 0.15,
+  "elo_weight": 0.7,
+  "sharpen": 1.1
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Aston Villa": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "265958",
+     "name": "Zion Suzuki",
+     "short": "Z. Suzuki",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "251100",
+     "name": "Pau Torres",
+     "short": "P. Torres",
+     "number": "14",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "181312",
+     "name": "Tyrone Mings",
+     "short": "T. Mings",
+     "number": "5",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "281125",
+     "name": "Ian Maatsen",
+     "short": "I. Maatsen",
+     "number": "22",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "234698",
+     "name": "Matty Cash",
+     "short": "M. Cash",
+     "number": "2",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "162843",
+     "name": "John McGinn",
+     "short": "J. McGinn",
+     "number": "7",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "388522",
+     "name": "Ibrahim Mbaye",
+     "short": "I. Mbaye",
+     "number": "19",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "281121",
+     "name": "Taylor Harwood-Bellis",
+     "short": "T. Harwood-Bellis",
+     "number": "4",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "250936",
+     "name": "Boubacar Kamara",
+     "short": "B. Kamara",
+     "number": "8",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "386992",
+     "name": "Johan Manzambi",
+     "short": "J. Manzambi",
+     "number": "44",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "308524",
+     "name": "Nicolas Jackson",
+     "short": "N. Jackson",
+     "number": "11",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "382839",
+     "name": "Alysson",
+     "short": "Alysson",
+     "number": "47",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "250945",
+     "name": "Aaron Wan-Bissaka",
+     "short": "A. Wan-Bissaka",
+     "number": "29",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "152469",
+     "name": "Ross Barkley",
+     "short": "R. Barkley",
+     "number": "6",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "392682",
+     "name": "Modou Cissé",
+     "short": "M. Cissé",
+     "number": "48",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "132233",
+     "name": "Marco Bizot",
+     "short": "M. Bizot",
+     "number": "40",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "366248",
+     "name": "George Hemmings",
+     "short": "G. Hemmings",
+     "number": "53",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "297229",
+     "name": "Matteo Ruggeri",
+     "short": "M. Ruggeri",
+     "number": "13",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "214375",
+     "name": "Emiliano Buendía",
+     "short": "E. Buendía",
+     "number": "10",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "401451",
+     "name": "Brian Madjo",
+     "short": "B. Madjo",
+     "number": "39",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Liverpool": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "196876",
+     "name": "Alisson Becker",
+     "short": "A. Becker",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "355980",
+     "name": "Jérémy Jacquet",
+     "short": "J. Jacquet",
+     "number": "5",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "270821",
+     "name": "Ronald Araujo",
+     "short": "R. Araujo",
+     "number": "33",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "281119",
+     "name": "Jeremie Frimpong",
+     "short": "J. Frimpong",
+     "number": "30",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "226177",
+     "name": "Kostas Tsimikas",
+     "short": "K. Tsimikas",
+     "number": "21",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "249299",
+     "name": "Alexis Mac Allister",
+     "short": "A. Mac Allister",
+     "number": "10",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "356075",
+     "name": "Trey Nyoni",
+     "short": "T. Nyoni",
+     "number": "42",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "303748",
+     "name": "Florian Wirtz",
+     "short": "F. Wirtz",
+     "number": "7",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "328238",
+     "name": "Bradley Barcola",
+     "short": "B. Barcola",
+     "number": "29",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "257206",
+     "name": "Dominik Szoboszlai",
+     "short": "D. Szoboszlai",
+     "number": "8",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "235662",
+     "name": "Alexander Isak",
+     "short": "A. Isak",
+     "number": "9",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "395778",
+     "name": "Will Wright",
+     "short": "W. Wright",
+     "number": "79",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "379588",
+     "name": "Rio Ngumoha",
+     "short": "R. Ngumoha",
+     "number": "73",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "380082",
+     "name": "Giovanni Leoni",
+     "short": "G. Leoni",
+     "number": "15",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "32572",
+     "name": "Luke Chambers",
+     "short": "L. Chambers",
+     "number": "44",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "234306",
+     "name": "Federico Chiesa",
+     "short": "F. Chiesa",
+     "number": "14",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "350661",
+     "name": "Lewis Koumas",
+     "short": "L. Koumas",
+     "number": "67",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "274742",
+     "name": "Giorgi Mamardashvili",
+     "short": "G. Mamardashvili",
+     "number": "25",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "102053",
+     "name": "Joe Gomez",
+     "short": "J. Gomez",
+     "number": "2",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "326230",
+     "name": "James McConnell",
+     "short": "J. McConnell",
+     "number": "53",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {
+  "Aston Villa": {
+   "formation": "3-4-2-1",
+   "starters": [
+    {
+     "shirt": "1",
+     "name": "Zion Suzuki",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "4",
+     "name": "Taylor Harwood-Bellis",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.79
+    },
+    {
+     "shirt": "5",
+     "name": "Tyrone Mings",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "14",
+     "name": "Pau Torres",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.21
+    },
+    {
+     "shirt": "2",
+     "name": "Matty Cash",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "7",
+     "name": "John McGinn",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "8",
+     "name": "Boubacar Kamara",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "22",
+     "name": "Ian Maatsen",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "19",
+     "name": "Ibrahim Mbaye",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "44",
+     "name": "Johan Manzambi",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "11",
+     "name": "Nicolas Jackson",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  },
+  "Liverpool": {
+   "formation": "4-2-3-1",
+   "starters": [
+    {
+     "shirt": "1",
+     "name": "Alisson Becker",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "30",
+     "name": "Jeremie Frimpong",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "33",
+     "name": "Ronald Araujo",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "5",
+     "name": "Jérémy Jacquet",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "21",
+     "name": "Konstantinos Tsimikas",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "42",
+     "name": "Trey Nyoni",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "10",
+     "name": "Alexis Mac Allister",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "8",
+     "name": "Dominik Szoboszlai",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.84
+    },
+    {
+     "shirt": "7",
+     "name": "Florian Wirtz",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "29",
+     "name": "Bradley Barcola",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.16
+    },
+    {
+     "shirt": "9",
+     "name": "Alexander Isak",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  }
+ },
+ "xi_missing": {
+  "home": {
+   "att": 0.39794240664077957,
+   "def": 0.9
+  },
+  "away": {
+   "att": 0.3762679425837321,
+   "def": 1.85
+  }
+ }
+}

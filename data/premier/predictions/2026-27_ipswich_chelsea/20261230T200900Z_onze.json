@@ -1,0 +1,736 @@
+{
+ "fixture_id": "2026-27_ipswich_chelsea",
+ "season": "2026-27",
+ "home": "Ipswich",
+ "away": "Chelsea",
+ "kickoff_utc": "2026-12-30T20:15:00+00:00",
+ "generated_at": "2026-12-30T20:09:00+00:00",
+ "cutoff": "2026-12-30T20:09:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.1,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.2340431599656134,
+ "lam_away": 1.7863165021529068,
+ "rho": -0.15863795181979232,
+ "markets": {
+  "p_home": 0.2268888633944041,
+  "p_draw": 0.2776678401910519,
+  "p_away": 0.4954432964145442,
+  "p_1x": 0.504556703585456,
+  "p_x2": 0.773111136605596,
+  "p_12": 0.7223321598089483,
+  "btts": 0.6085434042039398,
+  "home_clean_sheet": 0.16202559000597494,
+  "away_clean_sheet": 0.29805705090740653,
+  "exp_home": 1.2040759688935667,
+  "exp_away": 1.8069064573269151,
+  "over_0.5": 0.9313739548826792,
+  "under_0.5": 0.06862604511732084,
+  "over_1.5": 0.8203881215047432,
+  "under_1.5": 0.17961187849525684,
+  "over_2.5": 0.5771510751709158,
+  "under_2.5": 0.4228489248290842,
+  "over_3.5": 0.35718080694826393,
+  "under_3.5": 0.6428191930517361,
+  "over_4.5": 0.18669898625371467,
+  "under_4.5": 0.8133010137462853,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.12986382059378565
+   },
+   {
+    "score": "1-2",
+    "p": 0.09782330016246506
+   },
+   {
+    "score": "0-2",
+    "p": 0.07927056632702448
+   },
+   {
+    "score": "0-1",
+    "p": 0.07137825606174819
+   },
+   {
+    "score": "0-0",
+    "p": 0.06862604511732111
+   }
+  ],
+  "tail_mass": 2.9903091112171154e-06
+ },
+ "grid": [
+  [
+   0.068626,
+   0.071378,
+   0.079271,
+   0.047201,
+   0.021079,
+   0.007531,
+   0.002242,
+   0.000572,
+   0.000128,
+   2.5e-05,
+   5e-06
+  ],
+  [
+   0.039608,
+   0.129864,
+   0.097823,
+   0.058248,
+   0.026012,
+   0.009293,
+   0.002767,
+   0.000706,
+   0.000158,
+   3.1e-05,
+   6e-06
+  ],
+  [
+   0.034103,
+   0.060918,
+   0.061769,
+   0.03594,
+   0.01605,
+   0.005734,
+   0.001707,
+   0.000436,
+   9.7e-05,
+   1.9e-05,
+   3e-06
+  ],
+  [
+   0.014028,
+   0.025059,
+   0.022381,
+   0.015129,
+   0.006602,
+   0.002359,
+   0.000702,
+   0.000179,
+   4e-05,
+   8e-06,
+   1e-06
+  ],
+  [
+   0.004328,
+   0.007731,
+   0.006905,
+   0.004111,
+   0.002084,
+   0.000728,
+   0.000217,
+   5.5e-05,
+   1.2e-05,
+   2e-06,
+   0.0
+  ],
+  [
+   0.001068,
+   0.001908,
+   0.001704,
+   0.001015,
+   0.000453,
+   0.000184,
+   5.3e-05,
+   1.4e-05,
+   3e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.00022,
+   0.000392,
+   0.000351,
+   0.000209,
+   9.3e-05,
+   3.3e-05,
+   1.1e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   3.9e-05,
+   6.9e-05,
+   6.2e-05,
+   3.7e-05,
+   1.6e-05,
+   6e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   6e-06,
+   1.1e-05,
+   1e-05,
+   6e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   1e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.24713337405018174,
+   0.26640948314735297,
+   0.48645714280246527
+  ],
+  "elo": [
+   0.232509,
+   0.258211,
+   0.50928
+  ],
+  "draw_boost": 0.15,
+  "elo_weight": 0.7,
+  "sharpen": 1.1
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Ipswich": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "168746",
+     "name": "Christian Walton",
+     "short": "C. Walton",
+     "number": "28",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "243440",
+     "name": "Dara O'Shea",
+     "short": "D. O'Shea",
+     "number": "26",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "230963",
+     "name": "Issa Diop",
+     "short": "I. Diop",
+     "number": "6",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "336794",
+     "name": "Abdoul Ouattara",
+     "short": "A. Ouattara",
+     "number": "42",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "283086",
+     "name": "Leif Davis",
+     "short": "L. Davis",
+     "number": "3",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "269343",
+     "name": "Jack Clarke",
+     "short": "J. Clarke",
+     "number": "47",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "286347",
+     "name": "Daizen Maeda",
+     "short": "D. Maeda",
+     "number": "38",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "20975",
+     "name": "Julio Enciso",
+     "short": "J. Enciso",
+     "number": "10",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "222300",
+     "name": "Sasa Lukic",
+     "short": "S. Lukic",
+     "number": "23",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "246825",
+     "name": "Azor Matusiwa",
+     "short": "A. Matusiwa",
+     "number": "5",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "181092",
+     "name": "Chuba Akpom",
+     "short": "C. Akpom",
+     "number": "29",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "261598",
+     "name": "Zian Flemming",
+     "short": "Z. Flemming",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "246244",
+     "name": "Kjell Scherpen",
+     "short": "K. Scherpen",
+     "number": "37",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "301554",
+     "name": "Marcelino Núñez",
+     "short": "M. Núñez",
+     "number": "32",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "295370",
+     "name": "Jaden Philogene",
+     "short": "J. Philogene",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "291174",
+     "name": "Jacob Greaves",
+     "short": "J. Greaves",
+     "number": "24",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "322654",
+     "name": "Emersonn",
+     "short": "Emersonn",
+     "number": "19",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "318680",
+     "name": "Fatawu Issahaku",
+     "short": "F. Issahaku",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "256607",
+     "name": "Florentino",
+     "short": "Florentino",
+     "number": "12",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "243648",
+     "name": "Cedric Kipre",
+     "short": "C. Kipre",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Chelsea": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "158626",
+     "name": "Emiliano Martínez",
+     "short": "E. Martínez",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "308947",
+     "name": "Malo Gusto",
+     "short": "M. Gusto",
+     "number": "27",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "300331",
+     "name": "Pep Chavarría",
+     "short": "P. Chavarría",
+     "number": "29",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "296410",
+     "name": "Levi Colwill",
+     "short": "L. Colwill",
+     "number": "6",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "265918",
+     "name": "Maxence Lacroix",
+     "short": "M. Lacroix",
+     "number": "5",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "308217",
+     "name": "Romeo Lavia",
+     "short": "R. Lavia",
+     "number": "45",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "256115",
+     "name": "Pedro Neto",
+     "short": "P. Neto",
+     "number": "7",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "289877",
+     "name": "Moisés Caicedo",
+     "short": "M. Caicedo",
+     "number": "25",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "265653",
+     "name": "Morgan Rogers",
+     "short": "M. Rogers",
+     "number": "17",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "296395",
+     "name": "Cole Palmer",
+     "short": "C. Palmer",
+     "number": "10",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "401213",
+     "name": "Chizaram Ezenwata",
+     "short": "C. Ezenwata",
+     "number": "62",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "270190",
+     "name": "Wesley Fofana",
+     "short": "W. Fofana",
+     "number": "3",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "368317",
+     "name": "Josh Acheampong",
+     "short": "J. Acheampong",
+     "number": "34",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "332343",
+     "name": "Mike Penders",
+     "short": "M. Penders",
+     "number": "39",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "339879",
+     "name": "Jamie Gittens",
+     "short": "J. Gittens",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "284960",
+     "name": "João Pedro",
+     "short": "João Pedro",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "127262",
+     "name": "Jordan Henderson",
+     "short": "J. Henderson",
+     "number": "14",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "399564",
+     "name": "Reggie Watson",
+     "short": "R. Watson",
+     "number": "31",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "320760",
+     "name": "Valentín Barco",
+     "short": "V. Barco",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "376274",
+     "name": "Geovany Quenda",
+     "short": "G. Quenda",
+     "number": "23",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {
+  "Ipswich": {
+   "formation": "4-2-3-1",
+   "starters": [
+    {
+     "shirt": "28",
+     "name": "Christian Walton",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "42",
+     "name": "Abdoul Ouattara",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "6",
+     "name": "Issa Diop",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "26",
+     "name": "Dara O'Shea",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "3",
+     "name": "Leif Davis",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "5",
+     "name": "Azor Matusiwa",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "23",
+     "name": "Saša Lukić",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "38",
+     "name": "Daizen Maeda",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.84
+    },
+    {
+     "shirt": "10",
+     "name": "Julio Enciso",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "47",
+     "name": "Jack Clarke",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.16
+    },
+    {
+     "shirt": "29",
+     "name": "Chuba Akpom",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  },
+  "Chelsea": {
+   "formation": "4-2-3-1",
+   "starters": [
+    {
+     "shirt": "1",
+     "name": "Emiliano Martínez",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "27",
+     "name": "Malo Gusto",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "5",
+     "name": "Maxence Lacroix",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "6",
+     "name": "Levi Colwill",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "29",
+     "name": "Pep Chavarría",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "45",
+     "name": "Roméo Lavia",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "25",
+     "name": "Moisés Caicedo",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "10",
+     "name": "Cole Palmer",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.84
+    },
+    {
+     "shirt": "17",
+     "name": "Morgan Rogers",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "7",
+     "name": "Pedro Neto",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.16
+    },
+    {
+     "shirt": "62",
+     "name": "Chizaram Ezenwata",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  }
+ },
+ "xi_missing": {
+  "home": {
+   "att": 0.40096903999343025,
+   "def": 0.55
+  },
+  "away": {
+   "att": 0.6831973584013875,
+   "def": 1.2000000000000002
+  }
+ }
+}
