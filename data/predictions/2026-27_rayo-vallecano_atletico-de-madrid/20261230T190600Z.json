@@ -1,0 +1,356 @@
+{
+ "fixture_id": "2026-27_rayo-vallecano_atletico-de-madrid",
+ "season": "2026-27",
+ "home": "Rayo Vallecano",
+ "away": "Atlético de Madrid",
+ "kickoff_utc": "2027-01-02T13:00:00+00:00",
+ "generated_at": "2026-12-30T19:06:00+00:00",
+ "cutoff": "2026-12-30T19:06:00+00:00",
+ "horizon_hours": 65.9,
+ "model_version": "dc-1.11-hl365-xg0.85-d0.18-e1-s1.3",
+ "data_version": "1492fc66482a4e99",
+ "squad_key": [
+  0.2,
+  0.253,
+  0.547
+ ],
+ "models": {
+  "base": [
+   0.27412,
+   0.28019,
+   0.44568
+  ],
+  "squad": [
+   0.22069,
+   0.26244,
+   0.51687
+  ]
+ },
+ "lam_home": 1.2355836202276878,
+ "lam_away": 1.5368987688096583,
+ "rho": -0.03790979766602444,
+ "markets": {
+  "p_home": 0.27412421842540147,
+  "p_draw": 0.28019163351590554,
+  "p_away": 0.4456841480586928,
+  "p_1x": 0.554315851941307,
+  "p_x2": 0.7258757815745983,
+  "p_12": 0.7198083664840942,
+  "btts": 0.5658652566428405,
+  "home_clean_sheet": 0.20675440393043193,
+  "away_clean_sheet": 0.2995990582112285,
+  "exp_home": 1.1993647766111049,
+  "exp_away": 1.5581786698262243,
+  "over_0.5": 0.9277812812154984,
+  "under_0.5": 0.07221871878450159,
+  "over_1.5": 0.7685934911879371,
+  "under_1.5": 0.23140650881206293,
+  "over_2.5": 0.5174009263136485,
+  "under_2.5": 0.48259907368635147,
+  "over_3.5": 0.30172134599065925,
+  "under_3.5": 0.6982786540093407,
+  "over_4.5": 0.1457445999974783,
+  "under_4.5": 0.8542554000025218,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.13278110660905743
+   },
+   {
+    "score": "0-1",
+    "p": 0.09309034112014661
+   },
+   {
+    "score": "1-2",
+    "p": 0.09273134370163541
+   },
+   {
+    "score": "0-2",
+    "p": 0.07505064180483981
+   },
+   {
+    "score": "0-0",
+    "p": 0.07221871878450137
+   }
+  ],
+  "tail_mass": 7.802170279846976e-07
+ },
+ "grid": [
+  [
+   0.072219,
+   0.09309,
+   0.075051,
+   0.038448,
+   0.014773,
+   0.004541,
+   0.001163,
+   0.000255,
+   4.9e-05,
+   8e-06,
+   1e-06
+  ],
+  [
+   0.066097,
+   0.132781,
+   0.092731,
+   0.047506,
+   0.018253,
+   0.005611,
+   0.001437,
+   0.000316,
+   6.1e-05,
+   1e-05,
+   2e-06
+  ],
+  [
+   0.043361,
+   0.066641,
+   0.060734,
+   0.029349,
+   0.011277,
+   0.003466,
+   0.000888,
+   0.000195,
+   3.7e-05,
+   6e-06,
+   1e-06
+  ],
+  [
+   0.017859,
+   0.027447,
+   0.021092,
+   0.012815,
+   0.004644,
+   0.001428,
+   0.000366,
+   8e-05,
+   1.5e-05,
+   3e-06,
+   0.0
+  ],
+  [
+   0.005516,
+   0.008478,
+   0.006515,
+   0.003338,
+   0.001521,
+   0.000441,
+   0.000113,
+   2.5e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.001363,
+   0.002095,
+   0.00161,
+   0.000825,
+   0.000317,
+   0.000116,
+   2.8e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000281,
+   0.000431,
+   0.000332,
+   0.00017,
+   6.5e-05,
+   2e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   5e-05,
+   7.6e-05,
+   5.9e-05,
+   3e-05,
+   1.2e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   8e-06,
+   1.2e-05,
+   9e-06,
+   5e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   2e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.3016412837713598,
+   0.259969519918223,
+   0.4383891963104173
+  ],
+  "elo": null,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3
+ },
+ "factors": {
+  "mu": 0.24574667516638604,
+  "home_adv": 0.25691061585666625,
+  "rho": -0.03790979766602444,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3,
+  "attack_home": -0.05648328159883149,
+  "defense_home": -0.05497932028091168,
+  "attack_away": 0.2389992446585087,
+  "defense_away": -0.23463058398291103,
+  "n_home": 154,
+  "n_away": 155
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Rayo Vallecano",
+     "player": "Florian Lejeune",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.5,
+     "ga_share": 0.023,
+     "starts": 0.95
+    },
+    {
+     "team": "Rayo Vallecano",
+     "player": "Augusto Batalla",
+     "kind": "lesió",
+     "detail": "Fractura de tibia",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.1,
+     "ga_share": 0.0,
+     "starts": 0.85
+    },
+    {
+     "team": "Rayo Vallecano",
+     "player": "Luiz Felipe",
+     "kind": "lesió",
+     "detail": "Rotura de lig. cruzado anterior",
+     "status": "Baja hasta agosto",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.25
+    }
+   ],
+   "att_abs": 0.0114,
+   "def_abs": 1.49,
+   "rest_days": 13.0,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Atlético de Madrid",
+     "player": "Álex Baena",
+     "kind": "lesió",
+     "detail": "Lesión muscular en el muslo",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.3,
+     "ga_share": 0.162,
+     "starts": 0.75
+    },
+    {
+     "team": "Atlético de Madrid",
+     "player": "Ademola Lookman",
+     "kind": "lesió",
+     "detail": "Indisposición",
+     "status": "Disponible para la jornada 18",
+     "p_play": 0.1,
+     "ga_share": 0.073,
+     "starts": 0.7
+    },
+    {
+     "team": "Atlético de Madrid",
+     "player": "Morten Hjulmand",
+     "kind": "lesió",
+     "detail": "Lesión muscular en el muslo",
+     "status": "Baja hasta principios de enero",
+     "p_play": 0.2,
+     "ga_share": 0.0,
+     "starts": 0.47
+    },
+    {
+     "team": "Atlético de Madrid",
+     "player": "Alexander Sorloth",
+     "kind": "lesió",
+     "detail": "Lesión de gemelo",
+     "status": "Baja confirmada para la jornada 18",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    },
+    {
+     "team": "Atlético de Madrid",
+     "player": "David Hancko",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.6,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.1787,
+   "def_abs": 0.0,
+   "rest_days": 12.90625,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
