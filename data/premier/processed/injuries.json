@@ -1,5 +1,5 @@
 {
- "fetched_utc": "2026-12-30T22:58:00+00:00",
+ "fetched_utc": "2026-12-31T03:54:00+00:00",
  "source": "fpl",
  "rows": [
   {
@@ -57,20 +57,6 @@
    "pos": "MED",
    "fpl_id": 48,
    "opta_code": "p449871"
-  },
-  {
-   "team": "Aston Villa",
-   "player": "João Gomes",
-   "short": "Gomes",
-   "kind": "sanció",
-   "detail": "Suspended until 2 Jan",
-   "status": null,
-   "p_play": 0.0,
-   "fpl_status": "s",
-   "news_added": "2026-12-21T21:30:05.731548Z",
-   "pos": "MED",
-   "fpl_id": 54,
-   "opta_code": "p448089"
   },
   {
    "team": "Aston Villa",
@@ -309,6 +295,20 @@
    "pos": "MED",
    "fpl_id": 605,
    "opta_code": "p611695"
+  },
+  {
+   "team": "Chelsea",
+   "player": "Danny Welbeck",
+   "short": "Welbeck",
+   "kind": "lesió",
+   "detail": "Unspecified injury",
+   "status": "75% chance of playing",
+   "p_play": 0.75,
+   "fpl_status": "d",
+   "news_added": "2026-12-30T23:30:06.123149Z",
+   "pos": "DEL",
+   "fpl_id": 136,
+   "opta_code": "p50175"
   },
   {
    "team": "Chelsea",
@@ -749,10 +749,10 @@
    "player": "Nobel Mendy",
    "short": "Mendy",
    "kind": "lesió",
-   "detail": "Thigh injury",
-   "status": "75% chance of playing",
-   "p_play": 0.75,
-   "fpl_status": "d",
+   "detail": "Hamstring injury",
+   "status": "Expected back 31 Jan",
+   "p_play": 0.0,
+   "fpl_status": "i",
    "news_added": "2026-12-26T19:00:06.575674Z",
    "pos": "DEF",
    "fpl_id": 586,
@@ -855,20 +855,6 @@
    "pos": "DEF",
    "fpl_id": 356,
    "opta_code": "p97032"
-  },
-  {
-   "team": "Liverpool",
-   "player": "Milos Kerkez",
-   "short": "Kerkez",
-   "kind": "sanció",
-   "detail": "Suspended until 2 Jan",
-   "status": null,
-   "p_play": 0.0,
-   "fpl_status": "s",
-   "news_added": "2026-12-26T19:30:06.293423Z",
-   "pos": "DEF",
-   "fpl_id": 358,
-   "opta_code": "p544877"
   },
   {
    "team": "Liverpool",
@@ -1366,8 +1352,8 @@
    "short": "Diarra",
    "kind": "lesió",
    "detail": "Unspecified injury",
-   "status": "75% chance of playing",
-   "p_play": 0.75,
+   "status": "50% chance of playing",
+   "p_play": 0.5,
    "fpl_status": "d",
    "news_added": "2026-12-30T19:00:07.609742Z",
    "pos": "MED",
@@ -1443,6 +1429,20 @@
    "pos": "DEL",
    "fpl_id": 552,
    "opta_code": "p441264"
+  },
+  {
+   "team": "Sunderland",
+   "player": "Dayann Méthalie",
+   "short": "Methalie",
+   "kind": "lesió",
+   "detail": "Unspecified injury",
+   "status": "50% chance of playing",
+   "p_play": 0.5,
+   "fpl_status": "d",
+   "news_added": "2026-12-30T23:30:06.572698Z",
+   "pos": "DEF",
+   "fpl_id": 612,
+   "opta_code": "p638411"
   },
   {
    "team": "Sunderland",

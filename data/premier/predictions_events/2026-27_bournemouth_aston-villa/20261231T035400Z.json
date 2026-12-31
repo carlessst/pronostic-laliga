@@ -1,0 +1,538 @@
+{
+"fixture_id": "2026-27_bournemouth_aston-villa",
+"home": "Bournemouth",
+"away": "Aston Villa",
+"kickoff_utc": "2027-01-02T17:30:00+00:00",
+"generated_at": "2026-12-31T03:54:00+00:00",
+"model_version": "ev-2",
+"referee": null,
+"team": {
+"corners": {
+"exp_home": 5.85,
+"exp_away": 4.78,
+"exp_total": 10.63,
+"line": 9.5,
+"p_over": 0.5874,
+"p_home_more": 0.555,
+"p_equal": 0.1041,
+"p_away_more": 0.3409,
+"ref_factor": null
+},
+"yellows": {
+"exp_home": 2.68,
+"exp_away": 2.19,
+"exp_total": 4.87,
+"line": 4.5,
+"p_over": 0.5364,
+"p_home_more": 0.4952,
+"p_equal": 0.182,
+"p_away_more": 0.3228,
+"ref_factor": null
+},
+"fouls": {
+"exp_home": 15.19,
+"exp_away": 11.37,
+"exp_total": 26.56,
+"line": 24.5,
+"p_over": 0.6449,
+"p_home_more": 0.7403,
+"p_equal": 0.0594,
+"p_away_more": 0.2004,
+"ref_factor": null
+},
+"shots": {
+"exp_home": 16.55,
+"exp_away": 11.76,
+"exp_total": 28.31,
+"line": 24.5,
+"p_over": 0.7046,
+"p_home_more": 0.7407,
+"p_equal": 0.0478,
+"p_away_more": 0.2115,
+"ref_factor": null
+},
+"sot": {
+"exp_home": 5.44,
+"exp_away": 4.04,
+"exp_total": 9.49,
+"line": 8.5,
+"p_over": 0.6037,
+"p_home_more": 0.6117,
+"p_equal": 0.1179,
+"p_away_more": 0.2704,
+"ref_factor": null
+},
+"offsides": {
+"exp_home": 3.42,
+"exp_away": 0.96,
+"exp_total": 4.38,
+"line": 3.5,
+"p_over": 0.6336,
+"p_home_more": 0.8275,
+"p_equal": 0.1041,
+"p_away_more": 0.0684,
+"ref_factor": null
+},
+"pens": {
+"exp_home": 0.1,
+"exp_away": 0.11,
+"exp_total": 0.22,
+"line": 0.5,
+"p_over": 0.1935,
+"p_home_more": 0.0855,
+"p_equal": 0.8158,
+"p_away_more": 0.0986,
+"ref_factor": null
+}
+},
+"lam_home": 1.9915854969966549,
+"lam_away": 1.3984832498838529,
+"players": {
+"home": [
+{
+"id": "102368",
+"name": "Evanilson",
+"min": 66.4,
+"lam_g": 0.3544,
+"p_goal": 0.2984,
+"p_assist": 0.0796,
+"p_sot": 0.5031,
+"p_first": 0.1041
+},
+{
+"id": "361809",
+"name": "Junior Kroupi",
+"min": 48.2,
+"lam_g": 0.232,
+"p_goal": 0.2071,
+"p_assist": 0.0852,
+"p_sot": 0.4788,
+"p_first": 0.0682
+},
+{
+"id": "245916",
+"name": "Justin Kluivert",
+"min": 67.4,
+"lam_g": 0.2266,
+"p_goal": 0.2028,
+"p_assist": 0.1847,
+"p_sot": 0.5214,
+"p_first": 0.0666
+},
+{
+"id": "357719",
+"name": "Rayan",
+"min": 67.4,
+"lam_g": 0.2088,
+"p_goal": 0.1884,
+"p_assist": 0.1126,
+"p_sot": 0.5284,
+"p_first": 0.0614
+},
+{
+"id": "346588",
+"name": "António Silva",
+"min": 80.0,
+"lam_g": 0.1802,
+"p_goal": 0.1649,
+"p_assist": 0.0718,
+"p_sot": 0.3194,
+"p_first": 0.053
+},
+{
+"id": "243364",
+"name": "Marcus Tavernier",
+"min": 47.0,
+"lam_g": 0.1746,
+"p_goal": 0.1602,
+"p_assist": 0.1461,
+"p_sot": 0.4473,
+"p_first": 0.0513
+},
+{
+"id": "72487",
+"name": "David Brooks",
+"min": 18.0,
+"lam_g": 0.0943,
+"p_goal": 0.09,
+"p_assist": 0.0551,
+"p_sot": 0.1699,
+"p_first": 0.0277
+},
+{
+"id": "339797",
+"name": "Julio Soler",
+"min": 51.5,
+"lam_g": 0.0702,
+"p_goal": 0.0678,
+"p_assist": 0.0792,
+"p_sot": 0.1964,
+"p_first": 0.0206
+},
+{
+"id": "291613",
+"name": "Amine Adli",
+"min": 20.7,
+"lam_g": 0.0578,
+"p_goal": 0.0562,
+"p_assist": 0.0515,
+"p_sot": 0.1752,
+"p_first": 0.017
+},
+{
+"id": "279155",
+"name": "James Hill",
+"min": 60.0,
+"lam_g": 0.0505,
+"p_goal": 0.0493,
+"p_assist": 0.0711,
+"p_sot": 0.1131,
+"p_first": 0.0148
+},
+{
+"id": "222776",
+"name": "Tyler Adams",
+"min": 76.6,
+"lam_g": 0.0383,
+"p_goal": 0.0375,
+"p_assist": 0.0764,
+"p_sot": 0.2039,
+"p_first": 0.0113
+},
+{
+"id": "122268",
+"name": "Adam Smith",
+"min": 39.5,
+"lam_g": 0.0368,
+"p_goal": 0.0361,
+"p_assist": 0.0303,
+"p_sot": 0.0617,
+"p_first": 0.0108
+},
+{
+"id": "353151",
+"name": "Álvaro Rodríguez",
+"min": 12.7,
+"lam_g": 0.0339,
+"p_goal": 0.0334,
+"p_assist": 0.0203,
+"p_sot": 0.1046,
+"p_first": 0.01
+},
+{
+"id": "223452",
+"name": "Lewis Cook",
+"min": 50.9,
+"lam_g": 0.0326,
+"p_goal": 0.032,
+"p_assist": 0.0713,
+"p_sot": 0.0859,
+"p_first": 0.0096
+},
+{
+"id": "305684",
+"name": "Adrien Truffert",
+"min": 42.6,
+"lam_g": 0.0246,
+"p_goal": 0.0243,
+"p_assist": 0.0707,
+"p_sot": 0.1006,
+"p_first": 0.0072
+},
+{
+"id": "332948",
+"name": "Ben Gannon-Doak",
+"min": 13.9,
+"lam_g": 0.0239,
+"p_goal": 0.0236,
+"p_assist": 0.0301,
+"p_sot": 0.0723,
+"p_first": 0.007
+},
+{
+"id": "312182",
+"name": "Daniel Jebbison",
+"min": 12.3,
+"lam_g": 0.0206,
+"p_goal": 0.0203,
+"p_assist": 0.0201,
+"p_sot": 0.0837,
+"p_first": 0.0061
+},
+{
+"id": "377736",
+"name": "Veljko Milosavljević",
+"min": 11.7,
+"lam_g": 0.0187,
+"p_goal": 0.0185,
+"p_assist": 0.0201,
+"p_sot": 0.061,
+"p_first": 0.0055
+},
+{
+"id": "240055",
+"name": "Michele Di Gregorio",
+"min": 11.7,
+"lam_g": 0.0126,
+"p_goal": 0.0125,
+"p_assist": 0.0128,
+"p_sot": 0.0465,
+"p_first": 0.0037
+},
+{
+"id": "282675",
+"name": "Bafodé Diakité",
+"min": 15.5,
+"lam_g": 0.0102,
+"p_goal": 0.0101,
+"p_assist": 0.0129,
+"p_sot": 0.0332,
+"p_first": 0.003
+},
+{
+"id": "289824",
+"name": "Djordje Petrović",
+"min": 80.0,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+],
+"away": [
+{
+"id": "308524",
+"name": "Nicolas Jackson",
+"min": 70.8,
+"lam_g": 0.3608,
+"p_goal": 0.3029,
+"p_assist": 0.0683,
+"p_sot": 0.529,
+"p_first": 0.106
+},
+{
+"id": "162843",
+"name": "John McGinn",
+"min": 77.4,
+"lam_g": 0.1748,
+"p_goal": 0.1604,
+"p_assist": 0.1394,
+"p_sot": 0.2969,
+"p_first": 0.0514
+},
+{
+"id": "386992",
+"name": "Johan Manzambi",
+"min": 65.2,
+"lam_g": 0.1416,
+"p_goal": 0.132,
+"p_assist": 0.1453,
+"p_sot": 0.3778,
+"p_first": 0.0416
+},
+{
+"id": "388522",
+"name": "Ibrahim Mbaye",
+"min": 53.0,
+"lam_g": 0.0985,
+"p_goal": 0.0938,
+"p_assist": 0.0798,
+"p_sot": 0.4332,
+"p_first": 0.0289
+},
+{
+"id": "251100",
+"name": "Pau Torres",
+"min": 63.5,
+"lam_g": 0.073,
+"p_goal": 0.0704,
+"p_assist": 0.0352,
+"p_sot": 0.1467,
+"p_first": 0.0215
+},
+{
+"id": "382839",
+"name": "Alysson Edward",
+"min": 28.1,
+"lam_g": 0.0711,
+"p_goal": 0.0686,
+"p_assist": 0.0187,
+"p_sot": 0.2185,
+"p_first": 0.0209
+},
+{
+"id": "281121",
+"name": "Taylor Harwood-Bellis",
+"min": 77.5,
+"lam_g": 0.0702,
+"p_goal": 0.0678,
+"p_assist": 0.0552,
+"p_sot": 0.247,
+"p_first": 0.0206
+},
+{
+"id": "214375",
+"name": "Emiliano Buendía",
+"min": 34.6,
+"lam_g": 0.067,
+"p_goal": 0.0648,
+"p_assist": 0.0596,
+"p_sot": 0.1584,
+"p_first": 0.0197
+},
+{
+"id": "281125",
+"name": "Ian Maatsen",
+"min": 78.1,
+"lam_g": 0.0653,
+"p_goal": 0.0632,
+"p_assist": 0.0832,
+"p_sot": 0.2014,
+"p_first": 0.0192
+},
+{
+"id": "401451",
+"name": "Brian Madjo",
+"min": 15.7,
+"lam_g": 0.0474,
+"p_goal": 0.0463,
+"p_assist": 0.0207,
+"p_sot": 0.0914,
+"p_first": 0.0139
+},
+{
+"id": "234698",
+"name": "Matty Cash",
+"min": 69.7,
+"lam_g": 0.034,
+"p_goal": 0.0334,
+"p_assist": 0.0661,
+"p_sot": 0.1293,
+"p_first": 0.01
+},
+{
+"id": "250936",
+"name": "Boubacar Kamara",
+"min": 69.1,
+"lam_g": 0.0336,
+"p_goal": 0.0331,
+"p_assist": 0.0393,
+"p_sot": 0.0897,
+"p_first": 0.0099
+},
+{
+"id": "152469",
+"name": "Ross Barkley",
+"min": 23.9,
+"lam_g": 0.0314,
+"p_goal": 0.0309,
+"p_assist": 0.0264,
+"p_sot": 0.1369,
+"p_first": 0.0092
+},
+{
+"id": "301524",
+"name": "João Gomes",
+"min": 39.9,
+"lam_g": 0.028,
+"p_goal": 0.0276,
+"p_assist": 0.0311,
+"p_sot": 0.1072,
+"p_first": 0.0082
+},
+{
+"id": "325555",
+"name": "Alejandro Garnacho",
+"min": 11.4,
+"lam_g": 0.023,
+"p_goal": 0.0227,
+"p_assist": 0.0248,
+"p_sot": 0.046,
+"p_first": 0.0068
+},
+{
+"id": "366248",
+"name": "George Hemmings",
+"min": 13.1,
+"lam_g": 0.012,
+"p_goal": 0.012,
+"p_assist": 0.0122,
+"p_sot": 0.0427,
+"p_first": 0.0035
+},
+{
+"id": "297229",
+"name": "Matteo Ruggeri",
+"min": 10.2,
+"lam_g": 0.0099,
+"p_goal": 0.0099,
+"p_assist": 0.0089,
+"p_sot": 0.029,
+"p_first": 0.0029
+},
+{
+"id": "392682",
+"name": "Modou Kéba Cissé",
+"min": 11.7,
+"lam_g": 0.0097,
+"p_goal": 0.0096,
+"p_assist": 0.0082,
+"p_sot": 0.033,
+"p_first": 0.0029
+},
+{
+"id": "204679",
+"name": "Victor Nilsson Lindelöf",
+"min": 17.2,
+"lam_g": 0.0094,
+"p_goal": 0.0094,
+"p_assist": 0.0066,
+"p_sot": 0.0269,
+"p_first": 0.0028
+},
+{
+"id": "310607",
+"name": "Lamare Bogarde",
+"min": 11.7,
+"lam_g": 0.0064,
+"p_goal": 0.0064,
+"p_assist": 0.0069,
+"p_sot": 0.0196,
+"p_first": 0.0019
+},
+{
+"id": "250945",
+"name": "Aaron Wan-Bissaka",
+"min": 18.1,
+"lam_g": 0.0054,
+"p_goal": 0.0054,
+"p_assist": 0.0111,
+"p_sot": 0.0166,
+"p_first": 0.0016
+},
+{
+"id": "265958",
+"name": "Zion Suzuki",
+"min": 80.0,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+},
+{
+"id": "132233",
+"name": "Marco Bizot",
+"min": 11.7,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0002,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+]
+},
+"lineup_kind": "probable",
+"data_version": "7d3bf68d397c5d84"
+}
