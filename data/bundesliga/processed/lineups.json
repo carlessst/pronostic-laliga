@@ -1,6 +1,6 @@
 {
  "2026-27_dortmund_mainz": {
-  "fetched_utc": "2026-12-31T08:36:00+00:00",
+  "fetched_utc": "2026-12-31T15:40:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-08 19:30:00+00:00",
   "home": {
@@ -591,7 +591,7 @@
   }
  },
  "2026-27_ein-frankfurt_schalke-04": {
-  "fetched_utc": "2026-12-31T08:36:00+00:00",
+  "fetched_utc": "2026-12-31T15:40:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-09 14:30:00+00:00",
   "home": {
@@ -1204,7 +1204,7 @@
   }
  },
  "2026-27_fc-koln_freiburg": {
-  "fetched_utc": "2026-12-31T08:36:00+00:00",
+  "fetched_utc": "2026-12-31T15:40:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-09 14:30:00+00:00",
   "home": {
@@ -1795,7 +1795,7 @@
   }
  },
  "2026-27_hoffenheim_elversberg": {
-  "fetched_utc": "2026-12-31T08:36:00+00:00",
+  "fetched_utc": "2026-12-31T15:40:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-09 14:30:00+00:00",
   "home": {
@@ -2419,7 +2419,7 @@
   }
  },
  "2026-27_paderborn_rb-leipzig": {
-  "fetched_utc": "2026-12-31T08:36:00+00:00",
+  "fetched_utc": "2026-12-31T15:40:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-09 14:30:00+00:00",
   "home": {
@@ -2966,7 +2966,7 @@
   }
  },
  "2026-27_stuttgart_augsburg": {
-  "fetched_utc": "2026-12-31T08:36:00+00:00",
+  "fetched_utc": "2026-12-31T15:40:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-09 14:30:00+00:00",
   "home": {
@@ -3546,7 +3546,7 @@
   }
  },
  "2026-27_m-gladbach_bayern-munich": {
-  "fetched_utc": "2026-12-31T08:36:00+00:00",
+  "fetched_utc": "2026-12-31T15:40:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-09 17:30:00+00:00",
   "home": {
@@ -4218,6 +4218,575 @@
      "starter": false,
      "gk": false,
      "exp_min": 5.2,
+     "x": null,
+     "y": null
+    }
+   ]
+  }
+ },
+ "2026-27_werder-bremen_union-berlin": {
+  "fetched_utc": "2026-12-31T15:40:00+00:00",
+  "source": "propi (Opta + FPL)",
+  "kickoff_utc": "2027-01-10 14:30:00+00:00",
+  "home": {
+   "formation": "3-5-1-1",
+   "based_on": "2026-12-18",
+   "changes": [],
+   "players": [
+    {
+     "id": "p_0zoocZ",
+     "name": "Ludovit Reis",
+     "p_start": 0.863,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 77.4,
+     "x": 70.0,
+     "y": 51.0
+    },
+    {
+     "id": "p_13fmvS",
+     "name": "Niclas Füllkrug",
+     "p_start": 0.863,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 77.8,
+     "x": 50.0,
+     "y": 13.0
+    },
+    {
+     "id": "p_1kpfwa",
+     "name": "Oskar Wójcik",
+     "p_start": 0.587,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 57.9,
+     "x": 79.0,
+     "y": 71.0
+    },
+    {
+     "id": "p_1vbc7n",
+     "name": "Arthur",
+     "p_start": 0.758,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 65.4,
+     "x": 89.0,
+     "y": 51.0
+    },
+    {
+     "id": "p_26ugOP",
+     "name": "Amos Pieper",
+     "p_start": 0.863,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 71.5,
+     "x": 50.0,
+     "y": 71.0
+    },
+    {
+     "id": "p_3GTzVm",
+     "name": "Karl Hein",
+     "p_start": 0.863,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": true,
+     "exp_min": 77.7,
+     "x": 50.0,
+     "y": 90.0
+    },
+    {
+     "id": "p_3HBE8g",
+     "name": "Eren Dinkçi",
+     "p_start": 0.863,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 74.6,
+     "x": 31.0,
+     "y": 51.0
+    },
+    {
+     "id": "p_3XTURJ",
+     "name": "Mick Schmetgens",
+     "p_start": 0.693,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 67.0,
+     "x": 21.0,
+     "y": 71.0
+    },
+    {
+     "id": "p_4S7FIE",
+     "name": "Marco Grüll",
+     "p_start": 0.641,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 64.9,
+     "x": 11.0,
+     "y": 51.0
+    },
+    {
+     "id": "p_18EocR",
+     "name": "Senne Lynen",
+     "p_start": 0.587,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 57.8,
+     "x": 50.0,
+     "y": 51.0
+    },
+    {
+     "id": "p_2BXpzR",
+     "name": "Justin Njinmah",
+     "p_start": 0.641,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 59.6,
+     "x": 50.0,
+     "y": 32.0
+    },
+    {
+     "id": "p_2SfeDj",
+     "name": "Marco Friedl",
+     "p_start": 0.462,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 65.1,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_1Tx5C2",
+     "name": "Youri Regeer",
+     "p_start": 0.462,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 41.1,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_2dIUtR",
+     "name": "Chuki",
+     "p_start": 0.462,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 42.0,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_4c6KpQ",
+     "name": "Olivier Deman",
+     "p_start": 0.363,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 35.0,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_2oo9mX",
+     "name": "Mitchell Weiser",
+     "p_start": 0.197,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 26.7,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_4awda0",
+     "name": "Paul Erevbenagie",
+     "p_start": 0.197,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 15.1,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_0KD6A9",
+     "name": "Niklas Stark",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 4.3,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_1RXvDM",
+     "name": "Darwin Soylu",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 5.2,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_4BZAH9",
+     "name": "Alexander Schlager",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 5.2,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_4YxHNg",
+     "name": "Cedric Itten",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 15.0,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_4gQb6L",
+     "name": "Dariusz Stalmach",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 12.4,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_0VkmWy",
+     "name": "Kenny Quetant",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 5.2,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_2mQf3A",
+     "name": "Skelly Alvero",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 5.2,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_1zZsc4",
+     "name": "Felix Agu",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 12.9,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_4D2zej",
+     "name": "Mats Heitmann",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 5.2,
+     "x": null,
+     "y": null
+    }
+   ]
+  },
+  "away": {
+   "formation": "3-5-2",
+   "based_on": "2026-12-20",
+   "changes": [],
+   "players": [
+    {
+     "id": "p_01yWxF",
+     "name": "Aljoscha Kemlein",
+     "p_start": 0.587,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 47.3,
+     "x": 31.0,
+     "y": 39.0
+    },
+    {
+     "id": "p_1PwRK7",
+     "name": "Jeong Woo-Yeong",
+     "p_start": 0.758,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 66.4,
+     "x": 70.0,
+     "y": 39.0
+    },
+    {
+     "id": "p_2Fp1d5",
+     "name": "Tom Rothe",
+     "p_start": 0.693,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 65.9,
+     "x": 11.0,
+     "y": 39.0
+    },
+    {
+     "id": "p_2huKXL",
+     "name": "Zeno Van Den Bosch",
+     "p_start": 0.693,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 69.3,
+     "x": 79.0,
+     "y": 64.0
+    },
+    {
+     "id": "p_2jK9ip",
+     "name": "Leopold Querfeld",
+     "p_start": 0.758,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 69.9,
+     "x": 50.0,
+     "y": 64.0
+    },
+    {
+     "id": "p_3FANxW",
+     "name": "Michel Aebischer",
+     "p_start": 0.863,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 73.8,
+     "x": 50.0,
+     "y": 39.0
+    },
+    {
+     "id": "p_3uynRp",
+     "name": "Christopher Trimmel",
+     "p_start": 0.587,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 46.8,
+     "x": 89.0,
+     "y": 39.0
+    },
+    {
+     "id": "p_3wvyG4",
+     "name": "Frederik Rønnow",
+     "p_start": 0.863,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": true,
+     "exp_min": 78.6,
+     "x": 50.0,
+     "y": 90.0
+    },
+    {
+     "id": "p_1Zt3wZ",
+     "name": "Emmanuel Latte Lath",
+     "p_start": 0.693,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 42.5,
+     "x": 30.0,
+     "y": 13.0
+    },
+    {
+     "id": "p_3Fzcsi",
+     "name": "Marvin Friedrich",
+     "p_start": 0.758,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 62.5,
+     "x": 21.0,
+     "y": 64.0
+    },
+    {
+     "id": "p_0VRZfv",
+     "name": "Andrej Ilić",
+     "p_start": 0.863,
+     "p_play": 1.0,
+     "starter": true,
+     "gk": false,
+     "exp_min": 72.8,
+     "x": 70.0,
+     "y": 13.0
+    },
+    {
+     "id": "p_31rqWM",
+     "name": "Derrick Köhn",
+     "p_start": 0.462,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 41.0,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_04ZQgF",
+     "name": "Janik Haberer",
+     "p_start": 0.462,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 44.8,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_34DNVF",
+     "name": "András Schäfer",
+     "p_start": 0.462,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 50.6,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_4Sty4o",
+     "name": "Kastriot Imeri",
+     "p_start": 0.293,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 20.8,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_4UcV51",
+     "name": "Oliver Burke",
+     "p_start": 0.293,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 36.6,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_2tAbyk",
+     "name": "Rani Khedira",
+     "p_start": 0.197,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 23.4,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_1GjWQd",
+     "name": "Matheo Raab",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": true,
+     "exp_min": 5.6,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_0ALqFl",
+     "name": "Livan Burcu",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 24.7,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_0zlAkQ",
+     "name": "Marin Ljubičić",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 9.2,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_10XzBP",
+     "name": "Tim Skarke",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 19.1,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_31wH0Y",
+     "name": "Felix Uduokhai",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 4.9,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_4a4oKY",
+     "name": "Mekhi Gray",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 20.4,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_2PeMqj",
+     "name": "Linus Güther",
+     "p_start": 0.062,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 8.6,
      "x": null,
      "y": null
     }
