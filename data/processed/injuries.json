@@ -1,5 +1,5 @@
 {
- "fetched_utc": "2027-01-01T13:10:00+00:00",
+ "fetched_utc": "2027-01-01T19:33:00+00:00",
  "rows": [
   {
    "team": "Alavés",
@@ -75,14 +75,6 @@
   },
   {
    "team": "Athletic Club",
-   "player": "Nico Williams",
-   "kind": "lesió",
-   "detail": "Trabajo al margen",
-   "status": "Duda para la jornada 18",
-   "p_play": 0.9
-  },
-  {
-   "team": "Athletic Club",
    "player": "Unai Egiluz",
    "kind": "lesió",
    "detail": "Rotura de lig. cruzado anterior",
@@ -95,22 +87,38 @@
    "kind": "lesió",
    "detail": "Condropatía de la rodilla derecha",
    "status": "Duda para la jornada 18",
-   "p_play": 0.5
+   "p_play": 0.4
   },
   {
    "team": "Athletic Club",
-   "player": "Johaneko Louis-Jean",
+   "player": "Nico Williams",
    "kind": "lesió",
-   "detail": "Enfermedad",
+   "detail": "Trabajo al margen",
    "status": "Disponible para la jornada 18",
-   "p_play": 0.1
+   "p_play": 0.7
+  },
+  {
+   "team": "Athletic Club",
+   "player": "Yuri Berchiche",
+   "kind": "lesió",
+   "detail": "Trabajo al margen",
+   "status": "Disponible para la jornada 18",
+   "p_play": 0.9
   },
   {
    "team": "Atlético de Madrid",
    "player": "Alexander Sorloth",
    "kind": "lesió",
    "detail": "Lesión de gemelo",
-   "status": "Duda para la jornada 18",
+   "status": "Baja confirmada para la jornada 18",
+   "p_play": 0.0
+  },
+  {
+   "team": "Atlético de Madrid",
+   "player": "Ademola Lookman",
+   "kind": "lesió",
+   "detail": "Indisposición",
+   "status": "Baja confirmada para la jornada 18",
    "p_play": 0.0
   },
   {
@@ -128,14 +136,6 @@
    "detail": "Lesión muscular en el muslo",
    "status": "Baja hasta principios de enero",
    "p_play": 0.2
-  },
-  {
-   "team": "Atlético de Madrid",
-   "player": "Ademola Lookman",
-   "kind": "lesió",
-   "detail": "Indisposición",
-   "status": "Disponible para la jornada 18",
-   "p_play": 0.1
   },
   {
    "team": "Atlético de Madrid",
@@ -171,14 +171,6 @@
   },
   {
    "team": "FC Barcelona",
-   "player": "Joan Garcia",
-   "kind": "lesió",
-   "detail": "Fractura de nariz",
-   "status": "Duda para la jornada 18",
-   "p_play": 0.5
-  },
-  {
-   "team": "FC Barcelona",
    "player": "Eric Garcia",
    "kind": "lesió",
    "detail": "Gripe",
@@ -192,6 +184,14 @@
    "detail": "Lesión muscular en el muslo",
    "status": "Duda para la jornada 18",
    "p_play": 0.0
+  },
+  {
+   "team": "FC Barcelona",
+   "player": "Joan Garcia",
+   "kind": "lesió",
+   "detail": "Fractura de nariz",
+   "status": "Disponible para la jornada 18",
+   "p_play": 0.7
   },
   {
    "team": "FC Barcelona",
@@ -283,6 +283,14 @@
   },
   {
    "team": "Deportivo",
+   "player": "Ximo Navarro",
+   "kind": "lesió",
+   "detail": "Trabajo al margen",
+   "status": "Duda para la jornada 18",
+   "p_play": 0.3
+  },
+  {
+   "team": "Deportivo",
    "player": "Noé Carrillo",
    "kind": "lesió",
    "detail": "Lesión en el sóleo",
@@ -299,27 +307,19 @@
   },
   {
    "team": "Elche",
-   "player": "Pedro Bigas",
-   "kind": "lesió",
-   "detail": "Molestias sin determinar",
-   "status": "Disponible para la jornada 18",
-   "p_play": 0.4
-  },
-  {
-   "team": "Elche",
-   "player": "Gonzalo Villar",
+   "player": "Germán Valera",
    "kind": "lesió",
    "detail": "Trabajo al margen",
    "status": "Disponible para la jornada 18",
-   "p_play": 0.5
+   "p_play": 0.8
   },
   {
    "team": "Elche",
-   "player": "Thomas Lemar",
+   "player": "Rubén Sánchez",
    "kind": "lesió",
-   "detail": "Rotura en los isquiotibiales",
+   "detail": "Trabajo al margen",
    "status": "Disponible para la jornada 18",
-   "p_play": 0.2
+   "p_play": 0.4
   },
   {
    "team": "Espanyol",
@@ -343,14 +343,6 @@
    "kind": "lesió",
    "detail": "Rotura de lig. cruzado anterior",
    "status": "Baja hasta junio",
-   "p_play": 0.0
-  },
-  {
-   "team": "Espanyol",
-   "player": "Kike García",
-   "kind": "lesió",
-   "detail": "Rotura completa del tendón proximal del bíceps femoral",
-   "status": "Duda para la jornada 18",
    "p_play": 0.0
   },
   {
@@ -526,8 +518,8 @@
    "player": "Augusto Batalla",
    "kind": "lesió",
    "detail": "Fractura de tibia",
-   "status": "Duda para la jornada 18",
-   "p_play": 0.1
+   "status": "Baja confirmada para la jornada 18",
+   "p_play": 0.0
   },
   {
    "team": "Rayo Vallecano",
@@ -606,8 +598,16 @@
    "player": "Job Ochieng",
    "kind": "lesió",
    "detail": "Esguince de tobillo",
-   "status": "Duda para la jornada 20",
-   "p_play": 0.3
+   "status": "Baja para la jornada 20",
+   "p_play": 0.0
+  },
+  {
+   "team": "Real Sociedad",
+   "player": "Carlos Soler",
+   "kind": "lesió",
+   "detail": "Molestias en los isquiotibiales",
+   "status": "Baja confirmada para la jornada 18",
+   "p_play": 0.0
   },
   {
    "team": "Real Sociedad",
@@ -616,14 +616,6 @@
    "detail": "Rotura de lig. cruzado anterior",
    "status": "Duda para la jornada 18",
    "p_play": 0.0
-  },
-  {
-   "team": "Real Sociedad",
-   "player": "Jon Gorrotxategi",
-   "kind": "lesió",
-   "detail": "Fractura de nariz",
-   "status": "Disponible para la jornada 18",
-   "p_play": 0.7
   },
   {
    "team": "Sevilla",
@@ -659,6 +651,22 @@
   },
   {
    "team": "Valencia",
+   "player": "Mouctar Diakhaby",
+   "kind": "lesió",
+   "detail": "Fiebre",
+   "status": "Baja confirmada para la jornada 18",
+   "p_play": 0.0
+  },
+  {
+   "team": "Valencia",
+   "player": "Arnaut Danjuma",
+   "kind": "lesió",
+   "detail": "Molestias en el pie",
+   "status": "Baja confirmada para la jornada 18",
+   "p_play": 0.0
+  },
+  {
+   "team": "Valencia",
    "player": "Aliou Dieng",
    "kind": "lesió",
    "detail": "Lesión en los isquiotibiales",
@@ -680,14 +688,6 @@
    "detail": "Rotura fibrilar en el aductor",
    "status": "Baja hasta finales de enero",
    "p_play": 0.0
-  },
-  {
-   "team": "Valencia",
-   "player": "Arnaut Danjuma",
-   "kind": "lesió",
-   "detail": "Molestias en el pie",
-   "status": "Duda para la jornada 18",
-   "p_play": 0.5
   },
   {
    "team": "Valencia",

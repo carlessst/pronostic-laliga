@@ -1,0 +1,523 @@
+{
+"fixture_id": "2026-27_rayo-vallecano_atletico-de-madrid",
+"home": "Rayo Vallecano",
+"away": "Atlético de Madrid",
+"kickoff_utc": "2027-01-02T13:00:00+00:00",
+"generated_at": "2027-01-01T19:33:00+00:00",
+"model_version": "ev-2",
+"referee": "Carlos Muñiz Muñoz",
+"team": {
+"corners": {
+"exp_home": 5.27,
+"exp_away": 5.68,
+"exp_total": 10.95,
+"line": 9.5,
+"p_over": 0.6192,
+"p_home_more": 0.4058,
+"p_equal": 0.1053,
+"p_away_more": 0.4889,
+"ref_factor": null
+},
+"yellows": {
+"exp_home": 2.01,
+"exp_away": 2.1,
+"exp_total": 4.1,
+"line": 4.5,
+"p_over": 0.3914,
+"p_home_more": 0.3814,
+"p_equal": 0.204,
+"p_away_more": 0.4146,
+"ref_factor": 0.959
+},
+"fouls": {
+"exp_home": 11.29,
+"exp_away": 10.69,
+"exp_total": 21.98,
+"line": 24.5,
+"p_over": 0.2933,
+"p_home_more": 0.5082,
+"p_equal": 0.0816,
+"p_away_more": 0.4102,
+"ref_factor": 0.976
+},
+"shots": {
+"exp_home": 14.94,
+"exp_away": 13.24,
+"exp_total": 28.18,
+"line": 24.5,
+"p_over": 0.6864,
+"p_home_more": 0.5667,
+"p_equal": 0.057,
+"p_away_more": 0.3763,
+"ref_factor": null
+},
+"sot": {
+"exp_home": 4.69,
+"exp_away": 4.75,
+"exp_total": 9.44,
+"line": 8.5,
+"p_over": 0.5962,
+"p_home_more": 0.4271,
+"p_equal": 0.1289,
+"p_away_more": 0.444,
+"ref_factor": null
+},
+"offsides": {
+"exp_home": 1.49,
+"exp_away": 1.46,
+"exp_total": 2.95,
+"line": 3.5,
+"p_over": 0.3418,
+"p_home_more": 0.3881,
+"p_equal": 0.2389,
+"p_away_more": 0.373,
+"ref_factor": null
+},
+"pens": {
+"exp_home": 0.15,
+"exp_away": 0.16,
+"exp_total": 0.32,
+"line": 0.5,
+"p_over": 0.2712,
+"p_home_more": 0.1213,
+"p_equal": 0.7471,
+"p_away_more": 0.1316,
+"ref_factor": null
+},
+"referee": {
+"name": "Carlos Muñiz Muñoz",
+"factor": 0.959,
+"n": 8
+}
+},
+"lam_home": 1.2355836202276878,
+"lam_away": 1.5368987688096583,
+"players": {
+"home": [
+{
+"id": "276652",
+"name": "Camello",
+"min": 61.1,
+"lam_g": 0.1618,
+"p_goal": 0.1494,
+"p_assist": 0.058,
+"p_sot": 0.5718,
+"p_first": 0.0562
+},
+{
+"id": "260740",
+"name": "De Frutos",
+"min": 69.4,
+"lam_g": 0.1611,
+"p_goal": 0.1488,
+"p_assist": 0.0632,
+"p_sot": 0.4873,
+"p_first": 0.0559
+},
+{
+"id": "294228",
+"name": "Pathé Ciss",
+"min": 81.7,
+"lam_g": 0.1271,
+"p_goal": 0.1194,
+"p_assist": 0.0224,
+"p_sot": 0.1661,
+"p_first": 0.0441
+},
+{
+"id": "125200",
+"name": "Álvaro García",
+"min": 65.7,
+"lam_g": 0.114,
+"p_goal": 0.1077,
+"p_assist": 0.0994,
+"p_sot": 0.3185,
+"p_first": 0.0396
+},
+{
+"id": "264197",
+"name": "Isi",
+"min": 56.8,
+"lam_g": 0.11,
+"p_goal": 0.1041,
+"p_assist": 0.0772,
+"p_sot": 0.2747,
+"p_first": 0.0382
+},
+{
+"id": "276847",
+"name": "Nteka",
+"min": 29.8,
+"lam_g": 0.0788,
+"p_goal": 0.0757,
+"p_assist": 0.0176,
+"p_sot": 0.1905,
+"p_first": 0.0274
+},
+{
+"id": "313024",
+"name": "Alemão",
+"min": 29.4,
+"lam_g": 0.0593,
+"p_goal": 0.0576,
+"p_assist": 0.0141,
+"p_sot": 0.2066,
+"p_first": 0.0206
+},
+{
+"id": "287224",
+"name": "Ratiu",
+"min": 81.7,
+"lam_g": 0.058,
+"p_goal": 0.0563,
+"p_assist": 0.0921,
+"p_sot": 0.1977,
+"p_first": 0.0201
+},
+{
+"id": "264078",
+"name": "Pedro Díaz",
+"min": 41.8,
+"lam_g": 0.0547,
+"p_goal": 0.0533,
+"p_assist": 0.0328,
+"p_sot": 0.1776,
+"p_first": 0.019
+},
+{
+"id": "203711",
+"name": "Unai López",
+"min": 72.9,
+"lam_g": 0.0363,
+"p_goal": 0.0356,
+"p_assist": 0.0832,
+"p_sot": 0.2444,
+"p_first": 0.0126
+},
+{
+"id": "277292",
+"name": "Pedrosa",
+"min": 71.4,
+"lam_g": 0.0356,
+"p_goal": 0.035,
+"p_assist": 0.0775,
+"p_sot": 0.2263,
+"p_first": 0.0124
+},
+{
+"id": "140754",
+"name": "Lejeune",
+"min": 48.3,
+"lam_g": 0.0293,
+"p_goal": 0.0288,
+"p_assist": 0.011,
+"p_sot": 0.2149,
+"p_first": 0.0102
+},
+{
+"id": "265996",
+"name": "Mujaid",
+"min": 41.8,
+"lam_g": 0.0259,
+"p_goal": 0.0256,
+"p_assist": 0.0178,
+"p_sot": 0.0977,
+"p_first": 0.009
+},
+{
+"id": "324505",
+"name": "Fran Pérez",
+"min": 22.7,
+"lam_g": 0.0255,
+"p_goal": 0.0252,
+"p_assist": 0.0199,
+"p_sot": 0.0921,
+"p_first": 0.0089
+},
+{
+"id": "276067",
+"name": "Tsitaishvili",
+"min": 33.2,
+"lam_g": 0.0223,
+"p_goal": 0.022,
+"p_assist": 0.051,
+"p_sot": 0.1206,
+"p_first": 0.0077
+},
+{
+"id": "3115984",
+"name": "Bouare",
+"min": 36.0,
+"lam_g": 0.0214,
+"p_goal": 0.0212,
+"p_assist": 0.0207,
+"p_sot": 0.1237,
+"p_first": 0.0074
+},
+{
+"id": "264217",
+"name": "Valentín",
+"min": 46.6,
+"lam_g": 0.0183,
+"p_goal": 0.0181,
+"p_assist": 0.0264,
+"p_sot": 0.0788,
+"p_first": 0.0064
+},
+{
+"id": "319231",
+"name": "Vertrouwd",
+"min": 21.7,
+"lam_g": 0.0109,
+"p_goal": 0.0108,
+"p_assist": 0.0114,
+"p_sot": 0.0444,
+"p_first": 0.0038
+},
+{
+"id": "261403",
+"name": "Kumbulla",
+"min": 14.7,
+"lam_g": 0.0106,
+"p_goal": 0.0105,
+"p_assist": 0.0102,
+"p_sot": 0.0416,
+"p_first": 0.0037
+},
+{
+"id": "158151",
+"name": "Balliu",
+"min": 11.7,
+"lam_g": 0.0061,
+"p_goal": 0.0061,
+"p_assist": 0.0072,
+"p_sot": 0.0202,
+"p_first": 0.0021
+},
+{
+"id": "207834",
+"name": "Audero",
+"min": 85.8,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+},
+{
+"id": "192893",
+"name": "Cárdenas",
+"min": 11.1,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0001,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+],
+"away": [
+{
+"id": "273499",
+"name": "Jonathan David",
+"min": 48.0,
+"lam_g": 0.2297,
+"p_goal": 0.2052,
+"p_assist": 0.0438,
+"p_sot": 0.3767,
+"p_first": 0.0798
+},
+{
+"id": "277206",
+"name": "Alvarez",
+"min": 67.2,
+"lam_g": 0.2087,
+"p_goal": 0.1883,
+"p_assist": 0.1358,
+"p_sot": 0.549,
+"p_first": 0.0725
+},
+{
+"id": "166396",
+"name": "Grimaldo",
+"min": 82.0,
+"lam_g": 0.2038,
+"p_goal": 0.1843,
+"p_assist": 0.1602,
+"p_sot": 0.458,
+"p_first": 0.0708
+},
+{
+"id": "323838",
+"name": "Giuliano",
+"min": 78.0,
+"lam_g": 0.1543,
+"p_goal": 0.143,
+"p_assist": 0.1041,
+"p_sot": 0.3367,
+"p_first": 0.0536
+},
+{
+"id": "297373",
+"name": "Baena",
+"min": 43.2,
+"lam_g": 0.0863,
+"p_goal": 0.0827,
+"p_assist": 0.1017,
+"p_sot": 0.2832,
+"p_first": 0.03
+},
+{
+"id": "290802",
+"name": "Cardoso",
+"min": 59.8,
+"lam_g": 0.0843,
+"p_goal": 0.0809,
+"p_assist": 0.0367,
+"p_sot": 0.1355,
+"p_first": 0.0293
+},
+{
+"id": "96970",
+"name": "Romero",
+"min": 63.5,
+"lam_g": 0.0778,
+"p_goal": 0.0748,
+"p_assist": 0.0375,
+"p_sot": 0.2117,
+"p_first": 0.027
+},
+{
+"id": "274197",
+"name": "Kang-In Lee",
+"min": 48.0,
+"lam_g": 0.0655,
+"p_goal": 0.0634,
+"p_assist": 0.0418,
+"p_sot": 0.1898,
+"p_first": 0.0227
+},
+{
+"id": "328289",
+"name": "Ortiz",
+"min": 36.1,
+"lam_g": 0.0598,
+"p_goal": 0.058,
+"p_assist": 0.0382,
+"p_sot": 0.2499,
+"p_first": 0.0208
+},
+{
+"id": "206474",
+"name": "M. Llorente",
+"min": 78.2,
+"lam_g": 0.0583,
+"p_goal": 0.0567,
+"p_assist": 0.0752,
+"p_sot": 0.2684,
+"p_first": 0.0202
+},
+{
+"id": "336634",
+"name": "Barrios",
+"min": 59.4,
+"lam_g": 0.0508,
+"p_goal": 0.0495,
+"p_assist": 0.0646,
+"p_sot": 0.1914,
+"p_first": 0.0176
+},
+{
+"id": "214888",
+"name": "Le Normand",
+"min": 42.1,
+"lam_g": 0.0394,
+"p_goal": 0.0387,
+"p_assist": 0.0123,
+"p_sot": 0.0856,
+"p_first": 0.0137
+},
+{
+"id": "332613",
+"name": "Pubill",
+"min": 51.5,
+"lam_g": 0.0383,
+"p_goal": 0.0375,
+"p_assist": 0.0187,
+"p_sot": 0.1302,
+"p_first": 0.0133
+},
+{
+"id": "257786",
+"name": "Hancko",
+"min": 50.6,
+"lam_g": 0.0375,
+"p_goal": 0.0368,
+"p_assist": 0.0276,
+"p_sot": 0.1071,
+"p_first": 0.013
+},
+{
+"id": "74630",
+"name": "Mendoza",
+"min": 23.9,
+"lam_g": 0.0335,
+"p_goal": 0.033,
+"p_assist": 0.0172,
+"p_sot": 0.106,
+"p_first": 0.0116
+},
+{
+"id": "140791",
+"name": "Koke",
+"min": 63.6,
+"lam_g": 0.032,
+"p_goal": 0.0315,
+"p_assist": 0.0903,
+"p_sot": 0.1157,
+"p_first": 0.0111
+},
+{
+"id": "274911",
+"name": "Hjulmand",
+"min": 22.6,
+"lam_g": 0.0257,
+"p_goal": 0.0254,
+"p_assist": 0.0173,
+"p_sot": 0.0545,
+"p_first": 0.0089
+},
+{
+"id": "368593",
+"name": "Dani Martínez",
+"min": 13.2,
+"lam_g": 0.0156,
+"p_goal": 0.0155,
+"p_assist": 0.0084,
+"p_sot": 0.0369,
+"p_first": 0.0054
+},
+{
+"id": "177927",
+"name": "Musso",
+"min": 10.8,
+"lam_g": 0.0148,
+"p_goal": 0.0147,
+"p_assist": 0.0096,
+"p_sot": 0.0464,
+"p_first": 0.0051
+},
+{
+"id": "149622",
+"name": "Oblak",
+"min": 85.8,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+]
+},
+"lineup_kind": "probable",
+"data_version": "101dd19ea90c9c73"
+}

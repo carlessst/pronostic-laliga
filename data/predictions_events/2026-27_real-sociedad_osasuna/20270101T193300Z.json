@@ -1,0 +1,533 @@
+{
+"fixture_id": "2026-27_real-sociedad_osasuna",
+"home": "Real Sociedad",
+"away": "Osasuna",
+"kickoff_utc": "2027-01-02T17:30:00+00:00",
+"generated_at": "2027-01-01T19:33:00+00:00",
+"model_version": "ev-2",
+"referee": "Isidro Díaz de Mera Escuderos",
+"team": {
+"corners": {
+"exp_home": 6.8,
+"exp_away": 3.38,
+"exp_total": 10.18,
+"line": 9.5,
+"p_over": 0.5394,
+"p_home_more": 0.7814,
+"p_equal": 0.0756,
+"p_away_more": 0.1429,
+"ref_factor": null
+},
+"yellows": {
+"exp_home": 2.19,
+"exp_away": 2.73,
+"exp_total": 4.92,
+"line": 4.5,
+"p_over": 0.5459,
+"p_home_more": 0.3155,
+"p_equal": 0.1802,
+"p_away_more": 0.5043,
+"ref_factor": 1.093
+},
+"fouls": {
+"exp_home": 12.21,
+"exp_away": 13.03,
+"exp_total": 25.25,
+"line": 24.5,
+"p_over": 0.5412,
+"p_home_more": 0.4007,
+"p_equal": 0.0753,
+"p_away_more": 0.524,
+"ref_factor": 1.017
+},
+"shots": {
+"exp_home": 15.04,
+"exp_away": 10.82,
+"exp_total": 25.86,
+"line": 24.5,
+"p_over": 0.559,
+"p_home_more": 0.7131,
+"p_equal": 0.0512,
+"p_away_more": 0.2357,
+"ref_factor": null
+},
+"sot": {
+"exp_home": 5.33,
+"exp_away": 3.53,
+"exp_total": 8.85,
+"line": 8.5,
+"p_over": 0.5222,
+"p_home_more": 0.664,
+"p_equal": 0.1132,
+"p_away_more": 0.2228,
+"ref_factor": null
+},
+"offsides": {
+"exp_home": 2.36,
+"exp_away": 1.45,
+"exp_total": 3.81,
+"line": 3.5,
+"p_over": 0.5133,
+"p_home_more": 0.5651,
+"p_equal": 0.1892,
+"p_away_more": 0.2457,
+"ref_factor": null
+},
+"pens": {
+"exp_home": 0.2,
+"exp_away": 0.16,
+"exp_total": 0.36,
+"line": 0.5,
+"p_over": 0.3035,
+"p_home_more": 0.1591,
+"p_equal": 0.7191,
+"p_away_more": 0.1217,
+"ref_factor": null
+},
+"referee": {
+"name": "Isidro Díaz de Mera Escuderos",
+"factor": 1.093,
+"n": 90
+}
+},
+"lam_home": 1.6676753302441267,
+"lam_away": 1.1646113440013288,
+"players": {
+"home": [
+{
+"id": "229018",
+"name": "Oyarzabal",
+"min": 77.1,
+"lam_g": 0.4146,
+"p_goal": 0.3394,
+"p_assist": 0.144,
+"p_sot": 0.6584,
+"p_first": 0.1412
+},
+{
+"id": "341367",
+"name": "Óskarsson",
+"min": 49.8,
+"lam_g": 0.3329,
+"p_goal": 0.2831,
+"p_assist": 0.0472,
+"p_sot": 0.5072,
+"p_first": 0.1133
+},
+{
+"id": "213141",
+"name": "Guedes",
+"min": 61.6,
+"lam_g": 0.1604,
+"p_goal": 0.1482,
+"p_assist": 0.122,
+"p_sot": 0.471,
+"p_first": 0.0546
+},
+{
+"id": "306263",
+"name": "L. Sucic",
+"min": 48.0,
+"lam_g": 0.0959,
+"p_goal": 0.0915,
+"p_assist": 0.0713,
+"p_sot": 0.4135,
+"p_first": 0.0327
+},
+{
+"id": "387496",
+"name": "Dani Díaz",
+"min": 30.2,
+"lam_g": 0.0742,
+"p_goal": 0.0715,
+"p_assist": 0.0695,
+"p_sot": 0.2956,
+"p_first": 0.0253
+},
+{
+"id": "307487",
+"name": "Zakharyan",
+"min": 32.1,
+"lam_g": 0.0709,
+"p_goal": 0.0685,
+"p_assist": 0.0756,
+"p_sot": 0.2185,
+"p_first": 0.0241
+},
+{
+"id": "366885",
+"name": "Jon Martín",
+"min": 63.8,
+"lam_g": 0.0633,
+"p_goal": 0.0613,
+"p_assist": 0.0216,
+"p_sot": 0.1567,
+"p_first": 0.0216
+},
+{
+"id": "256587",
+"name": "Kubo",
+"min": 40.6,
+"lam_g": 0.0623,
+"p_goal": 0.0604,
+"p_assist": 0.0886,
+"p_sot": 0.203,
+"p_first": 0.0212
+},
+{
+"id": "236185",
+"name": "Herrera",
+"min": 53.5,
+"lam_g": 0.0533,
+"p_goal": 0.0519,
+"p_assist": 0.0463,
+"p_sot": 0.1807,
+"p_first": 0.0181
+},
+{
+"id": "318063",
+"name": "Aramburu",
+"min": 59.8,
+"lam_g": 0.0464,
+"p_goal": 0.0454,
+"p_assist": 0.0357,
+"p_sot": 0.1377,
+"p_first": 0.0158
+},
+{
+"id": "297371",
+"name": "Turrientes",
+"min": 35.0,
+"lam_g": 0.0396,
+"p_goal": 0.0388,
+"p_assist": 0.0346,
+"p_sot": 0.1932,
+"p_first": 0.0135
+},
+{
+"id": "388601",
+"name": "Gorrotxategi",
+"min": 64.0,
+"lam_g": 0.0364,
+"p_goal": 0.0358,
+"p_assist": 0.0441,
+"p_sot": 0.0812,
+"p_first": 0.0124
+},
+{
+"id": "326900",
+"name": "Marín",
+"min": 34.7,
+"lam_g": 0.0359,
+"p_goal": 0.0352,
+"p_assist": 0.0385,
+"p_sot": 0.1052,
+"p_first": 0.0122
+},
+{
+"id": "265993",
+"name": "Sergio Gómez",
+"min": 65.0,
+"lam_g": 0.0344,
+"p_goal": 0.0338,
+"p_assist": 0.1435,
+"p_sot": 0.0931,
+"p_first": 0.0117
+},
+{
+"id": "363039",
+"name": "Fort",
+"min": 30.0,
+"lam_g": 0.0314,
+"p_goal": 0.0309,
+"p_assist": 0.0403,
+"p_sot": 0.1576,
+"p_first": 0.0107
+},
+{
+"id": "235693",
+"name": "Zubeldia",
+"min": 56.2,
+"lam_g": 0.0307,
+"p_goal": 0.0302,
+"p_assist": 0.0278,
+"p_sot": 0.1043,
+"p_first": 0.0105
+},
+{
+"id": "283891",
+"name": "Aihen",
+"min": 30.2,
+"lam_g": 0.029,
+"p_goal": 0.0286,
+"p_assist": 0.0348,
+"p_sot": 0.0931,
+"p_first": 0.0099
+},
+{
+"id": "355433",
+"name": "M. Sarr",
+"min": 45.0,
+"lam_g": 0.0273,
+"p_goal": 0.0269,
+"p_assist": 0.0355,
+"p_sot": 0.0556,
+"p_first": 0.0093
+},
+{
+"id": "297359",
+"name": "Pacheco",
+"min": 40.6,
+"lam_g": 0.026,
+"p_goal": 0.0257,
+"p_assist": 0.0257,
+"p_sot": 0.0871,
+"p_first": 0.0089
+},
+{
+"id": "217319",
+"name": "Remiro",
+"min": 73.4,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+},
+{
+"id": "312011",
+"name": "Marrero",
+"min": 22.4,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0004,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+],
+"away": [
+{
+"id": "207288",
+"name": "Budimir",
+"min": 81.4,
+"lam_g": 0.3453,
+"p_goal": 0.292,
+"p_assist": 0.0393,
+"p_sot": 0.6184,
+"p_first": 0.1176
+},
+{
+"id": "288760",
+"name": "Oroz",
+"min": 70.8,
+"lam_g": 0.09,
+"p_goal": 0.086,
+"p_assist": 0.0647,
+"p_sot": 0.203,
+"p_first": 0.0306
+},
+{
+"id": "311969",
+"name": "Dubasin",
+"min": 28.6,
+"lam_g": 0.0888,
+"p_goal": 0.085,
+"p_assist": 0.0246,
+"p_sot": 0.1772,
+"p_first": 0.0302
+},
+{
+"id": "303906",
+"name": "Raul Moro",
+"min": 58.4,
+"lam_g": 0.0564,
+"p_goal": 0.0548,
+"p_assist": 0.0825,
+"p_sot": 0.2011,
+"p_first": 0.0192
+},
+{
+"id": "264175",
+"name": "Catena",
+"min": 85.8,
+"lam_g": 0.0563,
+"p_goal": 0.0547,
+"p_assist": 0.0375,
+"p_sot": 0.1432,
+"p_first": 0.0192
+},
+{
+"id": "178328",
+"name": "Rubén G.",
+"min": 55.4,
+"lam_g": 0.0507,
+"p_goal": 0.0494,
+"p_assist": 0.0896,
+"p_sot": 0.2263,
+"p_first": 0.0173
+},
+{
+"id": "296163",
+"name": "Raúl García",
+"min": 14.8,
+"lam_g": 0.0465,
+"p_goal": 0.0454,
+"p_assist": 0.0105,
+"p_sot": 0.1524,
+"p_first": 0.0158
+},
+{
+"id": "209580",
+"name": "Kike Barja",
+"min": 21.3,
+"lam_g": 0.0437,
+"p_goal": 0.0428,
+"p_assist": 0.0439,
+"p_sot": 0.1373,
+"p_first": 0.0149
+},
+{
+"id": "170154",
+"name": "Torró",
+"min": 61.9,
+"lam_g": 0.0422,
+"p_goal": 0.0413,
+"p_assist": 0.0214,
+"p_sot": 0.1407,
+"p_first": 0.0144
+},
+{
+"id": "381628",
+"name": "Osambela",
+"min": 30.6,
+"lam_g": 0.0371,
+"p_goal": 0.0364,
+"p_assist": 0.0156,
+"p_sot": 0.1168,
+"p_first": 0.0126
+},
+{
+"id": "230896",
+"name": "Del Castillo",
+"min": 30.0,
+"lam_g": 0.0355,
+"p_goal": 0.0349,
+"p_assist": 0.045,
+"p_sot": 0.1047,
+"p_first": 0.0121
+},
+{
+"id": "307019",
+"name": "Herrando",
+"min": 66.8,
+"lam_g": 0.0332,
+"p_goal": 0.0326,
+"p_assist": 0.0289,
+"p_sot": 0.1454,
+"p_first": 0.0113
+},
+{
+"id": "169089",
+"name": "Moi Gómez",
+"min": 68.7,
+"lam_g": 0.0293,
+"p_goal": 0.0288,
+"p_assist": 0.0757,
+"p_sot": 0.1177,
+"p_first": 0.01
+},
+{
+"id": "238252",
+"name": "Rosier",
+"min": 74.6,
+"lam_g": 0.0249,
+"p_goal": 0.0246,
+"p_assist": 0.0526,
+"p_sot": 0.0914,
+"p_first": 0.0085
+},
+{
+"id": "366598",
+"name": "Yeboah",
+"min": 27.0,
+"lam_g": 0.0203,
+"p_goal": 0.0201,
+"p_assist": 0.0177,
+"p_sot": 0.0728,
+"p_first": 0.0069
+},
+{
+"id": "193943",
+"name": "Diego Rico",
+"min": 50.0,
+"lam_g": 0.0195,
+"p_goal": 0.0193,
+"p_assist": 0.0298,
+"p_sot": 0.0578,
+"p_first": 0.0066
+},
+{
+"id": "300284",
+"name": "Bretones",
+"min": 52.0,
+"lam_g": 0.0194,
+"p_goal": 0.0193,
+"p_assist": 0.0421,
+"p_sot": 0.0877,
+"p_first": 0.0066
+},
+{
+"id": "359154",
+"name": "Iker Muñoz",
+"min": 31.9,
+"lam_g": 0.0168,
+"p_goal": 0.0167,
+"p_assist": 0.0133,
+"p_sot": 0.084,
+"p_first": 0.0057
+},
+{
+"id": "380918",
+"name": "Arguibide",
+"min": 20.9,
+"lam_g": 0.0105,
+"p_goal": 0.0104,
+"p_assist": 0.0116,
+"p_sot": 0.0452,
+"p_first": 0.0036
+},
+{
+"id": "None",
+"name": "Morales",
+"min": 14.7,
+"lam_g": 0.0103,
+"p_goal": 0.0102,
+"p_assist": 0.0077,
+"p_sot": 0.0397,
+"p_first": 0.0035
+},
+{
+"id": "403704",
+"name": "Rafa",
+"min": 10.8,
+"lam_g": 0.0076,
+"p_goal": 0.0076,
+"p_assist": 0.0057,
+"p_sot": 0.0294,
+"p_first": 0.0026
+},
+{
+"id": "191360",
+"name": "Herrera",
+"min": 85.8,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+]
+},
+"lineup_kind": "probable",
+"data_version": "de946929e80716f9"
+}
