@@ -1,6 +1,6 @@
 {
  "2026-27_rayo-vallecano_atletico-de-madrid": {
-  "fetched_utc": "2027-01-01T06:57:00+00:00",
+  "fetched_utc": "2027-01-01T13:10:00+00:00",
   "home": [
    {
     "ff_id": "2413",
@@ -507,7 +507,7 @@
   ]
  },
  "2026-27_levante_valencia": {
-  "fetched_utc": "2027-01-01T06:57:00+00:00",
+  "fetched_utc": "2027-01-01T13:10:00+00:00",
   "home": [
    {
     "ff_id": "18406",
@@ -1054,7 +1054,7 @@
   ]
  },
  "2026-27_real-sociedad_osasuna": {
-  "fetched_utc": "2027-01-01T06:57:00+00:00",
+  "fetched_utc": "2027-01-01T13:10:00+00:00",
   "home": [
    {
     "ff_id": "8392",
@@ -1571,7 +1571,7 @@
   ]
  },
  "2026-27_espanyol_fc-barcelona": {
-  "fetched_utc": "2027-01-01T06:57:00+00:00",
+  "fetched_utc": "2027-01-01T13:10:00+00:00",
   "home": [
    {
     "ff_id": "10219",
@@ -1836,92 +1836,12 @@
   ],
   "away": [
    {
-    "ff_id": "4288",
-    "name": "Raphinha",
-    "slug": "raphinha",
-    "p_start": 0.95,
-    "starter": true,
-    "x": 50.0,
-    "y": 18.0,
-    "gk": false
-   },
-   {
-    "ff_id": "7279",
-    "name": "Joan Garcia",
-    "slug": "joan-garcia",
-    "p_start": 0.5,
-    "starter": true,
-    "x": 50.0,
-    "y": 87.0,
-    "gk": true
-   },
-   {
-    "ff_id": "11520",
-    "name": "Yamal",
-    "slug": "lamine-yamal",
+    "ff_id": "6674",
+    "name": "Koundé",
+    "slug": "jules-kounde",
     "p_start": 0.7,
     "starter": true,
-    "x": 89.0,
-    "y": 27.0,
-    "gk": false
-   },
-   {
-    "ff_id": "7595",
-    "name": "Gordon",
-    "slug": "anthony-gordon",
-    "p_start": 0.6,
-    "starter": true,
-    "x": 11.0,
-    "y": 27.0,
-    "gk": false
-   },
-   {
-    "ff_id": "11709",
-    "name": "Fermín",
-    "slug": "fermin-lopez",
-    "p_start": 0.6,
-    "starter": true,
-    "x": 50.0,
-    "y": 34.0,
-    "gk": false
-   },
-   {
-    "ff_id": "7257",
-    "name": "Pedri",
-    "slug": "pedri-gonzalez",
-    "p_start": 0.9,
-    "starter": true,
     "x": 68.0,
-    "y": 48.0,
-    "gk": false
-   },
-   {
-    "ff_id": "2733",
-    "name": "Rodri",
-    "slug": "rodri-hernandez",
-    "p_start": 0.9,
-    "starter": true,
-    "x": 32.0,
-    "y": 48.0,
-    "gk": false
-   },
-   {
-    "ff_id": "11706",
-    "name": "Cubarsí",
-    "slug": "pau-cubarsi",
-    "p_start": 0.9,
-    "starter": true,
-    "x": 68.0,
-    "y": 70.0,
-    "gk": false
-   },
-   {
-    "ff_id": "7542",
-    "name": "Eric Garcia",
-    "slug": "eric-garcia",
-    "p_start": 0.9,
-    "starter": true,
-    "x": 32.0,
     "y": 70.0,
     "gk": false
    },
@@ -1936,13 +1856,93 @@
     "gk": false
    },
    {
-    "ff_id": "6674",
-    "name": "Koundé",
-    "slug": "jules-kounde",
-    "p_start": 0.7,
+    "ff_id": "16765",
+    "name": "Espart",
+    "slug": "xavi-espart",
+    "p_start": 0.5,
     "starter": true,
     "x": 89.0,
     "y": 66.0,
+    "gk": false
+   },
+   {
+    "ff_id": "11706",
+    "name": "Cubarsí",
+    "slug": "pau-cubarsi",
+    "p_start": 0.9,
+    "starter": true,
+    "x": 32.0,
+    "y": 70.0,
+    "gk": false
+   },
+   {
+    "ff_id": "2733",
+    "name": "Rodri",
+    "slug": "rodri-hernandez",
+    "p_start": 0.9,
+    "starter": true,
+    "x": 32.0,
+    "y": 48.0,
+    "gk": false
+   },
+   {
+    "ff_id": "7257",
+    "name": "Pedri",
+    "slug": "pedri-gonzalez",
+    "p_start": 0.9,
+    "starter": true,
+    "x": 68.0,
+    "y": 48.0,
+    "gk": false
+   },
+   {
+    "ff_id": "11709",
+    "name": "Fermín",
+    "slug": "fermin-lopez",
+    "p_start": 0.6,
+    "starter": true,
+    "x": 50.0,
+    "y": 34.0,
+    "gk": false
+   },
+   {
+    "ff_id": "7595",
+    "name": "Gordon",
+    "slug": "anthony-gordon",
+    "p_start": 0.6,
+    "starter": true,
+    "x": 11.0,
+    "y": 27.0,
+    "gk": false
+   },
+   {
+    "ff_id": "11520",
+    "name": "Yamal",
+    "slug": "lamine-yamal",
+    "p_start": 0.7,
+    "starter": true,
+    "x": 89.0,
+    "y": 27.0,
+    "gk": false
+   },
+   {
+    "ff_id": "7279",
+    "name": "Joan Garcia",
+    "slug": "joan-garcia",
+    "p_start": 0.5,
+    "starter": true,
+    "x": 50.0,
+    "y": 87.0,
+    "gk": true
+   },
+   {
+    "ff_id": "4288",
+    "name": "Raphinha",
+    "slug": "raphinha",
+    "p_start": 0.95,
+    "starter": true,
+    "x": 50.0,
+    "y": 18.0,
     "gk": false
    },
    {
@@ -1959,6 +1959,16 @@
     "ff_id": "2288",
     "name": "Olmo",
     "slug": "dani-olmo",
+    "p_start": 0.5,
+    "starter": false,
+    "x": null,
+    "y": null,
+    "gk": false
+   },
+   {
+    "ff_id": "7542",
+    "name": "Eric Garcia",
+    "slug": "eric-garcia",
     "p_start": 0.5,
     "starter": false,
     "x": null,
@@ -1989,16 +1999,6 @@
     "ff_id": "13864",
     "name": "Bernal",
     "slug": "marc-bernal",
-    "p_start": 0.3,
-    "starter": false,
-    "x": null,
-    "y": null,
-    "gk": false
-   },
-   {
-    "ff_id": "16765",
-    "name": "Espart",
-    "slug": "xavi-espart",
     "p_start": 0.3,
     "starter": false,
     "x": null,
@@ -2098,7 +2098,7 @@
   ]
  },
  "2026-27_villarreal_sevilla": {
-  "fetched_utc": "2027-01-01T06:57:00+00:00",
+  "fetched_utc": "2027-01-01T13:10:00+00:00",
   "home": [
    {
     "ff_id": "14125",
@@ -2595,7 +2595,7 @@
   ]
  },
  "2026-27_real-madrid_getafe": {
-  "fetched_utc": "2027-01-01T06:57:00+00:00",
+  "fetched_utc": "2027-01-01T13:10:00+00:00",
   "home": [
    {
     "ff_id": "5526",
@@ -3112,7 +3112,7 @@
   ]
  },
  "2026-27_malaga_elche": {
-  "fetched_utc": "2027-01-01T06:57:00+00:00",
+  "fetched_utc": "2027-01-01T13:10:00+00:00",
   "home": [
    {
     "ff_id": "6973",
@@ -3709,7 +3709,7 @@
   ]
  },
  "2026-27_racing-de-santander_athletic-club": {
-  "fetched_utc": "2027-01-01T06:57:00+00:00",
+  "fetched_utc": "2027-01-01T13:10:00+00:00",
   "home": [
    {
     "ff_id": "9213",
@@ -4256,7 +4256,7 @@
   ]
  },
  "2026-27_celta_deportivo": {
-  "fetched_utc": "2027-01-01T06:57:00+00:00",
+  "fetched_utc": "2027-01-01T13:10:00+00:00",
   "home": [
    {
     "ff_id": "13035",
@@ -4823,7 +4823,7 @@
   ]
  },
  "2026-27_real-betis_alaves": {
-  "fetched_utc": "2027-01-01T06:57:00+00:00",
+  "fetched_utc": "2027-01-01T13:10:00+00:00",
   "home": [
    {
     "ff_id": "2153",
