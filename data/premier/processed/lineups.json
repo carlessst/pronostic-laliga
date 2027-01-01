@@ -1,6 +1,6 @@
 {
  "2026-27_brighton_man-united": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-02 12:30:00+00:00",
   "home": {
@@ -520,7 +520,7 @@
   }
  },
  "2026-27_sunderland_hull": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-02 15:00:00+00:00",
   "home": {
@@ -1073,7 +1073,7 @@
   }
  },
  "2026-27_nott-m-forest_fulham": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-02 15:00:00+00:00",
   "home": {
@@ -1615,7 +1615,7 @@
   }
  },
  "2026-27_liverpool_coventry": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-02 15:00:00+00:00",
   "home": {
@@ -2146,7 +2146,7 @@
   }
  },
  "2026-27_brentford_crystal-palace": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-02 15:00:00+00:00",
   "home": {
@@ -2655,7 +2655,7 @@
   }
  },
  "2026-27_arsenal_ipswich": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-02 15:00:00+00:00",
   "home": {
@@ -3153,7 +3153,7 @@
   }
  },
  "2026-27_bournemouth_aston-villa": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-02 17:30:00+00:00",
   "home": {
@@ -3657,7 +3657,7 @@
   }
  },
  "2026-27_chelsea_newcastle": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-03 14:00:00+00:00",
   "home": {
@@ -4160,7 +4160,7 @@
   }
  },
  "2026-27_man-city_tottenham": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-03 16:30:00+00:00",
   "home": {
@@ -4647,7 +4647,7 @@
   }
  },
  "2026-27_arsenal_brentford": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-05 19:30:00+00:00",
   "home": {
@@ -5167,7 +5167,7 @@
   }
  },
  "2026-27_brighton_bournemouth": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-05 19:30:00+00:00",
   "home": {
@@ -5665,13 +5665,19 @@
   }
  },
  "2026-27_everton_aston-villa": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-05 19:30:00+00:00",
   "home": {
    "formation": "4-2-3-1",
    "based_on": "2026-12-29",
-   "changes": [],
+   "changes": [
+    {
+     "out": "Vitaliy Mykolenko",
+     "in": "Merlin Röhl",
+     "why": "baixa"
+    }
+   ],
    "players": [
     {
      "id": "p_0415of",
@@ -5718,13 +5724,13 @@
      "y": 13.0
     },
     {
-     "id": "p_1soZQ8",
-     "name": "Vitaliy Mykolenko",
-     "p_start": 0.879,
+     "id": "p_1ZHbNW",
+     "name": "Merlin Röhl",
+     "p_start": 0.434,
      "p_play": 1.0,
      "starter": true,
      "gk": false,
-     "exp_min": 78.6,
+     "exp_min": 36.4,
      "x": 13.0,
      "y": 71.0
     },
@@ -5775,11 +5781,11 @@
     {
      "id": "p_3niViY",
      "name": "Jarrad Branthwaite",
-     "p_start": 0.879,
-     "p_play": 1.0,
+     "p_start": 0.659,
+     "p_play": 0.75,
      "starter": true,
      "gk": false,
-     "exp_min": 80.8,
+     "exp_min": 64.0,
      "x": 38.0,
      "y": 71.0
     },
@@ -5793,28 +5799,6 @@
      "exp_min": 68.5,
      "x": 63.0,
      "y": 71.0
-    },
-    {
-     "id": "p_4eQQPG",
-     "name": "Hayden Hackney",
-     "p_start": 0.434,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 37.3,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_1ZHbNW",
-     "name": "Merlin Röhl",
-     "p_start": 0.434,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 36.4,
-     "x": null,
-     "y": null
     },
     {
      "id": "p_1RfpBt",
@@ -5835,6 +5819,17 @@
      "starter": false,
      "gk": false,
      "exp_min": 31.4,
+     "x": null,
+     "y": null
+    },
+    {
+     "id": "p_4eQQPG",
+     "name": "Hayden Hackney",
+     "p_start": 0.434,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 37.3,
      "x": null,
      "y": null
     },
@@ -5872,6 +5867,17 @@
      "y": null
     },
     {
+     "id": "p_2stAiQ",
+     "name": "Braiden Graham",
+     "p_start": 0.061,
+     "p_play": 1.0,
+     "starter": false,
+     "gk": false,
+     "exp_min": 5.1,
+     "x": null,
+     "y": null
+    },
+    {
      "id": "p_202DvC",
      "name": "Mark Travers",
      "p_start": 0.061,
@@ -5885,17 +5891,6 @@
     {
      "id": "p_4MP2II",
      "name": "Tom King",
-     "p_start": 0.061,
-     "p_play": 1.0,
-     "starter": false,
-     "gk": false,
-     "exp_min": 5.1,
-     "x": null,
-     "y": null
-    },
-    {
-     "id": "p_2stAiQ",
-     "name": "Braiden Graham",
      "p_start": 0.061,
      "p_play": 1.0,
      "starter": false,
@@ -6185,7 +6180,7 @@
   }
  },
  "2026-27_nott-m-forest_hull": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-05 19:30:00+00:00",
   "home": {
@@ -6733,7 +6728,7 @@
   }
  },
  "2026-27_sunderland_liverpool": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-05 20:15:00+00:00",
   "home": {
@@ -7291,7 +7286,7 @@
   }
  },
  "2026-27_crystal-palace_chelsea": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-06 19:30:00+00:00",
   "home": {
@@ -7811,7 +7806,7 @@
   }
  },
  "2026-27_fulham_tottenham": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-06 19:30:00+00:00",
   "home": {
@@ -8325,7 +8320,7 @@
   }
  },
  "2026-27_ipswich_coventry": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-06 19:30:00+00:00",
   "home": {
@@ -8823,7 +8818,7 @@
   }
  },
  "2026-27_leeds_man-city": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-06 20:15:00+00:00",
   "home": {
@@ -9288,7 +9283,7 @@
   }
  },
  "2026-27_man-united_newcastle": {
-  "fetched_utc": "2027-01-01T21:08:00+00:00",
+  "fetched_utc": "2027-01-01T21:58:00+00:00",
   "source": "propi (Opta + FPL)",
   "kickoff_utc": "2027-01-07 20:00:00+00:00",
   "home": {
