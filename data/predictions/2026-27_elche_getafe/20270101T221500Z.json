@@ -1,0 +1,356 @@
+{
+ "fixture_id": "2026-27_elche_getafe",
+ "season": "2026-27",
+ "home": "Elche",
+ "away": "Getafe",
+ "kickoff_utc": "2027-01-08T20:00:00+00:00",
+ "generated_at": "2027-01-01T22:15:00+00:00",
+ "cutoff": "2027-01-01T22:15:00+00:00",
+ "horizon_hours": 165.8,
+ "model_version": "dc-1.11-hl365-xg0.85-d0.18-e1-s1.3",
+ "data_version": "6bc9ccfccd71df24",
+ "squad_key": [
+  0.502,
+  0.302,
+  0.196
+ ],
+ "models": {
+  "base": [
+   0.41319,
+   0.34003,
+   0.24678
+  ],
+  "squad": [
+   0.47491,
+   0.31425,
+   0.21084
+  ]
+ },
+ "lam_home": 1.1978366644836569,
+ "lam_away": 0.9300222850098031,
+ "rho": -0.03790979767495619,
+ "markets": {
+  "p_home": 0.41318814359288,
+  "p_draw": 0.3400306881272645,
+  "p_away": 0.24678116827985547,
+  "p_1x": 0.7532188317201445,
+  "p_x2": 0.58681185640712,
+  "p_12": 0.6599693118727354,
+  "btts": 0.43598958857919184,
+  "home_clean_sheet": 0.4073900663746755,
+  "away_clean_sheet": 0.2956006286364958,
+  "exp_home": 1.2044023219006978,
+  "exp_away": 0.8925774656908481,
+  "over_0.5": 0.8610197164096369,
+  "under_0.5": 0.13898028359036307,
+  "over_1.5": 0.6312476658730131,
+  "under_1.5": 0.36875233412698694,
+  "over_2.5": 0.34687469392510367,
+  "under_2.5": 0.6531253060748963,
+  "over_3.5": 0.16571068242929854,
+  "under_3.5": 0.8342893175707015,
+  "over_4.5": 0.06258317585980575,
+  "under_4.5": 0.9374168241401942,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.15418400689584322
+   },
+   {
+    "score": "0-0",
+    "p": 0.13898028359036319
+   },
+   {
+    "score": "1-0",
+    "p": 0.13659850572648943
+   },
+   {
+    "score": "0-1",
+    "p": 0.09317354481013443
+   },
+   {
+    "score": "2-0",
+    "p": 0.08480118079216485
+   }
+  ],
+  "tail_mass": 6.595456625291263e-08
+ },
+ "grid": [
+  [
+   0.13898,
+   0.093174,
+   0.045388,
+   0.014071,
+   0.003271,
+   0.000609,
+   9.4e-05,
+   1.3e-05,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.136599,
+   0.154184,
+   0.054367,
+   0.016854,
+   0.003919,
+   0.000729,
+   0.000113,
+   1.5e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.084801,
+   0.078867,
+   0.041372,
+   0.010094,
+   0.002347,
+   0.000437,
+   6.8e-05,
+   9e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.033859,
+   0.03149,
+   0.014643,
+   0.005121,
+   0.000937,
+   0.000174,
+   2.7e-05,
+   4e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.010139,
+   0.00943,
+   0.004385,
+   0.001359,
+   0.000357,
+   5.2e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.002429,
+   0.002259,
+   0.001051,
+   0.000326,
+   7.6e-05,
+   1.6e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000485,
+   0.000451,
+   0.00021,
+   6.5e-05,
+   1.5e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   8.3e-05,
+   7.7e-05,
+   3.6e-05,
+   1.1e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1.2e-05,
+   1.2e-05,
+   5e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.41628790113886827,
+   0.30367705856086646,
+   0.2800350403002653
+  ],
+  "elo": null,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3
+ },
+ "factors": {
+  "mu": 0.24574667486207485,
+  "home_adv": 0.2569106158742171,
+  "rho": -0.03790979767495619,
+  "half_life_days": 365,
+  "xg_weight": 0.85,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3,
+  "attack_home": -0.1927810792860064,
+  "defense_home": 0.08722427896204926,
+  "attack_away": -0.4055176845699203,
+  "defense_away": -0.12935906121608534,
+  "n_home": 78,
+  "n_away": 154
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": []
+ },
+ "context": {
+  "applied": false,
+  "source": "FútbolFantasy",
+  "home": {
+   "absent": [
+    {
+     "team": "Elche",
+     "player": "Rubén Sánchez",
+     "kind": "lesió",
+     "detail": "Trabajo al margen",
+     "status": "Disponible para la jornada 18",
+     "p_play": 0.4,
+     "ga_share": 0.0,
+     "starts": 0.2
+    },
+    {
+     "team": "Elche",
+     "player": "Yago Santiago",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Duda para la jornada 18",
+     "p_play": 0.0,
+     "ga_share": 0.0,
+     "starts": 0.0
+    },
+    {
+     "team": "Elche",
+     "player": "Germán Valera",
+     "kind": "lesió",
+     "detail": "Trabajo al margen",
+     "status": "Disponible para la jornada 18",
+     "p_play": 0.8,
+     "ga_share": 0.0,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.0,
+   "def_abs": 0.12,
+   "rest_days": 5.104166666666667,
+   "short_rest": false,
+   "load": 0.0
+  },
+  "away": {
+   "absent": [
+    {
+     "team": "Getafe",
+     "player": "Christantus Uche",
+     "kind": "lesió",
+     "detail": "Rotura de ligamento cruzado y menisco",
+     "status": "Baja hasta mayo 2027",
+     "p_play": 0.0,
+     "ga_share": 0.286,
+     "starts": 1.0
+    },
+    {
+     "team": "Getafe",
+     "player": "Ramón Terrats",
+     "kind": "sanció",
+     "detail": "Acumulación de tarjetas",
+     "status": null,
+     "p_play": 0.0,
+     "ga_share": 0.095,
+     "starts": 0.9
+    },
+    {
+     "team": "Getafe",
+     "player": "Orel Mangala",
+     "kind": "lesió",
+     "detail": "Lesión indeterminada",
+     "status": "Disponible para la jornada 18",
+     "p_play": 0.5,
+     "ga_share": 0.083,
+     "starts": 0.83
+    },
+    {
+     "team": "Getafe",
+     "player": "Kiko Femenia",
+     "kind": "lesió",
+     "detail": "Molestias sin determinar",
+     "status": "Disponible para la jornada 18",
+     "p_play": 0.3,
+     "ga_share": 0.048,
+     "starts": 0.75
+    },
+    {
+     "team": "Getafe",
+     "player": "Juanmi Jiménez",
+     "kind": "lesió",
+     "detail": "Lesión de rodilla",
+     "status": "Baja indefinida",
+     "p_play": 0.0,
+     "ga_share": 0.042,
+     "starts": 0.0
+    }
+   ],
+   "att_abs": 0.4976,
+   "def_abs": 0.525,
+   "rest_days": 5.197916666666667,
+   "short_rest": false,
+   "load": 0.0
+  }
+ }
+}
