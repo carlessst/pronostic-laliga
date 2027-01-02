@@ -1,0 +1,323 @@
+{
+"fixture_id": "2026-27_rayo-vallecano_atletico-de-madrid",
+"home": "Rayo Vallecano",
+"away": "Atlético de Madrid",
+"kickoff_utc": "2027-01-02T13:00:00+00:00",
+"generated_at": "2027-01-02T12:52:00+00:00",
+"model_version": "ev-2",
+"referee": "Carlos Muñiz Muñoz",
+"team": {
+"corners": {
+"exp_home": 5.27,
+"exp_away": 5.68,
+"exp_total": 10.95,
+"line": 9.5,
+"p_over": 0.6192,
+"p_home_more": 0.4058,
+"p_equal": 0.1053,
+"p_away_more": 0.4889,
+"ref_factor": null
+},
+"yellows": {
+"exp_home": 2.01,
+"exp_away": 2.1,
+"exp_total": 4.1,
+"line": 4.5,
+"p_over": 0.3914,
+"p_home_more": 0.3814,
+"p_equal": 0.204,
+"p_away_more": 0.4146,
+"ref_factor": 0.959
+},
+"fouls": {
+"exp_home": 11.3,
+"exp_away": 10.69,
+"exp_total": 21.98,
+"line": 24.5,
+"p_over": 0.2933,
+"p_home_more": 0.5082,
+"p_equal": 0.0816,
+"p_away_more": 0.4102,
+"ref_factor": 0.976
+},
+"shots": {
+"exp_home": 14.94,
+"exp_away": 13.24,
+"exp_total": 28.18,
+"line": 24.5,
+"p_over": 0.6864,
+"p_home_more": 0.5667,
+"p_equal": 0.057,
+"p_away_more": 0.3763,
+"ref_factor": null
+},
+"sot": {
+"exp_home": 4.69,
+"exp_away": 4.75,
+"exp_total": 9.44,
+"line": 8.5,
+"p_over": 0.5962,
+"p_home_more": 0.4271,
+"p_equal": 0.1289,
+"p_away_more": 0.444,
+"ref_factor": null
+},
+"offsides": {
+"exp_home": 1.49,
+"exp_away": 1.46,
+"exp_total": 2.95,
+"line": 3.5,
+"p_over": 0.3419,
+"p_home_more": 0.3881,
+"p_equal": 0.2389,
+"p_away_more": 0.373,
+"ref_factor": null
+},
+"pens": {
+"exp_home": 0.15,
+"exp_away": 0.16,
+"exp_total": 0.32,
+"line": 0.5,
+"p_over": 0.2712,
+"p_home_more": 0.1213,
+"p_equal": 0.7471,
+"p_away_more": 0.1316,
+"ref_factor": null
+},
+"referee": {
+"name": "Carlos Muñiz Muñoz",
+"factor": 0.959,
+"n": 8
+}
+},
+"lam_home": 1.2355836202276878,
+"lam_away": 1.5368987688096583,
+"players": {
+"home": [
+{
+"id": "276652",
+"name": "Camello",
+"min": 74.7,
+"lam_g": 0.233,
+"p_goal": 0.2078,
+"p_assist": 0.0755,
+"p_sot": 0.7022,
+"p_first": 0.0809
+},
+{
+"id": "260740",
+"name": "De Frutos",
+"min": 76.4,
+"lam_g": 0.2043,
+"p_goal": 0.1847,
+"p_assist": 0.0743,
+"p_sot": 0.5765,
+"p_first": 0.0709
+},
+{
+"id": "125200",
+"name": "Álvaro García",
+"min": 77.4,
+"lam_g": 0.1584,
+"p_goal": 0.1465,
+"p_assist": 0.1243,
+"p_sot": 0.4106,
+"p_first": 0.055
+},
+{
+"id": "294228",
+"name": "Pathé Ciss",
+"min": 90.0,
+"lam_g": 0.1566,
+"p_goal": 0.1449,
+"p_assist": 0.0265,
+"p_sot": 0.2087,
+"p_first": 0.0544
+},
+{
+"id": "264197",
+"name": "Isi",
+"min": 64.4,
+"lam_g": 0.1375,
+"p_goal": 0.1285,
+"p_assist": 0.0933,
+"p_sot": 0.3467,
+"p_first": 0.0477
+},
+{
+"id": "287224",
+"name": "Ratiu",
+"min": 90.0,
+"lam_g": 0.0753,
+"p_goal": 0.0725,
+"p_assist": 0.1081,
+"p_sot": 0.247,
+"p_first": 0.0261
+},
+{
+"id": "261403",
+"name": "Kumbulla",
+"min": 84.0,
+"lam_g": 0.0713,
+"p_goal": 0.0689,
+"p_assist": 0.061,
+"p_sot": 0.2473,
+"p_first": 0.0248
+},
+{
+"id": "277292",
+"name": "Pedrosa",
+"min": 82.6,
+"lam_g": 0.0486,
+"p_goal": 0.0474,
+"p_assist": 0.0954,
+"p_sot": 0.2933,
+"p_first": 0.0169
+},
+{
+"id": "203711",
+"name": "Unai López",
+"min": 80.2,
+"lam_g": 0.0471,
+"p_goal": 0.046,
+"p_assist": 0.0976,
+"p_sot": 0.3028,
+"p_first": 0.0164
+},
+{
+"id": "264217",
+"name": "Valentín",
+"min": 75.6,
+"lam_g": 0.0349,
+"p_goal": 0.0343,
+"p_assist": 0.0456,
+"p_sot": 0.144,
+"p_first": 0.0121
+},
+{
+"id": "207834",
+"name": "Audero",
+"min": 90.0,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+],
+"away": [
+{
+"id": "273499",
+"name": "Jonathan David",
+"min": 74.2,
+"lam_g": 0.3802,
+"p_goal": 0.3163,
+"p_assist": 0.075,
+"p_sot": 0.5549,
+"p_first": 0.132
+},
+{
+"id": "277206",
+"name": "Alvarez",
+"min": 83.7,
+"lam_g": 0.2754,
+"p_goal": 0.2407,
+"p_assist": 0.1852,
+"p_sot": 0.6669,
+"p_first": 0.0956
+},
+{
+"id": "166396",
+"name": "Grimaldo",
+"min": 88.8,
+"lam_g": 0.2168,
+"p_goal": 0.1949,
+"p_assist": 0.192,
+"p_sot": 0.5208,
+"p_first": 0.0753
+},
+{
+"id": "323838",
+"name": "Giuliano",
+"min": 83.9,
+"lam_g": 0.1787,
+"p_goal": 0.1637,
+"p_assist": 0.1249,
+"p_sot": 0.3874,
+"p_first": 0.0621
+},
+{
+"id": "290802",
+"name": "Cardoso",
+"min": 78.0,
+"lam_g": 0.1183,
+"p_goal": 0.1116,
+"p_assist": 0.0535,
+"p_sot": 0.1899,
+"p_first": 0.0411
+},
+{
+"id": "96970",
+"name": "Romero",
+"min": 77.6,
+"lam_g": 0.1023,
+"p_goal": 0.0973,
+"p_assist": 0.0513,
+"p_sot": 0.2757,
+"p_first": 0.0355
+},
+{
+"id": "206474",
+"name": "M. Llorente",
+"min": 84.0,
+"lam_g": 0.0675,
+"p_goal": 0.0653,
+"p_assist": 0.0904,
+"p_sot": 0.3111,
+"p_first": 0.0234
+},
+{
+"id": "332613",
+"name": "Pubill",
+"min": 83.7,
+"lam_g": 0.067,
+"p_goal": 0.0648,
+"p_assist": 0.0341,
+"p_sot": 0.2225,
+"p_first": 0.0233
+},
+{
+"id": "336634",
+"name": "Barrios",
+"min": 72.5,
+"lam_g": 0.0668,
+"p_goal": 0.0646,
+"p_assist": 0.0878,
+"p_sot": 0.25,
+"p_first": 0.0232
+},
+{
+"id": "140791",
+"name": "Koke",
+"min": 79.3,
+"lam_g": 0.043,
+"p_goal": 0.0421,
+"p_assist": 0.1247,
+"p_sot": 0.1566,
+"p_first": 0.0149
+},
+{
+"id": "149622",
+"name": "Oblak",
+"min": 90.0,
+"lam_g": 0.0,
+"p_goal": 0.0,
+"p_assist": 0.0,
+"p_sot": 0.0,
+"p_first": 0.0
+}
+]
+},
+"lineup_kind": "probable",
+"data_version": "2002d43f3d4f5e48"
+}
