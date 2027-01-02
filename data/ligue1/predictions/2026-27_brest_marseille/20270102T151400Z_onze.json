@@ -1,0 +1,577 @@
+{
+ "fixture_id": "2026-27_brest_marseille",
+ "season": "2026-27",
+ "home": "Brest",
+ "away": "Marseille",
+ "kickoff_utc": "2027-01-02T16:00:00+00:00",
+ "generated_at": "2027-01-02T15:14:00+00:00",
+ "cutoff": "2027-01-02T15:14:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.77,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.5555638740175834,
+ "lam_away": 1.680000580496536,
+ "rho": -0.01050415046516513,
+ "markets": {
+  "p_home": 0.3645627960924828,
+  "p_draw": 0.23646548767775977,
+  "p_away": 0.3989717162297574,
+  "p_1x": 0.6010282837702425,
+  "p_x2": 0.6354372039075171,
+  "p_12": 0.7635345123222402,
+  "btts": 0.6435119729997858,
+  "home_clean_sheet": 0.19009182208374817,
+  "away_clean_sheet": 0.20715036316695234,
+  "exp_home": 1.5711938174661544,
+  "exp_away": 1.6623985208103256,
+  "over_0.5": 0.9592458417495138,
+  "under_0.5": 0.04075415825048623,
+  "over_1.5": 0.8343533874216661,
+  "under_1.5": 0.1656466125783339,
+  "over_2.5": 0.6267785365057824,
+  "under_2.5": 0.3732214634942176,
+  "over_3.5": 0.4052021460310533,
+  "under_3.5": 0.5947978539689467,
+  "over_4.5": 0.22535270970001808,
+  "under_4.5": 0.7746472902999819,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.10474810846062774
+   },
+   {
+    "score": "1-2",
+    "p": 0.08420165758766575
+   },
+   {
+    "score": "2-1",
+    "p": 0.08181165169357608
+   },
+   {
+    "score": "2-2",
+    "p": 0.06772443283923138
+   },
+   {
+    "score": "0-1",
+    "p": 0.06338674081055842
+   }
+  ],
+  "tail_mass": 2.4131414908534765e-06
+ },
+ "grid": [
+  [
+   0.040754,
+   0.063387,
+   0.054129,
+   0.030312,
+   0.012731,
+   0.004278,
+   0.001198,
+   0.000287,
+   6e-05,
+   1.1e-05,
+   2e-06
+  ],
+  [
+   0.061506,
+   0.104748,
+   0.084202,
+   0.047153,
+   0.019804,
+   0.006654,
+   0.001863,
+   0.000447,
+   9.4e-05,
+   1.8e-05,
+   3e-06
+  ],
+  [
+   0.048697,
+   0.081812,
+   0.067724,
+   0.036675,
+   0.015403,
+   0.005176,
+   0.001449,
+   0.000348,
+   7.3e-05,
+   1.4e-05,
+   2e-06
+  ],
+  [
+   0.025251,
+   0.042421,
+   0.035634,
+   0.019665,
+   0.007987,
+   0.002684,
+   0.000751,
+   0.00018,
+   3.8e-05,
+   7e-06,
+   1e-06
+  ],
+  [
+   0.00982,
+   0.016497,
+   0.013858,
+   0.00776,
+   0.003212,
+   0.001044,
+   0.000292,
+   7e-05,
+   1.5e-05,
+   3e-06,
+   0.0
+  ],
+  [
+   0.003055,
+   0.005132,
+   0.004311,
+   0.002414,
+   0.001014,
+   0.000336,
+   9.1e-05,
+   2.2e-05,
+   5e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.000792,
+   0.001331,
+   0.001118,
+   0.000626,
+   0.000263,
+   8.8e-05,
+   2.4e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000176,
+   0.000296,
+   0.000248,
+   0.000139,
+   5.8e-05,
+   2e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3.4e-05,
+   5.7e-05,
+   4.8e-05,
+   2.7e-05,
+   1.1e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   6e-06,
+   1e-05,
+   8e-06,
+   5e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   2e-06,
+   1e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.3563080043968579,
+   0.2345147787803741,
+   0.4091772168227681
+  ],
+  "elo": [
+   0.311786,
+   0.264185,
+   0.424029
+  ],
+  "draw_boost": 0.0,
+  "elo_weight": 0.7,
+  "sharpen": 1.0,
+  "squad": [
+   0.374,
+   0.2334,
+   0.3926
+  ],
+  "squad_weight": 0.7
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Brest": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "215574",
+     "name": "Lucas Tousart",
+     "short": "L. Tousart",
+     "number": "29",
+     "pos": "SUB",
+     "starter": true
+    },
+    {
+     "id": "388421",
+     "name": "Ibrahim Kanté",
+     "short": "I. Kanté",
+     "number": "21",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "367360",
+     "name": "Noah Edjouma",
+     "short": "N. Edjouma",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "286433",
+     "name": "Egil Selvik",
+     "short": "E. Selvik",
+     "number": "1",
+     "pos": "SUB",
+     "starter": true
+    },
+    {
+     "id": "259960",
+     "name": "Mama Baldé",
+     "short": "M. Baldé",
+     "number": "17",
+     "pos": "SUB",
+     "starter": true
+    },
+    {
+     "id": "250377",
+     "name": "Hugo Magnetti",
+     "short": "H. Magnetti",
+     "number": "8",
+     "pos": "SUB",
+     "starter": true
+    },
+    {
+     "id": "186408",
+     "name": "Brendan Chardonnet",
+     "short": "B. Chardonnet",
+     "number": "5",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "363150",
+     "name": "Luc Zogbe",
+     "short": "L. Zogbe",
+     "number": "20",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "397594",
+     "name": "Raphaël Le Guen",
+     "short": "R. Le Guen",
+     "number": "71",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "330412",
+     "name": "Kamory Doumbia",
+     "short": "K. Doumbia",
+     "number": "23",
+     "pos": "SUB",
+     "starter": true
+    },
+    {
+     "id": "164187",
+     "name": "Kenny Lala",
+     "short": "K. Lala",
+     "number": "70",
+     "pos": "SUB",
+     "starter": true
+    },
+    {
+     "id": "399248",
+     "name": "Justin Bourgault",
+     "short": "J. Bourgault",
+     "number": "18",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "324572",
+     "name": "Bradley Locko",
+     "short": "B. Locko",
+     "number": "2",
+     "pos": "SUB",
+     "starter": true
+    },
+    {
+     "id": "291850",
+     "name": "Joris Chotard",
+     "short": "J. Chotard",
+     "number": "13",
+     "pos": "SUB",
+     "starter": true
+    },
+    {
+     "id": "192015",
+     "name": "Ludovic Ajorque",
+     "short": "L. Ajorque",
+     "number": "19",
+     "pos": "SUB",
+     "starter": true
+    },
+    {
+     "id": "180174",
+     "name": "Gautier Lloris",
+     "short": "G. Lloris",
+     "number": "4",
+     "pos": "SUB",
+     "starter": true
+    },
+    {
+     "id": "5338216",
+     "name": "Samba Hane Diop",
+     "short": "S. Diop",
+     "number": "24",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "365781",
+     "name": "Mathieu Patouillet",
+     "short": "M. Patouillet",
+     "number": "30",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "359402",
+     "name": "Giovani Versini",
+     "short": "G. Versini",
+     "number": "10",
+     "pos": "SUB",
+     "starter": true
+    },
+    {
+     "id": "355998",
+     "name": "Joseph Nonge",
+     "short": "J. Nonge",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Marseille": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "228707",
+     "name": "Jeffrey de Lange",
+     "short": "J. de Lange",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "307115",
+     "name": "CJ Egan-Riley",
+     "short": "C. Egan-Riley",
+     "number": "4",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "245243",
+     "name": "Nayef Aguerd",
+     "short": "N. Aguerd",
+     "number": "21",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "159051",
+     "name": "Emerson",
+     "short": "Emerson",
+     "number": "33",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "266027",
+     "name": "Timothy Weah",
+     "short": "T. Weah",
+     "number": "22",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "277525",
+     "name": "Himad Abdelli",
+     "short": "H. Abdelli",
+     "number": "8",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "343114",
+     "name": "Tochukwu Nnadi",
+     "short": "T. Nnadi",
+     "number": "6",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "289114",
+     "name": "Igor Paixão",
+     "short": "Igor Paixão",
+     "number": "14",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "238917",
+     "name": "Amine Harit",
+     "short": "A. Harit",
+     "number": "77",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "159543",
+     "name": "Pierre-Emile Højbjerg",
+     "short": "P. Højbjerg",
+     "number": "23",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "259743",
+     "name": "Amine Gouiri",
+     "short": "A. Gouiri",
+     "number": "9",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "256773",
+     "name": "Angel Gomes",
+     "short": "A. Gomes",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "324960",
+     "name": "Bamo Meïté",
+     "short": "B. Meïté",
+     "number": "18",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "178760",
+     "name": "Neal Maupay",
+     "short": "N. Maupay",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "422095",
+     "name": "Kelyann Bezahaf",
+     "short": "K. Bezahaf",
+     "number": "74",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "421853",
+     "name": "Ugo El Kadmiri",
+     "short": "U. El Kadmiri",
+     "number": "84",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "384005",
+     "name": "Keyliane Abdallah",
+     "short": "K. Abdallah",
+     "number": "48",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "152270",
+     "name": "Geoffrey Kondogbia",
+     "short": "G. Kondogbia",
+     "number": "19",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "389351",
+     "name": "Alexi Koum",
+     "short": "A. Koum",
+     "number": "46",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "280650",
+     "name": "Théo Vermot",
+     "short": "T. Vermot",
+     "number": "92",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {},
+ "xi_missing": {
+  "home": {
+   "att": 0.33197252375751357,
+   "def": 0.85
+  },
+  "away": {
+   "att": 0.10379635449402892,
+   "def": 0.0
+  }
+ }
+}
