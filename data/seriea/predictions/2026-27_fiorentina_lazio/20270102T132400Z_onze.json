@@ -1,0 +1,625 @@
+{
+ "fixture_id": "2026-27_fiorentina_lazio",
+ "season": "2026-27",
+ "home": "Fiorentina",
+ "away": "Lazio",
+ "kickoff_utc": "2027-01-02T14:00:00+00:00",
+ "generated_at": "2027-01-02T13:24:00+00:00",
+ "cutoff": "2027-01-02T13:24:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.6,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.2202103429272007,
+ "lam_away": 1.7811397299211296,
+ "rho": 0.07646315093326622,
+ "markets": {
+  "p_home": 0.33185624276444897,
+  "p_draw": 0.27797937490488955,
+  "p_away": 0.3901643823306613,
+  "p_1x": 0.6098356176693385,
+  "p_x2": 0.6681437572355509,
+  "p_12": 0.7220206250951102,
+  "btts": 0.5979564308792689,
+  "home_clean_sheet": 0.20934762611347074,
+  "away_clean_sheet": 0.2459874933523123,
+  "exp_home": 1.3550396809153322,
+  "exp_away": 1.5829337396549907,
+  "over_0.5": 0.946708449654948,
+  "under_0.5": 0.05329155034505195,
+  "over_1.5": 0.7884624315502178,
+  "under_1.5": 0.21153756844978222,
+  "over_2.5": 0.5547905261959538,
+  "under_2.5": 0.4452094738040462,
+  "over_3.5": 0.3466159138671319,
+  "under_3.5": 0.6533840861328681,
+  "over_4.5": 0.17331445112299143,
+  "under_4.5": 0.8266855488770086,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.1282845011948974
+   },
+   {
+    "score": "1-0",
+    "p": 0.08470948487085077
+   },
+   {
+    "score": "2-1",
+    "p": 0.08101831017569977
+   },
+   {
+    "score": "2-2",
+    "p": 0.07547318244488686
+   },
+   {
+    "score": "0-1",
+    "p": 0.07353653323387953
+   }
+  ],
+  "tail_mass": 2.903504415119329e-06
+ },
+ "grid": [
+  [
+   0.053292,
+   0.073537,
+   0.059901,
+   0.035564,
+   0.015836,
+   0.005641,
+   0.001675,
+   0.000426,
+   9.5e-05,
+   1.9e-05,
+   3e-06
+  ],
+  [
+   0.084709,
+   0.128285,
+   0.073091,
+   0.043395,
+   0.019323,
+   0.006883,
+   0.002043,
+   0.00052,
+   0.000116,
+   2.3e-05,
+   4e-06
+  ],
+  [
+   0.045487,
+   0.081018,
+   0.075473,
+   0.026476,
+   0.011789,
+   0.0042,
+   0.001247,
+   0.000317,
+   7.1e-05,
+   1.4e-05,
+   2e-06
+  ],
+  [
+   0.018501,
+   0.032953,
+   0.029347,
+   0.018226,
+   0.004795,
+   0.001708,
+   0.000507,
+   0.000129,
+   2.9e-05,
+   6e-06,
+   1e-06
+  ],
+  [
+   0.005644,
+   0.010052,
+   0.008952,
+   0.005315,
+   0.002476,
+   0.000521,
+   0.000155,
+   3.9e-05,
+   9e-06,
+   2e-06,
+   0.0
+  ],
+  [
+   0.001377,
+   0.002453,
+   0.002185,
+   0.001297,
+   0.000578,
+   0.000215,
+   3.8e-05,
+   1e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.00028,
+   0.000499,
+   0.000444,
+   0.000264,
+   0.000117,
+   4.2e-05,
+   1.3e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   4.9e-05,
+   8.7e-05,
+   7.7e-05,
+   4.6e-05,
+   2e-05,
+   7e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   7e-06,
+   1.3e-05,
+   1.2e-05,
+   7e-06,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.27004472385105593,
+   0.21625033634802673,
+   0.5137049398009175
+  ],
+  "elo": [
+   0.160107,
+   0.25359,
+   0.586303
+  ],
+  "draw_boost": 0.24,
+  "elo_weight": 0.85,
+  "sharpen": 1.1,
+  "squad": [
+   0.3772,
+   0.286,
+   0.3368
+  ],
+  "squad_weight": 0.7
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Fiorentina": {
+   "formation": "4-3-3",
+   "players": [
+    {
+     "id": "108482",
+     "name": "David de Gea",
+     "short": "D. de Gea",
+     "number": "43",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "364156",
+     "name": "Viery",
+     "short": "Viery",
+     "number": "33",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "310216",
+     "name": "Radu Dragusin",
+     "short": "R. Dragusin",
+     "number": "3",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "367861",
+     "name": "Álex Jiménez",
+     "short": "Á. Jiménez",
+     "number": "20",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "168453",
+     "name": "Dodô",
+     "short": "Dodô",
+     "number": "2",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "276237",
+     "name": "Marco Brescianini",
+     "short": "M. Brescianini",
+     "number": "4",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "276254",
+     "name": "Nicolò Fagioli",
+     "short": "N. Fagioli",
+     "number": "44",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "356213",
+     "name": "Arthur Atta",
+     "short": "A. Atta",
+     "number": "14",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "297784",
+     "name": "Wilfried Gnonto",
+     "short": "W. Gnonto",
+     "number": "29",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "367743",
+     "name": "Alieu Njie",
+     "short": "A. Njie",
+     "number": "25",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "312757",
+     "name": "Mateo Pellegrino",
+     "short": "M. Pellegrino",
+     "number": "32",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "376473",
+     "name": "Franco Mastantuono",
+     "short": "F. Mastantuono",
+     "number": "30",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "262591",
+     "name": "Pedro Gonçalves",
+     "short": "P. Gonçalves",
+     "number": "28",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "289511",
+     "name": "Beto",
+     "short": "Beto",
+     "number": "23",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "3118047",
+     "name": "Brando Mazzeo",
+     "short": "B. Mazzeo",
+     "number": "72",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "262481",
+     "name": "Luca Ranieri",
+     "short": "L. Ranieri",
+     "number": "6",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "255650",
+     "name": "Marin Pongracic",
+     "short": "M. Pongracic",
+     "number": "5",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "249668",
+     "name": "Oliver Christensen",
+     "short": "O. Christensen",
+     "number": "53",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "164581",
+     "name": "Luca Lezzerini",
+     "short": "L. Lezzerini",
+     "number": "19",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "360061",
+     "name": "Cher Ndour",
+     "short": "C. Ndour",
+     "number": "27",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Lazio": {
+   "formation": "4-3-3",
+   "players": [
+    {
+     "id": "265140",
+     "name": "Christos Mandas",
+     "short": "C. Mandas",
+     "number": "35",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "330041",
+     "name": "Romano Floriani",
+     "short": "R. Floriani",
+     "number": "15",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "258910",
+     "name": "Diogo Leite",
+     "short": "D. Leite",
+     "number": "2",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "288901",
+     "name": "Nuno Tavares",
+     "short": "N. Tavares",
+     "number": "17",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "333311",
+     "name": "Oliver Provstgaard",
+     "short": "O. Provstgaard",
+     "number": "25",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "282228",
+     "name": "Kenneth Taylor",
+     "short": "K. Taylor",
+     "number": "24",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "250850",
+     "name": "Davide Frattesi",
+     "short": "D. Frattesi",
+     "number": "16",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "345323",
+     "name": "Reda Belahyane",
+     "short": "R. Belahyane",
+     "number": "21",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "323113",
+     "name": "Tijjani Noslin",
+     "short": "T. Noslin",
+     "number": "14",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "291550",
+     "name": "Gustav Isaksen",
+     "short": "G. Isaksen",
+     "number": "11",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "204669",
+     "name": "Mattia Zaccagni",
+     "short": "M. Zaccagni",
+     "number": "10",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "224044",
+     "name": "Albert Gudmundsson",
+     "short": "A. Gudmundsson",
+     "number": "80",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "411164",
+     "name": "Valerio Farcomeni",
+     "short": "V. Farcomeni",
+     "number": "71",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "239086",
+     "name": "Andrea Pinamonti",
+     "short": "A. Pinamonti",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "364224",
+     "name": "Adrian Przyborek",
+     "short": "A. Przyborek",
+     "number": "28",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "241430",
+     "name": "Manuel Lazzari",
+     "short": "M. Lazzari",
+     "number": "29",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "178627",
+     "name": "Danilo Cataldi",
+     "short": "D. Cataldi",
+     "number": "32",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "367320",
+     "name": "Edoardo Motta",
+     "short": "E. Motta",
+     "number": "40",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "251144",
+     "name": "Luca Pellegrini",
+     "short": "L. Pellegrini",
+     "number": "3",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "218105",
+     "name": "Adam Marusic",
+     "short": "A. Marusic",
+     "number": "77",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "399454",
+     "name": "Federico Serra",
+     "short": "F. Serra",
+     "number": "63",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "359647",
+     "name": "Davide Renzetti",
+     "short": "D. Renzetti",
+     "number": "47",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "218439",
+     "name": "Alfonso Pedraza",
+     "short": "A. Pedraza",
+     "number": "23",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "3127847",
+     "name": "Ricardo Bordon",
+     "short": "R. Bordon",
+     "number": "33",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "308944",
+     "name": "Matteo Cancellieri",
+     "short": "M. Cancellieri",
+     "number": "22",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "295515",
+     "name": "Fisayo Dele-Bashiru",
+     "short": "F. Dele-Bashiru",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {},
+ "xi_missing": {
+  "home": {
+   "att": 0.3803602741909772,
+   "def": 1.25
+  },
+  "away": {
+   "att": 0.3436764846234384,
+   "def": 0.8
+  }
+ }
+}
