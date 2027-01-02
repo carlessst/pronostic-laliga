@@ -1,15 +1,267 @@
 {
- "n": 0,
- "hits": 0,
- "rows": [],
+ "n": 1,
+ "hits": 1,
+ "rows": [
+  {
+   "mkt": {
+    "over_2.5": 0.37844611528822053
+   },
+   "models": {
+    "base": [
+     0.37068,
+     0.34135,
+     0.28797
+    ],
+    "squad": [
+     0.37296,
+     0.31857,
+     0.30847
+    ]
+   },
+   "markets": {
+    "p_1x": [
+     0.6915327037327064,
+     true
+    ],
+    "p_x2": [
+     0.6270406770196582,
+     false
+    ],
+    "btts": [
+     0.3612256527633899,
+     true
+    ],
+    "over_1.5": [
+     0.5467501697500261,
+     true
+    ],
+    "over_2.5": [
+     0.28354259577562174,
+     true
+    ],
+    "over_3.5": [
+     0.1201468440349414,
+     false
+    ],
+    "exact": [
+     0.157765483895636,
+     false
+    ]
+   },
+   "btts_hit": false,
+   "o25_hit": false,
+   "p_btts": 0.3612256527633899,
+   "p_o25": 0.28354259577562174,
+   "fid": "2026-27_cagliari_genoa",
+   "kickoff": "2027-01-02T11:30:00+00:00",
+   "home": "Cagliari",
+   "away": "Genoa",
+   "score": "2-1",
+   "p": [
+    0.37295932298034185,
+    0.3185733807523645,
+    0.3084672962672936
+   ],
+   "fav": "1",
+   "fav_p": 0.37295932298034185,
+   "result": "1",
+   "p_result": 0.37295932298034185,
+   "hit": true,
+   "generated_at": "2026-12-31T04:26:00+00:00",
+   "late": false
+  }
+ ],
  "n_late": 0,
  "misses": 0,
- "markets": [],
- "vs_market": [],
- "duel": null,
- "hit_rate": null,
- "mean_fav_prob": null,
- "buckets": [],
- "metrics": null,
- "since": null
+ "markets": [
+  {
+   "key": "1x2",
+   "name": "Resultat (el favorit guanya)",
+   "n": 1,
+   "hits": 1,
+   "rate": 1.0,
+   "mean_p": 0.37295932298034185,
+   "freq": null,
+   "brier": null,
+   "exp_hits": 0.37295932298034185,
+   "exp_rate": 0.37295932298034185,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  },
+  {
+   "key": "p_1x",
+   "name": "Doble oportunitat 1X",
+   "n": 1,
+   "hits": 1,
+   "rate": 1.0,
+   "mean_p": 0.6915327037327064,
+   "freq": 1.0,
+   "brier": 0.0951520728664543,
+   "exp_hits": 0.6915327037327064,
+   "exp_rate": 0.6915327037327064,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  },
+  {
+   "key": "p_x2",
+   "name": "Doble oportunitat X2",
+   "n": 1,
+   "hits": 0,
+   "rate": 0.0,
+   "mean_p": 0.6270406770196582,
+   "freq": 0.0,
+   "brier": 0.39318001063727126,
+   "exp_hits": 0.6270406770196582,
+   "exp_rate": 0.6270406770196582,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  },
+  {
+   "key": "btts",
+   "name": "Marquen tots dos",
+   "n": 1,
+   "hits": 0,
+   "rate": 0.0,
+   "mean_p": 0.3612256527633899,
+   "freq": 1.0,
+   "brier": 0.40803266668755733,
+   "exp_hits": 0.6387743472366101,
+   "exp_rate": 0.6387743472366101,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  },
+  {
+   "key": "over_1.5",
+   "name": "Més d'1,5 gols",
+   "n": 1,
+   "hits": 1,
+   "rate": 1.0,
+   "mean_p": 0.5467501697500261,
+   "freq": 1.0,
+   "brier": 0.20543540862163015,
+   "exp_hits": 0.5467501697500261,
+   "exp_rate": 0.5467501697500261,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  },
+  {
+   "key": "over_2.5",
+   "name": "Més de 2,5 gols",
+   "n": 1,
+   "hits": 0,
+   "rate": 0.0,
+   "mean_p": 0.28354259577562174,
+   "freq": 1.0,
+   "brier": 0.5133112120679342,
+   "exp_hits": 0.7164574042243783,
+   "exp_rate": 0.7164574042243783,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  },
+  {
+   "key": "over_3.5",
+   "name": "Més de 3,5 gols",
+   "n": 1,
+   "hits": 1,
+   "rate": 1.0,
+   "mean_p": 0.1201468440349414,
+   "freq": 0.0,
+   "brier": 0.014435264131556534,
+   "exp_hits": 0.8798531559650586,
+   "exp_rate": 0.8798531559650586,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  },
+  {
+   "key": "exact",
+   "name": "Marcador exacte (el més probable)",
+   "n": 1,
+   "hits": 0,
+   "rate": 0.0,
+   "mean_p": 0.157765483895636,
+   "freq": 0.0,
+   "brier": 0.02488994790882418,
+   "exp_hits": 0.157765483895636,
+   "exp_rate": 0.157765483895636,
+   "lo_rate": 0.0,
+   "hi_rate": 1.0,
+   "verdict": "dins"
+  }
+ ],
+ "vs_market": [
+  {
+   "key": "over_2.5",
+   "name": "Més de 2,5 gols",
+   "n": 1,
+   "ll_model": 1.260392917451219,
+   "ll_market": 0.9716815800749392,
+   "brier_model": 0.5133112120679342,
+   "brier_market": 0.38632923160030397
+  }
+ ],
+ "duel": {
+  "n": 1,
+  "base": {
+   "ll": 0.9924161222636464,
+   "hits": 1
+  },
+  "squad": {
+   "ll": 0.98628410369469,
+   "hits": 1
+  }
+ },
+ "hit_rate": 1.0,
+ "mean_fav_prob": 0.37295932298034185,
+ "since": "2027-01-02T11:30:00+00:00",
+ "metrics": {
+  "n": 1,
+  "log_loss": 0.9862859189571114,
+  "brier": 0.5898210824277166,
+  "rps": 0.2441660417518628,
+  "accuracy": 1.0
+ },
+ "buckets": [
+  {
+   "label": "Menys del 40 %",
+   "n": 1,
+   "hits": 1,
+   "mean_p": 0.37295932298034185,
+   "rate": 1.0
+  },
+  {
+   "label": "40–50 %",
+   "n": 0,
+   "hits": 0,
+   "mean_p": null,
+   "rate": null
+  },
+  {
+   "label": "50–60 %",
+   "n": 0,
+   "hits": 0,
+   "mean_p": null,
+   "rate": null
+  },
+  {
+   "label": "60–70 %",
+   "n": 0,
+   "hits": 0,
+   "mean_p": null,
+   "rate": null
+  },
+  {
+   "label": "70 % o més",
+   "n": 0,
+   "hits": 0,
+   "mean_p": null,
+   "rate": null
+  }
+ ]
 }
