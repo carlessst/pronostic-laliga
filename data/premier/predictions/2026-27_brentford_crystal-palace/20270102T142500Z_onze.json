@@ -1,0 +1,736 @@
+{
+ "fixture_id": "2026-27_brentford_crystal-palace",
+ "season": "2026-27",
+ "home": "Brentford",
+ "away": "Crystal Palace",
+ "kickoff_utc": "2027-01-02T15:00:00+00:00",
+ "generated_at": "2027-01-02T14:25:00+00:00",
+ "cutoff": "2027-01-02T14:25:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.58,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 2.305910256353297,
+ "lam_away": 1.2213401428638526,
+ "rho": -0.15596243764113366,
+ "markets": {
+  "p_home": 0.6234839287818407,
+  "p_draw": 0.22253329885760764,
+  "p_away": 0.1539827723605517,
+  "p_1x": 0.8460172276394483,
+  "p_x2": 0.37651607121815933,
+  "p_12": 0.7774667011423924,
+  "btts": 0.6464594602035534,
+  "home_clean_sheet": 0.3039574787857734,
+  "away_clean_sheet": 0.09274319984676856,
+  "exp_home": 2.3486239652818877,
+  "exp_away": 1.1810978316634213,
+  "over_0.5": 0.9568398611639046,
+  "under_0.5": 0.043160138836095374,
+  "over_1.5": 0.8803301255843669,
+  "under_1.5": 0.11966987441563315,
+  "over_2.5": 0.6830804942900844,
+  "under_2.5": 0.31691950570991556,
+  "over_3.5": 0.4711404984064156,
+  "under_3.5": 0.5288595015935844,
+  "over_4.5": 0.2800509739246964,
+  "under_4.5": 0.7199490260753036,
+  "top_scores": [
+   {
+    "score": "2-1",
+    "p": 0.0985396496564726
+   },
+   {
+    "score": "1-1",
+    "p": 0.09762773928358845
+   },
+   {
+    "score": "2-0",
+    "p": 0.08068157771790947
+   },
+   {
+    "score": "3-1",
+    "p": 0.07574119626677361
+   },
+   {
+    "score": "3-0",
+    "p": 0.06201482585283104
+   }
+  ],
+  "tail_mass": 3.0244565101367193e-05
+ },
+ "grid": [
+  [
+   0.04316,
+   0.019861,
+   0.01894,
+   0.007711,
+   0.002354,
+   0.000575,
+   0.000117,
+   2e-05,
+   3e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.056648,
+   0.097628,
+   0.043675,
+   0.017781,
+   0.005429,
+   0.001326,
+   0.00027,
+   4.7e-05,
+   7e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.080682,
+   0.09854,
+   0.059463,
+   0.0205,
+   0.006259,
+   0.001529,
+   0.000311,
+   5.4e-05,
+   8e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.062015,
+   0.075741,
+   0.046253,
+   0.018607,
+   0.004811,
+   0.001175,
+   0.000239,
+   4.2e-05,
+   6e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.03575,
+   0.043663,
+   0.026664,
+   0.010855,
+   0.003275,
+   0.000677,
+   0.000138,
+   2.4e-05,
+   4e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.016487,
+   0.020137,
+   0.012297,
+   0.005006,
+   0.001529,
+   0.000369,
+   6.4e-05,
+   1.1e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.006336,
+   0.007739,
+   0.004726,
+   0.001924,
+   0.000587,
+   0.000143,
+   2.9e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.002087,
+   0.002549,
+   0.001557,
+   0.000634,
+   0.000194,
+   4.7e-05,
+   1e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000602,
+   0.000735,
+   0.000449,
+   0.000183,
+   5.6e-05,
+   1.4e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000154,
+   0.000188,
+   0.000115,
+   4.7e-05,
+   1.4e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3.6e-05,
+   4.3e-05,
+   2.7e-05,
+   1.1e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.603744848441581,
+   0.2180681698323858,
+   0.17818698172603314
+  ],
+  "elo": [
+   0.629006,
+   0.214616,
+   0.156378
+  ],
+  "draw_boost": 0.15,
+  "elo_weight": 0.7,
+  "sharpen": 1.1
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Brentford": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "275599",
+     "name": "Caoimhín Kelleher",
+     "short": "C. Kelleher",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "270507",
+     "name": "Sepp van den Berg",
+     "short": "S. van den Berg",
+     "number": "4",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "356640",
+     "name": "Michael Kayode",
+     "short": "M. Kayode",
+     "number": "33",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "284490",
+     "name": "Keane Lewis-Potter",
+     "short": "K. Lewis-Potter",
+     "number": "23",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "206173",
+     "name": "Kristoffer Ajer",
+     "short": "K. Ajer",
+     "number": "20",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "225564",
+     "name": "Vitaly Janelt",
+     "short": "V. Janelt",
+     "number": "27",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "308932",
+     "name": "Mikkel Damsgaard",
+     "short": "M. Damsgaard",
+     "number": "24",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "315530",
+     "name": "Dango Ouattara",
+     "short": "D. Ouattara",
+     "number": "11",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "307657",
+     "name": "Jaidon Anthony",
+     "short": "J. Anthony",
+     "number": "19",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "342029",
+     "name": "Yehor Yarmoliuk",
+     "short": "Y. Yarmoliuk",
+     "number": "6",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "301894",
+     "name": "Igor Thiago",
+     "short": "I. Thiago",
+     "number": "9",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "359796",
+     "name": "El Hadji Malick Diouf",
+     "short": "E. Diouf",
+     "number": "25",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "249527",
+     "name": "Ellery Balcombe",
+     "short": "E. Balcombe",
+     "number": "31",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "310958",
+     "name": "Kevin Schade",
+     "short": "K. Schade",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "231049",
+     "name": "Fábio Carvalho",
+     "short": "F. Carvalho",
+     "number": "14",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "394418",
+     "name": "Kaye Furo",
+     "short": "K. Furo",
+     "number": "47",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "362203",
+     "name": "Kim Ji-Soo",
+     "short": "K. Ji-Soo",
+     "number": "36",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "228547",
+     "name": "Mamadou Sangare",
+     "short": "M. Sangare",
+     "number": "18",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "366004",
+     "name": "Gustavo Nunes",
+     "short": "G. Nunes",
+     "number": "39",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "246309",
+     "name": "Josh Dasilva",
+     "short": "J. Dasilva",
+     "number": "10",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Crystal Palace": {
+   "formation": "3-4-2-1",
+   "players": [
+    {
+     "id": "234172",
+     "name": "Dean Henderson",
+     "short": "D. Henderson",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "272585",
+     "name": "Chris Richards",
+     "short": "C. Richards",
+     "number": "26",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "197399",
+     "name": "Jefferson Lerma",
+     "short": "J. Lerma",
+     "number": "8",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "231718",
+     "name": "Axel Disasi",
+     "short": "A. Disasi",
+     "number": "5",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "333419",
+     "name": "Adam Wharton",
+     "short": "A. Wharton",
+     "number": "20",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "315668",
+     "name": "Darío Osorio",
+     "short": "D. Osorio",
+     "number": "24",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "297370",
+     "name": "Yéremy Pino",
+     "short": "Y. Pino",
+     "number": "10",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "300853",
+     "name": "Tyrick Mitchell",
+     "short": "T. Mitchell",
+     "number": "3",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "168421",
+     "name": "Will Hughes",
+     "short": "W. Hughes",
+     "number": "19",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "276546",
+     "name": "Óscar Mingueza",
+     "short": "Ó. Mingueza",
+     "number": "30",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "252747",
+     "name": "Jørgen Strand Larsen",
+     "short": "J. Larsen",
+     "number": "22",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "195738",
+     "name": "Walter Benítez",
+     "short": "W. Benítez",
+     "number": "44",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "273495",
+     "name": "Dwight McNeil",
+     "short": "D. McNeil",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "386252",
+     "name": "Jaydee Canvot",
+     "short": "J. Canvot",
+     "number": "6",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "403867",
+     "name": "Dean Benamar",
+     "short": "D. Benamar",
+     "number": "54",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "400110",
+     "name": "George King",
+     "short": "G. King",
+     "number": "60",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "332648",
+     "name": "Anan Khalaili",
+     "short": "A. Khalaili",
+     "number": "25",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "259486",
+     "name": "Eddie Nketiah",
+     "short": "E. Nketiah",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "374519",
+     "name": "Zavier Gozo",
+     "short": "Z. Gozo",
+     "number": "12",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "288924",
+     "name": "Evann Guessand",
+     "short": "E. Guessand",
+     "number": "29",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {
+  "Brentford": {
+   "formation": "4-2-3-1",
+   "starters": [
+    {
+     "shirt": "1",
+     "name": "Caoimhín Kelleher",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "33",
+     "name": "Michael Kayode",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "20",
+     "name": "Kristoffer Ajer",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "4",
+     "name": "Sepp van den Berg",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "23",
+     "name": "Keane Lewis-Potter",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "6",
+     "name": "Yehor Yarmoliuk",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "27",
+     "name": "Vitaly Janelt",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "11",
+     "name": "Dango Ouattara",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.84
+    },
+    {
+     "shirt": "24",
+     "name": "Mikkel Damsgaard",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "19",
+     "name": "Jaidon Anthony",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.16
+    },
+    {
+     "shirt": "9",
+     "name": "Igor Thiago",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  },
+  "Crystal Palace": {
+   "formation": "3-4-2-1",
+   "starters": [
+    {
+     "shirt": "1",
+     "name": "Dean Henderson",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "26",
+     "name": "Chris Richards",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.79
+    },
+    {
+     "shirt": "5",
+     "name": "Axel Disasi",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "8",
+     "name": "Jefferson Lerma",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.21
+    },
+    {
+     "shirt": "30",
+     "name": "Óscar Mingueza",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "20",
+     "name": "Adam Wharton",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "19",
+     "name": "Will Hughes",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "3",
+     "name": "Tyrick Mitchell",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "24",
+     "name": "Darío Osorio",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "10",
+     "name": "Yéremi Pino",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "22",
+     "name": "Jørgen Strand Larsen",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  }
+ },
+ "xi_missing": {
+  "home": {
+   "att": 0.25841370115041046,
+   "def": 0.0
+  },
+  "away": {
+   "att": 0.6638699574271263,
+   "def": 0.8
+  }
+ }
+}

@@ -1,0 +1,736 @@
+{
+ "fixture_id": "2026-27_liverpool_coventry",
+ "season": "2026-27",
+ "home": "Liverpool",
+ "away": "Coventry",
+ "kickoff_utc": "2027-01-02T15:00:00+00:00",
+ "generated_at": "2027-01-02T14:25:00+00:00",
+ "cutoff": "2027-01-02T14:25:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.58,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 2.702671649712605,
+ "lam_away": 0.9390172942551515,
+ "rho": -0.15596243764113366,
+ "markets": {
+  "p_home": 0.7546418101517615,
+  "p_draw": 0.16469740714865147,
+  "p_away": 0.08066078269958711,
+  "p_1x": 0.9193392173004129,
+  "p_x2": 0.2453581898482386,
+  "p_12": 0.8353025928513486,
+  "btts": 0.5748684091976958,
+  "home_clean_sheet": 0.3993134386330843,
+  "away_clean_sheet": 0.061329670907445406,
+  "exp_home": 2.745574689249356,
+  "exp_away": 0.9115811734569272,
+  "over_0.5": 0.9644884812617746,
+  "under_0.5": 0.035511518738225445,
+  "over_1.5": 0.8903503570712886,
+  "under_1.5": 0.10964964292871138,
+  "over_2.5": 0.7076534176598057,
+  "under_2.5": 0.2923465823401943,
+  "over_3.5": 0.49731196706356967,
+  "under_3.5": 0.5026880329364303,
+  "over_4.5": 0.30440100230020173,
+  "under_4.5": 0.6955989976997983,
+  "top_scores": [
+   {
+    "score": "2-0",
+    "p": 0.09826144421399106
+   },
+   {
+    "score": "2-1",
+    "p": 0.09226919547542542
+   },
+   {
+    "score": "3-0",
+    "p": 0.08852280651232348
+   },
+   {
+    "score": "3-1",
+    "p": 0.08312444625107432
+   },
+   {
+    "score": "1-1",
+    "p": 0.07463688462105662
+   }
+  ],
+  "tail_mass": 0.0001210805490057254
+ },
+ "grid": [
+  [
+   0.035512,
+   0.012073,
+   0.009799,
+   0.003067,
+   0.00072,
+   0.000135,
+   2.1e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.062065,
+   0.074637,
+   0.026482,
+   0.008289,
+   0.001946,
+   0.000365,
+   5.7e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.098261,
+   0.092269,
+   0.040965,
+   0.011201,
+   0.00263,
+   0.000494,
+   7.7e-05,
+   1e-05,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.088523,
+   0.083124,
+   0.039028,
+   0.011552,
+   0.002369,
+   0.000445,
+   7e-05,
+   9e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.059812,
+   0.056165,
+   0.02637,
+   0.008254,
+   0.001832,
+   0.000301,
+   4.7e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.03233,
+   0.030359,
+   0.014254,
+   0.004462,
+   0.001047,
+   0.000186,
+   2.5e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.014563,
+   0.013675,
+   0.006421,
+   0.00201,
+   0.000472,
+   8.9e-05,
+   1.3e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.005623,
+   0.00528,
+   0.002479,
+   0.000776,
+   0.000182,
+   3.4e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0019,
+   0.001784,
+   0.000837,
+   0.000262,
+   6.2e-05,
+   1.2e-05,
+   2e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.00057,
+   0.000536,
+   0.000251,
+   7.9e-05,
+   1.8e-05,
+   3e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000154,
+   0.000145,
+   6.8e-05,
+   2.1e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.7351931826357883,
+   0.16968014722880292,
+   0.09512667013540883
+  ],
+  "elo": [
+   0.739765,
+   0.160684,
+   0.099552
+  ],
+  "draw_boost": 0.15,
+  "elo_weight": 0.7,
+  "sharpen": 1.1
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Liverpool": {
+   "formation": "4-2-3-1",
+   "players": [
+    {
+     "id": "196876",
+     "name": "Alisson Becker",
+     "short": "A. Becker",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "355980",
+     "name": "Jérémy Jacquet",
+     "short": "J. Jacquet",
+     "number": "5",
+     "pos": "CD-L",
+     "starter": true
+    },
+    {
+     "id": "270821",
+     "name": "Ronald Araujo",
+     "short": "R. Araujo",
+     "number": "33",
+     "pos": "CD-R",
+     "starter": true
+    },
+    {
+     "id": "323110",
+     "name": "Milos Kerkez",
+     "short": "M. Kerkez",
+     "number": "6",
+     "pos": "LB",
+     "starter": true
+    },
+    {
+     "id": "281119",
+     "name": "Jeremie Frimpong",
+     "short": "J. Frimpong",
+     "number": "30",
+     "pos": "RB",
+     "starter": true
+    },
+    {
+     "id": "303748",
+     "name": "Florian Wirtz",
+     "short": "F. Wirtz",
+     "number": "7",
+     "pos": "AM",
+     "starter": true
+    },
+    {
+     "id": "249299",
+     "name": "Alexis Mac Allister",
+     "short": "A. Mac Allister",
+     "number": "10",
+     "pos": "LM",
+     "starter": true
+    },
+    {
+     "id": "257206",
+     "name": "Dominik Szoboszlai",
+     "short": "D. Szoboszlai",
+     "number": "8",
+     "pos": "RM",
+     "starter": true
+    },
+    {
+     "id": "235662",
+     "name": "Alexander Isak",
+     "short": "A. Isak",
+     "number": "9",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "328238",
+     "name": "Bradley Barcola",
+     "short": "B. Barcola",
+     "number": "29",
+     "pos": "AM-L",
+     "starter": true
+    },
+    {
+     "id": "379588",
+     "name": "Rio Ngumoha",
+     "short": "R. Ngumoha",
+     "number": "73",
+     "pos": "AM-R",
+     "starter": true
+    },
+    {
+     "id": "102053",
+     "name": "Joe Gomez",
+     "short": "J. Gomez",
+     "number": "2",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "397545",
+     "name": "Víctor Muñoz",
+     "short": "V. Muñoz",
+     "number": "23",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "356075",
+     "name": "Trey Nyoni",
+     "short": "T. Nyoni",
+     "number": "42",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "326230",
+     "name": "James McConnell",
+     "short": "J. McConnell",
+     "number": "53",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "274742",
+     "name": "Giorgi Mamardashvili",
+     "short": "G. Mamardashvili",
+     "number": "25",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "226177",
+     "name": "Kostas Tsimikas",
+     "short": "K. Tsimikas",
+     "number": "21",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "234306",
+     "name": "Federico Chiesa",
+     "short": "F. Chiesa",
+     "number": "14",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "380082",
+     "name": "Giovanni Leoni",
+     "short": "G. Leoni",
+     "number": "15",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "350661",
+     "name": "Lewis Koumas",
+     "short": "L. Koumas",
+     "number": "67",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Coventry": {
+   "formation": "3-4-2-1",
+   "players": [
+    {
+     "id": "307069",
+     "name": "Carl Rushworth",
+     "short": "C. Rushworth",
+     "number": "19",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "303931",
+     "name": "Bobby Thomas",
+     "short": "B. Thomas",
+     "number": "4",
+     "pos": "CD",
+     "starter": true
+    },
+    {
+     "id": "374220",
+     "name": "Stephen Mfuni",
+     "short": "S. Mfuni",
+     "number": "12",
+     "pos": "CD-L",
+     "starter": true
+    },
+    {
+     "id": "319404",
+     "name": "Aurèle Amenda",
+     "short": "A. Amenda",
+     "number": "24",
+     "pos": "CD-R",
+     "starter": true
+    },
+    {
+     "id": "387659",
+     "name": "Caleb Yirenkyi",
+     "short": "C. Yirenkyi",
+     "number": "8",
+     "pos": "CM-L",
+     "starter": true
+    },
+    {
+     "id": "256015",
+     "name": "Victor Torp",
+     "short": "V. Torp",
+     "number": "29",
+     "pos": "CM-R",
+     "starter": true
+    },
+    {
+     "id": "206172",
+     "name": "Jay Da Silva",
+     "short": "J. Da Silva",
+     "number": "3",
+     "pos": "LM",
+     "starter": true
+    },
+    {
+     "id": "281139",
+     "name": "Milan van Ewijk",
+     "short": "M. van Ewijk",
+     "number": "27",
+     "pos": "RM",
+     "starter": true
+    },
+    {
+     "id": "240495",
+     "name": "Brandon Thomas-Asante",
+     "short": "B. Thomas-Asante",
+     "number": "23",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "286967",
+     "name": "Jack Rudoni",
+     "short": "J. Rudoni",
+     "number": "5",
+     "pos": "CF-L",
+     "starter": true
+    },
+    {
+     "id": "236912",
+     "name": "Gustavo Hamer",
+     "short": "G. Hamer",
+     "number": "38",
+     "pos": "CF-R",
+     "starter": true
+    },
+    {
+     "id": "220474",
+     "name": "Haji Wright",
+     "short": "H. Wright",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "366817",
+     "name": "Sidiki Cherif",
+     "short": "S. Cherif",
+     "number": "49",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "260168",
+     "name": "Joel Latibeaudiere",
+     "short": "J. Latibeaudiere",
+     "number": "22",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "191337",
+     "name": "Matt Grimes",
+     "short": "M. Grimes",
+     "number": "6",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "241093",
+     "name": "Ethan Pinnock",
+     "short": "E. Pinnock",
+     "number": "2",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "277383",
+     "name": "Yann Gboho",
+     "short": "Y. Gboho",
+     "number": "34",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "143007",
+     "name": "Daniel Bentley",
+     "short": "D. Bentley",
+     "number": "25",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "302002",
+     "name": "Tatsuhiro Sakamoto",
+     "short": "T. Sakamoto",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "282647",
+     "name": "Ellis Simms",
+     "short": "E. Simms",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {
+  "Liverpool": {
+   "formation": "4-2-3-1",
+   "starters": [
+    {
+     "shirt": "1",
+     "name": "Alisson Becker",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "30",
+     "name": "Jeremie Frimpong",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "33",
+     "name": "Ronald Araujo",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "5",
+     "name": "Jérémy Jacquet",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "6",
+     "name": "Miloš Kerkez",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "10",
+     "name": "Alexis Mac Allister",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "8",
+     "name": "Dominik Szoboszlai",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "73",
+     "name": "Rio Ngumoha",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.84
+    },
+    {
+     "shirt": "7",
+     "name": "Florian Wirtz",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "29",
+     "name": "Bradley Barcola",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.16
+    },
+    {
+     "shirt": "9",
+     "name": "Alexander Isak",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  },
+  "Coventry": {
+   "formation": "3-4-2-1",
+   "starters": [
+    {
+     "shirt": "19",
+     "name": "Carl Rushworth",
+     "pa_player": null,
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "24",
+     "name": "Aurèle Amenda",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.79
+    },
+    {
+     "shirt": "4",
+     "name": "Bobby Thomas",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "12",
+     "name": "Stephen Mfuni",
+     "pa_player": null,
+     "pitch_x": 0.29,
+     "pitch_y": 0.21
+    },
+    {
+     "shirt": "27",
+     "name": "Milan van Ewijk",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "29",
+     "name": "Victor Torp",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "38",
+     "name": "Gustavo Hamer",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "3",
+     "name": "Jay Dasilva",
+     "pa_player": null,
+     "pitch_x": 0.49,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "8",
+     "name": "Caleb Yirenkyi",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "5",
+     "name": "Jack Rudoni",
+     "pa_player": null,
+     "pitch_x": 0.68,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "23",
+     "name": "Brandon Thomas-Asante",
+     "pa_player": null,
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  }
+ },
+ "xi_missing": {
+  "home": {
+   "att": 0.3709635050192326,
+   "def": 1.0
+  },
+  "away": {
+   "att": 0.2566347381864623,
+   "def": 0.9411764705882353
+  }
+ }
+}
