@@ -1,0 +1,750 @@
+{
+ "fixture_id": "2026-27_rayo-vallecano_atletico-de-madrid",
+ "season": "2026-27",
+ "home": "Rayo Vallecano",
+ "away": "Atlético de Madrid",
+ "kickoff_utc": "2027-01-02T13:00:00+00:00",
+ "generated_at": "2027-01-02T12:21:00+00:00",
+ "cutoff": "2027-01-02T12:21:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.65,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.2657582063237256,
+ "lam_away": 1.617334080750825,
+ "rho": -0.03481768271504942,
+ "markets": {
+  "p_home": 0.2668147890713833,
+  "p_draw": 0.26941673750007455,
+  "p_away": 0.46376847342854227,
+  "p_1x": 0.5362315265714579,
+  "p_x2": 0.7331852109286168,
+  "p_12": 0.7305832624999256,
+  "btts": 0.5831837027217769,
+  "home_clean_sheet": 0.1890347497477036,
+  "away_clean_sheet": 0.29179317706540325,
+  "exp_home": 1.2261181846869558,
+  "exp_away": 1.6456128448045872,
+  "over_0.5": 0.9359883704651164,
+  "under_0.5": 0.0640116295348836,
+  "over_1.5": 0.7868948645290723,
+  "under_1.5": 0.2131051354709277,
+  "over_2.5": 0.5447673088902818,
+  "under_2.5": 0.4552326911097182,
+  "over_3.5": 0.3267359390831574,
+  "under_3.5": 0.6732640609168425,
+  "over_4.5": 0.16351792086066766,
+  "under_4.5": 0.8364820791393324,
+  "top_scores": [
+   {
+    "score": "1-1",
+    "p": 0.12658183023393496
+   },
+   {
+    "score": "1-2",
+    "p": 0.0950229125297811
+   },
+   {
+    "score": "0-1",
+    "p": 0.08874289372682415
+   },
+   {
+    "score": "0-2",
+    "p": 0.07507193084354245
+   },
+   {
+    "score": "2-1",
+    "p": 0.06545964732131913
+   }
+  ],
+  "tail_mass": 1.2413282679535342e-06
+ },
+ "grid": [
+  [
+   0.064012,
+   0.088743,
+   0.075072,
+   0.040472,
+   0.016364,
+   0.005293,
+   0.001427,
+   0.00033,
+   6.7e-05,
+   1.2e-05,
+   2e-06
+  ],
+  [
+   0.060351,
+   0.126582,
+   0.095023,
+   0.051228,
+   0.020713,
+   0.0067,
+   0.001806,
+   0.000417,
+   8.4e-05,
+   1.5e-05,
+   2e-06
+  ],
+  [
+   0.040474,
+   0.06546,
+   0.062603,
+   0.032421,
+   0.013109,
+   0.00424,
+   0.001143,
+   0.000264,
+   5.3e-05,
+   1e-05,
+   2e-06
+  ],
+  [
+   0.017077,
+   0.027619,
+   0.022334,
+   0.01424,
+   0.005531,
+   0.001789,
+   0.000482,
+   0.000111,
+   2.3e-05,
+   4e-06,
+   1e-06
+  ],
+  [
+   0.005404,
+   0.00874,
+   0.007067,
+   0.00381,
+   0.001822,
+   0.000566,
+   0.000153,
+   3.5e-05,
+   7e-06,
+   1e-06,
+   0.0
+  ],
+  [
+   0.001368,
+   0.002212,
+   0.001789,
+   0.000965,
+   0.00039,
+   0.000149,
+   3.9e-05,
+   9e-06,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.000289,
+   0.000467,
+   0.000377,
+   0.000203,
+   8.2e-05,
+   2.7e-05,
+   8e-06,
+   2e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   5.2e-05,
+   8.4e-05,
+   6.8e-05,
+   3.7e-05,
+   1.5e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   8e-06,
+   1.3e-05,
+   1.1e-05,
+   6e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   1e-06,
+   2e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.2955268542657338,
+   0.25232309384454116,
+   0.4521500518897252
+  ],
+  "elo": null,
+  "draw_boost": 0.18,
+  "elo_weight": 1.0,
+  "sharpen": 1.3
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Rayo Vallecano": {
+   "formation": "4-3-3",
+   "players": [
+    {
+     "id": "207834",
+     "name": "Emil Audero",
+     "short": "E. Audero",
+     "number": "25",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "277292",
+     "name": "Adrià Pedrosa",
+     "short": "A. Pedrosa",
+     "number": "17",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "261403",
+     "name": "Marash Kumbulla",
+     "short": "M. Kumbulla",
+     "number": "3",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "294228",
+     "name": "Pathé Ciss",
+     "short": "P. Ciss",
+     "number": "6",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "287224",
+     "name": "Andrei Ratiu",
+     "short": "A. Ratiu",
+     "number": "2",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "264197",
+     "name": "Isi Palazón",
+     "short": "I. Palazón",
+     "number": "7",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "203711",
+     "name": "Unai López",
+     "short": "U. López",
+     "number": "8",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "264217",
+     "name": "Óscar Valentín",
+     "short": "Óscar Valentín",
+     "number": "23",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "276652",
+     "name": "Sergio Camello",
+     "short": "S. Camello",
+     "number": "10",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "125200",
+     "name": "Álvaro García",
+     "short": "Á. García",
+     "number": "18",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "260740",
+     "name": "Jorge de Frutos",
+     "short": "J. de Frutos",
+     "number": "19",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "276067",
+     "name": "Giorgi Tsitaishvili",
+     "short": "G. Tsitaishvili",
+     "number": "14",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "265996",
+     "name": "Mujaid Sadick",
+     "short": "M. Sadick",
+     "number": "15",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "140754",
+     "name": "Florian Lejeune",
+     "short": "F. Lejeune",
+     "number": "24",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "319231",
+     "name": "Jozhua Vertrouwd",
+     "short": "J. Vertrouwd",
+     "number": "33",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "158151",
+     "name": "Iván Balliu",
+     "short": "I. Balliu",
+     "number": "20",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "192893",
+     "name": "Daniel Cárdenas",
+     "short": "D. Cárdenas",
+     "number": "1",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "264078",
+     "name": "Pedro Díaz",
+     "short": "P. Díaz",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "276847",
+     "name": "Randy Nteka",
+     "short": "R. Nteka",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "3115984",
+     "name": "Gnangoro Bouare Samake",
+     "short": "G. Bouare Samake",
+     "number": "36",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "377843",
+     "name": "Rayane Belaid",
+     "short": "R. Belaid",
+     "number": "37",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "386579",
+     "name": "Pelayo Fernández",
+     "short": "P. Fernández",
+     "number": "22",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "313024",
+     "name": "Alexandre Alemão",
+     "short": "Alexandre Alemão",
+     "number": "9",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Atlético de Madrid": {
+   "formation": "4-4-2",
+   "players": [
+    {
+     "id": "149622",
+     "name": "Jan Oblak",
+     "short": "J. Oblak",
+     "number": "13",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "166396",
+     "name": "Alejandro Grimaldo",
+     "short": "A. Grimaldo",
+     "number": "22",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "206474",
+     "name": "Marcos Llorente",
+     "short": "M. Llorente",
+     "number": "14",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "332613",
+     "name": "Marc Pubill",
+     "short": "M. Pubill",
+     "number": "18",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "96970",
+     "name": "Cristian Romero",
+     "short": "C. Romero",
+     "number": "21",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "290802",
+     "name": "Johnny Cardoso",
+     "short": "J. Cardoso",
+     "number": "5",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "140791",
+     "name": "Koke",
+     "short": "Koke",
+     "number": "6",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "323838",
+     "name": "Giuliano Simeone",
+     "short": "G. Simeone",
+     "number": "20",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "336634",
+     "name": "Pablo Barrios",
+     "short": "P. Barrios",
+     "number": "8",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "273499",
+     "name": "Jonathan David",
+     "short": "J. David",
+     "number": "15",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "277206",
+     "name": "Julián Álvarez",
+     "short": "J. Álvarez",
+     "number": "19",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "74630",
+     "name": "Rodrigo Mendoza",
+     "short": "R. Mendoza",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "354378",
+     "name": "Jorge Domínguez",
+     "short": "J. Domínguez",
+     "number": "27",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "318554",
+     "name": "Obed Vargas",
+     "short": "O. Vargas",
+     "number": "3",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "214888",
+     "name": "Robin Le Normand",
+     "short": "R. Le Normand",
+     "number": "24",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "328289",
+     "name": "Arnau Ortiz",
+     "short": "A. Ortiz",
+     "number": "16",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "405502",
+     "name": "Salvi Esquivel",
+     "short": "S. Esquivel",
+     "number": "25",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "368593",
+     "name": "Daniel Martinez",
+     "short": "D. Martinez",
+     "number": "30",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "274197",
+     "name": "Lee Kang-In",
+     "short": "L. Kang-In",
+     "number": "7",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "257786",
+     "name": "Dávid Hancko",
+     "short": "D. Hancko",
+     "number": "17",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "184757",
+     "name": "Jorge Castillo",
+     "short": "J. Castillo",
+     "number": "46",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "177927",
+     "name": "Juan Musso",
+     "short": "J. Musso",
+     "number": "1",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {
+  "Rayo Vallecano": {
+   "formation": "4-2-3-1",
+   "starters": [
+    {
+     "shirt": "25",
+     "name": "Emil Audero",
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "2",
+     "name": "Andrei Rațiu",
+     "pitch_x": 0.29,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "3",
+     "name": "Marash Kumbulla",
+     "pitch_x": 0.29,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "6",
+     "name": "Pathé Ciss",
+     "pitch_x": 0.29,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "17",
+     "name": "Adrià Pedrosa",
+     "pitch_x": 0.29,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "23",
+     "name": "Óscar Valentín",
+     "pitch_x": 0.49,
+     "pitch_y": 0.7
+    },
+    {
+     "shirt": "8",
+     "name": "Unai López",
+     "pitch_x": 0.49,
+     "pitch_y": 0.3
+    },
+    {
+     "shirt": "19",
+     "name": "Jorge de Frutos",
+     "pitch_x": 0.68,
+     "pitch_y": 0.84
+    },
+    {
+     "shirt": "7",
+     "name": "Isi Palazón",
+     "pitch_x": 0.68,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "18",
+     "name": "Álvaro García",
+     "pitch_x": 0.68,
+     "pitch_y": 0.16
+    },
+    {
+     "shirt": "10",
+     "name": "Sergio Camello",
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    }
+   ]
+  },
+  "Atlético de Madrid": {
+   "formation": "4-3-3",
+   "starters": [
+    {
+     "shirt": "13",
+     "name": "Jan Oblak",
+     "pitch_x": 0.1,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "14",
+     "name": "Marcos Llorente",
+     "pitch_x": 0.36,
+     "pitch_y": 0.88
+    },
+    {
+     "shirt": "18",
+     "name": "Marc Pubill",
+     "pitch_x": 0.36,
+     "pitch_y": 0.63
+    },
+    {
+     "shirt": "21",
+     "name": "Cristian Romero",
+     "pitch_x": 0.36,
+     "pitch_y": 0.38
+    },
+    {
+     "shirt": "22",
+     "name": "Alejandro Grimaldo",
+     "pitch_x": 0.36,
+     "pitch_y": 0.13
+    },
+    {
+     "shirt": "8",
+     "name": "Pablo Barrios",
+     "pitch_x": 0.61,
+     "pitch_y": 0.79
+    },
+    {
+     "shirt": "6",
+     "name": "Koke",
+     "pitch_x": 0.61,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "5",
+     "name": "Johnny Cardoso",
+     "pitch_x": 0.61,
+     "pitch_y": 0.21
+    },
+    {
+     "shirt": "20",
+     "name": "Giuliano Simeone",
+     "pitch_x": 0.87,
+     "pitch_y": 0.79
+    },
+    {
+     "shirt": "15",
+     "name": "Jonathan David",
+     "pitch_x": 0.87,
+     "pitch_y": 0.5
+    },
+    {
+     "shirt": "19",
+     "name": "Julián Álvarez",
+     "pitch_x": 0.87,
+     "pitch_y": 0.21
+    }
+   ]
+  }
+ },
+ "xi_missing": {
+  "home": {
+   "att": 0.14438131313131314,
+   "def": 1.6423076923076922
+  },
+  "away": {
+   "att": 0.3129644326823393,
+   "def": 0.9
+  }
+ }
+}
