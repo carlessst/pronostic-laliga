@@ -1,0 +1,665 @@
+{
+ "fixture_id": "2026-27_cagliari_genoa",
+ "season": "2026-27",
+ "home": "Cagliari",
+ "away": "Genoa",
+ "kickoff_utc": "2027-01-02T11:30:00+00:00",
+ "generated_at": "2027-01-02T11:01:00+00:00",
+ "cutoff": "2027-01-02T11:01:00+00:00",
+ "stage": "onze",
+ "horizon_hours": 0.48,
+ "model_version": "dc-1.11-onze",
+ "data_version": "onze",
+ "lam_home": 1.0117285552171003,
+ "lam_away": 0.9224706639026208,
+ "rho": 0.07645368338019767,
+ "markets": {
+  "p_home": 0.3720978859366149,
+  "p_draw": 0.3171611104149538,
+  "p_away": 0.3107410036484312,
+  "p_1x": 0.6892589963515687,
+  "p_x2": 0.627902114063385,
+  "p_12": 0.6828388895850461,
+  "btts": 0.37871548190590304,
+  "home_clean_sheet": 0.40493855743277934,
+  "away_clean_sheet": 0.36127146838258095,
+  "exp_home": 1.0122738943556733,
+  "exp_away": 0.9028878974436384,
+  "over_0.5": 0.8550744922787368,
+  "under_0.5": 0.14492550772126322,
+  "over_1.5": 0.5649908524070555,
+  "under_1.5": 0.4350091475929445,
+  "over_2.5": 0.2994190447110714,
+  "under_2.5": 0.7005809552889286,
+  "over_3.5": 0.1308728104602504,
+  "under_3.5": 0.8691271895397497,
+  "over_4.5": 0.04577335645401605,
+  "under_4.5": 0.954226643545984,
+  "top_scores": [
+   {
+    "score": "1-0",
+    "p": 0.15458899148378588
+   },
+   {
+    "score": "0-0",
+    "p": 0.14492550772126322
+   },
+   {
+    "score": "0-1",
+    "p": 0.13549464838789546
+   },
+   {
+    "score": "1-1",
+    "p": 0.1345146647740462
+   },
+   {
+    "score": "2-0",
+    "p": 0.0730491627897193
+   }
+  ],
+  "tail_mass": 1.5739749392729152e-08
+ },
+ "grid": [
+  [
+   0.144926,
+   0.135495,
+   0.058008,
+   0.017837,
+   0.004114,
+   0.000759,
+   0.000117,
+   1.5e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.154589,
+   0.134515,
+   0.058688,
+   0.018046,
+   0.004162,
+   0.000768,
+   0.000118,
+   1.6e-05,
+   2e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.073049,
+   0.067386,
+   0.033983,
+   0.009129,
+   0.002105,
+   0.000388,
+   6e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0
+  ],
+  [
+   0.024635,
+   0.022725,
+   0.010482,
+   0.003524,
+   0.00071,
+   0.000131,
+   2e-05,
+   3e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.006231,
+   0.005748,
+   0.002651,
+   0.000815,
+   0.000206,
+   3.3e-05,
+   5e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.001261,
+   0.001163,
+   0.000536,
+   0.000165,
+   3.8e-05,
+   8e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.000213,
+   0.000196,
+   9e-05,
+   2.8e-05,
+   6e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   3.1e-05,
+   2.8e-05,
+   1.3e-05,
+   4e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   4e-06,
+   4e-06,
+   2e-06,
+   1e-06,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "components": {
+  "dixon_coles": [
+   0.3768147883800844,
+   0.2937470455160027,
+   0.3294381661039128
+  ],
+  "elo": [
+   0.359405,
+   0.315571,
+   0.325024
+  ],
+  "draw_boost": 0.24,
+  "elo_weight": 0.85,
+  "sharpen": 1.1,
+  "squad": [
+   0.3794,
+   0.3089,
+   0.3117
+  ],
+  "squad_weight": 0.7
+ },
+ "quality": {
+  "tier": "alta",
+  "reasons": [
+   "Calculada amb els onzes inicials confirmats"
+  ]
+ },
+ "lineups": {
+  "Cagliari": {
+   "formation": "4-3-2-1",
+   "players": [
+    {
+     "id": "278987",
+     "name": "Elia Caprile",
+     "short": "E. Caprile",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "186437",
+     "name": "Alessandro Deiola",
+     "short": "A. Deiola",
+     "number": "14",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "361506",
+     "name": "Juan Rodríguez",
+     "short": "J. Rodríguez",
+     "number": "15",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "332684",
+     "name": "Zé Pedro",
+     "short": "Zé Pedro",
+     "number": "2",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "322913",
+     "name": "Adam Obert",
+     "short": "A. Obert",
+     "number": "33",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "202332",
+     "name": "Harry Winks",
+     "short": "H. Winks",
+     "number": "6",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "6729",
+     "name": "Alessandro Romano",
+     "short": "A. Romano",
+     "number": "4",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "333938",
+     "name": "Jacopo Fazzini",
+     "short": "J. Fazzini",
+     "number": "10",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "272745",
+     "name": "Michel Adopo",
+     "short": "M. Adopo",
+     "number": "8",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "290545",
+     "name": "Daniel Maldini",
+     "short": "D. Maldini",
+     "number": "70",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "387844",
+     "name": "Alessandro Sugamele",
+     "short": "A. Sugamele",
+     "number": "35",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "407931",
+     "name": "Yael Trepy",
+     "short": "Y. Trepy",
+     "number": "19",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "387036",
+     "name": "Riyad Idrissi",
+     "short": "R. Idrissi",
+     "number": "3",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "307860",
+     "name": "Riccardo Ciervo",
+     "short": "R. Ciervo",
+     "number": "20",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "303910",
+     "name": "Giuseppe Aurelio",
+     "short": "G. Aurelio",
+     "number": "24",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "411232",
+     "name": "Nicola Grandu",
+     "short": "N. Grandu",
+     "number": "36",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "265965",
+     "name": "Yukinari Sugawara",
+     "short": "Y. Sugawara",
+     "number": "28",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "418819",
+     "name": "Paul Mendy",
+     "short": "P. Mendy",
+     "number": "31",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "399563",
+     "name": "Demi Akarakiri",
+     "short": "D. Akarakiri",
+     "number": "30",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "5339995",
+     "name": "Enoch Mawassa Nkazi",
+     "short": "E. Mawassa Nkazi",
+     "number": "38",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "306210",
+     "name": "Alen Sherri",
+     "short": "A. Sherri",
+     "number": "12",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "224187",
+     "name": "Boris Radunovic",
+     "short": "B. Radunovic",
+     "number": "23",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "324705",
+     "name": "Alieu Fadera",
+     "short": "A. Fadera",
+     "number": "39",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "193977",
+     "name": "Roberto Gagliardini",
+     "short": "R. Gagliardini",
+     "number": "21",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "345390",
+     "name": "Yanis Massolin",
+     "short": "Y. Massolin",
+     "number": "79",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "407932",
+     "name": "Ivan Sulev",
+     "short": "I. Sulev",
+     "number": "32",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  },
+  "Genoa": {
+   "formation": "3-5-2",
+   "players": [
+    {
+     "id": "205653",
+     "name": "Justin Bijlow",
+     "short": "J. Bijlow",
+     "number": "1",
+     "pos": "G",
+     "starter": true
+    },
+    {
+     "id": "259975",
+     "name": "Johan Vásquez",
+     "short": "J. Vásquez",
+     "number": "22",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "281736",
+     "name": "Leo Østigard",
+     "short": "L. Østigard",
+     "number": "5",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "364761",
+     "name": "Alessandro Marcandalli",
+     "short": "A. Marcandalli",
+     "number": "27",
+     "pos": "D",
+     "starter": true
+    },
+    {
+     "id": "418840",
+     "name": "Samuel Wiafe",
+     "short": "S. Wiafe",
+     "number": "71",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "306935",
+     "name": "Mario Mitaj",
+     "short": "M. Mitaj",
+     "number": "2",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "257058",
+     "name": "Hamed Traoré",
+     "short": "H. Traoré",
+     "number": "25",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "222446",
+     "name": "Djibril Sow",
+     "short": "D. Sow",
+     "number": "97",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "324256",
+     "name": "Mikael Ellertsson",
+     "short": "M. Ellertsson",
+     "number": "77",
+     "pos": "M",
+     "starter": true
+    },
+    {
+     "id": "282564",
+     "name": "Lorenzo Lucca",
+     "short": "L. Lucca",
+     "number": "23",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "275444",
+     "name": "Milutin Osmajic",
+     "short": "M. Osmajic",
+     "number": "18",
+     "pos": "F",
+     "starter": true
+    },
+    {
+     "id": "309518",
+     "name": "Tommaso Baldanzi",
+     "short": "T. Baldanzi",
+     "number": "8",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "270884",
+     "name": "Morten Frendrup",
+     "short": "M. Frendrup",
+     "number": "32",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "279786",
+     "name": "Cody Drameh",
+     "short": "C. Drameh",
+     "number": "16",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "177862",
+     "name": "Stefano Sabelli",
+     "short": "S. Sabelli",
+     "number": "20",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "350205",
+     "name": "Sebastian Otoa",
+     "short": "S. Otoa",
+     "number": "34",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "341773",
+     "name": "Franz Stolz",
+     "short": "F. Stolz",
+     "number": "99",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "406191",
+     "name": "Ethan Meichtry",
+     "short": "E. Meichtry",
+     "number": "11",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "210391",
+     "name": "Daniele Sommariva",
+     "short": "D. Sommariva",
+     "number": "39",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "389431",
+     "name": "Lorenzo Venturino",
+     "short": "L. Venturino",
+     "number": "76",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "386505",
+     "name": "David Puczka",
+     "short": "D. Puczka",
+     "number": "31",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "358445",
+     "name": "Alexsandro Amorim",
+     "short": "A. Amorim",
+     "number": "4",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "329489",
+     "name": "Elias Havel",
+     "short": "E. Havel",
+     "number": "17",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "212476",
+     "name": "Kingsley Ehizibue",
+     "short": "K. Ehizibue",
+     "number": "3",
+     "pos": "SUB",
+     "starter": false
+    },
+    {
+     "id": "130036",
+     "name": "Stephan El Shaarawy",
+     "short": "S. El Shaarawy",
+     "number": "92",
+     "pos": "SUB",
+     "starter": false
+    }
+   ]
+  }
+ },
+ "opta_lineups": {},
+ "xi_missing": {
+  "home": {
+   "att": 0.5252256458138811,
+   "def": 0.75
+  },
+  "away": {
+   "att": 0.5007642340090157,
+   "def": 0.0
+  }
+ }
+}
